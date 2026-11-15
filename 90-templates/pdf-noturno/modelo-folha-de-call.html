@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<!--
+  MODELO 11 · FOLHA DE CALL (painel ao vivo) · documento interno, só do operador
+  Para que serve: o operador bate o olho e já sabe do que se trata, o que dizer, o que trazer
+  para a pessoa e qual é o ponto que não pode faltar, sem ler parágrafo durante a call.
+
+  REGRAS DO MODELO (o que faz ele funcionar ao vivo):
+  - Duas páginas, três se a call vende produto (página do produto). Sem capa.
+  - Página 1 = o PAINEL. Lê-se a um braço de distância:
+      topo: conta · hora · "folha interna"; o OBJETIVO numa linha, em Anton grande
+      ("Ele sai escolhendo: A ou B", "Ela sai com X marcado"); uma linha de ANTES DE ENTRAR.
+      passos numerados (4 a 7): título curto + 2 a 5 palavras-chave + A FRASE EXATA entre aspas.
+      Nunca instrução no lugar da fala: escreve-se o que o operador diz.
+      o passo obrigatório (o número que falta, a pergunta que sem ela nada roda) vai em .ob, com o selo.
+      opções/preço lado a lado, só nome, preço grande e uma linha.
+      NÃO DIZER em etiquetas curtas no rodapé.
+  - Página 2 = O PRODUTO, quando a call vende algo: o que é numa linha, a frase para dizer,
+      o escopo em caixas (antes · encontro · prazo · devolutiva), o que ele lê, o que ele produz,
+      o que NÃO inclui. Fonte: a proposta.
+  - Página 3 = CONSULTA RÁPIDA: "se ele/ela perguntar" (pergunta → resposta em uma linha),
+      demais perguntas, apontamentos, próximo passo por desfecho.
+  - Sem parágrafo, sem porquê longo, sem timestamp. O porquê fica no .md da conta.
+  - Nenhum fato sem fonte na conta; frase redigida por nós se marca no comentário do topo.
+  - Paleta cinza dos documentos internos (sem cor nova), sem emoji (vira Type3).
+  Gerar: copiar este arquivo + noturno.css + eletrico.css + fontes/ para
+         clientes/<Conta>/00 - roteiros calls/<AAAA-MM-DD - call>/ e rodar
+         python3 gerar_pdf.py <arquivo> "Folha-call-<Conta>-<DD-MM>.pdf" --png .
+-->
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Call com [CONTA]</title>
+<link rel="stylesheet" href="noturno.css">
+<link rel="stylesheet" href="eletrico.css">
+<style>
+  :root { --fundo:#0A0A0A; --painel:#151515; --borda:#2A2A2A; --azul:#8F8F8F; --azul-claro:#C4C4C4; --branco:#FFFFFF; --texto:#E6E6E6; --fraco:#8A8A8A; }
+  @page { background:#0A0A0A; margin:9mm 11mm 11mm 11mm;
+    @bottom-left  { content:"Continuum AI Systems"; font-family:"Montserrat"; font-size:6pt; letter-spacing:1pt; color:#555555; }
+    @bottom-right { content:counter(page); font-family:"Montserrat"; font-size:6pt; color:#555555; } }
+  @page :first { margin:9mm 11mm 11mm 11mm; }
+  body { font-size:10pt; line-height:1.3; }
+  em, i { color:#CFCFCF; }
+
+  /* ---------- topo ---------- */
+  .k-rot { font-family:"Montserrat"; font-weight:700; font-size:7pt; letter-spacing:2.6pt; text-transform:uppercase; color:var(--fraco); }
+  .k-obj { font-family:"Anton", sans-serif; text-transform:uppercase; font-size:31pt; line-height:1.05; color:var(--branco); margin:1.5mm 0 1mm 0; }
+  .k-obj span { color:var(--azul-claro); }
+  .k-antes { font-size:8.6pt; color:var(--fraco); border-top:1px solid var(--borda); border-bottom:1px solid var(--borda); padding:1.6mm 0; margin:2mm 0 4mm 0; }
+  .k-antes b { font-family:"Montserrat"; font-weight:700; font-size:6.6pt; letter-spacing:1.6pt; color:var(--azul-claro); margin-right:2mm; }
+
+  /* ---------- passos ---------- */
+  .k-p { display:flex; gap:4mm; margin:0 0 5mm 0; break-inside:avoid; }
+  .k-n { flex:0 0 11mm; font-family:"Anton", sans-serif; font-size:30pt; line-height:0.95; color:var(--azul); text-align:center; }
+  .k-c { flex:1; }
+  .k-t { font-family:"Anton", sans-serif; text-transform:uppercase; font-size:15pt; line-height:1.1; color:var(--branco); }
+  .k-t small { font-family:"Montserrat"; font-weight:700; font-size:7pt; letter-spacing:1.4pt; color:var(--fraco); margin-left:2mm; }
+  .k-k { font-family:"Montserrat"; font-weight:700; font-size:7.2pt; letter-spacing:1.3pt; text-transform:uppercase; color:var(--azul-claro); margin:0.8mm 0 1.2mm 0; }
+  .k-f { font-size:12pt; line-height:1.28; color:var(--branco); font-weight:600; }
+  .k-x { font-size:8.4pt; color:var(--fraco); margin-top:0.8mm; }
+
+  /* passo obrigatório */
+  .k-p.ob { background:var(--painel); border-left:3pt solid var(--branco); padding:3mm 4mm 3.2mm 0; margin-left:-1mm; }
+  .k-p.ob .k-n { color:var(--branco); }
+  .k-p.ob .k-f { font-size:13.6pt; font-weight:700; }
+  .k-chip { display:inline-block; background:#E6E6E6; color:#0A0A0A; font-family:"Montserrat"; font-weight:800; font-size:6.8pt; letter-spacing:1.4pt; padding:0.9mm 2.2mm; border-radius:2px; margin-left:2.5mm; vertical-align:middle; position:relative; top:-0.6mm; }
+
+  /* ---------- opções ---------- */
+  .k-ops { display:flex; gap:4mm; margin:0 0 4.6mm 15mm; break-inside:avoid; }
+  .k-op { flex:1; background:var(--painel); border:1px solid var(--borda); border-radius:1.5mm; padding:2.6mm 4mm 3mm 4mm; }
+  .k-op .r { font-family:"Montserrat"; font-weight:700; font-size:6.8pt; letter-spacing:2pt; color:var(--fraco); }
+  .k-op .nm { font-family:"Montserrat"; font-weight:700; font-size:9.6pt; color:var(--branco); margin:0.6mm 0 0 0; }
+  .k-op .pr { font-family:"Anton", sans-serif; font-size:27pt; line-height:1.12; color:var(--branco); }
+  .k-op .pr span { font-family:"Montserrat"; font-weight:600; font-size:7.6pt; letter-spacing:0.6pt; color:var(--azul-claro); margin-left:1.5mm; }
+  .k-op .l { font-size:9pt; color:var(--texto); line-height:1.25; }
+
+  /* ---------- não dizer ---------- */
+  .k-nao { border-top:1px solid var(--borda); padding-top:3mm; margin-top:1mm; break-inside:avoid; }
+  .k-nao .h { font-family:"Anton", sans-serif; text-transform:uppercase; font-size:15pt; color:var(--branco); margin-bottom:1.8mm; }
+  .k-nao span { display:inline-block; border:1px solid #4A4A4A; border-radius:2px; font-family:"Montserrat"; font-weight:700; font-size:7.4pt; letter-spacing:1pt; text-transform:uppercase; color:var(--texto); padding:1.1mm 2.4mm; margin:0 1.4mm 1.6mm 0; }
+
+  /* ---------- página 2 ---------- */
+  .q-h { font-family:"Anton", sans-serif; text-transform:uppercase; font-size:14pt; line-height:1.1; color:var(--branco); margin:5mm 0 1.2mm 0; }
+  .q-h:first-of-type { margin-top:2mm; }
+  .q-h small { font-family:"Montserrat"; font-weight:700; font-size:6.8pt; letter-spacing:1.4pt; color:var(--fraco); margin-left:2mm; }
+  table.q { width:100%; border-collapse:collapse; margin:0; }
+  table.q td { font-size:9.2pt; line-height:1.28; padding:1.5mm 3mm 1.5mm 0; border-bottom:1px solid #1C1C1C; vertical-align:top; }
+  table.q td.a { width:36%; color:var(--branco); font-weight:700; }
+  table.q td.n { width:7mm; font-family:"Anton", sans-serif; font-size:13pt; line-height:1; color:var(--azul); }
+  table.q tr:last-child td { border-bottom:0; }
+  .q-duas { display:flex; gap:7mm; }
+  .q-duas > div { flex:1; }
+
+  /* ---------- página do produto ---------- */
+  .m-esc { display:flex; gap:3mm; margin:1mm 0 2mm 0; }
+  .m-esc > div { flex:1; background:var(--painel); border:1px solid var(--borda); border-radius:1.5mm; padding:2.4mm 3mm; }
+  .m-esc .v { font-family:"Anton", sans-serif; font-size:20pt; line-height:1.1; color:var(--branco); }
+  .m-esc .l { font-size:8.6pt; line-height:1.25; color:var(--texto); margin-top:0.6mm; }
+</style>
+</head>
+<body>
+
+<!-- ========== PÁGINA 1 · PAINEL DA CALL ========== -->
+<div class="k-rot">[Conta] · call hoje, [HH]h[MM] · folha interna</div>
+<div class="k-obj">[Ele/Ela] sai [com o quê]: <span>[o desfecho em 3 a 5 palavras]</span></div>
+<div class="k-antes"><b>ANTES DE ENTRAR</b>[o que fazer antes de abrir a call, numa linha]</div>
+
+<div class="k-p">
+  <div class="k-n">1</div>
+  <div class="k-c">
+    <div class="k-t">[Abrir]</div>
+    <div class="k-k">[palavra-chave] · [palavra-chave]</div>
+    <div class="k-f">"[A frase exata de abertura, de preferência devolvendo uma fala dele/dela com fonte.]"</div>
+  </div>
+</div>
+
+<div class="k-p ob">
+  <div class="k-n">2</div>
+  <div class="k-c">
+    <div class="k-t">[O número] <span class="k-chip">OBRIGATÓRIA · [QUANDO]</span></div>
+    <div class="k-k">[o que se pede] · [recorte]</div>
+    <div class="k-f">"[A pergunta exata.]"</div>
+    <div class="k-x">[Por que sem ela nada roda, em uma linha.]</div>
+  </div>
+</div>
+
+<div class="k-p">
+  <div class="k-n">3</div>
+  <div class="k-c">
+    <div class="k-t">[O que se mostra] <small>[ONDE: PÁGINA, TELA]</small></div>
+    <div class="k-k">[ponto] · [ponto] · [ponto]</div>
+    <div class="k-f">"[A frase que carrega o ponto.]"</div>
+  </div>
+</div>
+
+<div class="k-p">
+  <div class="k-n">4</div>
+  <div class="k-c">
+    <div class="k-t">[As opções] <small>[ONDE]</small></div>
+    <div class="k-k">[conduta] · [conduta]</div>
+    <div class="k-f">"[A pergunta de escolha.]"</div>
+  </div>
+</div>
+
+<div class="k-ops">
+  <div class="k-op">
+    <div class="r">OPÇÃO 1</div>
+    <div class="nm">[Nome do catálogo]</div>
+    <div class="pr">{{VALOR}} <span>[CONDIÇÃO]</span></div>
+    <div class="l">[O que é, em uma linha.]</div>
+  </div>
+  <div class="k-op">
+    <div class="r">OPÇÃO 2</div>
+    <div class="nm">[Nome do catálogo]</div>
+    <div class="pr">{{VALOR}} <span>[CONDIÇÃO]</span></div>
+    <div class="l">[O que é, em uma linha.]</div>
+  </div>
+</div>
+
+<div class="k-p">
+  <div class="k-n">5</div>
+  <div class="k-c">
+    <div class="k-t">Fechar</div>
+    <div class="k-k">[escolha] · [data] · [o que ele/ela manda]</div>
+    <div class="k-f">"[A frase de fechamento, com a data do próximo passo.]"</div>
+  </div>
+</div>
+
+<div class="k-nao">
+  <div class="h">Não dizer</div>
+  <span>[termo]</span><span>[termo]</span><span>[termo]</span>
+</div>
+
+<!-- ========== PÁGINA 2 · O PRODUTO (só quando a call vende algo) ========== -->
+<div class="page-break"></div>
+<div class="k-rot">[Conta] · o que estou vendendo</div>
+<div class="k-obj">[Produto]: <span>[o que é, numa linha]</span></div>
+<div class="k-antes"><b>EM UMA FRASE PARA [ELE/ELA]</b>"[A frase que explica o produto.]"</div>
+<div class="q-h">Escopo <small>[ONDE NA PROPOSTA]</small></div>
+<div class="m-esc">
+  <div><div class="v">Antes</div><div class="l">[O que ele/ela manda]</div></div>
+  <div><div class="v">[duração]</div><div class="l">[O encontro]</div></div>
+  <div><div class="v">[prazo]</div><div class="l">[Até a entrega]</div></div>
+  <div><div class="v">[duração]</div><div class="l">[A devolutiva]</div></div>
+</div>
+<div class="q-duas">
+  <div><div class="q-h">O que ele lê</div><table class="q"><tr><td class="n">1</td><td><strong>[Dimensão]</strong> · [o que responde]</td></tr></table></div>
+  <div><div class="q-h">O que ele produz</div><table class="q"><tr><td class="n">1</td><td><strong>[Entrega]</strong> · [em uma linha]</td></tr></table></div>
+</div>
+<div class="k-nao"><div class="h">Não inclui</div><span>[termo]</span><span>[termo]</span></div>
+
+<!-- ========== PÁGINA 3 · CONSULTA RÁPIDA ========== -->
+<div class="page-break"></div>
+<div class="k-rot">[Conta] · consulta rápida</div>
+
+<div class="q-h">Se [ele/ela] perguntar</div>
+<table class="q">
+  <tr><td class="a">"[Pergunta provável]"</td><td>[Resposta em uma linha.]</td></tr>
+  <tr><td class="a">"[Pergunta provável]"</td><td>[Resposta em uma linha.]</td></tr>
+</table>
+
+<div class="q-h">Demais perguntas <small>[O QUE ELAS MUDAM]</small></div>
+<table class="q">
+  <tr><td class="n">1</td><td class="a" style="width:52%">"[Pergunta]"</td><td>[O que a resposta decide.]</td></tr>
+</table>
+
+<div class="q-duas">
+  <div>
+    <div class="q-h">[Apontamentos] <small>[CONTEXTO]</small></div>
+    <table class="q">
+      <tr><td class="n">1</td><td>[Apontamento curto, com o fato em negrito.]</td></tr>
+    </table>
+  </div>
+  <div>
+    <div class="q-h">Próximo passo</div>
+    <table class="q">
+      <tr><td class="a" style="width:24%">[Desfecho A]</td><td>[O que acontece e quando.]</td></tr>
+      <tr><td class="a" style="width:24%">[Desfecho B]</td><td>[O que acontece e quando.]</td></tr>
+      <tr><td class="a" style="width:24%">Depois</td><td>A gravação vira destilação no mesmo dia.</td></tr>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>

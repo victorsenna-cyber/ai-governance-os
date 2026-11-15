@@ -183,15 +183,26 @@ def sincronizar_repos_cliente(carimbo, onde, sem_push=False):
                 else:
                     linhas.append(f"   ↳ {nome}: remoto novo ainda sem acesso (transferência ou convite pendente); seguindo em {atual}")
             ferr = os.path.join(pasta, r.get("ferramentas", "ferramentas"))
-            for arq in ("sincronizar.py", "verificar.py", "backup.py", "README.md"):
+            for arq in ("sincronizar.py", "verificar.py", "backup.py", "versionar.py", "README.md"):
                 _copiar_se_mudou(os.path.join(FERRAMENTAS_CLIENTE, arq), os.path.join(ferr, arq))
+            # a barra de consumo e o painel de agentes do Claude Code (cli/), instalados só a pedido
+            cli = os.path.join(FERRAMENTAS_CLIENTE, "cli")
+            for dirpath, _, nomes in os.walk(cli):
+                for n in nomes:
+                    if n.endswith((".pyc",)) or "__pycache__" in dirpath:
+                        continue
+                    origem = os.path.join(dirpath, n)
+                    destino = os.path.join(ferr, "cli", os.path.relpath(origem, cli))
+                    os.makedirs(os.path.dirname(destino), exist_ok=True)
+                    _copiar_se_mudou(origem, destino)
             cfg = os.path.join(pasta, ".claude", "settings.json")
             if not os.path.exists(cfg):
                 modelo = io.open(os.path.join(FERRAMENTAS_CLIENTE, "settings.modelo.json"), encoding="utf-8").read()
                 os.makedirs(os.path.dirname(cfg), exist_ok=True)
                 io.open(cfg, "w", encoding="utf-8", newline="\n").write(
                     modelo.replace("{FERRAMENTAS}", r.get("ferramentas", "ferramentas")))
-            cmd = [sys.executable, os.path.join(ferr, "sincronizar.py"), "-m", f"sync ({onde}): {carimbo}"]
+            # o que a Governança publica num repo vivo é mudança nossa (VERSOES.md e commit "· por Continuum")
+            cmd = [sys.executable, os.path.join(ferr, "sincronizar.py"), "-m", f"sync ({onde}): {carimbo}", "--autor", "Continuum"]
             if sem_push:
                 cmd.append("--sem-push")
             p = subprocess.run(cmd, cwd=pasta, capture_output=True, text=True, encoding="utf-8",

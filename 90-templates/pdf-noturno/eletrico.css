@@ -7,7 +7,8 @@
    Fontes: arquivos estáticos em fontes/, ao lado desta folha (copiar a pasta junto).
    🔴 Nunca pelo <link> do Google Fonts. A fonte variável entra no PDF do
    Chrome como dezenas de fontes Type3 e o PDF abre quebrado (visto em documento real).
-   Não muda classe nenhuma: só cor, fonte e a capa. Acrescenta .fita e .passo.
+   Não muda classe nenhuma: só cor, fonte e a capa. Acrescenta .passo e afins.
+   A capa sai sem as duas fitas diagonais (a .fita fica oculta, abaixo).
    Gerar SEMPRE por gerar_pdf.py, que imprime e confere fonte, capa e página em branco.
    ========================================================= */
 
@@ -72,7 +73,7 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 7.6pt; color: #BFD
   letter-spacing: 3.4pt; text-transform: uppercase; color: var(--fraco); margin-bottom: 1.5mm;
 }
 
-/* ---------- capa: página inteira, sem margem, com a fita ----------
+/* ---------- capa: página inteira, sem margem ----------
    🔴 Tudo na capa se mede pela PÁGINA, nunca em mm fixo.
    A altura vem de --pag-a (297mm no noturno.css, 160mm no noturno-celular.css);
    as posições são % da capa e a largura da fita é % da página. A4 e celular saem
@@ -83,7 +84,9 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 7.6pt; color: #BFD
   position: relative; overflow: hidden; height: var(--pag-a, 297mm); padding: 0 8mm; margin: 0;
   background: var(--fundo); break-after: page;
 }
-.capa .miolo { position: absolute; left: 8mm; right: 8mm; top: 36.25%; }
+/* sem as fitas, o miolo sobe de 36.25% para 22% (onde as fitas ficavam), para o topo
+   não virar buraco. A capa clara segura os 36.25% dela no eletrico-claro.css. */
+.capa .miolo { position: absolute; left: 8mm; right: 8mm; top: 22%; }
 .capa .kicker { font-family: "Montserrat"; font-size: 6.6pt; letter-spacing: 3.4pt; color: var(--fraco); font-weight: 600; margin-bottom: 2mm; }
 .capa h1 { font-size: 36pt; line-height: 0.98; margin: 0 0 4mm 0; }
 .capa .lead { font-size: 9.6pt; color: var(--texto); line-height: 1.45; max-width: none; }
@@ -95,25 +98,10 @@ code { font-family: "DejaVu Sans Mono", monospace; font-size: 7.6pt; color: #BFD
 .capa .rodape { position: absolute; left: 8mm; right: 8mm; bottom: 9mm; margin: 0; padding-top: 2.5mm;
   border-top: 1px solid var(--borda); font-family: "Montserrat"; font-size: 6.4pt; letter-spacing: 1pt; color: var(--fraco); }
 
-/* fita diagonal: texto repetido numa faixa azul, girada. Duas cruzadas fazem a "fita de isolamento".
-   A faixa tem 150% da largura da página e é centrada nela: cobre as duas bordas em
-   qualquer formato. A frase vai UMA vez no data-texto; a folha a repete doze vezes e
-   corta o que sobra:
-     <div class="fita a" data-texto="guia do produto · mapa da stack · "></div>
-   Texto escrito dentro da div ainda aparece, mas não se repete, e no A4 a frase curta
-   acaba antes da borda. Usar sempre data-texto. */
-.fita {
-  position: absolute; left: -25%; width: 150%; height: 6.4mm; line-height: 6.4mm; white-space: nowrap; overflow: hidden;
-  background: linear-gradient(90deg, var(--azul), var(--azul-claro));
-  font-family: "Montserrat"; font-weight: 800; font-size: 5.6pt; letter-spacing: 1.6pt; color: var(--fundo);
-  text-transform: uppercase;
-}
-.fita::before {
-  content: attr(data-texto) attr(data-texto) attr(data-texto) attr(data-texto) attr(data-texto) attr(data-texto)
-           attr(data-texto) attr(data-texto) attr(data-texto) attr(data-texto) attr(data-texto) attr(data-texto);
-}
-.fita.a { top: 18.75%; transform: rotate(-9deg); }
-.fita.b { top: 20.6%; transform: rotate(7deg); background: var(--branco); }
+/* 🔴 O padrão sai SEM AS DUAS FITAS do topo da capa (alçada {{OPERADOR}}). A versão com as fitas
+   fica no histórico do git. Documento antigo que ainda tenha <div class="fita">: ela some aqui e o
+   gerar_pdf.py não a cobra (só confere fita visível). Tirar as divs mesmo assim. */
+.fita { display: none; }
 
 /* ---------- blocos ---------- */
 .destaque { background: var(--painel); border-left: 2.4pt solid var(--azul); border-radius: 0 1.5mm 1.5mm 0; padding: 3mm 3.5mm; margin: 3.5mm 0; }
@@ -157,6 +145,15 @@ td strong { color: var(--branco); }
 
 /* diagrama que ocupa a página inteira: limita pela altura, não pela largura */
 .fluxo.alto { display: block; width: auto; height: 92mm; margin: 1mm auto 1mm auto; }
+
+/* página deitada: para o diagrama que pede largura (mapa em raias, linha do tempo).
+   <div class="paisagem"> ... </div> abre e fecha a própria página, em A4 paisagem, com margem menor.
+   O resto do documento segue em retrato. */
+@page paisagem { size: A4 landscape; margin: 10mm 12mm 12mm 12mm; }
+.paisagem { page: paisagem; break-before: page; break-after: page; }
+.paisagem h1 { font-size: 19pt; margin-bottom: 1mm; }
+.paisagem .sub { margin-bottom: 2mm; }
+.paisagem .fluxo { margin: 0; }
 
 /* página de prompt: fonte mínima de propósito. O leitor vê que é um texto para a IA, não para ler */
 .prompt { background: var(--painel); border: 1px solid var(--borda); border-radius: 1.5mm; padding: 2.4mm 2.6mm; margin-top: 1mm; }

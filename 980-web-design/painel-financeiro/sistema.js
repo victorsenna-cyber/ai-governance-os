@@ -50,6 +50,7 @@
     entregaveis: '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9"/>',
     comercial: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
     despachante: '<path d="M4 6h10M4 12h7M4 18h10"/><path d="M16 9l4 3-4 3"/>',
+    gasto: '<circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.3c-.5-.8-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2s1.1 1.6 2.6 2 2.6.8 2.6 2-1.1 2-2.6 2c-1.2 0-2.1-.5-2.6-1.3M12 6.5V8M12 16v1.5"/>',
     agenda: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.5h2M14 13.5h2M8 17h2"/>',
     visao: '<path d="M3 7h15a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M3 7V6a2 2 0 0 1 2-2h11"/><path d="M16 14h2"/>',
     dre: '<path d="M5 20V11M11 20V5M17 20v-7M3 20.5h18"/>',
@@ -67,7 +68,7 @@
     { grupo: 'Visão', itens: [['operacao', 'Operação', 'projetos']] },
     { grupo: 'Agir', itens: [['hoje', 'Hoje', 'projetos'], ['decisoes', 'Decisões', 'projetos'], ['mensagens', 'Mensagens', 'projetos'], ['prazos', 'Prazos', 'projetos'], ['agenda', 'Agenda', 'projetos']] },
     { grupo: 'Contas', itens: [['projetos', 'Projetos', 'projetos'], ['onboarding', 'Onboarding', 'projetos'], ['entregaveis', 'Entregáveis', 'projetos'], ['comercial', 'Comercial', 'projetos']] },
-    { grupo: 'Automação', itens: [['despachante', 'Despachante', 'projetos']] },
+    { grupo: 'Automação', itens: [['despachante', 'Despachante', 'projetos'], ['gasto', 'Gasto de API', 'projetos']] },   // 13/11/2026: + Gasto de API
     { grupo: 'Caixa', itens: [['visao', 'Visão', 'caixa'], ['dre', 'DRE', 'caixa'], ['fluxo', 'Fluxo', 'caixa'], ['pagar', 'A pagar', 'caixa'], ['receber', 'A receber', 'caixa'], ['lancamentos', 'Lançamentos', 'caixa']] },
   ];
   const BASE = { projetos: '/projetos/', caixa: '/index.html' };
@@ -170,7 +171,10 @@
       contador('entregaveis', (d.entregaveis || []).filter((e) => e.grupo === 'prontos').length);
       // 11/11/2026: Despachante, vermelho com as tasks que falharam (fora as da rotina na nuvem)
       contador('despachante', ((d.despachante && d.despachante.tasks) || []).filter((t) => t.pasta === 'falhou' && !t.da_nuvem).length, 'bad');
-    } else ['decisoes', 'projetos', 'onboarding', 'entregaveis', 'despachante'].forEach((id) => contador(id, 0));
+      // 13/11/2026: Gasto de API, os tetos passados de 80 % (vermelho quando algum passou de 100 %)
+      const av = (d.gasto_api && d.gasto_api.avisos) || [];
+      contador('gasto', av.length, av.some((a) => a.limiar >= 100) ? 'bad' : 'warn');
+    } else ['decisoes', 'projetos', 'onboarding', 'entregaveis', 'despachante', 'gasto'].forEach((id) => contador(id, 0));
     contador('mensagens', msgs ? msgs.filter((m) => m.estado === 'aguardando').length : 0, 'warn');
   }
   function contadorCaixa(kpis) {

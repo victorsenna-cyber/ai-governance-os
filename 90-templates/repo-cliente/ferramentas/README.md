@@ -34,3 +34,16 @@ Mudança que deu errado e não dá para desfazer rápido: pedir ao Claude *"volt
 - **Linha que precisa citar um padrão de propósito** (um exemplo de formato, por exemplo): acrescentar `verificar:ok` num comentário da linha.
 
 **Trava:** `sincronizar.py` e `backup.py` não fazem nada quando a pasta ainda mora dentro da Governança, sem git próprio (a raiz do git seria a da casa, e a sincronia publicaria a Governança inteira).
+
+## versionar.py — a versão do kernel, com o autor
+
+Toda mudança de **estrutura** do repositório (o padrão: `CLAUDE.md`, `AGENTS.md`, `README.md`, `EXCECOES-DA-CASA.md`, `.claude/`, `metodos/`, `modelos/`, `processos/`, `20-areas/`, `30-processos/`; o repositório pode trocar a lista no `.versionamento.json`, campo `estrutura`) ganha versão em `VERSOES.md`, com o autor: o **dono** (campo `dono` do `.versionamento.json`) ou **Continuum**.
+
+- Quem mudou escreve a entrada: `## vN · <data> · <autor>`, os arquivos e o que mudou e por quê, logo abaixo da linha marcada.
+- O `sincronizar.py` chama o `versionar.py` antes do commit. Sem entrada nova, ele abre a versão com os arquivos e o autor, marca a descrição como pendente, e o commit sai com "· por <autor>".
+- O autor é quem roda: a Governança passa `--autor Continuum`; sem ele, o dono. A pasta das ferramentas não conta como estrutura do repositório.
+- À mão: `python3 versionar.py --ver` mostra o que seria registrado, sem gravar.
+
+## cli/ — barra de consumo e painel de agentes do Claude Code
+
+A mesma barra e os mesmos cartões de agentes que a Continuum usa, para o Claude Code do computador de quem usa o repositório: `statusline.py` (modelo, % da janela de 5 h e da semana, limite por modelo, tokens por modelo), `painel-lateral/` (subagentes em cartões; `/painel`) e `instalar-cli.py` (`--ver`, `--desfazer`; guarda cópia do que troca; só mexe em `~/.claude`). Orientação para o usuário em `cli/LEIA-ME.md`. **Só se instala a pedido de quem usa o computador.** A fonte é esta pasta: mudou a barra ou o painel do {{OPERADOR}} (`~/.claude/statusline.py`, `~/.claude/mods/painel-lateral/`), copia-se para cá na mesma tarefa, sem os tipos gerados (`.claude-plugin/types/`).

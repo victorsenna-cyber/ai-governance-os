@@ -10,6 +10,7 @@ Imprime pelo Chrome sem interface (o WeasyPrint costuma não carregar no Windows
 com código de saída 1, o PDF que tiver:
   1. fonte Type3 (fonte variável do Google Fonts: o PDF abre quebrado)
   2. fita da capa que não chega às DUAS bordas da página com texto dentro
+     (só a fita visível: o padrão elétrico não tem fita; a .fita fica oculta na folha)
   3. página sem texto nenhum (capa que vazou e empurrou uma página em branco)
 
 Por que existe: defeito corrigido só no documento volta
@@ -19,6 +20,8 @@ Precisa de PyMuPDF (fitz). Reprovado = não entregar.
 """
 import os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
+from urllib.parse import unquote, urlparse
+from urllib.request import url2pathname
 
 try:
     import fitz
@@ -127,11 +130,41 @@ def conferir_fita(doc, n_fitas):
     return erros
 
 
+def contar_fitas_visiveis(html: Path) -> int:
+    """Conta as fitas do HTML que as folhas carregadas deixam aparecer.
+    O eletrico.css padrão oculta a .fita (o eletrico-claro.css também): div
+    esquecida no HTML não aparece e não pode reprovar. Lê as folhas na ordem do <link> (e o
+    <style> do próprio HTML, por último): a última regra .fita que decide vale. 'display: none'
+    oculta; 'position: absolute' (a fita desenhada, numa folha antiga) mostra. Sem regra, conta
+    como antes, pelas divs."""
+    src = html.read_text(encoding="utf-8", errors="ignore")
+    n = len(re.findall(r'class="fita\b', src))
+    if not n:
+        return 0
+    folhas = []
+    for href in re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', src):
+        if href.startswith("file:"):
+            p = Path(url2pathname(unquote(urlparse(href).path)))
+        elif "://" in href:
+            continue
+        else:
+            p = (html.parent / unquote(href)).resolve()
+        if p.exists():
+            folhas.append(p.read_text(encoding="utf-8", errors="ignore"))
+    folhas += re.findall(r"<style[^>]*>(.*?)</style>", src, flags=re.S)
+    visivel = True
+    for css in folhas:
+        for regra in re.findall(r"(?:^|[}\s])\.fita\s*\{([^}]*)\}", css):
+            if re.search(r"display\s*:\s*none", regra):
+                visivel = False
+            elif re.search(r"position\s*:\s*absolute", regra):
+                visivel = True
+    return n if visivel else 0
+
+
 def conferir(pdf: Path, html: Path | None):
-    n_fitas = 0
-    if html and html.exists():
-        n_fitas = len(re.findall(r'class="fita\b', html.read_text(encoding="utf-8", errors="ignore")))
     doc = fitz.open(pdf)
+    n_fitas = contar_fitas_visiveis(html) if html and html.exists() else 0
     erros = conferir_fontes(doc) + conferir_paginas_vazias(doc) + conferir_fita(doc, n_fitas)
     p = doc[0].rect
     print(f"{pdf.name}: {len(doc)} página(s), {p.width / 72 * 25.4:.0f} x {p.height / 72 * 25.4:.0f} mm, "
@@ -167,7 +200,7 @@ def main():
         for e in erros:
             print("  -", e)
         sys.exit(1)
-    print("aprovado: sem Type3, sem página em branco, fita de borda a borda")
+    print("aprovado: sem Type3, sem página em branco, fita (se houver) de borda a borda")
 
 
 if __name__ == "__main__":

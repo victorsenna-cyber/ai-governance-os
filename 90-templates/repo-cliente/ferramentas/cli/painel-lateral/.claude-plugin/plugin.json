@@ -1,0 +1,6 @@
+{
+  "name": "painel-lateral",
+  "version": "0.1.0",
+  "description": "Painel lateral opcional (/painel): rascunho de contexto que vai para o chat e subagentes em cartões.",
+  "types": "./types/index.d.ts"
+}

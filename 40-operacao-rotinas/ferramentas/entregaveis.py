@@ -203,7 +203,9 @@ def nova(a):
         "<PRONTO_EM>": hoje().isoformat() if a.estado_inicial == "revisao" else "",
     }
     for k, v in campos.items():
-        molde = molde.replace(k, v)
+        # 14/11/2026 (SEGURANCA-PROMPT-INJECTION.md): campo numa linha só. Uma quebra em --destinatario ou --insumos
+        # escrevia uma linha nova no cabeçalho (`tipo:`, `comando:`), e a última chave repetida é a que vale.
+        molde = molde.replace(k, re.sub(r"[\r\n]+", " ", v))
     if a.dry_run:
         print(molde)
         return 0

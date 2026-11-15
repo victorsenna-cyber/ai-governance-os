@@ -18,7 +18,7 @@
 
 ## 2. COMO SE USA
 
-> 🔴 **Pedido por número:** o operador pede "PDF modelo N"; a tabela dos números está em `../CATALOGO-PDF.md` (1 elétrico A4, 2 elétrico celular, 3 elétrico claro A4, 4 elétrico claro celular, 5 pacote de colagem, 6 noturno puro; 7 a 9 são os outros geradores). Sem número, modelo 1.
+> 🔴 **Pedido por número:** o operador pede "PDF modelo N"; a tabela dos números está em `../CATALOGO-PDF.md` (1 elétrico A4, 2 elétrico celular, 3 elétrico claro A4, 4 elétrico claro celular, 5 pacote de colagem, 6 noturno puro, 11 folha de call, 12 análise de call; 7 a 10 e 13 são os outros geradores). Sem número, modelo 1.
 
 ```
 pasta-do-documento/
@@ -62,7 +62,9 @@ python3 90-templates/pdf-noturno/gerar_pdf.py pasta-do-documento/documento.html 
 
 ### ⭐ Variante elétrica: o MODELO PADRÃO de PDF da casa *(regra da casa)*
 
-`eletrico.css`, carregado **depois** do `noturno.css` (e do `noturno-celular.css`, se for celular). Fundo `#05070F`, azul `#2F6BFF → #5B8CFF`, branco puro; títulos em **Anton** caixa alta, rótulos em **Montserrat** espaçada, corpo em **Inter** (as três de `fontes/`, arquivos estáticos). Acrescenta `.fita` (faixa diagonal da capa), `.rotulo`, `.passo`, `.arquivos` e `.fluxo.alto` (diagrama limitado pela altura da página).
+`eletrico.css`, carregado **depois** do `noturno.css` (e do `noturno-celular.css`, se for celular). Fundo `#05070F`, azul `#2F6BFF → #5B8CFF`, branco puro; títulos em **Anton** caixa alta, rótulos em **Montserrat** espaçada, corpo em **Inter** (as três de `fontes/`, arquivos estáticos). Acrescenta `.rotulo`, `.passo`, `.arquivos` e `.fluxo.alto` (diagrama limitado pela altura da página).
+
+🔴 **Sem as duas fitas do topo da capa (alçada {{OPERADOR}}).** A `.fita` fica oculta no `eletrico.css`, o miolo da capa sobe de 36,25% para 22% da página, e o `modelo-estrutura.html` e as amostras saem sem as `div.fita`. Vale para o modelo 1 (A4) e o modelo 2 (celular), que usam a mesma folha; o claro já era sem fita e segura os 36,25% dele. A versão com as fitas fica no histórico do git. O `gerar_pdf.py` só cobra fita que a folha deixa aparecer: div esquecida num HTML com a folha nova não reprova. O que se lê abaixo sobre a fita vale para quem ainda usa uma folha com fita.
 
 🔴 **Padrão, para todo PDF que sai do gerador noturno** ({{OPERADOR}}). ~~Só para material de marca; documento de conta e de método no noturno puro~~ *(vigente por algumas horas em 16/10, revogado pela mesma alçada)*. **O noturno puro continua disponível, mas só quando o {{OPERADOR}} pedir.** Carga padrão: `noturno.css` → (`noturno-celular.css`, se celular) → `eletrico.css`.
 
@@ -71,6 +73,8 @@ python3 90-templates/pdf-noturno/gerar_pdf.py pasta-do-documento/documento.html 
 - **A frase da fita vai uma vez no `data-texto`**, terminando em `" · "`; a folha a repete doze vezes e corta o que sobra. Texto dentro da `div` ainda aparece, mas não se repete.
 - **As fontes são arquivos estáticos em `fontes/`, declarados no `eletrico.css`.** Nunca pelo link do Google Fonts: a fonte variável entra no PDF do Chrome como Type3 e o PDF abre quebrado (caso real).
 - ⭐ **Defeito achado num PDF se corrige AQUI, no mesmo ato, e só depois no documento.** O documento é regenerado a partir do modelo corrigido.
+
+**Página deitada** (`.paisagem`): `<div class="paisagem"> ... </div>` abre e fecha a própria página em A4 paisagem, com margem menor; o resto do documento segue em retrato. Para o diagrama que pede largura (mapa em raias, linha do tempo). Dentro dela, o SVG usa `class="fluxo"` e cabe em cerca de 273 × 160 mm abaixo do título.
 
 **Página de prompt** (`.prompt`, 16/10): texto para o leitor colar na IA dele, em fonte de 4,4 pt de propósito, para caber numa página e ser lido como prompt, não como texto. **Sempre acompanhado do mesmo texto em `.md`**, porque texto copiado de PDF leva as quebras de linha.
 
@@ -82,9 +86,15 @@ python3 90-templates/pdf-noturno/gerar_pdf.py pasta-do-documento/documento.html 
 
 ### Variante elétrica clara
 
-`eletrico-claro.css`, carregado **depois** do `eletrico.css`. Mesmas fontes, classes e capa; só a paleta muda para fundo claro, com a cor da conta no lugar do azul, e **a capa sai sem fita**. Paleta por conta em `html[data-paleta="..."]` (a primeira: `papel-musgo`); sem atributo, papel e grafite. Paleta nova de conta entra nessa folha, nomeada, nunca no documento. Carga: `noturno.css` → `eletrico.css` → `eletrico-claro.css` (A4; para celular, `noturno-celular.css` logo depois do `noturno.css`).
+`eletrico-claro.css`, carregado **depois** do `eletrico.css`. Mesmas fontes, classes e capa; só a paleta muda para fundo claro, com a cor da conta no lugar do azul, e **a capa sai sem fita**. Paleta por conta em `html[data-paleta="..."]` (de exemplo: `papel-musgo`; `marinho`, a paleta do modelo 13, `../pdf-bpmn/`); sem atributo, papel e grafite. Paleta nova de conta entra nessa folha, nomeada, nunca no documento. Carga: `noturno.css` → `eletrico.css` → `eletrico-claro.css` (A4; para celular, `noturno-celular.css` logo depois do `noturno.css`).
 
 ⭐ **Modelo que nasceu com ela: `modelo-colagem-claro.html`, o PACOTE DE COLAGEM.** É a quarta forma de documento, ao lado das três classes do §3-bis: responde *"o que eu colo, onde, e quando?"*. Capa limpa → o que fazer (o quê × quando) e como o canal vende, numa página → os campos do perfil na ordem da tela, um `.copiar` por campo → mensagens prontas → um post por página. Nenhuma decisão para o leitor. Exemplo gerado: `exemplos/MODELO-5-PACOTE-COLAGEM.pdf`. ⚠️ No A4, quebra de página só onde o leitor muda de tarefa: a cada bloco curto, a página fica vazia.
+
+⭐ **`modelo-folha-de-call.html`, a FOLHA DE CALL, modelo 11.** Painel ao vivo para o operador: página 1 com o objetivo numa linha, os passos com a frase exata entre aspas, o passo obrigatório destacado, as opções com preço e o "Não dizer"; página 2 de consulta rápida. As regras estão no comentário do topo do modelo.
+
+⭐ **`modelo-analise-de-call.html`, a ANÁLISE DE CALL, modelo 12.** Devolutiva ao cliente sobre uma conversa nossa, no claro com a paleta da conta: as falas dele que decidem, o que a gente leu (diagrama com as cores da paleta, por `var(--azul)` e afins dentro do SVG), o mercado, as decisões recomendadas e o que falta. Regras no comentário do topo.
+
+⭐ **O MODELO BPMN, modelo 13, mora em `../pdf-bpmn/`.** Usa estas folhas (`eletrico-claro.css` com `data-paleta="marinho"` e a `.paisagem` do `eletrico.css`) e este `gerar_pdf.py`; o desenho em raias e a conferência dele são do `pdf-bpmn/bpmn_raias.py`. Fonte do documento: um `mapa.json`.
 
 ### Gerar no Windows, sem WeasyPrint *(pelo `gerar_pdf.py`)*
 
@@ -197,7 +207,7 @@ No Windows, o WeasyPrint costuma não carregar. O `gerar_pdf.py` usa o Chrome se
 
 ### Modelo de partida
 
-`90-templates/pdf-noturno/modelo-estrutura.html` — esqueleto comentado da classe ESTRUTURA, **na linha elétrica**: capa com as duas fitas, fontes locais, os quatro padrões de SVG na paleta elétrica e com classe prefixada por diagrama. **Copiar e trocar o conteúdo; não recomeçar do zero, e não partir do HTML do último cliente.**
+`90-templates/pdf-noturno/modelo-estrutura.html` — esqueleto comentado da classe ESTRUTURA, **na linha elétrica**: capa sem fitas, fontes locais, os quatro padrões de SVG na paleta elétrica e com classe prefixada por diagrama. **Copiar e trocar o conteúdo; não recomeçar do zero, e não partir do HTML do último cliente.**
 
 ### Exemplares, para VER cada linha antes de escolher
 
@@ -206,7 +216,7 @@ Em `exemplos/`, cada um com o HTML ao lado e falando só do próprio modelo, sem
 | Exemplar | O que mostra |
 |---|---|
 | `EXEMPLO-NOTURNO.pdf` | o noturno puro: grafite, cobre, títulos em Palatino e corpo em Lato, números grandes, âncora, diagrama, bloco para copiar |
-| `EXEMPLO-ELETRICO-A4.pdf` | ⭐ o elétrico em A4: capa com as fitas, tabela de pedido e resposta, destaque, passos, diagrama, lista de arquivos e a coluna de estado |
+| `EXEMPLO-ELETRICO-A4.pdf` | ⭐ o elétrico em A4: capa, tabela de pedido e resposta, destaque, passos, diagrama, lista de arquivos e a coluna de estado |
 | `EXEMPLO-ELETRICO-CELULAR.pdf` | o elétrico em 90 × 160 mm, uma ideia por tela |
 
 Gerar de novo, na pasta do modelo: `python3 gerar_pdf.py exemplos/<arquivo>.html exemplos/<ARQUIVO>.pdf`. **Na mesma data:** o `noturno.css` passou a carregar a Lato de `fontes/` (sem ela caía para Arial) e a pedir a Palatino Linotype do Windows antes da Georgia, que é o par fiel da TeX Gyre Pagella; o `eletrico.css` ganhou a coluna de estado (`.estado` com `ok`, `pend`, `dono`), que era CSS escrito dentro de dois documentos reais.

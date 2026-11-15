@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<!--
+  MODELO 12 · ANÁLISE DE CALL (devolutiva ao cliente) · alçada {{OPERADOR}}: nasceu da análise de uma call
+  feita para uma conta e promovida a modelo.
+
+  O QUE É: a resposta à pergunta do cliente "você montou alguma análise do que eu trouxe?". Lê UMA conversa
+  nossa com ele e devolve, por escrito: as falas dele que decidem, o que a gente leu delas, o que o mercado mostra,
+  as decisões que a gente recomenda já e o que ainda falta. Para o próprio cliente (não é peça para o público dele);
+  o {{OPERADOR}} apresenta em tela na call seguinte e envia depois (o envio é dele, item 3 da lista fechada).
+
+  A CARA: modelo 3, elétrico claro A4, com a PALETA DA CONTA (html data-paleta; paleta nova entra nomeada em
+  eletrico-claro.css, nunca aqui). Capa limpa, sem fita. Conta sem paleta própria: tirar o data-paleta (papel e
+  grafite). O diagrama da seção 02 usa as variáveis da paleta (var(--azul) etc.), então muda de cor sozinho.
+
+  AS SEIS PARTES, nesta ordem (6 páginas; seção sem matéria sai inteira, com a sua quebra de página):
+    capa · 01 o que você nos trouxe (8 a 10 falas literais, horário da gravação, "o que isso nos diz" em uma linha)
+    · 02 o que a gente leu (diagrama da oferta/escada/funil como está hoje + tabela de estado: de pé / decidido /
+    em aberto / onde a venda se perde) · 03 o que o mercado mostra (benchmark: números, formatos, o limite da
+    rodada declarado; e cuidados de anúncio quando o nicho pede) · 04 decisões (3 a 5 passos, cada um com o porquê)
+    · 05 o que falta (n=0 escrito como n=0, de quem é cada item) + a ponte para o produto que segue, sem preço.
+
+  AS RÉGUAS:
+    - Toda fala do cliente entre aspas, literal, com o horário da gravação; fonte: a DESTILACAO-CALL-<data>.md da conta.
+    - Separar o que ele disse (coluna do meio) do que a gente leu (coluna da direita). Leitura nunca vira fala dele.
+    - Seção 04: a estrutura é nossa (Regra Nº 0): recomenda, não pergunta; o parágrafo de abertura convida a objeção
+      de congruência ("diga: a gente muda, ou explica por que não"). Preço do cliente é dele: dizer como tratá-lo.
+    - Benchmark sem escala comprovada se escreve assim, e o preço vira teste (Regra Nº 2). Pesquisa só por busca: dizer.
+    - Nada de folha interna, hora, margem nossa, promessa de vaga vendida ou de retorno de anúncio.
+    - Não contradizer a proposta vigente da conta; apontar para ela sem repetir preço.
+    - Frase que é leitura nossa, nunca "regra dele" (ex.: "quatro peças são o teto" é leitura nossa, não dele).
+
+  COMO GERAR: copiar este arquivo, noturno.css, eletrico.css, eletrico-claro.css e fontes/ para
+  clientes/<Conta>/entregaveis/<AAAA-MM-DD - analise da call DD-MM>/ e rodar:
+    python3 -X utf8 gerar_pdf.py analise-call-DD-MM.html "Analise-call-<Conta>-DD-MM.pdf" --png .
+  (gerar_pdf.py reprova Type3, fita e página em branco). Linha no entregaveis/README.md da conta.
+-->
+<html lang="pt-BR" data-paleta="[paleta-da-conta]">
+<head><meta charset="utf-8"><title>Análise da call de [DD/MM] · [Cliente]</title>
+<link rel="stylesheet" href="noturno.css">
+<link rel="stylesheet" href="eletrico.css">
+<link rel="stylesheet" href="eletrico-claro.css">
+</head>
+<body>
+
+<!-- ========== CAPA ========== -->
+<div class="capa">
+  <div class="miolo">
+    <div class="kicker">[C L I E N T E] &nbsp; · &nbsp; C O N T I N U U M</div>
+    <h1>O que você trouxe,<br>e o que a gente <span>leu</span></h1>
+    <p class="lead">A devolutiva da nossa conversa de [DD/MM/AAAA]: as suas falas que decidem, [a oferta / a escada / o funil] como está hoje, o que o mercado mostra e as decisões que a gente recomenda já.</p>
+    <div class="botao">COMECE PELA PÁGINA 2</div>
+  </div>
+  <div class="rodape">CONTINUUM AI SYSTEMS · ANÁLISE · [MÊS] DE [AAAA]</div>
+</div>
+
+<!-- ========== 01 · O QUE VOCÊ NOS TROUXE ========== -->
+<div class="rotulo">01 · o que você nos trouxe</div>
+<h1>As suas falas, <span>as que decidem</span></h1>
+<p class="sub">Tudo o que vem depois parte destas frases. Elas são suas, ditas na conversa de [DD/MM/AAAA]; o horário é o da gravação.</p>
+
+<table>
+  <tr><th style="width:11%">Quando</th><th style="width:53%">O que você disse</th><th>O que isso nos diz</th></tr>
+  <tr><td>[hh:mm:ss]</td><td><em>"[fala literal que diz o pedido]"</em></td><td><strong>[o pedido, em poucas palavras]</strong>, [o que ele não é].</td></tr>
+  <tr><td>[hh:mm:ss]</td><td><em>"[fala literal]"</em></td><td>[leitura em uma linha, com o ponto em <strong>negrito</strong>].</td></tr>
+  <tr><td>[hh:mm:ss]</td><td><em>"[fala literal]"</em></td><td>[leitura em uma linha].</td></tr>
+  <tr><td>[hh:mm:ss]</td><td><em>"[fala literal com número ou preço dito por ele]"</em></td><td>[o número é <strong>dele</strong>; se é ideia, dizer que é ideia].</td></tr>
+  <tr><td>[hh:mm:ss]</td><td><em>"[fala literal com decisão dele]"</em></td><td>[decisão sua, tomada na conversa].</td></tr>
+  <tr><td>[hh:mm:ss]</td><td><em>"[fala literal com a meta]"</em></td><td>A meta tem número: <strong>[meta]</strong>.</td></tr>
+  <tr><td>[hh:mm:ss]</td><td><em>"[fala literal com datas ou portas de venda]"</em></td><td>[o que isso abre até quando].</td></tr>
+  <tr><td>[hh:mm:ss]</td><td><em>"[pergunta que ele nos fez]"</em></td><td>[onde está a resposta: proposta, seção N].</td></tr>
+</table>
+
+<div class="destaque">
+  <span class="lead">O pedido, em uma frase: [o pedido].</span>
+  <p>E a pergunta que veio junto, nas suas palavras: <em>"[fala literal]"</em> ([hh:mm:ss]).</p>
+</div>
+
+<!-- ========== 02 · O QUE A GENTE LEU ========== -->
+<div class="page-break"></div>
+<div class="rotulo">02 · o que a gente leu</div>
+<h1>[A escada], <span>como ela está hoje</span></h1>
+<p class="sub">[N peças], do jeito que você as descreveu. [Quantas de pé, quantas decididas, quantas ideia.] E [onde a venda se perde].</p>
+
+<!-- Diagrama: troque caixas e textos; as cores vêm da paleta. Caixa cheia = de pé · clara = decidido, falta pôr no ar
+     · tracejada = em aberto · tracejada na cor de texto = onde a venda se perde. -->
+<svg class="fluxo" viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .e1-bxo { fill:var(--painel); stroke:var(--azul); stroke-width:1.3; }
+  .e1-bxg { fill:var(--fundo); stroke:var(--azul); stroke-width:1.2; }
+  .e1-bxd { fill:var(--fundo); stroke:var(--borda); stroke-width:1; stroke-dasharray:3 3; }
+  .e1-bur { fill:var(--fundo); stroke:var(--azul-claro); stroke-width:1.2; stroke-dasharray:5 3; }
+  .e1-txb { font-family:Lato; font-size:11.5px; font-weight:bold; fill:var(--branco); text-anchor:middle; }
+  .e1-txs { font-family:Lato; font-size:9.5px; fill:var(--fraco); text-anchor:middle; }
+  .e1-txc { font-family:Lato; font-size:9.5px; fill:var(--texto); text-anchor:middle; }
+  .e1-txl { font-family:Lato; font-size:9.5px; fill:var(--azul-claro); }
+  .e1-lg  { font-family:Lato; font-size:9.5px; fill:var(--fraco); }
+  .e1-ln  { stroke:var(--azul); stroke-width:1.3; fill:none; }
+  .e1-lnb { stroke:var(--azul-claro); stroke-width:1; fill:none; stroke-dasharray:4 3; }
+  .e1-ar  { fill:var(--azul); }
+</style>
+  <defs><marker id="e1ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+    <path class="e1-ar" d="M0,0 L7,3 L0,6 z"/></marker></defs>
+
+  <!-- a porta -->
+  <rect class="e1-bxg" x="14" y="18" width="196" height="64" rx="5"/>
+  <text class="e1-txb" x="112" y="40">[A PORTA]</text>
+  <text class="e1-txc" x="112" y="56">[o que é · o papel]</text>
+  <text class="e1-txs" x="112" y="70">[estado]</text>
+  <path class="e1-ln" marker-end="url(#e1ar)" d="M210,50 L246,50"/>
+
+  <!-- a oferta principal -->
+  <rect class="e1-bxo" x="250" y="14" width="204" height="72" rx="5"/>
+  <text class="e1-txb" x="352" y="36">[OFERTA PRINCIPAL]</text>
+  <text class="e1-txc" x="352" y="53">[formato · duração · preço dele]</text>
+  <text class="e1-txs" x="352" y="68">[a evidência de que está de pé]</text>
+
+  <!-- sim -->
+  <path class="e1-ln" marker-end="url(#e1ar)" d="M454,50 L496,50"/>
+  <text class="e1-txl" x="466" y="43">sim</text>
+  <rect class="e1-bxg" x="500" y="22" width="186" height="56" rx="5"/>
+  <text class="e1-txb" x="593" y="45">[A VENDA]</text>
+  <text class="e1-txs" x="593" y="62">[a meta dele]</text>
+
+  <!-- não: desce -->
+  <path class="e1-ln" marker-end="url(#e1ar)" d="M352,86 L352,158"/>
+  <text class="e1-txl" x="360" y="112">"[não posso agora]"</text>
+
+  <!-- onde a venda se perde -->
+  <rect class="e1-bur" x="14" y="100" width="226" height="62" rx="5"/>
+  <text class="e1-txb" x="127" y="121">[O BURACO]</text>
+  <text class="e1-txc" x="127" y="137">[hoje, quem diz não]</text>
+  <text class="e1-txc" x="127" y="151">[sai sem degrau para descer]</text>
+  <path class="e1-lnb" d="M240,131 L346,131"/>
+
+  <!-- degrau do meio -->
+  <rect class="e1-bxd" x="270" y="162" width="256" height="64" rx="5"/>
+  <text class="e1-txb" x="398" y="183">[DEGRAU DO MEIO]</text>
+  <text class="e1-txc" x="398" y="199">[formato · preço pensado]</text>
+  <text class="e1-txs" x="398" y="214">[em aberto · o preço entra como teste]</text>
+
+  <path class="e1-ln" marker-end="url(#e1ar)" d="M440,226 L440,262"/>
+  <text class="e1-txl" x="448" y="248">"não"</text>
+
+  <!-- degrau de entrada -->
+  <rect class="e1-bxd" x="360" y="266" width="256" height="62" rx="5"/>
+  <text class="e1-txb" x="488" y="287">[DEGRAU DE ENTRADA]</text>
+  <text class="e1-txc" x="488" y="303">[preço]</text>
+  <text class="e1-txs" x="488" y="317">[estado]</text>
+
+  <!-- legenda -->
+  <rect class="e1-bxo" x="14" y="262" width="14" height="10" rx="2"/>
+  <text class="e1-lg" x="36" y="271">de pé</text>
+  <rect class="e1-bxg" x="14" y="280" width="14" height="10" rx="2"/>
+  <text class="e1-lg" x="36" y="289">decidido, falta pôr no ar</text>
+  <rect class="e1-bxd" x="14" y="298" width="14" height="10" rx="2"/>
+  <text class="e1-lg" x="36" y="307">em aberto, ainda é ideia</text>
+  <rect class="e1-bur" x="14" y="316" width="14" height="10" rx="2"/>
+  <text class="e1-lg" x="36" y="325">onde a venda se perde hoje</text>
+</svg>
+
+<table>
+  <tr><th style="width:19%">Estado</th><th style="width:27%">O quê</th><th>A evidência</th></tr>
+  <tr><td class="estado ok">DE PÉ</td><td><strong>[oferta]</strong></td><td>[o que prova que está de pé, com fala literal e horário].</td></tr>
+  <tr><td class="estado ok">DECIDIDO</td><td><strong>[peça]</strong></td><td>[o que ele decidiu e o que falta para ir ao ar].</td></tr>
+  <tr><td class="estado pend">EM ABERTO</td><td><strong>[peças]</strong></td><td>[existem como ideia; o que não está fechado].</td></tr>
+  <tr><td class="estado vic">O BURACO</td><td><strong>[onde]</strong></td><td>[o que acontece hoje com quem cai ali, com fala literal].</td></tr>
+</table>
+
+<div class="ancora">[A leitura em uma frase.] <span>[O que falta,</span> em poucas palavras.]</div>
+
+<!-- ========== 03 · O QUE O MERCADO MOSTRA (sai inteira se não houve benchmark) ========== -->
+<div class="page-break"></div>
+<div class="rotulo">03 · o que o benchmark mostrou</div>
+<h1>O que o mercado mostra, <span>e o que ele não prova</span></h1>
+<p class="sub">A gente foi olhar quem vende algo parecido com [a sua oferta], no Brasil e fora. O resultado, sem enfeite.</p>
+
+<div class="numeros">
+  <div class="col"><div class="n">[N]</div><div class="lbl">ofertas do seu nicho olhadas: [n] no Brasil, [n] fora</div></div>
+  <div class="col"><div class="n">[N]</div><div class="lbl">com escala que a gente conseguiu comprovar</div></div>
+  <div class="col"><div class="n">[N]</div><div class="lbl">preços seus que entram como teste: [preços]</div></div>
+</div>
+
+<table>
+  <tr><th style="width:24%">Onde</th><th>O formato que aparece</th></tr>
+  <tr><td><strong>No Brasil</strong></td><td>[formatos].</td></tr>
+  <tr><td><strong>Fora</strong></td><td>[formatos, com preço e ano quando houver].</td></tr>
+  <tr><td><strong>O que faltou em todas</strong></td><td>[o sinal de escala que não apareceu].</td></tr>
+</table>
+
+<div class="destaque">
+  <span class="lead">[A conclusão em uma frase: o formato bate, a escala não está provada.]</span>
+  <p>[Por isso <strong>[preços] entram como teste</strong>, escritos como teste, e não como preço já provado.]</p>
+</div>
+
+<p class="small muted">O limite desta rodada: [como foi feita a pesquisa]. Falta [o que falta conferir]. Se aparecer uma referência com escala, ela vira a base. Se não, segue como teste.</p>
+
+<!-- Bloco opcional: cuidados de anúncio, quando o nicho tem política sensível. -->
+<h2>O cuidado com anúncio e com a sua conta</h2>
+<p>[O fato da conta, com fala literal e horário.] [O que as normas dizem, com a fonte declarada.] Os cuidados que a gente segue em qualquer peça sua:</p>
+
+<table>
+  <tr><th style="width:24%">Cuidado</th><th style="width:38%">Como se fala</th><th>O que fica de fora</th></tr>
+  <tr><td><strong>O enquadramento</strong></td><td>[como]</td><td>[o que não]</td></tr>
+  <tr><td><strong>A promessa</strong></td><td>[como]</td><td>[o que não]</td></tr>
+  <tr><td><strong>A imagem</strong></td><td>[como]</td><td>[o que não]</td></tr>
+  <tr><td><strong>A conta</strong></td><td>[como]</td><td>[o que não]</td></tr>
+</table>
+
+<div class="nota"><strong>Antes de qualquer anúncio:</strong> [o que precisa ser conferido na conta dele].</div>
+
+<!-- ========== 04 · DECISÕES ========== -->
+<div class="page-break"></div>
+<div class="rotulo">04 · decisões</div>
+<h1>O que a gente <span>recomenda já</span></h1>
+<p class="sub">A estrutura de venda é trabalho nosso. Por isso aqui a gente recomenda, não pergunta. Se alguma destas não bater com o que você entrega ou acredita, diga: a gente muda, ou explica por que não.</p>
+
+<div class="passo"><div class="num">1</div><div class="txt"><strong>[Decisão 1, em uma frase.]</strong>Por quê: [o porquê, com a fala dele quando houver].</div></div>
+<div class="passo"><div class="num">2</div><div class="txt"><strong>[Decisão 2.]</strong>Por quê: [...].</div></div>
+<div class="passo"><div class="num">3</div><div class="txt"><strong>[Decisão 3.]</strong>Por quê: [...].</div></div>
+<div class="passo"><div class="num">4</div><div class="txt"><strong>[Decisão 4.]</strong>Por quê: [...].</div></div>
+<div class="passo"><div class="num">5</div><div class="txt"><strong>[Decisão 5.]</strong>Por quê: [...].</div></div>
+
+<div class="nota"><strong>O que não é decisão nossa:</strong> os preços. [Preços] são seus. O que a gente recomenda é como tratá-los: [como].</div>
+
+<div class="ancora">[O efeito das decisões em uma frase,] <span>[o ponto]</span>.</div>
+
+<!-- ========== 05 · O QUE AINDA FALTA ========== -->
+<div class="page-break"></div>
+<div class="rotulo">05 · o que ainda falta</div>
+<h1>O que falta <span>para fechar a conta</span></h1>
+<p class="sub">Esta análise leu uma conversa. Ela ainda não leu os números. Onde está escrito n=0, é porque a gente não tem o dado, e não inventa.</p>
+
+<table>
+  <tr><th style="width:44%">O que falta</th><th style="width:12%">De quem</th><th>Para que serve</th></tr>
+  <tr><td><strong>Quanto entrou por mês nos últimos 3 meses</strong> (n=0)</td><td>seu</td><td>É o primeiro número. Sem ele, não há de onde comparar.</td></tr>
+  <tr><td><strong>Quanto sobra de uma venda de [oferta]</strong> depois dos seus custos (n=0)</td><td>seu</td><td>[para que serve].</td></tr>
+  <tr><td><strong>As datas:</strong> [datas a confirmar]</td><td>seu</td><td>O cronograma inteiro se mede por elas.</td></tr>
+  <tr><td><strong>Os últimos 5 a 10 clientes:</strong> quem, quanto pagou, por onde chegou</td><td>seu</td><td>Mostra quem é o cliente de cada degrau.</td></tr>
+  <tr><td><strong>[Autorização / acesso / fato pendente]</strong></td><td>seu</td><td>[para que serve].</td></tr>
+  <tr><td>[O que é nosso conferir]</td><td>nosso</td><td>[para que serve].</td></tr>
+  <tr><td>[O que é trabalho do produto seguinte]</td><td>nosso</td><td>É o trabalho do [produto].</td></tr>
+</table>
+
+<div class="destaque">
+  <span class="lead">Daqui se passa ao [produto seguinte, ex.: Mapa da Ordem].</span>
+  <p>Esta análise diz a direção. O [produto] aprofunda: [o que ele lê e produz, em uma frase]. A proposta [traz as formas de seguir], sem repetir preço aqui.</p>
+</div>
+
+<h2>O que este documento não faz</h2>
+<p>Não promete [vendas] nem retorno de anúncio. Não fixa preço: os preços são seus. Não substitui o [produto]: lê o que você disse em uma conversa, não o que os números dizem.</p>
+<p>O que ele mostra é <strong>o que a gente ouviu, o que leu e o que já recomenda</strong>, para você decidir o próximo passo com isso na mão.</p>
+
+</body></html>

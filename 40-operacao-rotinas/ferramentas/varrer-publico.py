@@ -30,7 +30,7 @@ if hasattr(sys.stdout, "reconfigure"):
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 CONFIG = os.path.join(AQUI, "varrer-publico.txt")
-RAIZES = (("clientes", "cliente"), ("parceiros", "parceiro"), (os.path.join("30-comercial", "assessoria-prospects"), "prospect"))
+RAIZES = (("clientes", "cliente"), ("parceiros", "parceiro"), (os.path.join("30-comercial", "assessoria-prospects"), "prospect"), ("contatos", "contato"))
 PALAVRA_COMUM = set("de da do das dos e o a the and ka cor ivs dias junior jr rosa grupo sistema instituto repo projeto casa".split())
 TEXTO = (".md", ".txt", ".py", ".json", ".html", ".htm", ".css", ".js", ".sql", ".yml", ".yaml", ".sh", ".bat", ".cmd", ".csv", ".toml", ".ps1", ".cs", ".plist", ".xml", ".svg", ".env", ".ini", ".cfg")
 SEM_EXTENSAO = (".gitignore", ".gitattributes", ".htaccess", "dockerfile", "makefile", "license", "readme")

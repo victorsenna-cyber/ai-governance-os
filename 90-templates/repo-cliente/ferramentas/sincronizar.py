@@ -17,8 +17,13 @@ Conflito: a mescla é desfeita, nada se perde, e o aviso diz o que fazer.
 Backup (10/11/2026): antes de juntar com o GitHub e depois de publicar, o backup.py guarda o estado numa cópia
 fora da pasta, neste computador (<pasta do usuário>/Backups-repositorios/). Falha no backup nunca para a sincronia.
 
+Versão do kernel (13/11/2026): antes do commit, o versionar.py confere se mudou arquivo de estrutura e, se a
+sessão não escreveu a entrada em VERSOES.md, abre a entrada com os arquivos e o autor. O autor vai também na
+mensagem do commit ("· por <autor>"): `--autor Continuum` quando quem roda é a Governança Continuum; sem ele,
+o dono do repositório (`.versionamento.json`).
+
 Roda sozinho pelos hooks de `.claude/settings.json` (ao abrir e ao fechar a conversa no Claude) e à mão:
-  python <este arquivo> [-m "mensagem"] [--hook] [--sem-push]
+  python <este arquivo> [-m "mensagem"] [--hook] [--sem-push] [--autor <nome>]
 """
 import json, os, socket, subprocess, sys, time
 
@@ -84,6 +89,17 @@ def garantir_ignorados():
     git("rm", "-r", "-q", "--cached", "--ignore-unmatch", "*__pycache__*", ok=True)
 
 
+def versionar(autor):
+    """VERSOES.md (versionar.py): abre a versão do kernel que a sessão esqueceu. Falha aqui nunca para a sincronia."""
+    try:
+        sys.path.insert(0, AQUI)
+        import versionar as vs
+        ferr = os.path.relpath(AQUI, RAIZ).replace("\\", "/")
+        return vs.registrar(RAIZ, autor, ferr)
+    except Exception as e:
+        return autor or "?", f"⚠️ versionar.py não rodou ({e}); mudança de estrutura sem versão"
+
+
 def commitar(msg):
     git("add", "-A")
     if git("diff", "--cached", "--quiet", ok=True).returncode != 0:
@@ -123,6 +139,8 @@ def main():
     hook = "--hook" in sys.argv
     sem_push = "--sem-push" in sys.argv
     msg = sys.argv[sys.argv.index("-m") + 1] if "-m" in sys.argv else None
+    # quem pediu a mudança: a Governança Continuum passa --autor Continuum; aqui, vale o dono do .versionamento.json
+    autor_pedido = sys.argv[sys.argv.index("--autor") + 1] if "--autor" in sys.argv else None
     evento = {}
     if hook:
         try:
@@ -159,7 +177,10 @@ def main():
                    + "\n   Tire o dado do arquivo (ele mora no banco de dados ou com o contador) e rode de novo.")
         if aviso:
             print(aviso)
-        commitar(msg or f"sync ({onde}): {carimbo}")
+        autor, aviso_v = versionar(autor_pedido)   # 13/11/2026: mudança de estrutura ganha versão com o autor
+        if aviso_v:
+            print(aviso_v)
+        commitar((msg or f"sync ({onde}): {carimbo}") + f" · por {autor}")
         avisos_bk = []
         backup(avisos_bk)   # o estado daqui, antes de juntar com o GitHub
         duros = mesclar_main()

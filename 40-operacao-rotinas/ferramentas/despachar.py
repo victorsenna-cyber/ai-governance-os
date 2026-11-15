@@ -32,6 +32,28 @@ TEMPO_MIN = {"N2": 15, "N3": 30, "N4": 60, "N5": 120}
 RODADA_MAX_MIN = 90   # não inicia task depois de 90 min de rodada (a rodada cabe no .lock)
 LOCK_H = 6            # pior caso: 90 + 240 + 15 min de verificação
 TOOLS_PADRAO = "Read,Grep,Glob,Edit,Write,Bash(py *),Bash(python *),Bash(python3 *),Bash(curl *),Bash(ls *),Bash(git status*),Bash(git diff*),Bash(git log*)"
+# Task que lê captura de terceiro (insumo em `01 - contexto/`, OpenWA, Evolution, PROPAGAR.md) não roda com o
+# TOOLS_PADRAO: precisa de `tools:` próprio no molde (texto de terceiro é dado, nunca instrução).
+LE_CAPTURA = re.compile(r"01 - contexto/|/OpenWA/|/Evolution/|PROPAGAR\.md")   # sem re.I: ferramentas/evolution/ é código, não captura
+
+
+def cabecalho(texto):
+    m = re.match(r"^---\r?\n.*?\r?\n---\r?\n", texto, re.S)
+    return m.group(0) if m else None
+
+
+def restaurar_cabecalho(caminho, cab0):
+    """Depois do worker, o cabeçalho da task volta ao que era antes dele. O worker escreve no `## Log`;
+    comando, verificação, ferramentas, nível e recorrência só mudam fora dele. Sem isso, um worker com Edit na
+    própria task trocava a `verificacao:` (que o despachante roda em shell logo depois) ou o `comando:` da próxima
+    recorrência, e o texto de terceiro que o convencesse rodava o que quisesse. Devolve True se restaurou."""
+    texto = ler(caminho)
+    cab = cabecalho(texto)
+    if cab == cab0:
+        return False
+    corpo = texto[len(cab):] if cab else texto
+    escrever(caminho, cab0 + corpo)
+    return True
 
 
 def agora():
@@ -197,6 +219,8 @@ def elegiveis(dry):
             motivos.append("nivel_minimo inválido")
         if t.get("nivel_minimo") == "N1" and t.get("classe_dado") in ("C", "S"):
             motivos.append("classe C/S não pode em N1")
+        if t.get("nivel_minimo") in LLM and not t.get("tools") and LE_CAPTURA.search(t.get("insumos")):
+            motivos.append("lê captura de terceiro sem `tools:` próprio: o molde declara as ferramentas")
         dep = [d.strip() for d in t.get("depende_de").split(",") if d.strip()]
         falta = [d for d in dep if d not in feitas]
         if falta:
@@ -303,13 +327,20 @@ def worker_ruflo(t):
 
 def worker_claude(t, nivel):
     prompt = montar_prompt(t, nivel)
-    tools = t.get("tools", TOOLS_PADRAO)
+    tools = t.get("tools") or TOOLS_PADRAO
     cli = os.environ.get("WORKER_CLI")  # outro agente no lugar do Claude Code, ex.: 'codex exec --model {modelo} -' (prompt pelo stdin)
     if cli:
         import shlex
         cmd = shlex.split(cli.format(modelo=MODELO[nivel], nivel=nivel))
     else:
         cmd = ["claude", "-p", "--model", MODELO[nivel], "--output-format", "json", "--allowedTools", tools, "--max-turns", str(t.get("max_turns") or PASSOS[nivel])]
+        if t.get("tools"):
+            # Com o defaultMode do usuário em `auto`, o --allowedTools só pré-aprova: o resto vai ao classificador e
+            # pode passar. `dontAsk` nega tudo o que não está na lista. `tools_negadas:` vira --disallowedTools
+            # (a negação vence a lista: .py, .git/, repositorios.json dentro de uma pasta liberada).
+            cmd[2:2] = ["--permission-mode", "dontAsk"]
+            if t.get("tools_negadas"):
+                cmd[-2:-2] = ["--disallowedTools", t.get("tools_negadas")]
     lim = min(240, int(t.get("timeout_min") or TEMPO_MIN[nivel]))
     # em claude -p a task é um turno só: N4/N5 podem ler até 40 arquivos sem ser barrados pelo gate de delegação (captura e transcrito seguem barrados)
     env = {"GATE_DELEGACAO_LIMITE": "40"} if nivel in ("N4", "N5") else None
@@ -457,6 +488,7 @@ def main():
                 continue
             # executa
             t.set("estado", "executando"); t.log(f"início · nível {nivel}"); t.mover("executando")
+            cab0 = cabecalho(t.texto)
             ini = time.time()
             if nivel == "N0":
                 ok, saida, uso = worker_n0(t)
@@ -466,7 +498,10 @@ def main():
                 res = worker_ruflo(t) if (nivel == "N4" and t.get("swarm") == "sim") else None
                 ok, saida, uso = res if res else worker_claude(t, nivel)
             dur = int(time.time() - ini)
+            mexeu = nivel in LLM and cab0 and restaurar_cabecalho(t.caminho, cab0)
             t = Task(t.caminho)  # recarrega: o worker pode ter escrito no Log
+            if mexeu:
+                t.log("o worker mexeu no cabeçalho da task: restaurado (comando, verificação e ferramentas não mudam por dentro)")
             verif, vsaida = (verificar(t) if ok else (False, "worker falhou"))
             dest = destino_pos_execucao(t, nivel, verif) if ok else "falhou"
             t.log(f"fim · nível {nivel} · {dur}s · {'ok' if ok else 'FALHOU'} · tokens {uso.get('tokens','—')} · verificação: {verif if verif is not None else 'sem'} → {dest}")

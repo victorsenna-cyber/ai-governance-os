@@ -43,7 +43,7 @@
 
 **As sete regras da face:**
 
-1. **Língua comum.** Não entra crase, asterisco, nome de arquivo, caminho, id (de cartão, task, ordem, decisão de conta, ponto de destilação), sinal de seção, "item N da lista" ou "do anexo", hash, opção de linha de comando, `n=0`, nem sigla de nível (A1, N4). Tudo isso mora no lastro.
+1. **Língua comum.** Não entra crase, asterisco, nome de arquivo, caminho, id (de cartão, task, ordem, decisão de conta, ponto de destilação), sinal de seção, "item N da lista" ou "do anexo", hash, opção de linha de comando, `n=0`, nem sigla de nível (A1, N4). Tudo isso mora no lastro. **Nem apelido interno de peça** ("folha", "régua", "trilho"): diz-se o que a coisa é ("a página-resumo que o assistente consulta", "a conferência"). O apelido não diz a quem decide o que a coisa é.
 2. **Data escrita.** "Ontem" e "amanhã" não entram: o cartão vive dias. A tela é quem fala "vence amanhã".
 3. **Duas ou três opções**, A a C. A quarta saída é a "outra resposta" do operador.
 4. **Prazo é data ou `sem prazo`.** O motivo do prazo ("a call é sexta") vai no "Em jogo".

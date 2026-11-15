@@ -15,8 +15,8 @@
        noturno-celular.css entre o noturno.css e o eletrico.css.
     3. python3 gerar_pdf.py documento.html --png pasta/   (imprime pelo Chrome e confere)
        Reprovado = não entregar. Depois OLHAR o PNG da capa e as páginas.
-    4. 🔴 NÃO escrever CSS de capa no documento: altura, top e largura da fita se
-       medem pela página. A frase da fita vai UMA vez no data-texto.
+    4. 🔴 NÃO escrever CSS de capa no documento: altura e posição do miolo se
+       medem pela página. A capa padrão não tem fitas.
 
   A SEQUÊNCIA É A REGRA (README §3-bis)
     capa → MAPA INTEIRO → uma seção por caixa do mapa
@@ -45,10 +45,8 @@
 <body>
 
 <!-- ========== CAPA ========== -->
-<!-- a frase de cada fita vai UMA vez, terminando em " · ". A folha repete e corta o que sobra. -->
+<!-- a capa padrão sai sem as fitas diagonais (a .fita fica oculta no eletrico.css). -->
 <div class="capa">
-  <div class="fita a" data-texto="nome do cliente · nome do documento · "></div>
-  <div class="fita b" data-texto="o que o leitor encontra · o que vem depois · o que falta decidir · "></div>
   <div class="miolo">
     <div class="kicker">C L I E N T E &nbsp; · &nbsp; C O N T I N U U M</div>
     <h1>Título que nomeia<br>a <span>coisa</span></h1>

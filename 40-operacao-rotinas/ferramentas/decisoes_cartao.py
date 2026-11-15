@@ -58,6 +58,8 @@ PROIBIDO = [
     (r"\bn\s*=\s*\d", "notação n=…"),
     (r"\b(A[0-3]|N[0-5]|L[1-7])\b(?!\))", "sigla de nível (A1, N4, L3)"),
     (r"\b(ontem|anteontem|amanhã)\b", "data relativa (o cartão vive dias: escreva a data)"),
+    # apelido interno de peça não diz a quem decide o que a coisa é
+    (r"(?i)\b(folhas?|régua|trilho)\b", "termo interno da casa (diga o que a coisa é: 'página-resumo', 'conferência')"),
 ]
 AVISO = [
     (r"\bhoje\b", "'hoje': se for data, escreva a data (o cartão vive dias); se for 'atualmente', fica"),

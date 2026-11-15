@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<!-- Mapa BPMN da operação · Oficina Alvorada (amostra) · gerado por 90-templates/pdf-bpmn/gerar_bpmn.py (modelo 13): não editar à mão.
+     A fonte é o mapa.json desta pasta. -->
+<html lang="pt-BR" data-paleta="marinho">
+<head><meta charset="utf-8"><title>Mapa BPMN da operação · Oficina Alvorada (amostra)</title>
+<link rel="stylesheet" href="noturno.css">
+<link rel="stylesheet" href="eletrico.css">
+<link rel="stylesheet" href="eletrico-claro.css">
+<style>  .estado.e-ar { color: #166534; }
+  .estado.e-montando { color: #8A5300; }
+  .estado.e-planejado { color: #1D4ED8; }
+  .estado.e-fora { color: #4F5D74; }
+  .estado.e-combinar { color: #B3211E; }
+  .pontos td { font-size: 7.3pt; line-height: 1.36; padding: 2mm 2.4mm 2mm 0; }
+  .pontos td:first-child { padding-left: 0; }
+  .pontos .onde { display: table; width: 100%; }
+  .pontos .onde .s { display: table-cell; width: 8mm; vertical-align: top; }
+  .pontos .onde .t { display: table-cell; vertical-align: top; }
+  .pontos .det { color: var(--fraco); font-size: 6.6pt; line-height: 1.34; display: block; margin-top: 0.8mm; }
+  .pontos tr { break-inside: avoid; }
+  .grupos td { font-size: 7.6pt; }
+  .passo .txt { font-size: 8.4pt; line-height: 1.42; }
+  .passo .txt span { color: var(--fraco); }
+</style>
+</head>
+<body>
+
+<div class="capa">
+  <div class="miolo">
+    <div class="kicker">O F I C I N A &nbsp; A L V O R A D A &nbsp; · &nbsp; C O N T I N U U M</div>
+    <h1>O mapa da <span>operação</span></h1>
+    <p class="lead">Como a oficina funciona hoje, do pedido ao dinheiro na conta, em três desenhos. E os 15 pontos em que o sistema entra: onde, como, pra quê e por quê, com o estado de cada um em 14/11.</p>
+    <div class="botao">COMECE PELA PÁGINA 2</div>
+  </div>
+  <div class="rodape">CONTINUUM AI SYSTEMS · MODELO 13 · AMOSTRA COM CONTA FICTÍCIA</div>
+</div>
+
+<div class="rotulo">01 · como ler</div>
+<h1>O mapa inteiro, <span>em uma linha</span></h1>
+<p class="sub">Tudo o que vem depois é o detalhe de uma destas caixas. Os mapas A e B são o caminho do pedido. O mapa C são os processos que sustentam esse caminho.</p>
+<svg class="fluxo" viewBox="0 0 700 236" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .m-bx { fill:#FFFFFF; stroke:#5C76A0; stroke-width:1; }
+  .m-bxd { fill:#EEF2F8; stroke:#A9B6CA; stroke-width:1; }
+  .m-t { font-family:Inter; font-size:9.6px; font-weight:600; fill:#0A2A47; text-anchor:middle; }
+  .m-c { font-family:Montserrat; font-size:7.4px; font-weight:700; letter-spacing:1.8px; fill:#4F5D74; }
+  .m-s { font-family:Inter; font-size:8.6px; fill:#4F5D74; text-anchor:middle; }
+  .m-ln { stroke:#46597A; stroke-width:1.2; fill:none; }
+</style>
+<defs><marker id="m-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#46597A"/></marker></defs>
+<text class="m-c" x="2.0" y="12">MAPA A · DO PEDIDO À PEÇA PRONTA</text>
+<line x1="2.0" y1="18" x2="430.0" y2="18" stroke="#A9B6CA"/>
+<text class="m-c" x="442.0" y="12">MAPA B · DA PEÇA AO DINHEIRO</text>
+<line x1="442.0" y1="18" x2="694.0" y2="18" stroke="#A9B6CA"/>
+<rect class="m-bx" x="2.0" y="30" width="76.0" height="44" rx="6"/>
+<text class="m-t" x="40.0" y="49">Pedido e</text><text class="m-t" x="40.0" y="61">orçamento</text>
+<path class="m-ln" marker-end="url(#m-ar)" d="M78.0,52.0 L89.0,52.0"/>
+<g transform="translate(40.0,89) scale(0.82)"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#8A5300">1</text></g>
+<rect class="m-bx" x="90.0" y="30" width="76.0" height="44" rx="6"/>
+<text class="m-t" x="128.0" y="49">Venda</text><text class="m-t" x="128.0" y="61">fechada</text>
+<path class="m-ln" marker-end="url(#m-ar)" d="M166.0,52.0 L177.0,52.0"/>
+<g transform="translate(109.0,89) scale(0.82)"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#8A5300">2</text></g>
+<g transform="translate(128.0,89) scale(0.82)"><circle cx="0" cy="0" r="9.5" fill="#15803D" stroke="#FFFFFF" stroke-width="1.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#FFFFFF">3</text></g>
+<g transform="translate(147.0,89) scale(0.82)"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#8A5300">4</text></g>
+<rect class="m-bx" x="178.0" y="30" width="76.0" height="44" rx="6"/>
+<text class="m-t" x="216.0" y="49">Prioridade</text><text class="m-t" x="216.0" y="61">da semana</text>
+<path class="m-ln" marker-end="url(#m-ar)" d="M254.0,52.0 L265.0,52.0"/>
+<g transform="translate(216.0,89) scale(0.82)"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#1D4ED8">5</text></g>
+<rect class="m-bx" x="266.0" y="30" width="76.0" height="44" rx="6"/>
+<text class="m-t" x="304.0" y="49">Produção</text><text class="m-t" x="304.0" y="61">na oficina</text>
+<path class="m-ln" marker-end="url(#m-ar)" d="M342.0,52.0 L353.0,52.0"/>
+<g transform="translate(304.0,89) scale(0.82)"><rect x="-9.0" y="-9.0" width="18.0" height="18.0" rx="2" fill="#FFFFFF" stroke="#7D8BA3" stroke-width="1.4"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#4F5D74">6</text></g>
+<rect class="m-bx" x="354.0" y="30" width="76.0" height="44" rx="6"/>
+<text class="m-t" x="392.0" y="49">Peça</text><text class="m-t" x="392.0" y="61">pronta</text>
+<path class="m-ln" marker-end="url(#m-ar)" d="M430.0,52.0 L441.0,52.0"/>
+<g transform="translate(392.0,89) scale(0.82)"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#1D4ED8">7</text></g>
+<rect class="m-bx" x="442.0" y="30" width="76.0" height="44" rx="6"/>
+<text class="m-t" x="480.0" y="49">Agenda</text><text class="m-t" x="480.0" y="61">de entrega</text>
+<path class="m-ln" marker-end="url(#m-ar)" d="M518.0,52.0 L529.0,52.0"/>
+<g transform="translate(470.5,89) scale(0.82)"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#8A5300">8</text></g>
+<g transform="translate(489.5,89) scale(0.82)"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#1D4ED8">9</text></g>
+<rect class="m-bx" x="530.0" y="30" width="76.0" height="44" rx="6"/>
+<text class="m-t" x="568.0" y="49">Entrega ou</text><text class="m-t" x="568.0" y="61">retirada</text>
+<path class="m-ln" marker-end="url(#m-ar)" d="M606.0,52.0 L617.0,52.0"/>
+<g transform="translate(568.0,89) scale(0.82)"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#1D4ED8">10</text></g>
+<rect class="m-bx" x="618.0" y="30" width="76.0" height="44" rx="6"/>
+<text class="m-t" x="656.0" y="49">Cobrança e</text><text class="m-t" x="656.0" y="61">recebimento</text>
+<g transform="translate(646.5,89) scale(0.82)"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#1D4ED8">11</text></g>
+<g transform="translate(665.5,89) scale(0.82)"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#8A5300">12</text></g>
+<text class="m-c" x="2" y="126">MAPA C · O QUE SUSTENTA O CAMINHO</text>
+<line x1="2" y1="132" x2="694" y2="132" stroke="#A9B6CA"/>
+<rect class="m-bxd" x="2.0" y="142" width="164.0" height="34" rx="6"/>
+<text class="m-t" x="84.0" y="163">Compras de chapa</text>
+<g transform="translate(84.0,191) scale(0.82)"><rect x="-9.0" y="-9.0" width="18.0" height="18.0" rx="2" fill="#FFFFFF" stroke="#B3211E" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#B3211E">13</text></g>
+<rect class="m-bxd" x="178.0" y="142" width="164.0" height="34" rx="6"/>
+<text class="m-t" x="260.0" y="163">Manutenção</text>
+<g transform="translate(260.0,191) scale(0.82)"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#8A5300">14</text></g>
+<rect class="m-bxd" x="354.0" y="142" width="164.0" height="34" rx="6"/>
+<text class="m-t" x="436.0" y="163">Sobras e retalhos</text>
+<rect class="m-bxd" x="530.0" y="142" width="164.0" height="34" rx="6"/>
+<text class="m-t" x="612.0" y="163">Pessoas e ponto</text>
+<g transform="translate(612.0,191) scale(0.82)"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#1D4ED8">15</text></g>
+<text class="m-s" x="350" y="226">Os números são os 15 pontos em que o sistema entra. A forma de cada um diz em que estado ele está.</text>
+</svg>
+<h2>A legenda</h2>
+<svg class="fluxo" viewBox="0 0 700 212" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .l-t { font-family:Inter; font-size:10px; font-weight:600; fill:#0A2A47; }
+  .l-s { font-family:Inter; font-size:9px; fill:#4F5D74; }
+  .l-c { font-family:Montserrat; font-size:7.4px; font-weight:700; letter-spacing:1.8px; fill:#4F5D74; }
+  .l-b { font-family:Inter; font-size:9.6px; font-weight:600; fill:#0A2A47; text-anchor:middle; }
+</style>
+<defs><marker id="l-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#46597A"/></marker>
+<marker id="l-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#7A8DB0"/></marker></defs>
+<rect x="0.5" y="0.5" width="699" height="211" rx="6" fill="none" stroke="#C4CEDD"/>
+<line x1="226" y1="10" x2="226" y2="202" stroke="#C4CEDD"/><line x1="488" y1="10" x2="488" y2="202" stroke="#C4CEDD"/>
+<text class="l-c" x="14" y="20">ONDE COMEÇA E ONDE ACABA</text>
+<circle cx="28" cy="44" r="11" fill="#FFFFFF" stroke="#17406A" stroke-width="1.3"/>
+<text class="l-t" x="50" y="43">Início</text><text class="l-s" x="50" y="55">o que dispara o processo</text>
+<circle cx="28" cy="78" r="9.8" fill="#FFFFFF" stroke="#0A2A47" stroke-width="3.4"/>
+<text class="l-t" x="50" y="77">Fim</text><text class="l-s" x="50" y="89">onde ele termina</text>
+<circle cx="28" cy="112" r="11" fill="#FFFFFF" stroke="#17406A" stroke-width="1.1"/><circle cx="28" cy="112" r="8" fill="none" stroke="#17406A" stroke-width="0.9"/>
+<path d="M23,112 L32.5,112 M29,108.4 L32.8,112 L29,115.6" fill="none" stroke="#17406A" stroke-width="1.3"/>
+<text class="l-t" x="50" y="111">Continua</text><text class="l-s" x="50" y="123">segue em outro mapa</text>
+<circle cx="28" cy="146" r="11" fill="#FFFFFF" stroke="#17406A" stroke-width="1.1"/><circle cx="28" cy="146" r="8" fill="none" stroke="#17406A" stroke-width="0.9"/>
+<path d="M28,140.5 L28,146 L32,148.4" fill="none" stroke="#17406A" stroke-width="1.1"/>
+<text class="l-t" x="50" y="145">Hora marcada</text><text class="l-s" x="50" y="157">começa pelo relógio</text>
+<text class="l-s" x="14" y="190">Cada faixa horizontal (raia) é de quem faz:</text>
+<text class="l-s" x="14" y="202">a caixa está na raia de quem executa.</text>
+<text class="l-c" x="246" y="20">O QUE SE FAZ</text>
+<rect x="246" y="30" width="92" height="30" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/><text class="l-b" x="292" y="49">Tarefa</text>
+<text class="l-t" x="348" y="42">Linha cheia</text><text class="l-s" x="348" y="54">é feita ou fica registrada</text>
+<rect x="246" y="70" width="92" height="30" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/><text class="l-b" x="292" y="89">Tarefa</text>
+<text class="l-t" x="348" y="82">Tracejada</text><text class="l-s" x="348" y="94">na conversa, papel ou cabeça</text>
+<polygon points="292,112 308,128 292,144 276,128" fill="#FFFFFF" stroke="#17406A" stroke-width="1.1"/>
+<path d="M287.5,123.5 L296.5,132.5 M296.5,123.5 L287.5,132.5" stroke="#17406A" stroke-width="1.5" fill="none"/>
+<text class="l-t" x="348" y="124">Decisão</text><text class="l-s" x="348" y="136">um caminho ou o outro</text>
+<line x1="250" y1="164" x2="334" y2="164" stroke="#46597A" stroke-width="1.25" marker-end="url(#l-ar)"/>
+<text class="l-t" x="348" y="161">Seta cheia</text><text class="l-s" x="348" y="173">a ordem das etapas</text>
+<line x1="250" y1="192" x2="334" y2="192" stroke="#7A8DB0" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#l-ar2)"/>
+<text class="l-t" x="348" y="189">Seta tracejada</text><text class="l-s" x="348" y="201">vai por mensagem</text>
+<text class="l-c" x="502" y="20">ONDE O SISTEMA ENTRA</text>
+<circle cx="516" cy="42" r="9.5" fill="#15803D" stroke="#FFFFFF" stroke-width="1.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="516" y="45.7" fill="#FFFFFF">n</text>
+<text class="l-t" x="536" y="41">No ar</text><text class="l-s" x="536" y="53">funciona hoje, com dado real</text>
+<circle cx="516" cy="76" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="516" y="79.7" fill="#8A5300">n</text>
+<text class="l-t" x="536" y="75">Montando</text><text class="l-s" x="536" y="87">a peça existe, falta o dado</text>
+<circle cx="516" cy="110" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="516" y="113.7" fill="#1D4ED8">n</text>
+<text class="l-t" x="536" y="109">Planejado</text><text class="l-s" x="536" y="121">tem lugar e fase, não foi feito</text>
+<rect x="507.0" y="135.0" width="18.0" height="18.0" rx="2" fill="#FFFFFF" stroke="#7D8BA3" stroke-width="1.4"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="516" y="147.7" fill="#4F5D74">n</text>
+<text class="l-t" x="536" y="143">Fora do contrato</text><text class="l-s" x="536" y="155">se entrar, é à parte</text>
+<rect x="507.0" y="169.0" width="18.0" height="18.0" rx="2" fill="#FFFFFF" stroke="#B3211E" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="516" y="181.7" fill="#B3211E">n</text>
+<text class="l-t" x="536" y="177">A combinar</text><text class="l-s" x="536" y="189">pedido novo, ainda sem escopo</text>
+</svg>
+<table class="grupos">
+  <tr><th style="width:27%">Raia</th><th>Quem está nela</th></tr>
+  <tr><td><strong>Dono</strong></td><td>Você: preço, prioridade, agenda de entrega e pagamento.</td></tr>
+  <tr><td><strong>Vendas</strong></td><td>Quem atende, mede e orça.</td></tr>
+  <tr><td><strong>Oficina</strong></td><td>O líder e os marceneiros: corte, montagem, pintura.</td></tr>
+  <tr><td><strong>Entrega e montagem</strong></td><td>Motorista e montador.</td></tr>
+  <tr><td><strong>Administrativo e financeiro</strong></td><td>Lançamento, nota, banco e ponto.</td></tr>
+  <tr><td><strong>ERP</strong></td><td>O sistema de gestão: pedido, nota, estoque e financeiro.</td></tr>
+</table>
+<div class="nota"><strong>De onde veio:</strong> esta é uma amostra com conta fictícia. Num mapa real, aqui se diz de quais conversas, processos escritos e grupos o mapa saiu, e que ele está <strong>a validar</strong>: onde estiver errado, risca-se e redesenha-se.</div>
+
+<div class="paisagem">
+<div class="rotulo">02 · mapa A</div>
+<h1>Do pedido <span>à peça pronta</span></h1>
+<p class="sub">O cliente chama, a venda fecha, a oficina recebe a prioridade e produz. Caixa tracejada: a informação fica na conversa, no papel ou na cabeça.</p>
+<svg class="fluxo" style="" viewBox="0 0 1360 584" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .a-t { font-family:Inter; font-size:12px; font-weight:600; fill:#0A2A47; text-anchor:middle; }
+  .a-s { font-family:Inter; font-size:10px; font-weight:400; fill:#4F5D74; text-anchor:middle; }
+  .a-r { font-family:Inter; font-size:10px; font-weight:400; fill:#17406A; }
+  .a-g { font-family:Inter; font-size:10px; font-weight:600; fill:#17406A; }
+  .a-c { font-family:Montserrat; font-size:8.5px; font-weight:700; letter-spacing:1.8px; fill:#4F5D74; text-anchor:middle; }
+  .a-n { font-family:Inter; font-size:10.5px; font-weight:700; text-anchor:middle; }
+</style>
+<defs>
+  <marker id="a-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#46597A"/></marker>
+  <marker id="a-m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#7A8DB0"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1359" height="108" fill="#F4F7FB" stroke="#C4CEDD"/>
+<line x1="30" y1="0" x2="30" y2="108" stroke="#C4CEDD"/>
+<text class="a-c" transform="translate(18.2,54.0) rotate(-90)">DONO</text>
+<rect x="0.5" y="108.5" width="1359" height="136" fill="#E8EDF5" stroke="#C4CEDD"/>
+<line x1="30" y1="108" x2="30" y2="244" stroke="#C4CEDD"/>
+<text class="a-c" transform="translate(18.2,176.0) rotate(-90)">VENDAS</text>
+<rect x="0.5" y="244.5" width="1359" height="136" fill="#F4F7FB" stroke="#C4CEDD"/>
+<line x1="30" y1="244" x2="30" y2="380" stroke="#C4CEDD"/>
+<text class="a-c" transform="translate(18.2,312.0) rotate(-90)">OFICINA</text>
+<rect x="0.5" y="380.5" width="1359" height="108" fill="#E8EDF5" stroke="#C4CEDD"/>
+<line x1="30" y1="380" x2="30" y2="488" stroke="#C4CEDD"/>
+<text class="a-c" transform="translate(12.7,434.0) rotate(-90)">ADMINISTRATIVO</text>
+<text class="a-c" transform="translate(23.7,434.0) rotate(-90)">E FINANCEIRO</text>
+<rect x="0.5" y="488.5" width="1359" height="96" fill="#F4F7FB" stroke="#C4CEDD"/>
+<line x1="30" y1="488" x2="30" y2="584" stroke="#C4CEDD"/>
+<text class="a-c" transform="translate(18.2,536.0) rotate(-90)">ERP</text>
+<polyline points="68.0,54.0 88.0,54.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<polyline points="68.0,176.0 88.0,176.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<polyline points="154.0,77.0 154.0,140.0" fill="none" stroke="#7A8DB0" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#a-m2)"/>
+<polyline points="220.0,176.0 237.0,176.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<polyline points="256.0,195.0 256.0,214.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<text class="a-r" x="261.0" y="207.0">não</text>
+<polyline points="275.0,176.0 304.0,176.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<text class="a-r" x="280.0" y="172.0">sim</text>
+<polyline points="436.0,176.0 452.0,176.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<polyline points="518.0,206.0 518.0,404.0" fill="none" stroke="#7A8DB0" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#a-m2)"/>
+<polyline points="518.0,464.0 518.0,513.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<polyline points="584.0,176.0 595.0,176.0 595.0,54.0 606.0,54.0" fill="none" stroke="#7A8DB0" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#a-m2)"/>
+<polyline points="672.0,90.0 672.0,293.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<polyline points="672.0,331.0 672.0,350.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<text class="a-r" x="677.0" y="343.0">sim</text>
+<polyline points="691.0,312.0 722.0,312.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<text class="a-r" x="696.0" y="308.0">não</text>
+<polyline points="854.0,312.0 870.0,312.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<polyline points="1002.0,312.0 1018.0,312.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<polyline points="1150.0,312.0 1166.0,312.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<polyline points="1232.0,342.0 1232.0,405.0" fill="none" stroke="#7A8DB0" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#a-m2)"/>
+<polyline points="1232.0,463.0 1232.0,513.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<polyline points="1298.0,312.0 1318.0,312.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#a-m)"/>
+<circle cx="56" cy="54.0" r="12.0" fill="#FFFFFF" stroke="#17406A" stroke-width="1.3"/>
+<text class="a-r" x="56.0" y="79.0" style="text-anchor:middle">indicação</text>
+<text class="a-r" x="56.0" y="91.0" style="text-anchor:middle">ao dono</text>
+<circle cx="56" cy="176.0" r="12.0" fill="#FFFFFF" stroke="#17406A" stroke-width="1.3"/>
+<text class="a-r" x="56.0" y="201.0" style="text-anchor:middle">cliente</text>
+<text class="a-r" x="56.0" y="213.0" style="text-anchor:middle">chama</text>
+<rect x="88" y="31.0" width="132" height="46.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="a-t" x="154.0" y="50.4">Repassar o contato</text>
+<text class="a-s" x="154.0" y="65.6">pelo WhatsApp</text>
+<rect x="88" y="140.0" width="132" height="72.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="a-t" x="154.0" y="159.4">Medir e orçar</text>
+<text class="a-t" x="154.0" y="173.4">o móvel</text>
+<text class="a-s" x="154.0" y="188.6">visita e planilha</text>
+<text class="a-s" x="154.0" y="200.6">às vezes no ERP</text>
+<polygon points="256,157.0 275.0,176.0 256,195.0 237.0,176.0" fill="#FFFFFF" stroke="#17406A" stroke-width="1.1"/>
+<path d="M251,171.0 L261,181.0 M261,171.0 L251,181.0" stroke="#17406A" stroke-width="1.6" fill="none"/>
+<text class="a-g" x="256.0" y="151.0" style="text-anchor:middle">Fechou?</text>
+<circle cx="256" cy="226.0" r="10.8" fill="#FFFFFF" stroke="#0A2A47" stroke-width="3.4"/>
+<text class="a-r" x="274.0" y="229.5" style="text-anchor:start">orçamento parado</text>
+<rect x="304" y="133.0" width="132" height="86.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="a-t" x="370.0" y="152.4">Combinar</text>
+<text class="a-t" x="370.0" y="166.4">sinal, prazo e</text>
+<text class="a-t" x="370.0" y="180.4">acabamento</text>
+<text class="a-s" x="370.0" y="195.6">3 formas</text>
+<text class="a-s" x="370.0" y="207.6">fica na conversa</text>
+<rect x="452" y="146.0" width="132" height="60.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="a-t" x="518.0" y="165.4">Passar o pedido</text>
+<text class="a-t" x="518.0" y="179.4">à oficina</text>
+<text class="a-s" x="518.0" y="194.6">grupo da oficina</text>
+<rect x="452" y="404.0" width="132" height="60.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="a-t" x="518.0" y="423.4">Lançar a</text>
+<text class="a-t" x="518.0" y="437.4">venda no ERP</text>
+<text class="a-s" x="518.0" y="452.6">às vezes, dias depois</text>
+<rect x="452" y="513.0" width="132" height="46.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="a-t" x="518.0" y="532.4">Pedido registrado</text>
+<text class="a-s" x="518.0" y="547.6">no ERP</text>
+<rect x="606" y="18.0" width="132" height="72.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="a-t" x="672.0" y="37.4">Dizer a prioridade</text>
+<text class="a-t" x="672.0" y="51.4">da semana</text>
+<text class="a-s" x="672.0" y="66.6">mensagem no</text>
+<text class="a-s" x="672.0" y="78.6">grupo da oficina</text>
+<polygon points="672,293.0 691.0,312.0 672,331.0 653.0,312.0" fill="#FFFFFF" stroke="#17406A" stroke-width="1.1"/>
+<path d="M667,307.0 L677,317.0 M677,307.0 L667,317.0" stroke="#17406A" stroke-width="1.6" fill="none"/>
+<text class="a-g" x="664.0" y="290.0" style="text-anchor:end">Tem peça pronta?</text>
+<circle cx="672" cy="362.0" r="12.0" fill="#FFFFFF" stroke="#17406A" stroke-width="1.1"/>
+<circle cx="672" cy="362.0" r="9.0" fill="none" stroke="#17406A" stroke-width="0.9"/>
+<path d="M667,362.0 L676.5,362.0 M673,358.4 L676.8,362.0 L673,365.6" fill="none" stroke="#17406A" stroke-width="1.3"/>
+<text class="a-r" x="690.0" y="365.5" style="text-anchor:start">segue no mapa B</text>
+<rect x="722" y="276.0" width="132" height="72.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="a-t" x="788.0" y="295.4">Cortar e furar</text>
+<text class="a-t" x="788.0" y="309.4">as chapas</text>
+<text class="a-s" x="788.0" y="324.6">plano de corte</text>
+<text class="a-s" x="788.0" y="336.6">impresso</text>
+<rect x="870" y="289.0" width="132" height="46.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="a-t" x="936.0" y="308.4">Montar e lixar</text>
+<text class="a-s" x="936.0" y="323.6">bancadas 1 e 2</text>
+<rect x="1018" y="283.0" width="132" height="58.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="a-t" x="1084.0" y="302.4">Pintar e secar</text>
+<text class="a-s" x="1084.0" y="317.6">laca:</text>
+<text class="a-s" x="1084.0" y="329.6">2 dias na estufa</text>
+<rect x="1166" y="282.0" width="132" height="60.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="a-t" x="1232.0" y="301.4">Conferir o que</text>
+<text class="a-t" x="1232.0" y="315.4">ficou pronto</text>
+<text class="a-s" x="1232.0" y="330.6">foto no grupo</text>
+<rect x="1166" y="405.0" width="132" height="58.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="a-t" x="1232.0" y="424.4">Lançar a produção</text>
+<text class="a-s" x="1232.0" y="439.6">planilha de sexta</text>
+<text class="a-s" x="1232.0" y="451.6">e ERP</text>
+<rect x="1166" y="513.0" width="132" height="46.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="a-t" x="1232.0" y="532.4">Estoque de peças</text>
+<text class="a-s" x="1232.0" y="547.6">não bate com a planilha</text>
+<circle cx="1330" cy="312.0" r="12.0" fill="#FFFFFF" stroke="#17406A" stroke-width="1.1"/>
+<circle cx="1330" cy="312.0" r="9.0" fill="none" stroke="#17406A" stroke-width="0.9"/>
+<path d="M1325,312.0 L1334.5,312.0 M1331,308.4 L1334.8,312.0 L1331,315.6" fill="none" stroke="#17406A" stroke-width="1.3"/>
+<text class="a-r" x="1330.0" y="337.0" style="text-anchor:middle">segue no</text>
+<text class="a-r" x="1330.0" y="349.0" style="text-anchor:middle">mapa B</text>
+<circle cx="220" cy="140.0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text class="a-n" x="220" y="143.7" fill="#8A5300">1</text>
+<circle cx="436" cy="133.0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text class="a-n" x="436" y="136.7" fill="#8A5300">2</text>
+<circle cx="584" cy="146.0" r="9.5" fill="#15803D" stroke="#FFFFFF" stroke-width="1.2"/><text class="a-n" x="584" y="149.7" fill="#FFFFFF">3</text>
+<circle cx="584" cy="404.0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text class="a-n" x="584" y="407.7" fill="#8A5300">4</text>
+<circle cx="738" cy="18.0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text class="a-n" x="738" y="21.7" fill="#1D4ED8">5</text>
+<rect x="845.0" y="267.0" width="18.0" height="18.0" rx="2" fill="#FFFFFF" stroke="#7D8BA3" stroke-width="1.4"/><text class="a-n" x="854" y="279.7" fill="#4F5D74">6</text>
+<circle cx="1298" cy="282.0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text class="a-n" x="1298" y="285.7" fill="#1D4ED8">7</text>
+</svg>
+<svg class="fluxo" viewBox="0 0 1360 84" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .af-t { font-family:Inter; font-size:12px; font-weight:600; fill:#0A2A47; }
+  .af-e { font-family:Montserrat; font-size:8px; font-weight:700; letter-spacing:1.4px; }
+</style>
+<circle cx="12.0" cy="24" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="12.0" y="27.7" fill="#8A5300">1</text>
+<text class="af-t" x="30.0" y="23">CRM: o orçamento vira cartão</text>
+<text class="af-e" x="30.0" y="36" fill="#8A5300">MONTANDO</text>
+<circle cx="352.0" cy="24" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="352.0" y="27.7" fill="#8A5300">2</text>
+<text class="af-t" x="370.0" y="23">CRM: sinal e prazo obrigatórios</text>
+<text class="af-e" x="370.0" y="36" fill="#8A5300">MONTANDO</text>
+<circle cx="692.0" cy="24" r="9.5" fill="#15803D" stroke="#FFFFFF" stroke-width="1.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="692.0" y="27.7" fill="#FFFFFF">3</text>
+<text class="af-t" x="710.0" y="23">Leitura do grupo da oficina</text>
+<text class="af-e" x="710.0" y="36" fill="#166534">NO AR</text>
+<circle cx="1032.0" cy="24" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="1032.0" y="27.7" fill="#8A5300">4</text>
+<text class="af-t" x="1050.0" y="23">Leitura do ERP</text>
+<text class="af-e" x="1050.0" y="36" fill="#8A5300">MONTANDO</text>
+<circle cx="12.0" cy="60" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="12.0" y="63.7" fill="#1D4ED8">5</text>
+<text class="af-t" x="30.0" y="59">Prioridade da semana à oficina</text>
+<text class="af-e" x="30.0" y="72" fill="#1D4ED8">PLANEJADO</text>
+<rect x="343.0" y="51.0" width="18.0" height="18.0" rx="2" fill="#FFFFFF" stroke="#7D8BA3" stroke-width="1.4"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="352.0" y="63.7" fill="#4F5D74">6</text>
+<text class="af-t" x="370.0" y="59">Tela na parede da oficina</text>
+<text class="af-e" x="370.0" y="72" fill="#4F5D74">FORA DO CONTRATO</text>
+<circle cx="692.0" cy="60" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="692.0" y="63.7" fill="#1D4ED8">7</text>
+<text class="af-t" x="710.0" y="59">Conferência que vira estoque</text>
+<text class="af-e" x="710.0" y="72" fill="#1D4ED8">PLANEJADO</text>
+</svg>
+</div>
+
+<div class="paisagem">
+<div class="rotulo">03 · mapa B</div>
+<h1>Da peça pronta <span>ao dinheiro na conta</span></h1>
+<p class="sub">Nota, agenda, carga, entrega ou retirada, cobrança, baixa.</p>
+<svg class="fluxo" style="" viewBox="0 0 1360 652" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .b-t { font-family:Inter; font-size:12px; font-weight:600; fill:#0A2A47; text-anchor:middle; }
+  .b-s { font-family:Inter; font-size:10px; font-weight:400; fill:#4F5D74; text-anchor:middle; }
+  .b-r { font-family:Inter; font-size:10px; font-weight:400; fill:#17406A; }
+  .b-g { font-family:Inter; font-size:10px; font-weight:600; fill:#17406A; }
+  .b-c { font-family:Montserrat; font-size:8.5px; font-weight:700; letter-spacing:1.8px; fill:#4F5D74; text-anchor:middle; }
+  .b-n { font-family:Inter; font-size:10.5px; font-weight:700; text-anchor:middle; }
+</style>
+<defs>
+  <marker id="b-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#46597A"/></marker>
+  <marker id="b-m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#7A8DB0"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1359" height="108" fill="#F4F7FB" stroke="#C4CEDD"/>
+<line x1="30" y1="0" x2="30" y2="108" stroke="#C4CEDD"/>
+<text class="b-c" transform="translate(18.2,54.0) rotate(-90)">DONO</text>
+<rect x="0.5" y="108.5" width="1359" height="100" fill="#E8EDF5" stroke="#C4CEDD"/>
+<line x1="30" y1="108" x2="30" y2="208" stroke="#C4CEDD"/>
+<text class="b-c" transform="translate(18.2,158.0) rotate(-90)">VENDAS</text>
+<rect x="0.5" y="208.5" width="1359" height="120" fill="#F4F7FB" stroke="#C4CEDD"/>
+<line x1="30" y1="208" x2="30" y2="328" stroke="#C4CEDD"/>
+<text class="b-c" transform="translate(18.2,268.0) rotate(-90)">OFICINA</text>
+<rect x="0.5" y="328.5" width="1359" height="112" fill="#E8EDF5" stroke="#C4CEDD"/>
+<line x1="30" y1="328" x2="30" y2="440" stroke="#C4CEDD"/>
+<text class="b-c" transform="translate(12.7,384.0) rotate(-90)">ENTREGA E</text>
+<text class="b-c" transform="translate(23.7,384.0) rotate(-90)">MONTAGEM</text>
+<rect x="0.5" y="440.5" width="1359" height="116" fill="#F4F7FB" stroke="#C4CEDD"/>
+<line x1="30" y1="440" x2="30" y2="556" stroke="#C4CEDD"/>
+<text class="b-c" transform="translate(12.7,498.0) rotate(-90)">ADMINISTRATIVO</text>
+<text class="b-c" transform="translate(23.7,498.0) rotate(-90)">E FINANCEIRO</text>
+<rect x="0.5" y="556.5" width="1359" height="96" fill="#E8EDF5" stroke="#C4CEDD"/>
+<line x1="30" y1="556" x2="30" y2="652" stroke="#C4CEDD"/>
+<text class="b-c" transform="translate(18.2,604.0) rotate(-90)">ERP</text>
+<polyline points="56.0,280.0 56.0,498.0 88.0,498.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#b-m)"/>
+<polyline points="154.0,188.0 154.0,469.0" fill="none" stroke="#7A8DB0" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#b-m2)"/>
+<polyline points="154.0,527.0 154.0,581.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#b-m)"/>
+<polyline points="220.0,498.0 236.0,498.0 236.0,54.0 252.0,54.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#b-m)"/>
+<polyline points="384.0,54.0 400.0,54.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#b-m)"/>
+<polyline points="532.0,54.0 614.0,54.0 614.0,245.0" fill="none" stroke="#7A8DB0" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#b-m2)"/>
+<polyline points="680.0,268.0 701.0,268.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#b-m)"/>
+<polyline points="739.0,268.0 806.0,268.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#b-m)"/>
+<text class="b-r" x="744.0" y="264.0">o cliente</text>
+<polyline points="720.0,287.0 720.0,355.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#b-m)"/>
+<text class="b-r" x="726.0" y="301.0">a oficina</text>
+<polyline points="786.0,384.0 822.0,384.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#b-m)"/>
+<polyline points="888.0,414.0 888.0,498.0 936.0,498.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#b-m)"/>
+<polyline points="938.0,268.0 1002.0,268.0 1002.0,475.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#b-m)"/>
+<polyline points="1068.0,498.0 1088.0,498.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#b-m)"/>
+<polyline points="1154.0,528.0 1154.0,581.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#b-m)"/>
+<polyline points="1154.0,468.0 1154.0,84.0" fill="none" stroke="#7A8DB0" stroke-width="1.25" stroke-dasharray="4 3" marker-end="url(#b-m2)"/>
+<polyline points="1220.0,498.0 1272.0,498.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#b-m)"/>
+<circle cx="56" cy="268.0" r="12.0" fill="#FFFFFF" stroke="#17406A" stroke-width="1.1"/>
+<circle cx="56" cy="268.0" r="9.0" fill="none" stroke="#17406A" stroke-width="0.9"/>
+<path d="M51,268.0 L60.5,268.0 M57,264.4 L60.8,268.0 L57,271.6" fill="none" stroke="#17406A" stroke-width="1.3"/>
+<text class="b-r" x="56.0" y="238.0" style="text-anchor:middle">peça</text>
+<text class="b-r" x="56.0" y="250.0" style="text-anchor:middle">pronta</text>
+<rect x="88" y="128.0" width="132" height="60.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="b-t" x="154.0" y="147.4">Passar a medida</text>
+<text class="b-t" x="154.0" y="161.4">final do pedido</text>
+<text class="b-s" x="154.0" y="176.6">grupo da oficina</text>
+<rect x="88" y="469.0" width="132" height="58.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="b-t" x="154.0" y="488.4">Emitir a nota fiscal</text>
+<text class="b-s" x="154.0" y="503.6">administrativo</text>
+<text class="b-s" x="154.0" y="515.6">o dono também emite</text>
+<rect x="88" y="581.0" width="132" height="46.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="b-t" x="154.0" y="600.4">Nota e boleto</text>
+<text class="b-s" x="154.0" y="615.6">no ERP</text>
+<rect x="252" y="25.0" width="132" height="58.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="b-t" x="318.0" y="44.4">Agendar a entrega</text>
+<text class="b-s" x="318.0" y="59.6">com o cliente</text>
+<text class="b-s" x="318.0" y="71.6">na agenda de papel</text>
+<rect x="400" y="31.0" width="132" height="46.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="b-t" x="466.0" y="50.4">Passar a agenda</text>
+<text class="b-s" x="466.0" y="65.6">na véspera, à equipe</text>
+<rect x="548" y="245.0" width="132" height="46.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="b-t" x="614.0" y="264.4">Embalar e carregar</text>
+<text class="b-s" x="614.0" y="279.6">conforme a nota</text>
+<polygon points="720,249.0 739.0,268.0 720,287.0 701.0,268.0" fill="#FFFFFF" stroke="#17406A" stroke-width="1.1"/>
+<path d="M715,263.0 L725,273.0 M725,263.0 L715,273.0" stroke="#17406A" stroke-width="1.6" fill="none"/>
+<text class="b-g" x="720.0" y="243.0" style="text-anchor:middle">Quem leva?</text>
+<rect x="806" y="245.0" width="132" height="46.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="b-t" x="872.0" y="264.4">Anotar a retirada</text>
+<text class="b-s" x="872.0" y="279.6">fora do sistema</text>
+<rect x="654" y="355.0" width="132" height="58.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="b-t" x="720.0" y="374.4">Entregar e montar</text>
+<text class="b-s" x="720.0" y="389.6">van e montador</text>
+<text class="b-s" x="720.0" y="401.6">saída 8h</text>
+<rect x="822" y="354.0" width="132" height="60.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="b-t" x="888.0" y="373.4">Avisar no grupo</text>
+<text class="b-t" x="888.0" y="387.4">de entregas</text>
+<text class="b-s" x="888.0" y="402.6">foto do móvel montado</text>
+<rect x="936" y="475.0" width="132" height="46.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="b-t" x="1002.0" y="494.4">Cobrar o saldo</text>
+<text class="b-s" x="1002.0" y="509.6">boleto ou Pix, à mão</text>
+<rect x="1088" y="468.0" width="132" height="60.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="b-t" x="1154.0" y="487.4">Conferir e</text>
+<text class="b-t" x="1154.0" y="501.4">dar baixa</text>
+<text class="b-s" x="1154.0" y="516.6">toda sexta, à mão</text>
+<rect x="1088" y="581.0" width="132" height="46.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="b-t" x="1154.0" y="600.4">Contas a receber</text>
+<text class="b-s" x="1154.0" y="615.6">no ERP</text>
+<rect x="1088" y="24.0" width="132" height="60.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="b-t" x="1154.0" y="43.4">Conferir extrato</text>
+<text class="b-t" x="1154.0" y="57.4">e baixas</text>
+<text class="b-s" x="1154.0" y="72.6">no banco e no ERP</text>
+<circle cx="1284" cy="498.0" r="10.8" fill="#FFFFFF" stroke="#0A2A47" stroke-width="3.4"/>
+<text class="b-r" x="1284.0" y="523.0" style="text-anchor:middle">recebido</text>
+<text class="b-r" x="1284.0" y="535.0" style="text-anchor:middle">e baixado</text>
+<circle cx="384" cy="25.0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text class="b-n" x="384" y="28.7" fill="#8A5300">8</text>
+<circle cx="532" cy="31.0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text class="b-n" x="532" y="34.7" fill="#1D4ED8">9</text>
+<circle cx="938" cy="245.0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text class="b-n" x="938" y="248.7" fill="#1D4ED8">10</text>
+<circle cx="1220" cy="468.0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text class="b-n" x="1220" y="471.7" fill="#1D4ED8">11</text>
+<circle cx="1220" cy="24.0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text class="b-n" x="1220" y="27.7" fill="#8A5300">12</text>
+</svg>
+<svg class="fluxo" viewBox="0 0 1360 84" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .bf-t { font-family:Inter; font-size:12px; font-weight:600; fill:#0A2A47; }
+  .bf-e { font-family:Montserrat; font-size:8px; font-weight:700; letter-spacing:1.4px; }
+</style>
+<circle cx="12.0" cy="24" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="12.0" y="27.7" fill="#8A5300">8</text>
+<text class="bf-t" x="30.0" y="23">Agenda de entregas no sistema</text>
+<text class="bf-e" x="30.0" y="36" fill="#8A5300">MONTANDO</text>
+<circle cx="352.0" cy="24" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="352.0" y="27.7" fill="#1D4ED8">9</text>
+<text class="bf-t" x="370.0" y="23">Agenda à equipe na véspera</text>
+<text class="bf-e" x="370.0" y="36" fill="#1D4ED8">PLANEJADO</text>
+<circle cx="692.0" cy="24" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="692.0" y="27.7" fill="#1D4ED8">10</text>
+<text class="bf-t" x="710.0" y="23">Retirada no pedido</text>
+<text class="bf-e" x="710.0" y="36" fill="#1D4ED8">PLANEJADO</text>
+<circle cx="1032.0" cy="24" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="1032.0" y="27.7" fill="#1D4ED8">11</text>
+<text class="bf-t" x="1050.0" y="23">Contas da semana</text>
+<text class="bf-e" x="1050.0" y="36" fill="#1D4ED8">PLANEJADO</text>
+<circle cx="12.0" cy="60" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="12.0" y="63.7" fill="#8A5300">12</text>
+<text class="bf-t" x="30.0" y="59">Painel do dono</text>
+<text class="bf-e" x="30.0" y="72" fill="#8A5300">MONTANDO</text>
+</svg>
+</div>
+
+<div class="paisagem">
+<div class="rotulo">04 · mapa C</div>
+<h1>Os quatro processos <span>de apoio</span></h1>
+<p class="sub">Aqui cada faixa é um processo, e quem faz está escrito na caixa.</p>
+<svg class="fluxo" style="" viewBox="0 0 1360 464" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-t { font-family:Inter; font-size:12px; font-weight:600; fill:#0A2A47; text-anchor:middle; }
+  .c-s { font-family:Inter; font-size:10px; font-weight:400; fill:#4F5D74; text-anchor:middle; }
+  .c-r { font-family:Inter; font-size:10px; font-weight:400; fill:#17406A; }
+  .c-g { font-family:Inter; font-size:10px; font-weight:600; fill:#17406A; }
+  .c-c { font-family:Montserrat; font-size:8.5px; font-weight:700; letter-spacing:1.8px; fill:#4F5D74; text-anchor:middle; }
+  .c-n { font-family:Inter; font-size:10.5px; font-weight:700; text-anchor:middle; }
+</style>
+<defs>
+  <marker id="c-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#46597A"/></marker>
+  <marker id="c-m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#7A8DB0"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="1359" height="116" fill="#F4F7FB" stroke="#C4CEDD"/>
+<line x1="30" y1="0" x2="30" y2="116" stroke="#C4CEDD"/>
+<text class="c-c" transform="translate(12.7,58.0) rotate(-90)">COMPRAS</text>
+<text class="c-c" transform="translate(23.7,58.0) rotate(-90)">DE CHAPA</text>
+<rect x="0.5" y="116.5" width="1359" height="116" fill="#E8EDF5" stroke="#C4CEDD"/>
+<line x1="30" y1="116" x2="30" y2="232" stroke="#C4CEDD"/>
+<text class="c-c" transform="translate(18.2,174.0) rotate(-90)">MANUTENÇÃO</text>
+<rect x="0.5" y="232.5" width="1359" height="116" fill="#F4F7FB" stroke="#C4CEDD"/>
+<line x1="30" y1="232" x2="30" y2="348" stroke="#C4CEDD"/>
+<text class="c-c" transform="translate(12.7,290.0) rotate(-90)">SOBRAS E</text>
+<text class="c-c" transform="translate(23.7,290.0) rotate(-90)">RETALHOS</text>
+<rect x="0.5" y="348.5" width="1359" height="116" fill="#E8EDF5" stroke="#C4CEDD"/>
+<line x1="30" y1="348" x2="30" y2="464" stroke="#C4CEDD"/>
+<text class="c-c" transform="translate(12.7,406.0) rotate(-90)">PESSOAS E</text>
+<text class="c-c" transform="translate(23.7,406.0) rotate(-90)">PONTO</text>
+<polyline points="70.0,58.0 98.0,58.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="254.0,58.0 278.0,58.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="434.0,58.0 458.0,58.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="614.0,58.0 638.0,58.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="794.0,58.0 818.0,58.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="974.0,58.0 998.0,58.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="1154.0,58.0 1182.0,58.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="70.0,174.0 98.0,174.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="254.0,174.0 278.0,174.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="434.0,174.0 458.0,174.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="614.0,174.0 638.0,174.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="794.0,174.0 822.0,174.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="70.0,290.0 98.0,290.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="254.0,290.0 278.0,290.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="434.0,290.0 462.0,290.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="70.0,406.0 98.0,406.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="254.0,406.0 285.0,406.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="323.0,406.0 366.0,406.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<text class="c-r" x="328.0" y="402.0">sim</text>
+<polyline points="522.0,406.0 546.0,406.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="702.0,406.0 818.0,406.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="304.0,425.0 304.0,454.0 896.0,454.0 896.0,442.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<text class="c-r" x="309.0" y="439.0">não</text>
+<polyline points="974.0,406.0 998.0,406.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<polyline points="1154.0,406.0 1182.0,406.0" fill="none" stroke="#46597A" stroke-width="1.25" marker-end="url(#c-m)"/>
+<circle cx="58" cy="58.0" r="12.0" fill="#FFFFFF" stroke="#17406A" stroke-width="1.3"/>
+<text class="c-r" x="58.0" y="83.0" style="text-anchor:middle">falta</text>
+<text class="c-r" x="58.0" y="95.0" style="text-anchor:middle">material</text>
+<rect x="98" y="35.0" width="156" height="46.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="c-t" x="176.0" y="54.4">Pedir o material</text>
+<text class="c-s" x="176.0" y="69.6">marceneiro · grupo</text>
+<rect x="278" y="28.0" width="156" height="60.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="c-t" x="356.0" y="47.4">Cotar e mandar</text>
+<text class="c-t" x="356.0" y="61.4">comprar</text>
+<text class="c-s" x="356.0" y="76.6">compras · na conversa</text>
+<rect x="458" y="35.0" width="156" height="46.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="c-t" x="536.0" y="54.4">Pedir o Pix ao dono</text>
+<text class="c-s" x="536.0" y="69.6">compras · grupo</text>
+<rect x="638" y="28.0" width="156" height="60.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="c-t" x="716.0" y="47.4">Pagar e mandar</text>
+<text class="c-t" x="716.0" y="61.4">o comprovante</text>
+<text class="c-s" x="716.0" y="76.6">dono · banco e grupo</text>
+<rect x="818" y="28.0" width="156" height="60.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="c-t" x="896.0" y="47.4">Dizer para que</text>
+<text class="c-t" x="896.0" y="61.4">foi a compra</text>
+<text class="c-s" x="896.0" y="76.6">compras · grupo</text>
+<rect x="998" y="35.0" width="156" height="46.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="c-t" x="1076.0" y="54.4">Lançar no ERP</text>
+<text class="c-s" x="1076.0" y="69.6">administrativo · a pagar</text>
+<circle cx="1194" cy="58.0" r="10.8" fill="#FFFFFF" stroke="#0A2A47" stroke-width="3.4"/>
+<text class="c-r" x="1194.0" y="83.0" style="text-anchor:middle">lançado</text>
+<circle cx="58" cy="174.0" r="12.0" fill="#FFFFFF" stroke="#17406A" stroke-width="1.3"/>
+<text class="c-r" x="58.0" y="199.0" style="text-anchor:middle">máquina</text>
+<text class="c-r" x="58.0" y="211.0" style="text-anchor:middle">parou</text>
+<rect x="98" y="144.0" width="156" height="60.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="c-t" x="176.0" y="163.4">Fotografar a</text>
+<text class="c-t" x="176.0" y="177.4">máquina e o defeito</text>
+<text class="c-s" x="176.0" y="192.6">quem opera · grupo</text>
+<rect x="278" y="151.0" width="156" height="46.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="c-t" x="356.0" y="170.4">Procurar o técnico</text>
+<text class="c-s" x="356.0" y="185.6">dono · agenda do celular</text>
+<rect x="458" y="151.0" width="156" height="46.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="c-t" x="536.0" y="170.4">Anotar o conserto</text>
+<text class="c-s" x="536.0" y="185.6">caderno da oficina</text>
+<rect x="638" y="151.0" width="156" height="46.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="c-t" x="716.0" y="170.4">Pagar o técnico</text>
+<text class="c-s" x="716.0" y="185.6">dono · Pix, de cabeça</text>
+<circle cx="834" cy="174.0" r="10.8" fill="#FFFFFF" stroke="#0A2A47" stroke-width="3.4"/>
+<text class="c-r" x="834.0" y="199.0" style="text-anchor:middle">conserto feito,</text>
+<text class="c-r" x="834.0" y="211.0" style="text-anchor:middle">sem histórico</text>
+<circle cx="58" cy="290.0" r="12.0" fill="#FFFFFF" stroke="#17406A" stroke-width="1.3"/>
+<text class="c-r" x="58.0" y="315.0" style="text-anchor:middle">sobra</text>
+<text class="c-r" x="58.0" y="327.0" style="text-anchor:middle">de chapa</text>
+<rect x="98" y="260.0" width="156" height="60.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="c-t" x="176.0" y="279.4">Medir e fotografar</text>
+<text class="c-t" x="176.0" y="293.4">a sobra</text>
+<text class="c-s" x="176.0" y="308.6">marceneiro · grupo</text>
+<rect x="278" y="267.0" width="156" height="46.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="c-t" x="356.0" y="286.4">Guardar no fundo</text>
+<text class="c-s" x="356.0" y="301.6">sem etiqueta</text>
+<circle cx="474" cy="290.0" r="10.8" fill="#FFFFFF" stroke="#0A2A47" stroke-width="3.4"/>
+<text class="c-r" x="492.0" y="287.5" style="text-anchor:start">sobra fica</text>
+<text class="c-r" x="492.0" y="299.5" style="text-anchor:start">sem registro</text>
+<circle cx="58" cy="406.0" r="12.0" fill="#FFFFFF" stroke="#17406A" stroke-width="1.1"/>
+<circle cx="58" cy="406.0" r="9.0" fill="none" stroke="#17406A" stroke-width="0.9"/>
+<path d="M58,400.5 L58,406.0 L62,408.4" fill="none" stroke="#17406A" stroke-width="1.1"/>
+<text class="c-r" x="58.0" y="431.0" style="text-anchor:middle">8h e</text>
+<text class="c-r" x="58.0" y="443.0" style="text-anchor:middle">13h</text>
+<rect x="98" y="376.0" width="156" height="60.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="c-t" x="176.0" y="395.4">Puxar as batidas</text>
+<text class="c-t" x="176.0" y="409.4">do ponto</text>
+<text class="c-s" x="176.0" y="424.6">administrativo · diário</text>
+<polygon points="304,387.0 323.0,406.0 304,425.0 285.0,406.0" fill="#FFFFFF" stroke="#17406A" stroke-width="1.1"/>
+<path d="M299,401.0 L309,411.0 M309,401.0 L299,411.0" stroke="#17406A" stroke-width="1.6" fill="none"/>
+<text class="c-g" x="304.0" y="381.0" style="text-anchor:middle">Faltou batida?</text>
+<rect x="366" y="376.0" width="156" height="60.0" rx="7" fill="#EEF2F8" stroke="#7D8BA3" stroke-width="1.1" stroke-dasharray="4 3"/>
+<text class="c-t" x="444.0" y="395.4">Perguntar</text>
+<text class="c-t" x="444.0" y="409.4">no mesmo dia</text>
+<text class="c-s" x="444.0" y="424.6">administrativo · WhatsApp</text>
+<rect x="546" y="376.0" width="156" height="60.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="c-t" x="624.0" y="395.4">Lançar o ajuste</text>
+<text class="c-t" x="624.0" y="409.4">no ponto</text>
+<text class="c-s" x="624.0" y="424.6">administrativo</text>
+<rect x="818" y="370.0" width="156" height="72.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="c-t" x="896.0" y="389.4">Mandar o ponto</text>
+<text class="c-t" x="896.0" y="403.4">ao contador</text>
+<text class="c-s" x="896.0" y="418.6">administrativo</text>
+<text class="c-s" x="896.0" y="430.6">todo mês</text>
+<rect x="998" y="383.0" width="156" height="46.0" rx="7" fill="#FFFFFF" stroke="#5C76A0" stroke-width="1.1"/>
+<text class="c-t" x="1076.0" y="402.4">Conferir os holerites</text>
+<text class="c-s" x="1076.0" y="417.6">dono · 1 hora</text>
+<circle cx="1194" cy="406.0" r="10.8" fill="#FFFFFF" stroke="#0A2A47" stroke-width="3.4"/>
+<text class="c-r" x="1194.0" y="431.0" style="text-anchor:middle">folha</text>
+<text class="c-r" x="1194.0" y="443.0" style="text-anchor:middle">fechada</text>
+<rect x="425.0" y="19.0" width="18.0" height="18.0" rx="2" fill="#FFFFFF" stroke="#B3211E" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text class="c-n" x="434" y="31.7" fill="#B3211E">13</text>
+<circle cx="254" cy="144.0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text class="c-n" x="254" y="147.7" fill="#8A5300">14</text>
+<circle cx="522" cy="376.0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text class="c-n" x="522" y="379.7" fill="#1D4ED8">15</text>
+</svg>
+<svg class="fluxo" viewBox="0 0 1360 48" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .cf-t { font-family:Inter; font-size:12px; font-weight:600; fill:#0A2A47; }
+  .cf-e { font-family:Montserrat; font-size:8px; font-weight:700; letter-spacing:1.4px; }
+</style>
+<rect x="3.0" y="15.0" width="18.0" height="18.0" rx="2" fill="#FFFFFF" stroke="#B3211E" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="12.0" y="27.7" fill="#B3211E">13</text>
+<text class="cf-t" x="30.0" y="23">Área de cotação</text>
+<text class="cf-e" x="30.0" y="36" fill="#B3211E">A COMBINAR</text>
+<circle cx="352.0" cy="24" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="352.0" y="27.7" fill="#8A5300">14</text>
+<text class="cf-t" x="370.0" y="23">Histórico de cada máquina</text>
+<text class="cf-e" x="370.0" y="36" fill="#8A5300">MONTANDO</text>
+<circle cx="692.0" cy="24" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="692.0" y="27.7" fill="#1D4ED8">15</text>
+<text class="cf-t" x="710.0" y="23">Pergunta de ponto automática</text>
+<text class="cf-e" x="710.0" y="36" fill="#1D4ED8">PLANEJADO</text>
+</svg>
+</div>
+
+<div class="rotulo">05 · onde a operação conversa</div>
+<h1>A operação já escreve tudo, <span>em três grupos</span></h1>
+<p class="sub">O mapa não inventa processo: ele junta o que os grupos já mostram que acontece. Vai só o tipo de mensagem de cada um, sem fala de ninguém.</p>
+<table class="grupos">
+  <tr><th style="width:27%">Grupo</th><th style="width:40%">O que ele mostra que acontece</th><th>Onde está no mapa</th></tr>
+  <tr><td><strong>Oficina</strong></td><td>Pedido passado, foto da peça pronta, prioridade.</td><td>Mapa A: passar o pedido, conferir</td></tr>
+  <tr><td><strong>Entregas</strong></td><td>Foto do móvel montado, endereço do cliente.</td><td>Mapa B: entregar, avisar</td></tr>
+  <tr><td><strong>Compras</strong></td><td>Pedido de material, Pix, comprovante.</td><td>Mapa C: compras</td></tr>
+</table>
+<div class="destaque">
+  <span class="lead">O dado já existe. Falta ele ter endereço.</span>
+  <p>Pedido, foto e comprovante passam pelos grupos todo dia. O sistema não pede que ninguém escreva mais: dá a cada informação um lugar com data.</p>
+</div>
+
+<div class="page-break"></div>
+
+<div class="rotulo">06 · os pontos do mapa A</div>
+<h1>Onde o sistema entra: <span>do pedido à peça</span></h1>
+<p class="sub">Um ponto por linha. O número é o mesmo do desenho.</p>
+<table class="pontos">
+<tr><th style="width:25%">Onde · estado em 14/11</th><th style="width:27%">Como o sistema entra</th><th style="width:20%">Pra quê</th><th>Por quê</th></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#8A5300">1</text></svg></div><div class="t"><strong>Medir e orçar o móvel</strong><br><span class="estado e-montando">MONTANDO</span><span class="det">O CRM está no ar com login. Falta montar o funil, os campos e trazer a base de clientes.</span></div></div></td><td><strong>CRM.</strong> Cada orçamento vira um cartão com medida, material, acabamento e prazo, na etapa em que está e com a data do próximo contato.</td><td>Nenhum orçamento existe só na conversa. O que parou aparece, e vendas trabalha retorno em cima de uma lista.</td><td>Orçamento feito na planilha some quando o cliente demora a responder (amostra).</td></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#8A5300">2</text></svg></div><div class="t"><strong>Combinar sinal, prazo e acabamento</strong><br><span class="estado e-montando">MONTANDO</span><span class="det">É a mesma peça do ponto 1. Os campos ainda não foram criados.</span></div></div></td><td><strong>Campo obrigatório no CRM.</strong> O cartão só vira pedido com sinal, prazo e acabamento escritos.</td><td>A oficina produz o que foi vendido, sem perguntar de novo.</td><td>O acabamento combinado na conversa chega errado à oficina (amostra).</td></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="0" r="9.5" fill="#15803D" stroke="#FFFFFF" stroke-width="1.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#FFFFFF">3</text></svg></div><div class="t"><strong>Passar o pedido à oficina</strong><br><span class="estado e-ar">NO AR</span><span class="det">No ar, só com o texto das conversas. Foto e áudio: previstos.</span></div></div></td><td><strong>Leitura do grupo, só em leitura.</strong> Nada é enviado por esse número.</td><td>O que foi dito no grupo ganha data e fica achável.</td><td>A operação já escreve tudo no grupo: pedido, foto, prazo.</td></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#8A5300">4</text></svg></div><div class="t"><strong>Lançar a venda no ERP</strong><br><span class="estado e-montando">MONTANDO</span><span class="det">A tela de importação está no ar, sem dado. Faltam os arquivos reais.</span></div></div></td><td><strong>Leitura do ERP por arquivo exportado.</strong> O ERP continua sendo onde se lança: ninguém digita duas vezes.</td><td>A venda que ficou sem lançar aparece no dia.</td><td>Venda feita e lançada dias depois (amostra).</td></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#1D4ED8">5</text></svg></div><div class="t"><strong>Dizer a prioridade da semana</strong><br><span class="estado e-planejado">PLANEJADO</span><span class="det">Está no escopo. Falta a agenda de entregas como dado.</span></div></div></td><td><strong>Mensagem semanal ao líder da oficina,</strong> montada com os pedidos e as entregas agendadas.</td><td>A oficina começa a semana sabendo o que fazer, sem depender do dono no grupo.</td><td>A prioridade hoje sai de cabeça, no grupo (amostra).</td></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="-9.0" y="-9.0" width="18.0" height="18.0" rx="2" fill="#FFFFFF" stroke="#7D8BA3" stroke-width="1.4"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#4F5D74">6</text></svg></div><div class="t"><strong>Cortar e furar as chapas</strong><br><span class="estado e-fora">FORA DO CONTRATO</span><span class="det">Ficou à parte quando o escopo fechou. Só faz sentido depois do ponto 5.</span></div></div></td><td><strong>Tela na parede</strong> com a fila de corte da semana.</td><td>A equipe vê a fila de longe, sem celular.</td><td>Ideia levantada na conversa de escopo (amostra).</td></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#1D4ED8">7</text></svg></div><div class="t"><strong>Conferir o que ficou pronto</strong><br><span class="estado e-planejado">PLANEJADO</span><span class="det">Depende da leitura de foto do grupo.</span></div></div></td><td><strong>A foto do grupo vira número</strong> e é comparada com o vendido e com o estoque do ERP.</td><td>Saber se tem peça pronta sem ir à oficina.</td><td>O estoque do ERP não bate com a planilha (amostra).</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<div class="rotulo">07 · os pontos do mapa B</div>
+<h1>Onde o sistema entra: <span>da peça ao dinheiro</span></h1>
+<p class="sub">Um ponto por linha. O número é o mesmo do desenho.</p>
+<table class="pontos">
+<tr><th style="width:25%">Onde · estado em 14/11</th><th style="width:27%">Como o sistema entra</th><th style="width:20%">Pra quê</th><th>Por quê</th></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#8A5300">8</text></svg></div><div class="t"><strong>Agendar a entrega</strong><br><span class="estado e-montando">MONTANDO</span><span class="det">A tela está no ar, sem dado.</span></div></div></td><td><strong>A agenda de papel vira tela.</strong> Uma linha por entrega, com cliente, endereço e montador.</td><td>A agenda fica em um lugar só. Entrega adiada ganha a data nova à vista de todos.</td><td>Entrega remarcada que só existia na cabeça do dono (amostra).</td></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#1D4ED8">9</text></svg></div><div class="t"><strong>Passar a agenda</strong><br><span class="estado e-planejado">PLANEJADO</span><span class="det">Depois do ponto 8.</span></div></div></td><td><strong>Mensagem à equipe na véspera,</strong> com cliente, endereço e nota.</td><td>A agenda sai sem o dono escrever a cada um.</td><td>Hoje o dono passa a agenda à mão, todo fim de dia (amostra).</td></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#1D4ED8">10</text></svg></div><div class="t"><strong>Anotar a retirada</strong><br><span class="estado e-planejado">PLANEJADO</span><span class="det">Ainda não construído.</span></div></div></td><td><strong>Retirada registrada no pedido,</strong> com data e quem retirou.</td><td>O que saiu pela porta tem registro.</td><td>Retirada anotada em papel avulso (amostra).</td></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#1D4ED8">11</text></svg></div><div class="t"><strong>Conferir e dar baixa</strong><br><span class="estado e-planejado">PLANEJADO</span><span class="det">A tela ainda não existe.</span></div></div></td><td><strong>Extrato e títulos entram no sistema;</strong> a tela mostra o que receber na semana. Todo pagamento continua esperando o dono.</td><td>A baixa deixa de esperar a sexta.</td><td>Saldo em aberto descoberto só no fechamento (amostra).</td></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#8A5300">12</text></svg></div><div class="t"><strong>Conferir extrato e baixas</strong><br><span class="estado e-montando">MONTANDO</span><span class="det">Telas montadas com números de exemplo. Falta o dado.</span></div></div></td><td><strong>Painel do dono, no celular:</strong> pedidos, a receber, a pagar e resultado do mês.</td><td>Ver o que entrou e o que está aberto sem entrar no banco nem no ERP.</td><td>O dono confere o banco todo dia à mão (amostra).</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<div class="rotulo">08 · os pontos do mapa C</div>
+<h1>Onde o sistema entra: <span>no apoio</span></h1>
+<p class="sub">Um ponto por linha. O número é o mesmo do desenho.</p>
+<table class="pontos">
+<tr><th style="width:25%">Onde · estado em 14/11</th><th style="width:27%">Como o sistema entra</th><th style="width:20%">Pra quê</th><th>Por quê</th></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="-9.0" y="-9.0" width="18.0" height="18.0" rx="2" fill="#FFFFFF" stroke="#B3211E" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#B3211E">13</text></svg></div><div class="t"><strong>Cotar e mandar comprar</strong><br><span class="estado e-combinar">A COMBINAR</span><span class="det">Fora do desenho de hoje. Falta fechar o que se cota e de quais lojas.</span></div></div></td><td><strong>Pedido novo:</strong> abrir a cotação com a referência e comparar por loja e preço.</td><td>Comparar preço sem depender da conversa.</td><td>Pedido feito na última conversa (amostra).</td></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#D98A00" stroke-width="2.6"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#8A5300">14</text></svg></div><div class="t"><strong>Fotografar a máquina e o defeito</strong><br><span class="estado e-montando">MONTANDO</span><span class="det">O modelo do histórico está pronto. Falta a leitura das fotos.</span></div></div></td><td><strong>Cada foto do grupo vira uma linha</strong> no histórico da máquina: data, defeito, técnico e valor.</td><td>Saber quanto cada máquina custa por ano.</td><td>O conserto anterior só existe no caderno (amostra).</td></tr>
+<tr><td><div class="onde"><div class="s"><svg width="6.4mm" height="6.4mm" viewBox="-12 -12 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="0" cy="0" r="9.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="2.6 2.2"/><text style="font-family:Inter;font-size:10.5px;font-weight:700;text-anchor:middle" x="0" y="3.7" fill="#1D4ED8">15</text></svg></div><div class="t"><strong>Perguntar no mesmo dia</strong><br><span class="estado e-planejado">PLANEJADO</span><span class="det">Depende de o relógio de ponto exportar dado.</span></div></div></td><td><strong>O sistema lê as batidas,</strong> vê quem não bateu e manda a pergunta. A resposta fica guardada com data e hora.</td><td>O administrativo deixa de perguntar à mão todo dia.</td><td>A pergunta por mensagem deixa a resposta registrada (amostra).</td></tr>
+</table>
+
+<div class="page-break"></div>
+
+<div class="rotulo">09 · o que o mapa mostra</div>
+<h1>Três gargalos, <span>uma ordem</span></h1>
+<p class="sub">Os gargalos saem do desenho, não de opinião: é contar caixa tracejada e contar em quantas raias o caminho sobe até o dono.</p>
+<table>
+  <tr><th style="width:27%">Gargalo</th><th>Como aparece no mapa</th><th style="width:17%">Pontos que atacam</th></tr>
+  <tr><td><strong>O combinado mora na conversa</strong></td><td><strong>21 das 39 tarefas são tracejadas.</strong> Sinal, acabamento, prioridade, agenda e retirada não têm registro que outra pessoa ache.</td><td>1 · 2 · 3 · 10</td></tr>
+  <tr><td><strong>O caminho passa pelo dono</strong></td><td><strong>Em 9 tarefas, quem faz é o dono:</strong> repassar o contato, dizer a prioridade, agendar e passar a entrega, pagar, conferir extrato.</td><td>5 · 8 · 9 · 12</td></tr>
+  <tr><td><strong>O lançamento chega depois do fato</strong></td><td>Venda lançada dias depois, produção lançada na sexta, estoque que não bate com a planilha.</td><td>4 · 7 · 11</td></tr>
+</table>
+<h2>A ordem em que o sistema entra</h2>
+<div class="passo"><div class="num">1</div><div class="txt"><strong>CRM <span>· primeira semana</span></strong>Funil, campos e base de clientes. Pontos 1 e 2.</div></div>
+<div class="passo"><div class="num">2</div><div class="txt"><strong>O dado entra <span>· quando as exportações chegarem</span></strong>ERP por arquivo, agenda de entregas, grupos. Pontos 3, 4 e 8.</div></div>
+<div class="passo"><div class="num">3</div><div class="txt"><strong>O dono vê <span>· assim que o dado entra</span></strong>Painel no celular e contas da semana. Pontos 11 e 12.</div></div>
+<div class="passo"><div class="num">4</div><div class="txt"><strong>O sistema fala <span>· depois do setup</span></strong>Prioridade à oficina, agenda à equipe, pergunta de ponto. Pontos 5, 9 e 15.</div></div>
+<div class="passo"><div class="num">5</div><div class="txt"><strong>O que fica fora ou a combinar</strong>Tela na parede e área de cotação. Pontos 6 e 13.</div></div>
+<div class="destaque">
+  <span class="lead">A ordem segue o dado, não a vontade.</span>
+  <p>O sistema só fala com a oficina depois de saber o que foi vendido e o que está agendado.</p>
+</div>
+
+<div class="page-break"></div>
+
+<div class="rotulo">10 · o que falta</div>
+<h1>O que ainda <span>precisa existir</span></h1>
+<p class="sub">Dito com clareza, porque cronograma feito sobre otimismo estoura.</p>
+<table>
+  <tr><th style="width:68%">O quê</th><th>De quem</th></tr>
+  <tr><td><strong>Entrar no sistema e liberar a equipe por setor</strong></td><td><strong>seu</strong></td></tr>
+  <tr><td><strong>As exportações do ERP</strong></td><td><strong>seu</strong></td></tr>
+  <tr><td>Funil, campos e base de clientes no CRM</td><td>nosso</td></tr>
+  <tr><td>Leitor de cada exportação do ERP</td><td>nosso</td></tr>
+</table>
+<div class="destaque">
+  <span class="lead">Do seu lado são duas coisas, e as duas destravam o resto.</span>
+  <p>Sem elas, as telas continuam no ar e vazias.</p>
+</div>
+<h2>O que este mapa não faz</h2>
+<p><strong>Não mede.</strong> Não diz quanto tempo nem quanto dinheiro cada gargalo custa: sem o dado dentro do sistema, qualquer número seria chute.</p>
+<p><strong>Não é a palavra final sobre a operação.</strong> O que for riscado, corrige-se e redesenha-se.</p>
+<p><strong>Não desenha tudo.</strong> O que não tem fonte fica de fora, dito aqui pelo nome.</p>
+
+</body></html>
