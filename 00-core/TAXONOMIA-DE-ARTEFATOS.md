@@ -58,7 +58,6 @@
 
 **Dois achados da auditoria que não eram o pedido e ficam registrados:**
 - 🔴 **Duas fontes da mesma tabela:** a matriz de leitura de conteúdo existe em `MATRIZ-LEITURA-CONTEUDO.md` §3 (8 linhas) **e** em `METODO-DIAGNOSTICO-DE-OPERACAO.md` §5.4 (6 linhas). Divergência silenciosa esperando acontecer.
-- Um método pode ter cópia de elaboração na antessala (`execução Codex/`), marcada *"não carregar"* — é a antessala funcionando, não duplicata de canônico.
 
 ---
 

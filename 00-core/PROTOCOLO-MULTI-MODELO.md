@@ -9,44 +9,24 @@
 |---|---|---|
 | **Agente principal (modelo forte)** | decisões novas · métodos e skills · estrutura e arquitetura de peça · **copy** · auditoria de peça-mestra · registro no repo (`CLAUDE.md` §11) · desbloqueio quando executor travar | builds longos de front, edição mecânica, ler pastas grandes |
 | **Agente de build (modelo médio, com ferramentas)** | build de código e scripts · iteração com preview · automações | decidir oferta/preço/copy de venda (vem do plano) |
-| **Executor externo (segundo agente, se houver)** | ⭐ **execução visual — etapa 4 do circuito de página** (`CLAUDE.md` §6.3): HTML/CSS/JS, responsivo, estados, animação, performance, Lighthouse · refino de código já aprovado · **revisão cruzada técnica** · paralelismo com o Claude | decidir ordem de dobras · **tocar em uma palavra de copy** · qualquer coisa canônica · registro no repo |
 | **Ferramenta de imagem** | geração/edição de imagem (criativos estáticos a partir da copy pronta + direção de design) · variações de volume sobre matriz travada | qualquer coisa canônica (métodos, decisões, oferta) |
 | **Assistente de código gratuito** | edição mecânica: propagar data/preço, renomear, formatar, mover arquivo, checklist | qualquer escolha com 2 opções válidas |
-
-> 🔴 **O executor externo, se houver, opera em ISOLAMENTO DE ESCRITA.** Ele só escreve em pastas `execução Codex/`; todo o resto da Governança é leitura. **Consequência: a saída dele nunca é estado — é proposta**, e precisa do `40-operacao-rotinas/RITO-INTEGRACAO-CODEX.md` para virar canônico. ⚠️ **Isso muda a economia da delegação: cada tarefa dada a ele gera uma tarefa de integração.** Vale a pena em trabalho volumoso e verificável; **não vale em ajuste pequeno, onde o custo de integrar supera o de fazer.**
 
 **Revisão cruzada barata:** o que um agente cria, outro audita contra o contrato. **Quem julga não reescreve** — o auditor aponta defeito localizado por linha e devolve ao dono do artefato. (Mesma regra do esquadrão de copy; autoauditoria não pega o que revisão cruzada pega.)
 
 ### 1-bis. ⭐ DONO POR ETAPA DO CIRCUITO DE PÁGINA (regra da casa)
 
-O circuito de `CLAUDE.md` §6.3 já tem cinco etapas. **A divisão de ferramenta é por etapa, não por "quem é melhor".**
+O circuito de `00-core/roteador/ARVORE-ESCRITA.md` §6 tem cinco etapas. Claude Code, Codex ou outro agente compatível pode conduzir o circuito como agente principal.
 
 | # | Etapa | Skill | **Dono** | Por quê |
 |---|---|---|---|---|
-| 1 | **Física** | gerador | **Claude** | classificação, brief de 9 campos, esqueleto, curva — é decisão, não execução |
-| 2 | **Direção visual** | ui-ux (direção) | **Claude** | tokens, grade, **limite de caracteres por bloco** — é restrição que o executor vai obedecer |
-| 3 | **Escrita** | copywriter | **Claude** | pivô, régua, gate anti-slop, voz do cliente |
-| 4 | ⭐ **Execução visual** | ui-ux (execução) | **Codex** | é exatamente "front guiado": insumo travado, saída verificável |
-| 5 | **Gate** | juiz | **Claude** decide · **Codex** roda a parte técnica | veredito é decisão; medição é execução |
+| 1 | **Física** | gerador | **Agente principal** | classificação, brief de 9 campos, esqueleto, curva — é decisão, não execução |
+| 2 | **Direção visual** | ui-ux (direção) | **Agente principal** | tokens, grade, **limite de caracteres por bloco** — é restrição que o executor vai obedecer |
+| 3 | **Escrita** | copywriter | **Agente principal** | pivô, régua, gate anti-slop, voz do cliente |
+| 4 | ⭐ **Execução visual** | ui-ux (execução) | **Agente principal ou agente de build delegado** | insumo aprovado e saída verificável |
+| 5 | **Gate** | juiz | **Agente principal** dá o veredito · agente de build pode rodar as medições | veredito é decisão; medição é execução |
 
-> **A etapa 4 é a única que muda de dono, e é onde o Codex é melhor que nós.** As três primeiras produzem o briefing de que ele precisa: **a qualidade da etapa 4 é função direta da 1, 2 e 3.** Codex mal briefado não é Codex ruim — é contrato ausente.
-
-### 1-ter. 🔴 Por que um executor "não segue o repo com maestria" — e não é falha dele
-
-**Diagnóstico.** Três causas estruturais, todas nossas:
-
-1. **`CLAUDE.md` declara "você opera como CEO" e concede autoridade de decisão** — o oposto exato do que o §Princípio deste protocolo exige de um executor. Mandar o executor ler o kernel inteiro **autoriza** o improviso que se queria proibir.
-2. **`CLAUDE.md` §6 é um roteador denso de intenção→skill.** Numa tarefa de front, ~95% é irrelevante. Ruído de contexto em executor produz exatamente o sintoma observado.
-3. **O §2 deste protocolo já dizia a resposta e ninguém aplicou:** *"se o executor precisa de mais de 5 arquivos, o contrato está mal feito"*. Um contrato de executor que manda ler 6 arquivos antes de começar, e o `CLAUDE.md` sozinho aponta para dezenas.
-
-**A correção: o kernel do principal (`CLAUDE.md`, replicado em `AGENTS.md`) e o contrato do executor (`AGENTS-EXEC.md`) são complementares, não redundantes.**
-
-| Arquivo | Governa | Contém |
-|---|---|---|
-| **`CLAUDE.md`** | o agente que **decide** | autoridade, roteador, método, registro |
-| **`AGENTS-EXEC.md`** | o agente que **executa** | contrato, fronteiras, lista do proibido, gate de fecho. **Diz explicitamente para NÃO ler o `CLAUDE.md`** |
-
-**É a divisão que as duas ferramentas já fazem por convenção de nome** — só não estava sendo usada. Template de contrato por tarefa: `90-templates/CONTRATO-EXECUTOR.md`.
+> As três primeiras etapas produzem o briefing da quarta. A execução visual usa o briefing e a copy aprovados.
 
 ### 1-quater. ⭐ NÍVEIS N0–N5 DA OPERAÇÃO POR TASKS
 
@@ -94,7 +74,7 @@ Fable (ou o modelo mais forte disponível): 30 min/semana — lê `STATUS.md` + 
 
 ## 5. Janela de tokens e ritmo diário (handoff)
 
-Este protocolo diz **qual ferramenta** para cada tarefa. **Quando** rodar cada peso de tarefa e como racionar a janela de uso é orientação que cada operação ajusta ao seu plano e às suas contas: conhecer o limite de cada ferramenta (janela de tokens, recarga, cota semanal do executor externo) e **agendar o trabalho pesado para quando a janela está cheia**. Regra que amarra os dois: **task pesada → bloco de menor interrupção, com a janela cheia; executor externo de cota semanal (Codex) só em tarefa planejada, nunca improvisada.**
+Este protocolo diz **qual ferramenta** para cada tarefa. **Quando** rodar cada peso de tarefa e como racionar a janela de uso é orientação que cada operação ajusta ao seu plano e às suas contas: conhecer o limite de cada ferramenta (janela de tokens, recarga, cota semanal) e **agendar o trabalho pesado para quando a janela está cheia**. Regra que amarra os dois: **task pesada → bloco de menor interrupção, com a janela cheia.**
 
 ---
 *Regra-mãe: processo antes de ferramenta; contrato antes de execução; log antes de memória. Se este protocolo conflitar com um método-raiz, o método vence.*

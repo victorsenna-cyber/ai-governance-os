@@ -8,7 +8,6 @@
 > **Consome:** `METODO-EMPILHAMENTO-DE-HOOKS.md` (quando a variação é de abertura) · `METODO-CONSTRUCAO-DE-CRIATIVOS-DR.md` (quando há redação nova) · `METODO-TRAFEGO-PAGO.md` §4.2 e §7.3 + plano da conta (proporção 70/30, critério de vencedor, verba, janela).
 > **Não decide:** verba, limiar de CPA, janela, volume e critério de vencedor. Isso é do `100-métodos/METODO-TRAFEGO-PAGO.md` e do plano da conta.
 > 🔴 ⭐ **REGRA DA ESCALA (`CLAUDE.md` §8 REGRA Nº 2):** **lateralizar é exatamente o que um anunciante escalado faz** — várias variações da mesma promessa renovadas continuamente. É esse o sinal que se lê na Biblioteca de Anúncios para reconhecer uma referência escalada (`METODO-DIRECT-RESPONSE.md` §2-bis). **Antes de haver vencedor próprio, a base pode ser um anúncio escalado de referência** — modelando estrutura, nunca texto.
-> **Oficina:** a cópia de elaboração (antessala do Codex) existe na oficina; não carregar.
 
 ---
 ## 1. Definição

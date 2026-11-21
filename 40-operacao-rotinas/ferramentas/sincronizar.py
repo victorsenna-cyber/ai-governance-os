@@ -6,7 +6,7 @@ sincronizar.py — CLAUDE.md §11.6, mecanizado.
 Uma operação, igual no local (Windows) e na nuvem (sessão web, branch claude/...):
   1. commita tudo o que mudou na pasta (git add -A)
   2. traz a main do GitHub e mescla no ponto atual (merge, nunca rebase)
-  3. regenera o AGENTS.md (cabeçalho do atual + corpo do CLAUDE.md vigente): réplica do kernel para quem lê AGENTS.md
+  3. regenera o AGENTS.md (título próprio, linha de espelho e restante do CLAUDE.md vigente)
   4. publica: HEAD → main  (e HEAD → a própria branch, se não for a main)
 
 Conflitos:
@@ -26,6 +26,7 @@ Rodado pelos hooks do .claude/settings.json (SessionStart e Stop) e à mão:
   --sem-push   commita e mescla, mas não publica
 """
 import io, json, os, subprocess, sys, time, socket
+from pathlib import Path
 
 # console do Windows em cp1252 quebrava no "✅" do print final, depois do push feito (mesmo conserto do verificar-propagacao.py)
 if hasattr(sys.stdout, "reconfigure"):
@@ -33,6 +34,10 @@ if hasattr(sys.stdout, "reconfigure"):
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 AUTO = {"AGENTS.md"}
+NOTA_ESPELHO = (
+    "> Espelho do CLAUDE.md, para agentes que leem AGENTS.md (Codex e equivalentes). "
+    "Mesmo kernel; em divergência, regenera-se a partir do CLAUDE.md."
+).encode("utf-8")
 # Logs append-only, escritos por mais de uma máquina (PC, VPS, nuvem): conflito se resolve por união de linhas.
 # Lista explícita aqui; nunca merge=union no .gitattributes (duplica o STATUS.md, CRLF x LF).
 LOGS_APPEND_ONLY = ("40-operacao-rotinas/tarefas/log/GASTO.jsonl",)
@@ -50,22 +55,27 @@ def git(*args, ok=False):
     return r
 
 
+def espelho_agents(claude):
+    """Espelha o kernel sem alterar os bytes do corpo nem a quebra de linha."""
+    titulo, separador, corpo = claude.partition(b"\n")
+    if not separador or not titulo.startswith(b"# CLAUDE.md ") or not corpo:
+        return None
+    quebra = b"\r\n" if titulo.endswith(b"\r") else b"\n"
+    titulo = titulo.replace(b"CLAUDE.md", b"AGENTS.md", 1)
+    return titulo + separador + NOTA_ESPELHO + quebra + corpo
+
+
 def regenerar_agents():
-    pa, pc = os.path.join(RAIZ, "AGENTS.md"), os.path.join(RAIZ, "CLAUDE.md")
-    if not (os.path.exists(pa) and os.path.exists(pc)):
+    raiz = Path(RAIZ)
+    claude = raiz / "CLAUDE.md"
+    agents = raiz / "AGENTS.md"
+    if not claude.is_file():
         return False
-    a = io.open(pa, encoding="utf-8").read()
-    c = io.open(pc, encoding="utf-8").read()
-    if "<<<<<<<" in a:   # conflito: o cabeçalho (§0) vem da nossa versão
-        a = git("show", "HEAD:AGENTS.md").stdout
-    i, j = a.find("## 1. PAPEL"), c.find("## 1. PAPEL")
-    if i < 0 or j < 0:
+    novo = espelho_agents(claude.read_bytes())
+    if novo is None or (agents.is_file() and agents.read_bytes() == novo):
         return False
-    novo = a[:i] + c[j:].replace("este `CLAUDE.md`", "este `AGENTS.md`")  # AGENTS.md é réplica do kernel; só a autorreferência muda
-    if novo != io.open(pa, encoding="utf-8").read():
-        io.open(pa, "w", encoding="utf-8", newline="").write(novo)
-        return True
-    return False
+    agents.write_bytes(novo)
+    return True
 
 
 def commitar(msg):

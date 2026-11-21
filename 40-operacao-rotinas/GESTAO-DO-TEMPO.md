@@ -24,7 +24,6 @@ Alarmes no celular para o início de cada bloco. O gatilho é o que impede a ent
 |---|---|---|
 | Modelo caro (decisão, copy, diagnóstico) | `{{plano e cota}}` | o que exige julgamento |
 | Modelo barato (varredura, edição mecânica, transcrição) | idem | tudo o que não exige o caro (`CLAUDE.md` §8, delegação por custo) |
-| Executor externo (se houver) | `{{cota semanal}}` | execução isolada na antessala |
 | Tasks N0–N5 (`tarefas/README.md`) | `tokens/ORCAMENTO.json` | o despachante só lança o que cabe na fatia da rodada |
 
 ### 2.1 A regra de ouro da janela semanal

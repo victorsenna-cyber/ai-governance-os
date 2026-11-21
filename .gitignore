@@ -74,7 +74,7 @@ service-account*.json
 clientes/**/branding/**/saida/
 clientes/**/branding/**/kit.png
 
-# --- Lixo de build de executor externo ---
+# --- Cache de build ---
 **/npm-cache/
 
 # --- Repositórios vivos de cliente (git próprio; CLAUDE.md §11.6) ---

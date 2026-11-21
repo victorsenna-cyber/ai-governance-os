@@ -674,7 +674,7 @@ Três formulações da fonte, e as três apontam para o mesmo lugar:
 | **1 · Física** | classificação já sabe: ticket baixo, público frio, ato = compra direta. **Fase 0 e Fase 1 deste método entram aqui** |
 | **2 · Direção visual** | página de VSL tem física própria: o vídeo é o clímax, a página é moldura. **Limite de caracteres vale para a página, não para o roteiro** |
 | **3 · Escrita** | 🔴 **o roteiro da VSL é a peça, a página é acessório.** Aqui rodam §5 e §6 |
-| **4 · Execução visual** | página + player. **Etapa do Codex** (`PROTOCOLO-MULTI-MODELO` §1-bis) |
+| **4 · Execução visual** | página + player. **Execução a partir do briefing aprovado** (`PROTOCOLO-MULTI-MODELO` §1-bis) |
 | **5 · Gate** | os 10 passes da skill de copy **+ os gates do §2 deste método** |
 
 ---

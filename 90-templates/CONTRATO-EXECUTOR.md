@@ -1,8 +1,8 @@
 # CONTRATO DE EXECUTOR — template
 
 > **Tipo:** template (camada 3) · **Criado:** 2026-09-12 · **Dono:** {{OPERADOR}}
-> **Para que serve:** é o único arquivo que um executor (Codex, Code Assist, ou qualquer modelo em papel de execução) precisa receber para começar. Sem ele, o executor devolve a tarefa.
-> **Base:** `00-core/PROTOCOLO-MULTI-MODELO.md` §2 · `AGENTS.md` §2
+> **Para que serve:** definir escopo, insumos, destino e verificação de uma tarefa delegada. O agente principal segue o kernel do repositório.
+> **Base:** `00-core/PROTOCOLO-MULTI-MODELO.md` §2 · `CLAUDE.md` ou `AGENTS.md` §5.2
 > **Como usar:** copiar para a pasta da tarefa como `CONTRATO-<tarefa>-<data>.md` e preencher. **Campo vazio vira pergunta ao dono, nunca invenção.**
 
 ---
@@ -65,7 +65,7 @@
 
 ## 5. 🔴 Proibido decidir — devolver em vez de resolver
 
-Além da lista permanente do `AGENTS.md` §3, nesta tarefa especificamente:
+Declare aqui as decisões reservadas para a sessão principal nesta tarefa. A alçada do operador está no §5.2 do kernel.
 
 - `{{ex.: se faltar asset, usar placeholder cinza com a dimensão escrita — nunca buscar imagem de banco}}`
 - `{{ex.: se um bloco não fizer sentido visualmente, entregar como está e apontar no fecho}}`
@@ -99,7 +99,7 @@ PENDÊNCIAS
 | | |
 |---|---|
 | **Tarefa** | `{{nome}}` |
-| **Executor** | `{{Codex / outro}}` |
+| **Executor** | `{{agente designado}}` |
 | **Dono da decisão** | {{OPERADOR}} |
 | **Contrato escrito por** | `{{agente}}` em `{{data}}` |
 | **Etapa do circuito** (se página) | `{{4 · execução visual}}` |

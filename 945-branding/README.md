@@ -26,4 +26,4 @@
 
 ## Regra de lugar
 
-🔴 Toda peça entra na pasta da natureza dela. **Se a pasta não existe, ela é criada na mesma tarefa**, com `README.md`, linha no `CLAUDE.md` §7 e os caminhos antigos corrigidos. Rota: `00-core/roteador/ARVORE-CASA.md`.
+🔴 Toda peça entra na pasta da natureza dela. **Se a pasta não existe, ela é criada na mesma tarefa**, com `README.md`, linha no `MAPA-DE-NAVEGACAO.md` e os caminhos antigos corrigidos. Rota em `00-core/roteador/ARVORE-CASA.md`.

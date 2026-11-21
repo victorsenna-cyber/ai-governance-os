@@ -44,7 +44,6 @@ Rode `python3 40-operacao-rotinas/ferramentas/instanciar-template.py --listar` p
 |---|---|---|
 | Claude Code | `CLAUDE.md` | nada; `AGENTS.md` é réplica mantida pelo `sincronizar.py` |
 | Codex, GPT e outras que leem `AGENTS.md` | `AGENTS.md` | nada; é o mesmo kernel com outro nome — o Codex opera como agente principal (CEO) |
-| Dois agentes (um principal, um executor na antessala) | principal: `CLAUDE.md` ou `AGENTS.md` · executor: `AGENTS-EXEC.md` | renomear `AGENTS-EXEC.md` para o nome que o executor lê, se for o caso |
 
 O roteiro de entrevista para popular o repositório com o contexto da empresa está no `README.md`.
 
@@ -52,7 +51,7 @@ O roteiro de entrevista para popular o repositório com o contexto da empresa es
 
 ## 3. O dia 1, em ordem
 
-1. **`CLAUDE.md` §1** — confirme a realidade operacional (uma pessoa, 100%). Se tiver sócio ou equipe, corrija aqui, em `STATUS.md` §4 e em `POLITICAS` §1 **no mesmo ato** — e nada vale sem instrumento escrito (`80-juridico/POLITICAS-JURIDICAS.md` §1).
+1. **`CLAUDE.md` §1** — preencha a realidade operacional e registre a composição e a capacidade em `STATUS.md` §4 e as alçadas em `POLITICAS` §1 no mesmo ato. Para formalizar a participação, siga `80-juridico/POLITICAS-JURIDICAS.md` §1.
 2. **`PROJECT.md` e `SCOPE.md`** — identidade, dimensões, o vocabulário de trabalho do operador (`CLAUDE.md` §5.1 lê daqui).
 3. **`00-core/POLITICAS-DE-DECISAO.md`** — todos os `{{…}}`. Os números são seus; as réguas não.
 4. **`30-comercial/ICP.md`, `oferta.md`, `servicos.md`, `produtos.md`, `onboarding.md`** — o desenho é o método; preencha com a sua oferta. O que não tem dado fica `n=0`, escrito assim.
@@ -82,6 +81,7 @@ Vários métodos trazem "o caso que instituiu a regra" como narrativa genérica 
 
 ## 7. Versões
 
+- **21/11/2026.** Kernel compacto com a mesma autoridade em `CLAUDE.md` e `AGENTS.md`. O `MAPA-DE-NAVEGACAO.md` reúne o índice de métodos que o verificador confere.
 - **03/11/2026.** Três métodos novos, todos 🟡 e roteados: `METODO-ANALISE-DIARIA-DE-CAMPANHA`, `METODO-DESENHO-DE-PRODUTO` e `METODO-RELATORIO-DA-OPERACAO`, com moldes em `90-templates/`. Agente novo: `leitor-sintetico`. Eixo 14 na destilação de calls (o que a outra parte já ouviu de nós). Duas regras novas no kernel: captura propaga (§6) e repositório vivo de cliente (§11.6), com as ferramentas em `90-templates/repo-cliente/ferramentas/`. PDF: capa medida pela página, fontes estáticas, `gerar_pdf.py` que reprova Type3, fita cortada e página em branco, e exemplares para ver cada linha. Ferramentas novas: `renomear-conta.py` e `foto-da-operacao.py`. Consertos: o `verificar-propagacao.py` passou a conferir de verdade se o `AGENTS.md` é réplica do `CLAUDE.md`, e os dois painéis ganharam a faixa de navegação e o `.hostinger/site.json` que o `publicar.py` exige.
 - **03/11/2026, segunda passada.** Revisão de anonimização. `produtos.md` e `termos-places-icp.md` viraram moldes de verdade. Régua nova, `POLITICAS` §8: público é sempre anonimizado, com `varrer-publico.py` como gate. Os exemplos (`kit-modelo.json`, `pdf-dashboard-trafego/exemplo.json`, `pecas-demo.json`) são inteiramente fictícios. O motor de peças (`945-branding/01 - identidade visual/sistema/`), do qual o gerador de kit depende, passa a vir no template, em valores neutros.
 - **28/10/2026.** Primeira versão.

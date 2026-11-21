@@ -8,7 +8,7 @@
 
 ## 1. Pré-condição
 
-🔴 **O estado da conta foi lido INTEIRO: `clientes/<cliente>/STATUS.md` + `clientes/<cliente>/execução Codex/` (antessala, se a operação usa executor).** Pacote isolado é proposta, nunca estado — mas decidir sem ter lido a antessala é decidir sobre metade (o que muda a conta pode estar na antessala, não no estado). Se há pacote não promovido → **CASA primeiro** (rito de integração).
+🔴 **O estado da conta foi lido INTEIRO: `clientes/<cliente>/STATUS.md`.**
 
 ## 2. O processo desta árvore
 
@@ -43,7 +43,6 @@
 
 ## 4. Desempate interno
 
-- **"O estado da conta parece velho"** → CASA primeiro (antessala do Codex), depois esta árvore.
 - **Montar o `lexico-icp/`** → o método é da LEITURA (arqueologia); a obrigação de tê-lo antes da peça é desta árvore.
 - **Precedência dentro da conta:** política da Governança → `DECISOES.md` do cliente → método → artefato (`CLAUDE.md` §6.2).
 

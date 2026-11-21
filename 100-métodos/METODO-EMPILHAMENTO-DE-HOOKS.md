@@ -7,7 +7,6 @@
 > **Autoridade deste método:** arquitetura da abertura composta: quais entradas entram, em que ordem, como se contam grupos e elementos, e como se faz a ponte para o corpo. **Vale para peça nova; não exige vencedor.**
 > **Consome:** `METODO-CONSTRUCAO-DE-CRIATIVOS-DR.md` e `METODO-LATERALIZACAO-DE-CRIATIVOS.md` o chamam · `10-skills/copywriter-senior-continuum/` módulo 03 (famílias de hook) e módulo 04 (gate anti-slop) · banco de léxico do cliente.
 > **Não decide:** verba, limiar de CPA, janela, volume e critério de vencedor. Isso é do `100-métodos/METODO-TRAFEGO-PAGO.md` e do plano da conta.
-> **Oficina:** a cópia de elaboração (antessala do Codex) existe na oficina; não carregar.
 
 ---
 ## 1. Definição e função

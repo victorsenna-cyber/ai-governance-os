@@ -24,15 +24,14 @@ clientes/<Cliente>/
 ├── 02 - <área>/            as pastas de execução, numeradas na sequência da própria conta:
 ├── NN - tráfego pago/      plano de mídia, briefing, estrutura de campanhas, matriz de criativos, log, relatórios, painel.json (molde: 90-templates/trafego-cliente/)
 ├── NN - web design/        páginas do cliente e a configuração de publicação delas
-├── NN - criativos/ · NN - branding/ · NN - registros e arquivo/   conforme a conta precisar
-└── execução Codex/         a antessala da conta (proposta do executor externo, nunca estado)
+└── NN - criativos/ · NN - branding/ · NN - registros e arquivo/   conforme a conta precisar
 ```
 
 `NN` = o próximo número livre na sequência da conta; a pasta que falta é criada com ele **na mesma tarefa**.
 
 ## Regras
 
-- **Pedido que cita um cliente carrega `STATUS.md` + `DECISOES.md` + a antessala dele, em qualquer árvore** (`CLAUDE.md` §6).
+- **Pedido que cita um cliente carrega `STATUS.md` + `DECISOES.md`, em qualquer árvore** (`CLAUDE.md` §6).
 - **Quem muda o `STATUS.md` muda o frontmatter do `PAINEL.md` no mesmo ato** (`ARVORE-CONTA.md`). O painel é leitor.
 - **Peça para o público do cliente só com a conta passada:** `PILARES.md` sem P1/P4 reprovando **e** `lexico-icp/` com fonte `D` (`ARVORE-ESCRITA.md`). Vale sob urgência.
 - **Fronteira Governança × cliente** (`CLAUDE.md` §6.2): a casa governa políticas e métodos; a conta governa fatos, voz, oferta, decisões e estado.

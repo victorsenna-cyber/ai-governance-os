@@ -39,4 +39,4 @@ O despachante (`despachar.py`) lança os workers N2–N5 pelo `claude -p`. Sem C
 
 ## Caminhos com espaço e acento
 
-Os nomes de pasta do repo têm espaço e acento (`execução Codex/`, `960-referências criativos/`). No shell, sempre entre aspas. O git no macOS normaliza Unicode (NFD) em alguns nomes; se um `git status` mostrar pasta "renomeada" sem você ter mexido, rode `git config core.precomposeunicode true` uma vez.
+Os nomes de pasta do repo têm espaço e acento (`960-referências criativos/`). No shell, sempre entre aspas. O git no macOS normaliza Unicode (NFD) em alguns nomes; se um `git status` mostrar pasta "renomeada" sem você ter mexido, rode `git config core.precomposeunicode true` uma vez.

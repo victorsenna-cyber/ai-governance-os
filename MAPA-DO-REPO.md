@@ -18,14 +18,12 @@ flowchart TD
     R --> A{3 · ALÇADA<br/>é fato ou estrutura?}
     A -- "FATO<br/>dado do negócio dele" --> PG[Perguntar ao dono<br/>vazio PARA a produção]
     PG --> A
-    A -- "ESTRUTURA<br/>como vender" --> X{4 · EXECUÇÃO<br/>decide ou executa?}
-    X -- "decide" --> CIR[5 · CIRCUITO<br/>produção da peça]
-    X -- "executa" --> ANT[Antessala do executor isolado<br/>proposta, nunca estado]
-    ANT --> CIR
+    A -- "ESTRUTURA<br/>como vender" --> X[4 · EXECUÇÃO<br/>agente principal]
+    X --> CIR[5 · CIRCUITO<br/>produção da peça]
     CIR --> G{6 · GATES<br/>passa nos vetos?}
     G -- "Ainda não" --> CIR
     G -- "Sim" --> RG[7 · ENTREGA<br/>E REGISTRO]
-    RG --> ST[(ESTADO VIVO<br/>STATUS + STATUS-CODEX)]
+    RG --> ST[(ESTADO VIVO<br/>STATUS.md)]
     ST --> C
 ```
 
@@ -36,7 +34,7 @@ flowchart TD
 | # | O que o grafo mostra |
 |---:|---|
 | **1** | 🔴 **A alçada vem ANTES da produção, não durante.** O losango 3 é a `REGRA Nº 0`, e ele está no caminho — não é uma checagem que se faz depois de escrever |
-| **2** | **Há dois loops, e são os dois lugares onde o trabalho volta:** gate que reprova devolve à produção · pacote do Codex que não passa no rito **fica na antessala** |
+| **2** | **O gate que reprova devolve à produção** com o veto apontado |
 | **3** | ⭐ **O ciclo fecha.** O registro alimenta o estado, e o estado é o que se carrega no próximo pedido. **Registro que não acontece quebra o círculo — e o próximo pedido começa cego** |
 
 ---
@@ -49,19 +47,15 @@ flowchart TD
 
 | Arquivo | Camada | O que dá |
 |---|---|---|
-| `CLAUDE.md` | — | autoridade, roteador, método, regra de registro |
-| `00-core/*` | **Identidade** | princípio, cultura, e as **políticas que têm os números** |
+| `CLAUDE.md` ou `AGENTS.md` | — | autoridade, roteador, método, regra de registro |
+| Os sete arquivos de `00-core/` do §3 do kernel | **Identidade** | princípio, cultura, e as **políticas que têm os números** |
 | `STATUS.md` | **Estado** | o que É |
-| 🔴 `execução Codex/STATUS-CODEX.md` | **Estado** | o que está **na antessala** (só se você usa um executor isolado) |
 | 1 skill dominante | — | escolhida no roteador (§2 abaixo) |
-
-> 🔴 **Estado = os dois arquivos, sempre que a operação usa um executor.** Ler o canônico sem a antessala dá retrato incompleto **e sem aviso** — o trabalho existe, está pronto, e o estado não o menciona. Sintoma típico: entrega pronta na antessala, estado da conta sem registrá-la.
 
 🔴 ⭐ **Ordem de carga por tipo — o PROCESSO** (`00-core/TAXONOMIA-DE-ARTEFATOS.md` §4.2): `framework → trilho → método → blueprint → política → gate`. **Pular etapa é o erro clássico:** um gate de forma pode aprovar uma peça sem que a etapa anterior — por exemplo, o ICP — tenha rodado. **Gate não substitui etapa anterior.**
 
 **Precedência em conflito:** `CLAUDE.md` → `POLITICAS-DE-DECISAO.md` → skill dominante → artefato de área.
 **Exceções que invertem:** fato comercial → `30-comercial/ICP.md` · estado atual → `STATUS.md`.
-🔴 **Pacote em `execução Codex/` nunca prevalece sobre canônico, por mais recente que seja.**
 
 ---
 
@@ -150,35 +144,17 @@ flowchart TD
 
 ---
 
-## 4 · EXECUÇÃO — quem decide, quem executa, e a antessala
+## 4 · EXECUÇÃO — agente principal e registro
 
 ```mermaid
 flowchart TD
-    T([Tarefa]) --> Q{Decide ou executa?}
-
-    Q -- "decide" --> CL[Claude · papel de CEO<br/>lê CLAUDE.md]
-    Q -- "executa<br/>frontend, varredura, volume" --> CX[Executor isolado (opcional)<br/>lê AGENTS-EXEC.md]
-
-    CL --> CAN[(CANÔNICOS<br/>escrita direta)]
-
-    CX --> ANT[(execução Codex/<br/>🔴 ÚNICA escrita dele)]
-    ANT --> IDX[Linha no STATUS-CODEX<br/>na mesma tarefa]
-    IDX --> RIT{RITO DE INTEGRAÇÃO<br/>gate de 5 passa?}
-    RIT -- "Ainda não" --> ANT
-    RIT -- "Sim" --> CAN
+    T([Tarefa]) --> K[Agente principal<br/>lê o kernel da sessão]
+    K --> D[Decide conforme a alçada<br/>e executa a tarefa]
+    D --> CAN[(ARQUIVOS CANÔNICOS)]
     CAN --> ST[(ESTADO VIVO)]
 ```
 
-**As duas regras que o desenho torna visíveis:**
-
-| Regra | Por que existe |
-|---|---|
-| 🔴 **O executor isolado só escreve em `execução Codex/`** | §0 do `AGENTS-EXEC.md`. Sem isso, proposta vira estado sem ninguém decidir |
-| 🔴 **Pacote isolado é PROPOSTA, nunca estado** | e **a promoção é sempre nossa** — divergência entre antessala e canônico é sinal de promoção pendente, não de canônico desatualizado |
-
-> ⚠️ **O buraco que o rito existe para fechar, e ele é real:** a §0 proíbe o Codex de escrever nos canônicos e o §11.3 exige que nada termine sem registro. **Sem rito, as duas regras se anulam** — o trabalho é feito, fica na antessala, e a memória não recebe.
->
-> 🔴 **E o `AGENTS-EXEC.md` é a §0 + o corpo do `CLAUDE.md`**, por decisão de desenho. **A fronteira "quem decide × quem executa" existe como desenho e não como estado.** A contenção real vem da §0 e da `REGRA Nº 0`. **Quem altera o `CLAUDE.md` regenera o `AGENTS.md` na mesma tarefa** — replicar à mão foi tentado duas vezes e falhou as duas.
+Claude Code lê `CLAUDE.md`. Codex e agentes equivalentes leem `AGENTS.md`. Qualquer agente principal segue o mesmo kernel, escreve nos arquivos canônicos e atualiza o estado conforme o §11. O `sincronizar.py` regenera o espelho a partir de `CLAUDE.md`.
 
 ---
 
@@ -283,7 +259,7 @@ flowchart TD
 
 ## 8. O QUE FALTA — nosso × seu
 
-> **Instrução:** liste aqui o que está em aberto na SUA operação e de quem é (seu, de um parceiro ou de um fornecedor). Comece pelos itens que o template deixa para você: a fila do `RITO-INTEGRACAO-CODEX.md` §9 (vazia, se você não usa executor isolado), o inventário Done For You (`30-comercial/oferta.md` §7-bis, tabela vazia a preencher), a verificação em caso real dos métodos 🟡 provisórios e a conferência deste mapa depois de cada método novo (§9).
+> **Instrução:** liste aqui o que está em aberto na SUA operação e de quem é (seu, de um parceiro ou de um fornecedor). Comece pelos itens que o template deixa para você: o inventário Done For You (`30-comercial/oferta.md` §7-bis, tabela vazia a preencher), a verificação em caso real dos métodos 🟡 provisórios e a conferência deste mapa depois de cada método novo (§9).
 
 | O quê | De quem | Estado |
 |---|---|---|
@@ -295,7 +271,7 @@ flowchart TD
 
 - **Não substitui o `CLAUDE.md`.** O mapa dá o modelo; o kernel dá a autoridade e os detalhes. **Diagrama sozinho vira organograma bonito que ninguém sabe defender.**
 - **Não é fonte de regra.** Se este arquivo divergir do `CLAUDE.md`, **vale o `CLAUDE.md`** e a divergência é sinal de que o mapa envelheceu.
-- **Não lista todos os métodos.** Lista as seis famílias. O acervo completo está no `§7` do kernel.
+- **Não lista todos os métodos.** Lista as seis famílias. O acervo completo está em `MAPA-DE-NAVEGACAO.md`.
 - 🔴 **Não se mantém sozinho.** Método novo muda o roteador, e o roteador é a §2 daqui. **Este arquivo entra na mesma tarefa da `REGRA Nº 1`** — ou vira o desenho de um repositório que não existe mais.
 
 ---

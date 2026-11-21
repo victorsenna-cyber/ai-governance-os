@@ -32,10 +32,10 @@ Uso (a partir da raiz da Governança):
   ... --colocar <pasta>              só põe ao lado do áudio as transcrições que já existem na conta; não transcreve nada
 
 NUNCA REFAZ (regra do {{OPERADOR}}: não se refazem transcrições já feitas): antes de
-transcrever, procura na pasta da conta inteira (clientes/<conta>/, antessala do Codex
-inclusive) uma transcrição deste áudio — mesmo nome em .md/.txt, data e hora em qualquer
+transcrever, procura na pasta inteira da conta (clientes/<conta>/) uma transcrição
+deste áudio — mesmo nome em .md/.txt, data e hora em qualquer
 formato no nome (TRANSCRICAO-WHATSAPP-AAAA-MM-DD-HHMMSS.md…) ou trecho dentro de um arquivo
-de transcrição consolidado. Achou arquivo → move para o lado do áudio (da antessala, copia).
+de transcrição consolidado. Achou arquivo → move para o lado do áudio.
 Achou trecho → avisa e não transcreve. Só o que não existe em lugar nenhum é transcrito.
   ... <áudio> [<áudio> ...]          transcreve estes e atualiza o README de cada pasta
   ... --status [<raiz>|--pasta <p>]  por pasta com áudio: último transcrito, novos e lacunas (não altera nada)
@@ -57,7 +57,7 @@ from datetime import datetime
 EXT = (".ogg", ".opus", ".m4a", ".mp3", ".wav", ".aac", ".mov", ".mp4", ".m4v", ".mkv", ".webm")
 MODELO_PADRAO = "large-v3"
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-IGNORAR = ("_arquivos", "90-staging-remoto", "node_modules", ".git", "_legado", "execução Codex")
+IGNORAR = ("_arquivos", "90-staging-remoto", "node_modules", ".git", "_legado")
 INI, FIM = "<!-- transcricao:inicio -->", "<!-- transcricao:fim -->"
 RE_ULT = re.compile(r"<!-- ultimo: (.+?) -->")
 RE_DATA = re.compile(r"(\d{4})-(\d{2})-(\d{2}) at (\d{2})\.(\d{2})\.(\d{2})")
@@ -148,16 +148,12 @@ def existente(pasta, audio):
     return ("consolidado", consol) if consol else None
 
 def por_ao_lado(pasta, audio, origem):
-    """Põe a transcrição existente ao lado do áudio, sem retranscrever: move; da antessala do Codex, copia."""
-    import shutil
+    """Move a transcrição existente para o lado do áudio, sem retranscrever."""
     destino = os.path.join(pasta, os.path.splitext(audio)[0] + ".md")
-    if "execução Codex" in origem.replace("\\", "/"):
-        shutil.copyfile(origem, destino); acao = "copiado da antessala"
-    else:
-        r = subprocess.run(["git", "-C", RAIZ, "mv", origem, destino], capture_output=True)
-        if r.returncode != 0: os.replace(origem, destino)
-        acao = "movido"
-    log(f"já transcrito, {acao} para o lado do áudio (sem retranscrever): {rel(origem)} → {rel(destino)}")
+    r = subprocess.run(["git", "-C", RAIZ, "mv", origem, destino], capture_output=True)
+    if r.returncode != 0:
+        os.replace(origem, destino)
+    log(f"já transcrito, movido para o lado do áudio (sem retranscrever): {rel(origem)} → {rel(destino)}")
 
 def estado(pasta):
     lista = audios(pasta)

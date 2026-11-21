@@ -11,12 +11,12 @@ lembrados de memória, e ato que depende de memória pode ser pulado sem que
 ninguém perceba. Checklist que depende de lembrar não é checklist.
 
 Confere, para cada artefato de 100-métodos/:
-  Tipo: válido · ALCANCE (está em alguma árvore ou no nível 1) · §7 mapa ·
+  Tipo: válido · ALCANCE (está em alguma árvore ou no nível 1) · mapa de navegação ·
   veto na tabela do gate de congruência · menção no STATUS
 E, no roteador em árvores (G5):
   as 7 árvores existem e estão no nível 1 · cada árvore tem os 6 lugares do
   PROCESSO · sinais repetidos entre árvores (aviso, não falha: o desempate resolve)
-E a sincronia do AGENTS.md.
+E o teto do kernel e a sincronia do AGENTS.md.
 E o destino de entregável: clientes/<Conta>/entregaveis/<AAAA-MM-DD - nome>/.
 E, quando a ferramenta existe na pasta (senão o passo é pulado): a esteira de entregáveis (entregaveis.py: V-ENT-1..7),
 os cartões de decisão abertos (decisoes_cartao.py: V-DEC-1..6; molde em tarefas/modelos/cartao-decisao.md), o inventário
@@ -29,6 +29,8 @@ Sai com código 1 se houver falha. Não altera nenhum arquivo.
 """
 import io, json, os, re, sys, time, unicodedata
 from collections import defaultdict
+from pathlib import Path
+from sincronizar import espelho_agents
 
 # console do Windows em cp1252 quebrava no "→" e saía com 1 sem veredito
 if hasattr(sys.stdout, "reconfigure"):
@@ -50,10 +52,10 @@ PREFIXO_REGISTRO = ("AUDITORIA-", "VERIFICACAO-", "PROMOCAO-")
 ARVORES = ["NEGOCIO", "CONTA", "LEITURA", "ESCRITA", "OPERACAO", "CASA", "JURIDICO"]
 SLOTS = ["framework", "trilho", "método", "blueprint", "política", "gate"]
 
-claude = ler("CLAUDE.md"); agents = ler("AGENTS.md"); status = ler("STATUS.md")
+claude = ler("CLAUDE.md"); status = ler("STATUS.md")
+mapa = ler("MAPA-DE-NAVEGACAO.md")
 gate = ler("100-métodos/METODO-GATE-DE-CONGRUENCIA.md")
 s6 = trecho(claude, "## 6. ROTEADOR", "## 7. MAPA")
-s7 = trecho(claude, "## 7. MAPA", "## 8. REGRAS")
 s3 = trecho(gate, "## 3.", "## 4.")
 
 falhas = 0
@@ -109,18 +111,20 @@ for nome in sorted(os.listdir(pasta)):
         falhas += 0 if tipo_ok else 1
         linhas.append((base, classe, f(tipo_ok), "—", "—", "—", "—")); continue
     alcance = base in s6 or base in todas_arvores
-    em7 = base in s7
+    no_mapa = f"(100-métodos/{nome})" in mapa
     veto = base in s3 or base == "METODO-GATE-DE-CONGRUENCIA"  # o gate não veta a si mesmo
     emst = base in status
-    ok = tipo_ok and alcance and em7 and veto and emst
+    ok = tipo_ok and alcance and no_mapa and veto and emst
     falhas += 0 if ok else 1
-    linhas.append((base, classe, f(tipo_ok), f(alcance), f(em7), f(veto), f(emst)))
+    linhas.append((base, classe, f(tipo_ok), f(alcance), f(no_mapa), f(veto), f(emst)))
 
-# --- AGENTS ---
-# AGENTS.md é réplica do kernel, para quem opera com Codex ou GPT como principal: o corpo é o do CLAUDE.md.
-corpo_c = claude[claude.find("## 1. PAPEL"):].replace("este `CLAUDE.md`", "este `AGENTS.md`").strip()
-corpo_a = agents[agents.find("## 1. PAPEL"):].strip()
-agents_ok = corpo_c == corpo_a
+# --- kernel e espelho ---
+chars, n_linhas, marcas = len(claude), len(claude.splitlines()), claude.count("🔴")
+kernel_ok = chars <= 30_000 and n_linhas <= 220 and marcas <= 8
+falhas += 0 if kernel_ok else 1
+raiz = Path(RAIZ)
+agents = raiz / "AGENTS.md"
+agents_ok = agents.is_file() and agents.read_bytes() == espelho_agents((raiz / "CLAUDE.md").read_bytes())
 falhas += 0 if agents_ok else 1
 
 # --- destino de entregável ---
@@ -181,7 +185,7 @@ def _modulo(nome, arq):
     return m
 _aut = _modulo("autonomia", "autonomia.py")
 s52 = trecho(claude, "### 5.2", "## 6.")
-bloco_lista = trecho(s52, "**A lista fechada**", "🔴 **O kernel")
+bloco_lista = trecho(s52, "**A lista fechada**", "**O pedido que nomeia o estado final")
 if _aut is None or not s52:
     linha_lista = "pulado (sem autonomia.py ou sem o §5.2 no kernel)"
 else:
@@ -247,10 +251,12 @@ print("| Árvore | arquivo | no nível 1 (§6) | 6 lugares do processo |")
 print("|---|---|---|---|")
 for l in linhas_arv: print("| %s | %s | %s | %s |" % l)
 print("\n## Artefatos de `100-métodos/`\n")
-print("| Arquivo | Classe | `Tipo:` válido | alcance (árvore/§6) | §7 mapa | veto no gate | STATUS |")
+print("| Arquivo | Classe | `Tipo:` válido | alcance (árvore/§6) | mapa de navegação | veto no gate | STATUS |")
 print("|---|---|---|---|---|---|---|")
 for l in linhas: print("| `%s` | %s | %s | %s | %s | %s | %s |" % l)
-print("\n**AGENTS.md:**", "réplica do kernel, em sincronia" if agents_ok else "🔴 fora de sincronia com o CLAUDE.md: rode o sincronizar.py, que regenera a réplica")
+print("\n**Teto do kernel:**", "✅" if kernel_ok else "🔴",
+      f"{chars}/30.000 caracteres · {n_linhas}/220 linhas · {marcas}/8 marcas 🔴")
+print("**AGENTS.md:**", "réplica do kernel, em sincronia" if agents_ok else "🔴 fora de sincronia com o CLAUDE.md: rode o sincronizar.py, que regenera a réplica")
 print("**Sinais repetidos entre árvores (aviso — o desempate resolve; podar se ambíguo):**",
       len(colisoes), "·", "; ".join("%s → %s" % (t, "/".join(v)) for t, v in colisoes[:12]) or "nenhum")
 print("**Arquivos .md alterados em 100-métodos/, 00-core/ e 90-templates/ nos últimos 8 dias:**", recentes)
