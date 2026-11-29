@@ -151,6 +151,12 @@ O tamanho da versão final é a medida de um caso. Não é meta.
 
 Fórmula de trabalho, não copy pronta: **ação + entrega real da etapa + condição relevante**. Informar esforço, prazo, preço ou condição somente quando confirmados. Quiz sem avaliação individual não deve ser chamado de diagnóstico individual. Conversa comercial não deve prometer material que não será entregue.
 
+### 4.3-bis 🔴 No Instagram, nada fica subentendido *(alçada {{OPERADOR}})*
+
+**Por quê:** quem está no Instagram rola o feed frio. Um criativo que só reconhece a dor faz a pessoa se identificar, mas não diz do que se trata o produto, para onde ela vai nem o que ganha ao chamar; a identificação morre sem destino.
+
+**Regra:** todo criativo de anúncio no Instagram diz **na própria peça** (arte, primeiro quadro ou primeiros segundos; nunca só na legenda) as quatro coisas: **(1) o que é** (o produto ou o serviço, com nome ou descrição que um frio entende), **(2) para quem**, **(3) para onde a pessoa vai ao tocar** (WhatsApp, página, direct) e **(4) o que ela recebe ou ganha ao chegar lá**, nomeado como entregável concreto («o mapa de…», «a proposta em…», «o vídeo da estrutura»), nunca só como processo («responder perguntas»). Reconhecimento da dor sem essas quatro é peça subentendida. Quando o estático não comporta as quatro sem ficar ilegível, o formato sobe para **carrossel ou vídeo motion explicando**, não se corta uma delas. Padrão de mercado que sustenta a regra: no benchmark de Instagram, os reels de maior múltiplo nomeiam a coisa no primeiro segmento e trocam o clique por um entregável nomeado.
+
 ### 4.4 Prova ligada à ação
 
 Vincular um depoimento ao convite somente se o caso documentar o caminho apresentado. Separar resultado da etapa e resultado do produto: clicar ou preencher um quiz não equivale a obter o resultado final de uma intervenção posterior.
@@ -204,6 +210,7 @@ No roteiro, usar a tabela: `elemento | texto | intenção visual | fonte/ID | du
 - [ ] Abertura composta, quando usada, passou pelo gate do Método de Empilhamento de Hooks.
 - [ ] Mecanismos possuem explicação e evidência; nome de método não foi usado como prova.
 - [ ] Uma ação principal, com valor real no próximo passo.
+- [ ] 🔴 *(Instagram, §4.3-bis)* A peça, sem a legenda, diz o que é, para quem, para onde vai ao tocar e o entregável nomeado que a pessoa recebe. Faltou uma: o formato sobe (carrossel ou motion), não se corta.
 - [ ] Prova pertinente, rastreável e sem atribuição exagerada.
 - [ ] Pivô, voz e gate anti-slop aprovados pelos critérios da skill.
 - [ ] Texto longo que carrega a venda: os seis elos do §4.2-bis estão na peça e o pivô chega antes de 60%.

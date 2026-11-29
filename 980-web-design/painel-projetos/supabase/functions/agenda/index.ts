@@ -5,11 +5,14 @@
 // Quem chama:  · a página (x-sessao: <JWT da sessão>; só e-mail em financas_privado.leitores)
 //              · o agenda.py (x-agenda-token = token da ponte, ~/.continuum/decisoes-token.txt)
 //              · o Action agenda-pdfs (x-agenda-token = FINANCAS_SYNC_TOKEN; só as ações de PDF)
-// Credencial do Google: cliente OAuth + refresh token em financas_privado.agenda_google (014-agenda.sql), lidos com a
-// chave de serviço. Nada de segredo no navegador nem no repo.
+// Credencial do Google em financas_privado.agenda_google (014 + 020-agenda-ponte.sql), lida com a chave de serviço.
+// Três modos: · ponte — um Apps Script na conta do dono da agenda que roda como ele e
+// repassa a chamada ao Calendar (não passa pelo Google Cloud; o padrão) · servico — conta de serviço com a agenda
+// compartilhada (reserva) · oauth — cliente OAuth + refresh token (o caminho antigo). Nada de segredo no navegador nem no repo.
 // Hora: tudo em America/Sao_Paulo (sem horário de verão desde 2019: -03:00).
 //
 // POST /agenda  { acao, ... }   ações: estado · listar · criar · editar · mover · excluir · pdf_url · conectar
+//                                       · conectar_ponte · conectar_servico · desconectar
 //                                       · pdf_indice · pdf_subir (só token sync)
 //                                       · oauth_trocar (a página, na volta do consentimento do Google; state de 15 min, uso único)
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -18,7 +21,6 @@ const URL_SB = Deno.env.get("SUPABASE_URL")!;
 const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
 const SERVICO = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const adm = createClient(URL_SB, SERVICO, { auth: { persistSession: false } });
-const CAL = "https://www.googleapis.com/calendar/v3/calendars/primary";
 const TZ = "America/Sao_Paulo";
 const OFF = "-03:00";
 const CALLBACK = "https://financeiro.continuumsystems.com.br/projetos/";   // o Google volta para a página, que chama oauth_trocar
@@ -26,8 +28,10 @@ const ESCOPO = "https://www.googleapis.com/auth/calendar.events";
 const BUCKET = "calls-pdf";
 const CONTA_ESPERADA = "agenda@example.com";
 
+// o agenda.py e o Action não passam por CORS; para fechar o navegador ao domínio do sistema, troque "*" pela origem dele
 const CORS = {
   "Access-Control-Allow-Origin": "*",
+  "Vary": "Origin",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-agenda-token, x-sessao",
   "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
 };
@@ -58,14 +62,34 @@ async function quem(req: Request): Promise<{ tipo: "leitor" | "repo" | "sync"; e
 }
 
 // ── Google ────────────────────────────────────────────────
-let acesso: { token: string; ate: number } | null = null;
-async function cred() {
+type Cred = { client_id?: string; client_secret?: string; refresh_token?: string; conta_email?: string; modo?: string | null;
+  ponte_url?: string | null; ponte_segredo?: string | null; sa_email?: string | null; sa_chave?: string | null; calendario?: string | null };
+let acesso: { modo: string; token: string; ate: number } | null = null;
+let credLida: { em: number; c: Cred } | null = null;
+async function cred(forcar = false): Promise<Cred> {
+  if (!forcar && credLida && Date.now() - credLida.em < 60_000) return credLida.c;
   const { data, error } = await adm.rpc("agenda_cred");
   if (error) throw new Erro("falta rodar o 014-agenda.sql no Supabase: " + error.message, 500);
-  return (data || {}) as { client_id?: string; client_secret?: string; refresh_token?: string; conta_email?: string };
+  credLida = { em: Date.now(), c: (data || {}) as Cred };
+  return credLida.c;
+}
+async function gravarCred(p: Record<string, unknown>) {
+  const { error } = await adm.rpc("agenda_cred_gravar", { p });
+  if (error) throw new Erro("falta rodar o 020-agenda-ponte.sql no Supabase: " + error.message, 500);
+  credLida = null; acesso = null;
+}
+function modoDe(c: Cred): string | null {
+  if (c.modo) return c.modo;
+  if (c.ponte_url && c.ponte_segredo) return "ponte";
+  if (c.sa_chave) return "servico";
+  if (c.refresh_token) return "oauth";
+  return null;
+}
+function autorizadoDe(c: Cred, modo: string | null) {
+  return modo === "ponte" ? !!(c.ponte_url && c.ponte_segredo) : modo === "servico" ? !!(c.sa_chave && c.sa_email) : modo === "oauth" ? !!c.refresh_token : false;
 }
 async function tokenGoogle(): Promise<string> {
-  if (acesso && acesso.ate > Date.now() + 60_000) return acesso.token;
+  if (acesso && acesso.modo === "oauth" && acesso.ate > Date.now() + 60_000) return acesso.token;
   const c = await cred();
   if (!c.client_id || !c.client_secret) throw new Erro("Google não conectado: falta o cliente OAuth", 409);
   if (!c.refresh_token) throw new Erro("Google não conectado: falta autorizar a conta", 409);
@@ -75,15 +99,57 @@ async function tokenGoogle(): Promise<string> {
   });
   const j = await r.json();
   if (!r.ok) {
-    if (j.error === "invalid_grant") await adm.rpc("agenda_cred_gravar", { p: { refresh_token: null } });
+    if (j.error === "invalid_grant") await gravarCred({ refresh_token: null });
     throw new Erro(`Google recusou a credencial (${j.error || r.status}): conecte de novo`, 409);
   }
-  acesso = { token: j.access_token, ate: Date.now() + (j.expires_in || 3000) * 1000 };
+  acesso = { modo: "oauth", token: j.access_token, ate: Date.now() + (j.expires_in || 3000) * 1000 };
   return acesso.token;
 }
+// conta de serviço (reserva): JWT RS256 assinado aqui, trocado por token de acesso
+async function tokenServico(c: Cred): Promise<string> {
+  if (acesso && acesso.modo === "servico" && acesso.ate > Date.now() + 60_000) return acesso.token;
+  const b64u = (s: string) => btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const agora = Math.floor(Date.now() / 1000);
+  const base = b64u(JSON.stringify({ alg: "RS256", typ: "JWT" })) + "." + b64u(JSON.stringify({ iss: c.sa_email,
+    scope: "https://www.googleapis.com/auth/calendar", aud: "https://oauth2.googleapis.com/token", iat: agora, exp: agora + 3600 }));
+  const der = Uint8Array.from(atob(String(c.sa_chave).replace(/-----[^-]+-----/g, "").replace(/\s+/g, "")), (ch) => ch.charCodeAt(0));
+  const chave = await crypto.subtle.importKey("pkcs8", der, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const ass = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", chave, new TextEncoder().encode(base)));
+  let bin = ""; ass.forEach((x) => (bin += String.fromCharCode(x)));
+  const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: base + "." + b64u(bin) }) });
+  const j = await r.json();
+  if (!r.ok) throw new Erro(`Google recusou a conta de serviço (${j.error || r.status})`, 409);
+  acesso = { modo: "servico", token: j.access_token, ate: Date.now() + (j.expires_in || 3000) * 1000 };
+  return acesso.token;
+}
+// a ponte: um POST ao Apps Script { segredo, metodo, caminho, query, corpo } → { status, corpo } | { erro }
+async function chamarPonte(url: string, segredo: string, metodo: string, caminho: string, q: Record<string, string>, corpo: unknown) {
+  let r: Response;
+  try {
+    r = await fetch(url, { method: "POST", redirect: "follow", signal: AbortSignal.timeout(25000),
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ segredo, metodo, caminho: "/calendars/primary" + caminho, query: q, corpo }) });
+  } catch (_) { throw new Erro("a ponte não respondeu a tempo: confira o endereço (termina em /exec)", 409); }
+  const txt = await r.text();
+  // deno-lint-ignore no-explicit-any
+  let j: any;
+  try { j = JSON.parse(txt); } catch { throw new Erro("a ponte não respondeu como esperado: no Apps Script, a implantação precisa estar com acesso de Qualquer pessoa", 409); }
+  if (j.erro === "segredo") throw new Erro("a ponte recusou a chave: conecte de novo com a chave atual", 409);
+  if (j.erro) throw new Erro(`a ponte recusou o pedido (${j.erro})`, 502);
+  if (j.status === 204) return null;
+  if (j.status < 200 || j.status >= 300)
+    throw new Erro(`Google: ${j.corpo?.error?.message || j.status}`, j.status === 404 || j.status === 410 ? 404 : j.status === 401 || j.status === 403 ? 409 : 502);
+  return j.corpo;
+}
 async function g(caminho: string, init: RequestInit = {}, q: Record<string, string> = {}) {
-  const t = await tokenGoogle();
-  const u = new URL(CAL + caminho);
+  const c = await cred(), modo = modoDe(c);
+  if (!modo || !autorizadoDe(c, modo)) throw new Erro("a agenda ainda não está conectada", 409);
+  if (modo === "ponte")
+    return chamarPonte(c.ponte_url!, c.ponte_segredo!, (init.method || "GET").toUpperCase(), caminho, q, init.body ? JSON.parse(String(init.body)) : null);
+  const t = modo === "servico" ? await tokenServico(c) : await tokenGoogle();
+  const cal = modo === "servico" ? encodeURIComponent(c.calendario || CONTA_ESPERADA) : "primary";
+  const u = new URL(`https://www.googleapis.com/calendar/v3/calendars/${cal}${caminho}`);
   Object.entries(q).forEach(([k, v]) => u.searchParams.set(k, v));
   const r = await fetch(u, { ...init, headers: { Authorization: `Bearer ${t}`, "Content-Type": "application/json", ...(init.headers || {}) } });
   if (r.status === 204) return null;
@@ -123,16 +189,27 @@ async function gravarIndice(itens: Pdf[]) {
 const semAcento = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 function pdfsDoEvento(ev: { titulo: string; descricao: string; dia: string }, itens: Pdf[]) {
   const desc = ev.descricao || "";
-  const txt = semAcento(ev.titulo + " " + desc);
-  const daConta = (p: Pdf) => semAcento(p.conta).split(/\s+/).filter((w) => w.length > 2).slice(0, 1).some((w) => txt.includes(w));
+  // palavras inteiras, sem acento: a primeira palavra sozinha casava duas contas de mesmo primeiro nome
+  const palavras = (s: string) => semAcento(s).replace(/[^a-z0-9]+/g, " ").trim();
+  const txt = ` ${palavras(ev.titulo + " " + desc)} `;
+  const primeira = (conta: string) => palavras(conta).split(" ").filter((w) => w.length > 2)[0] || "";
+  // o nome inteiro da conta no título ou na descrição; senão a primeira palavra, só se nenhuma outra conta do grupo a divide
+  const casaConta = (grupo: Pdf[]) => (p: Pdf) => {
+    const nome = palavras(p.conta);
+    if (nome && txt.includes(` ${nome} `)) return true;
+    const w = primeira(p.conta);
+    if (!w || !txt.includes(` ${w} `)) return false;
+    return new Set(grupo.filter((x) => primeira(x.conta) === w).map((x) => palavras(x.conta))).size === 1;
+  };
   // 1 · o caminho ou o nome do arquivo da folha escrito na descrição (o caminho pode ser o antigo: a conta mudou de pasta)
   const exato = itens.filter((p) => desc.includes(p.caminho) || desc.includes(p.nome));
   if (exato.length) return exato;
   // 2 · a pasta da call escrita na descrição ("00 - roteiros calls/2026-11-10 - call/"); duas contas no mesmo dia: a do nome
   const porPasta = itens.filter((p) => p.pasta && desc.includes(`00 - roteiros calls/${p.pasta}`));
-  if (porPasta.length) return porPasta.filter(daConta).length ? porPasta.filter(daConta) : porPasta;
+  if (porPasta.length) { const c = porPasta.filter(casaConta(porPasta)); return c.length ? c : porPasta; }
   // 3 · pasta da conta com a data do evento e o nome da conta no título ou na descrição
-  return itens.filter((p) => p.data === ev.dia && daConta(p));
+  const doDia = itens.filter((p) => p.data === ev.dia);
+  return doDia.filter(casaConta(doDia));
 }
 
 // ── evento normalizado ────────────────────────────────────
@@ -181,6 +258,14 @@ function corpoEvento(b: any, novo: boolean) {
   if (b.com_meet) out.conferenceData = { createRequest: { requestId: crypto.randomUUID(), conferenceSolutionKey: { type: "hangoutsMeet" } } };
   return out;
 }
+// conta de serviço não convida por e-mail e não põe lembrete por evento (o aviso vem da configuração da agenda)
+// deno-lint-ignore no-explicit-any
+async function ajustarServico(corpo: any) {
+  if (modoDe(await cred()) !== "servico") return corpo;
+  if (Array.isArray(corpo.attendees) && corpo.attendees.length) throw new Erro("por conta de serviço não dá para convidar por e-mail: tire os convidados");
+  if (corpo.reminders) corpo.reminders = { useDefault: true };
+  return corpo;
+}
 const envio = (b: { avisar?: boolean }) => (b.avisar ? "all" : "none");   // convite por e-mail só se marcado (mensagem a terceiro)
 
 // ── ações ─────────────────────────────────────────────────
@@ -190,8 +275,40 @@ async function acao(b: any, q: { tipo: string; email?: string }, req: Request) {
   switch (b.acao) {
     case "estado": {
       so("leitor", "repo");
-      const c = await cred();
-      return { cliente: !!(c.client_id && c.client_secret), autorizado: !!c.refresh_token, conta: c.conta_email || null, conta_esperada: CONTA_ESPERADA, callback: CALLBACK };
+      const c = await cred(true), modo = modoDe(c);
+      return { modo, cliente: !!(c.client_id && c.client_secret), autorizado: autorizadoDe(c, modo), conta: c.conta_email || null, conta_esperada: CONTA_ESPERADA, callback: CALLBACK };
+    }
+    case "conectar_ponte": {   // a página manda o endereço do app da Web e a chave; testamos antes de gravar
+      so("leitor");
+      const url = String(b.url || "").trim(), seg = String(b.segredo || "").trim();
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) throw new Erro("o endereço da ponte começa com https://script.google.com/macros/s/ e termina em /exec");
+      if (seg.length < 32) throw new Erro("a chave da ponte tem 64 letras e números: copie a linha inteira do Registro de execução");
+      const cal = await chamarPonte(url, seg, "GET", "", {}, null);
+      const id = String(cal?.id || "");
+      if (id.toLowerCase() !== CONTA_ESPERADA) throw new Erro(`A ponte está na agenda de ${id || "outra conta"}, não na de ${CONTA_ESPERADA}. Refaça o roteiro numa janela com só essa conta.`, 409);
+      await gravarCred({ modo: "ponte", ponte_url: url, ponte_segredo: seg, conta_email: id });
+      return { conta: id, modo: "ponte" };
+    }
+    case "conectar_servico": {   // reserva: o JSON da chave da conta de serviço
+      so("leitor");
+      // deno-lint-ignore no-explicit-any
+      let j: any;
+      try { j = typeof b.json === "string" ? JSON.parse(b.json) : b.json; } catch { throw new Erro("o conteúdo colado não é o arquivo JSON da chave"); }
+      if (!j?.client_email || !j?.private_key) throw new Erro("o arquivo da chave precisa ter client_email e private_key");
+      const c: Cred = { sa_email: j.client_email, sa_chave: j.private_key, calendario: CONTA_ESPERADA };
+      acesso = null;
+      const t = await tokenServico(c);
+      const r = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CONTA_ESPERADA)}`, { headers: { Authorization: `Bearer ${t}` } });
+      if (r.status === 404) throw new Erro(`a agenda ainda não foi compartilhada com ${j.client_email}`, 409);
+      if (!r.ok) throw new Erro(`o Google recusou a leitura da agenda (${r.status}): ligue a Google Calendar API no projeto`, 409);
+      await gravarCred({ modo: "servico", sa_email: j.client_email, sa_chave: j.private_key, calendario: CONTA_ESPERADA, conta_email: CONTA_ESPERADA });
+      return { conta: CONTA_ESPERADA, modo: "servico" };
+    }
+    case "desconectar": {
+      so("leitor");
+      await gravarCred(b.tudo ? { modo: null, ponte_url: null, ponte_segredo: null, sa_email: null, sa_chave: null, refresh_token: null }
+        : { modo: null, ponte_url: null, ponte_segredo: null });
+      return { desconectado: true };
     }
     case "conectar": {   // a página manda o cliente OAuth (uma vez) e recebe o endereço do consentimento
       so("leitor");
@@ -199,8 +316,7 @@ async function acao(b: any, q: { tipo: string; email?: string }, req: Request) {
       if (b.client_id || b.client_secret) {
         if (!/\.apps\.googleusercontent\.com$/.test(String(b.client_id || "").trim())) throw new Erro("ID do cliente não parece do Google (termina em .apps.googleusercontent.com)");
         if (String(b.client_secret || "").trim().length < 10) throw new Erro("falta a chave secreta do cliente");
-        await adm.rpc("agenda_cred_gravar", { p: { client_id: String(b.client_id).trim(), client_secret: String(b.client_secret).trim() } });
-        acesso = null;
+        await gravarCred({ client_id: String(b.client_id).trim(), client_secret: String(b.client_secret).trim() });
       } else if (!c.client_id) throw new Erro("falta o cliente OAuth");
       const estado = crypto.randomUUID();
       await adm.rpc("agenda_estado_novo", { p_estado: estado, p_email: q.email || null });
@@ -212,7 +328,7 @@ async function acao(b: any, q: { tipo: string; email?: string }, req: Request) {
     }
     case "listar": {
       so("leitor", "repo");
-      const de = reDia.test(b.de || "") ? b.de : new Date().toISOString().slice(0, 10);
+      const de = reDia.test(b.de || "") ? b.de : bsb(new Date().toISOString()).dia;   // hoje de Brasília (em UTC virava amanhã às 21h)
       const ate = reDia.test(b.ate || "") ? b.ate : somaDias(de, 7);
       const itens = await lerIndice().catch(() => []);
       // deno-lint-ignore no-explicit-any
@@ -222,18 +338,28 @@ async function acao(b: any, q: { tipo: string; email?: string }, req: Request) {
           orderBy: "startTime", maxResults: "250", timeZone: TZ, ...(pagina ? { pageToken: pagina } : {}) });
         todos = todos.concat(r.items || []); pagina = r.nextPageToken;
       } while (pagina && todos.length < 1000);
-      return { de, ate, conta: (await cred()).conta_email, eventos: todos.filter((e) => e.status !== "cancelled").map((e) => normal(e, itens)) };
+      const cl = await cred();
+      return { de, ate, conta: cl.conta_email, modo: modoDe(cl), eventos: todos.filter((e) => e.status !== "cancelled").map((e) => normal(e, itens)) };
     }
     case "criar": {
       so("leitor", "repo");
       if (!String(b.titulo || "").trim()) throw new Erro("falta o título");
-      const e = await g("/events", { method: "POST", body: JSON.stringify(corpoEvento(b, true)) }, { conferenceDataVersion: "1", sendUpdates: envio(b) });
-      return { evento: normal(e, await lerIndice().catch(() => [])) };
+      const corpo = await ajustarServico(corpoEvento(b, true));
+      let aviso: string | undefined;
+      // deno-lint-ignore no-explicit-any
+      let e: any;
+      try { e = await g("/events", { method: "POST", body: JSON.stringify(corpo) }, { conferenceDataVersion: "1", sendUpdates: envio(b) }); }
+      catch (x) {
+        if (!(corpo.conferenceData && modoDe(await cred()) === "servico")) throw x;
+        delete corpo.conferenceData; aviso = "o link do Meet não foi gerado";
+        e = await g("/events", { method: "POST", body: JSON.stringify(corpo) }, { sendUpdates: envio(b) });
+      }
+      return { evento: normal(e, await lerIndice().catch(() => [])), aviso };
     }
     case "editar": {
       so("leitor", "repo");
       if (!b.id) throw new Erro("falta o id");
-      const corpo = corpoEvento(b, false);
+      const corpo = await ajustarServico(corpoEvento(b, false));
       if (b.com_meet === false && b.tirar_meet) corpo.conferenceData = null;
       const e = await g(`/events/${encodeURIComponent(b.id)}`, { method: "PATCH", body: JSON.stringify(corpo) }, { conferenceDataVersion: "1", sendUpdates: envio(b) });
       return { evento: normal(e, await lerIndice().catch(() => [])) };
@@ -316,11 +442,12 @@ async function trocar(code: string, estado: string, email?: string) {
   const j = await r.json();
   if (!r.ok) throw new Erro(`o Google recusou a troca (${j.error || r.status})`, 502);
   if (!j.refresh_token) throw new Erro("o Google não mandou o refresh token: remova o acesso em myaccount.google.com/permissions e conecte de novo", 502);
-  // de qual conta é a agenda: o "summary" do calendário primary é o e-mail da conta
-  const l = await fetch(`${CAL}/events?maxResults=1`, { headers: { Authorization: `Bearer ${j.access_token}` } }).then((x) => x.json()).catch(() => ({}));
-  await adm.rpc("agenda_cred_gravar", { p: { refresh_token: j.refresh_token, conta_email: l.summary || null } });
-  acesso = { token: j.access_token, ate: Date.now() + (j.expires_in || 3000) * 1000 };
-  return { conta: l.summary || null, conta_esperada: CONTA_ESPERADA, outra_conta: !!(l.summary && l.summary !== CONTA_ESPERADA) };
+  // de qual conta é a agenda: o id do calendário primary é o e-mail da conta
+  const l = await fetch("https://www.googleapis.com/calendar/v3/calendars/primary", { headers: { Authorization: `Bearer ${j.access_token}` } }).then((x) => x.json()).catch(() => ({}));
+  const conta = l.id ? String(l.id) : null;
+  await gravarCred({ modo: "oauth", refresh_token: j.refresh_token, conta_email: conta });
+  acesso = { modo: "oauth", token: j.access_token, ate: Date.now() + (j.expires_in || 3000) * 1000 };
+  return { conta, conta_esperada: CONTA_ESPERADA, outra_conta: !!(conta && conta.toLowerCase() !== CONTA_ESPERADA) };
 }
 
 Deno.serve(async (req) => {

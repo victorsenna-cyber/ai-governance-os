@@ -15,3 +15,5 @@ O gerador copia `noturno.css`, `eletrico.css` e `fontes/` do `pdf-noturno/`, esc
 **De onde vem o conteúdo:** a resposta de cada pronto em `40-operacao-rotinas/tarefas/revisao/`, a agenda do dia, o `STATUS.md` das contas e o que o operador disser do próprio dia (horário, deslocamento, lugar). Horário mudou: refaz-se o JSON e gera-se de novo no mesmo dia.
 
 **Lugar e hora:** o passo leva `"icone"` (`banho` · `lavanderia` · `trabalho` · `casa` · `cafe` · `caminho`) e `"hora"`, e ganha o ícone com a hora à esquerda da caixa; o lugar não se escreve por extenso, o ícone é só referência ilustrada. Dia de imersão, sem envio de colar, leva `"laco": false` e a página do laço sai.
+
+**Padrão de rotina e agenda:** todo pedido de rotina ou de agenda do operador sai neste modelo, mesmo sem ele dizer o número. Vários dias cabem num JSON só: o dia vai na `hora` do passo (`"dom 16:00–18:00"`). Kicker da capa: texto puro; o espaçamento é do `letter-spacing` do `eletrico.css`.

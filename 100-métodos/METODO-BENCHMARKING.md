@@ -403,3 +403,7 @@ OFERTA:    oferta → benefício → exclusão → descrição → ancoragem →
 
 ---
 *Regra da casa. Origem: a §4 do `METODO-FUNIL-DE-VSL.md`, promovida a método-raiz autônomo por servir a toda peça de conversão. **Nenhuma faixa de contagem deste arquivo é `[dado nosso]` — todas são `[benchmark]` do infoproduto brasileiro e se substituem pela medição do nicho real na primeira aplicação.***
+
+## Veto de peça pública: o que vem de fora não aparece
+
+🔴 **Benchmarking, radar, pesquisa e referência de terceiro são insumo, nunca conteúdo.** Peça pública (post, carrossel, anúncio, legenda, página) não diz o que medimos, quantos canais ou vídeos lemos nem de onde veio a forma: a peça usa o padrão e cala a fonte. Frase do tipo *"medimos N canais..."* sai da arte. A procedência continua obrigatória, mas fica no `LEGENDA.md`/brief, fora da arte e da legenda.

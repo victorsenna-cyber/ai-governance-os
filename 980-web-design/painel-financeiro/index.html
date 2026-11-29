@@ -26,8 +26,11 @@
   <section id="porta" class="porta" hidden>
     <form id="f-entrar">
       <h1><img src="simbolo.png" alt="">{{EMPRESA}}</h1>
-      <input id="email" type="email" autocomplete="username" placeholder="e-mail" aria-label="E-mail" required>
-      <input id="senha" type="password" autocomplete="current-password" placeholder="senha" aria-label="Senha">
+      <!-- rótulo visível acima de cada campo; o botão de mostrar a senha entra pelo sis.entrada -->
+      <label class="sis-porta-rot" for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username" placeholder="voce@exemplo.com" required>
+      <label class="sis-porta-rot" for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password">
       <button type="submit">Entrar</button>
       <button id="pedir-link" class="link" type="button">Primeiro acesso ou esqueceu a senha? Receber link por e-mail</button>
       <p id="porta-msg" role="status"></p>
@@ -38,8 +41,10 @@
     <form id="f-senha">
       <h1><img src="simbolo.png" alt="">{{EMPRESA}}</h1>
       <p class="lead">Crie a senha das próximas entradas. O link por e-mail fica só para quando esquecer.</p>
-      <input id="senha-nova" type="password" autocomplete="new-password" minlength="8" placeholder="nova senha (8 ou mais)" aria-label="Nova senha" required>
-      <input id="senha-conf" type="password" autocomplete="new-password" minlength="8" placeholder="repita a senha" aria-label="Repita a senha" required>
+      <label class="sis-porta-rot" for="senha-nova">Nova senha · 8 caracteres ou mais</label>
+      <input id="senha-nova" type="password" autocomplete="new-password" minlength="8" required>
+      <label class="sis-porta-rot" for="senha-conf">Repita a senha</label>
+      <input id="senha-conf" type="password" autocomplete="new-password" minlength="8" required>
       <button type="submit">Salvar senha e entrar</button>
       <p id="definir-msg" role="status"></p>
     </form>
@@ -91,6 +96,15 @@
   .cx-foot { display: block; margin-top: var(--s-6); line-height: 1.6; }
   .cx-foot i { display: inline-block; margin-right: 6px; vertical-align: 1px; }
   .cx-foot code { font-family: var(--font-num); }
+  .cx-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .cx-origem summary { cursor: pointer; color: var(--fg-muted); text-decoration: underline; text-underline-offset: .15em; }
+  .cx-origem[open] summary { margin-bottom: 4px; }
+  .cx-origem span { display: block; }
+  .cx-sub { margin: -6px 0 10px; }
+  .cx-leg + .cx-leg { margin-top: 2px; }
+  .cx-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin: -4px 0 10px; }
+  .cx-barra .sis-card-sub { margin: 0; }
+  .cx-csv { height: 30px; min-width: 0; padding: 0 12px; font-size: var(--t-label); }
   .cx-grid > .sis-card { display: flex; flex-direction: column; }
   .cx-grid > .sis-card.sis-kpi { display: flex; }
   .cx-vence .sis-barras { flex: 1; margin-top: 4px; }
@@ -186,7 +200,7 @@
   const root = document.querySelector('.cx');
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
-  const { brl, dm, diaCurto, soma, esc } = window.sis;
+  const { brl, dm, diaCurto, soma, esc, chip, cab, semAcento } = window.sis;   // chip e cab são os do sistema.js
   const PCT = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 0 });
   const UM = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -210,7 +224,8 @@
     cima: '<path d="M12 19V5M6 11l6-6 6 6"/>',
     baixo: '<path d="M12 5v14M6 13l6 6 6-6"/>',
   };
-  const ic = (k, extra = '') => `<span class="sis-ic"${extra}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg></span>`;
+  sis.icones(ICO);
+  const ic = sis.ic;
 
   // ── estado ───────────────────────────────────────────────
   const TELAS = ['visao', 'dre', 'fluxo', 'pagar', 'receber', 'lancamentos'];
@@ -223,7 +238,9 @@
   const ok = (id) => dash.data(id).status === 'ok';
   const linhas = (id) => (ok(id) ? dash.data(id).data : []);
   const kpi = (e = escopo()) => linhas('kpis').find((r) => r.escopo === e) || null;
-  const hojeISO = () => (linhas('kpis')[0] || {}).hoje || null;
+  // sem kpis (banco vazio, leitura ainda não voltou), "hoje" é o dia de Brasília; antes era null e o
+  // "Vence em 7 dias" quebrava com RangeError (soma(null, k))
+  const hojeISO = () => (linhas('kpis')[0] || {}).hoje || new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10);
   const mesAtual = () => (hojeISO() || '').slice(0, 7) || null;
   const mes = () => mesAba[tab] ?? (tab === 'lancamentos' ? mesAtual() || 'tudo' : 'tudo');
   const mesRef = () => (mes() === 'tudo' || mes() === 'ano' ? mesAtual() : mes());   // o mês das peças que precisam de um mês (fluxo, resultado)
@@ -236,13 +253,11 @@
     if (st.some((s) => s !== 'ok')) { el.innerHTML = '<p class="vazio"><span class="sis-esq">carregando</span></p>'; return true; }
     return false;
   }
-  const chip = (txt, tom = '') => `<span class="sis-chip ${tom}">${txt}</span>`;
-  const cab = (rot, dir = '') => `<header class="sis-card-h"><h2>${rot}</h2>${dir}</header>`;
 
   // ── controles ────────────────────────────────────────────
   const slot = document.querySelector('[data-sis-filtros]');
   if (slot) slot.append($('#cx-filtros'));
-  $$('.cx-filtros [data-escopo]').forEach((b) => b.addEventListener('click', () => dash.setParams({ escopo: b.dataset.escopo })));
+  sis.seg($('.cx-filtros .sis-seg'), (b) => dash.setParams({ escopo: b.dataset.escopo }));   // o segmentado do sistema (setas, Home, End)
   $('#mes').addEventListener('change', (e) => { mesAba[tab] = e.target.value; venceFiltro = null; desenhar(); });
   function irPara(t, rolar) {
     tab = t;
@@ -261,7 +276,7 @@
   window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TELAS.includes(h) && h !== tab) irPara(h, true); });
   root.addEventListener('click', (ev) => {
     const f = ev.target.closest('[data-filtro-pagar]');
-    if (f) { filtroPagar = f.dataset.filtroPagar; return; }
+    if (f) { filtroPagar = f.dataset.filtroPagar; if (tab === 'pagar') contas('pagar'); return; }   // já em A pagar, o hash não muda e nada redesenhava
     const sol = ev.target.closest('[data-soltar-dia]');
     if (sol) { venceFiltro = null; visao(); return; }
     const fp = ev.target.closest('#a-filtro [data-f]');
@@ -269,9 +284,11 @@
     const iv = ev.target.closest('[data-intervalo]');
     if (iv) { const g = graf[iv.dataset.graf]; g.intervalo = iv.dataset.intervalo; desenhar(); return; }
     const det = ev.target.closest('a[data-busca]');
-    if (det) { ev.preventDefault(); busca = det.dataset.busca.toLowerCase(); mesAba.lancamentos = det.dataset.mes; location.hash = 'lancamentos'; }
+    if (det) { ev.preventDefault(); busca = det.dataset.busca; mesAba.lancamentos = det.dataset.mes; location.hash = 'lancamentos'; return; }
+    const cv = ev.target.closest('[data-csv]');
+    if (cv) { baixarCsv(cv.dataset.csv); return; }
   });
-  root.addEventListener('input', (ev) => { if (ev.target.id === 'busca') { busca = ev.target.value.trim().toLowerCase(); lancamentos(true); } });
+  root.addEventListener('input', (ev) => { if (ev.target.id === 'busca') { busca = ev.target.value; lancamentos(true); } });   // guarda como digitado; compara sem acento
   document.addEventListener('sistema:tema', () => desenhar());
 
   function opcoesMes() {
@@ -301,6 +318,18 @@
   }
 
   // ── marcação de fonte, rodapé, barra lateral ─────────────
+  // 'AAAA-MM-DDTHH:MM' de Brasília → "há 12 min", "há 3 h", "há 2 dias"
+  function haQuanto(s) {
+    const t = Date.parse(s.length <= 16 ? s + ':00-03:00' : s);
+    if (!isFinite(t)) return '';
+    const min = Math.max(0, Math.round((Date.now() - t) / 6e4));
+    if (min < 1) return 'agora';
+    if (min < 60) return `há ${min} min`;
+    const h = Math.round(min / 60);
+    if (h < 36) return `há ${h} h`;
+    const d = Math.round(h / 24);
+    return `há ${d} ${d === 1 ? 'dia' : 'dias'}`;
+  }
   function sincronia() {
     const k = kpi('todas'), el = document.querySelector('[data-sis-sinc]');
     let txt = 'não lido', cls = 'sem';
@@ -309,8 +338,11 @@
       txt = `sincronizado ${dm(k.sincronizado_em.slice(0, 10))} ${k.sincronizado_em.slice(11, 16)}`; cls = dias > 1 ? 'velho' : '';
     }
     if (el) { el.className = 'sis-src ' + cls; el.querySelector('span').textContent = txt; }
-    $('#cx-rodape').innerHTML = `<i class="${cls}"></i>Fonte: <code>940-operador/FINANCAS.md</code> e <code>45-financeiro/LANCAMENTOS-EMPRESA.md</code>, copiados para o Supabase a cada push na main · ${esc(txt)}${k && k.commit ? ` · commit <code>${esc(k.commit)}</code>` : ''}`;
-    $('#cx-rodape').className = 'sis-src cx-foot ' + cls;
+    // o rodapé diz há quanto tempo; caminhos e commit ficam no "de onde vem", recolhido
+    const pe = $('#cx-rodape');
+    pe.innerHTML = `<span><i class="${cls}"></i>${k && k.sincronizado_em ? `Atualizado ${haQuanto(k.sincronizado_em)}` : 'Ainda não lido'}</span>`
+      + `<details class="cx-origem"><summary>de onde vem</summary><span>Do registro <code>940-operador/FINANCAS.md</code> e <code>45-financeiro/LANCAMENTOS-EMPRESA.md</code>, copiados para o Supabase a cada push na main · ${esc(txt)}${k && k.commit ? ` · commit <code>${esc(k.commit)}</code>` : ''}</span></details>`;
+    pe.className = 'sis-src cx-foot ' + cls;
     return { txt, cls };
   }
 
@@ -321,7 +353,8 @@
     return [
       kr.caixa_estimado < 0 && { k: 'negativo', bad: true, t: `O caixa calculado está em ${b(kr.caixa_estimado)}: há saídas registradas sem a entrada que as pagou. Conferir o saldo no app e lançar a entrada que falta.` },
       kr.dias_desde_conferido > 7 && { k: 'conferido', t: `Último saldo conferido há <b class="n">${kr.dias_desde_conferido}</b> dias.` },
-      kr.acordo_valor > 0 && { k: 'acordo', bad: true, t: `Acordo de 19/10: pagar ${b(kr.acordo_valor)} até <b class="n">${dm(kr.acordo_prazo)}</b> (entrada + 1ª parcela, com multa e juros até o dia), senão ele protocola a ação direto. A 2ª parcela fica fora do acordo.` },
+      // o número e a data são cálculo; a narrativa do acordo vem da nota da linha no registro (kpis.acordo_texto), nunca do código
+      kr.acordo_valor > 0 && { k: 'acordo', bad: true, t: `Acordo: pagar ${b(kr.acordo_valor)} até <b class="n">${dm(kr.acordo_prazo)}</b>${kr.acordo_texto ? ` · ${esc(kr.acordo_texto)}` : ''}` },
       kr.contas_vencidas > 0 && { k: 'vencidas', bad: true, t: `<b class="n">${kr.contas_vencidas}</b> conta(s) vencida(s): ${b(kr.vencido)} de principal, ${b(kr.vencido_atualizado)} com multa e juros, que crescem ${b(kr.juros_por_dia)} por dia.` },
       kr.receber_atrasado > 0 && { k: 'atrasado', t: `${b(kr.receber_atrasado)} a receber já passou da data.` },
       kr.a_conciliar > 0 && { k: 'conciliar', t: `<b class="n">${kr.a_conciliar}</b> lançamento(s) esperando conciliação.` },
@@ -387,13 +420,7 @@
       </div>`;
   }
 
-  function cartaoKpi(o) {
-    const tag = o.href ? 'a' : 'article';
-    return `<${tag} class="sis-card sis-kpi k ${o.cls || ''} ${o.estado || ''}"${o.href ? ` href="${o.href}"` : ''}${o.filtro ? ` data-filtro-pagar="${o.filtro}"` : ''}>
-      <div class="sis-kpi-t">${ic(o.ic)}<span>${o.rot}</span></div>
-      <b class="n${o.neg ? ' neg' : ''}">${o.valor}</b>
-      <div class="sis-kpi-p">${o.chip || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</div>${o.spark || ''}</${tag}>`;
-  }
+  // o cartão de número é o sis.kpi; o filtro de A pagar vai em dados: { filtroPagar }
 
   // a diária chega agrupada (uma linha, n noites a partir de 'dias'); aqui ela se abre noite a noite,
   // senão as 30 noites caíam inteiras no dia da primeira
@@ -418,7 +445,7 @@
 
   function kpisVisao() {
     const el = $('#v-kpis');
-    if (!ok('kpis')) { el.innerHTML = ['Vencido, com multa e juros', 'A pagar em 30 dias', 'A receber', 'Saiu no mês'].map((r) => cartaoKpi({ ic: 'alerta', rot: r, valor: '<span class="sis-esq">—</span>' })).join(''); return; }
+    if (!ok('kpis')) { el.innerHTML = ['Vencido, com multa e juros', 'A pagar em 30 dias', 'A receber', 'Saiu no mês'].map((r) => sis.kpi({ ic: 'alerta', rot: r, valor: '<span class="sis-esq">—</span>' })).join(''); return; }
     const kr = kpi(); if (!kr) return;
     const hoje = hojeISO(), ma = mesAtual();
     // 1 · vencido
@@ -443,13 +470,13 @@
     const prim = dres.length ? dres.map((r) => r.mes).sort()[0] : ma;
     const serie = meses.filter((x) => x >= prim).map((x) => (dreDe(x) || { saidas: 0 }).saidas);
     el.innerHTML = [
-      cartaoKpi({ href: '#pagar', filtro: 'vencidas', ic: 'alerta', rot: 'Vencido, com multa e juros', valor: brl(kr.vencido_atualizado), estado: venc ? 'is-bad' : 'is-ok',
+      sis.kpi({ href: '#pagar', dados: { filtroPagar: 'vencidas' }, ic: 'alerta', rot: 'Vencido, com multa e juros', valor: brl(kr.vencido_atualizado), estado: venc ? 'is-bad' : 'is-ok',
         chip: venc ? chip(`+ ${brl(kr.juros_por_dia, 2)} por dia`, 'bad') : chip('nada vencido', 'ok'), sub: venc ? subV : '' }),
-      cartaoKpi({ href: '#pagar', filtro: '30', ic: 'pagar', rot: 'A pagar em 30 dias', valor: brl(kr.pagar_30d), sub: `em 7 dias: ${brl(sete)}`,
+      sis.kpi({ href: '#pagar', dados: { filtroPagar: '30' }, ic: 'pagar', rot: 'A pagar em 30 dias', valor: brl(kr.pagar_30d), sub: `em 7 dias: ${brl(sete)}`,
         spark: sis.spark(faixas('pagar', 0, 7, 5, 'valor'), { tipo: 'barras' }) }),
-      cartaoKpi({ href: '#receber', ic: 'receber', rot: 'A receber', valor: brl(kr.receber_total), estado: kr.receber_atrasado > 0 ? 'is-bad' : '',
+      sis.kpi({ href: '#receber', ic: 'receber', rot: 'A receber', valor: brl(kr.receber_total), estado: kr.receber_atrasado > 0 ? 'is-bad' : '',
         chip: kr.receber_atrasado > 0 ? chip(`${brl(kr.receber_atrasado)} atrasado`, 'bad') : '', spark: sis.spark(faixas('receber', 0, 7, 5, 'valor'), { tipo: 'barras' }) }),
-      cartaoKpi({ href: '#lancamentos', ic: 'saiu', rot: 'Saiu no mês', valor: brl(kr.saiu_mes), chip: chipS, sub: `entrou ${brl(kr.entrou_mes)}`,
+      sis.kpi({ href: '#lancamentos', ic: 'saiu', rot: 'Saiu no mês', valor: brl(kr.saiu_mes), chip: chipS, sub: `entrou ${brl(kr.entrou_mes)}`,
         spark: sis.spark(serie, { incompleto: true }) }),
     ].join('');
   }
@@ -512,9 +539,11 @@
     if (rp && chave === 'visao' && rp.menor_saldo != null) valor = `<div class="cx-v"><span class="sis-card-v${rp.menor_saldo < 0 ? ' neg' : ''}">${brl(rp.menor_saldo)}<small>menor saldo em 30 dias</small></span><small>em <b>${dm(rp.dia_menor_saldo)}</b></small></div>`;
     if (rp && chave === 'fluxo') valor = `<div class="cx-v"><span class="sis-card-v${rp.fim_conservador < 0 ? ' neg' : ''}">${brl(rp.fim_conservador)}<small>em ${dm(rp.ate)}, sem nova entrada</small></span><small>com o combinado: <b>${brl(rp.fim_com_receber)}</b></small></div>`;
     const mn = mediaSaidas();
-    card.innerHTML = cab(titulo, pills) + valor + '<div class="sis-linha"></div><p class="sis-legenda"><span><i></i>sem nova entrada</span><span><i class="s2"></i>com o combinado a receber</span>'
-      + (mn ? `<span><i style="border-top:2px dashed var(--bad)"></i>caixa mínimo: 1 mês de saídas (${brl(mn)}, média dos meses fechados)</span>` : '')
-      + '<span><i style="border-top:6px solid var(--fg-2);width:8px"></i>entrou</span><span><i style="border-top:6px solid var(--bad);width:8px"></i>saiu / a pagar</span><span><i style="border-top:6px solid var(--chart-2);width:8px"></i>combinado a receber</span><span>tracejado = projeção · a projeção soma as duas contas</span></p>';
+    // legenda em duas linhas (as curvas e o mínimo; as barras); "tracejado = projeção" mora no subtítulo; o valor do mínimo, no gráfico
+    card.innerHTML = cab(titulo, pills) + '<p class="sis-card-sub cx-sub">tracejado = projeção · a projeção soma as duas contas</p>' + valor + '<div class="sis-linha"></div>'
+      + '<p class="sis-legenda cx-leg"><span><i></i>sem nova entrada</span><span><i class="s2"></i>com o combinado a receber</span>'
+      + (mn ? '<span><i style="border-top:2px dashed var(--bad)"></i>caixa mínimo: 1 mês de saídas</span>' : '') + '</p>'
+      + '<p class="sis-legenda cx-leg"><span><i style="border-top:6px solid var(--fg-2);width:8px"></i>entrou</span><span><i style="border-top:6px solid var(--bad);width:8px"></i>saiu / a pagar</span><span><i style="border-top:6px solid var(--chart-2);width:8px"></i>combinado a receber</span></p>';
     const el = card.querySelector('.sis-linha');
     if (falha(el, 'projecao', 'kpis')) return;
     const proj0 = linhas('projecao');
@@ -561,7 +590,7 @@
 
     const svg = d3.create('svg').attr('width', W).attr('height', H + HB).attr('viewBox', `0 0 ${W} ${H + HB}`).attr('role', 'img')
       .attr('aria-label', `${titulo}, de ${dm(rows[0].dia)} a ${dm(rows[rows.length - 1].fim || rows[rows.length - 1].dia)}.` + (rp && rp.menor_saldo != null ? ` Menor saldo em 30 dias: ${brl(rp.menor_saldo)} em ${dm(rp.dia_menor_saldo)}.` : '')
-        + (abaixo ? ` Abaixo do caixa mínimo a partir de ${dm(abaixo.dia)}.` : ''));
+        + (mn ? ` Caixa mínimo, um mês de saídas pela média dos meses fechados: ${brl(mn)}.` : '') + (abaixo ? ` Abaixo do caixa mínimo a partir de ${dm(abaixo.dia)}.` : ''));
     const uid = 'a' + chave;
     const grad = svg.append('defs').append('linearGradient').attr('id', uid).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
     grad.append('stop').attr('offset', 0).style('stop-color', 'var(--chart-1)').style('stop-opacity', .14);
@@ -581,7 +610,7 @@
     if (mn) {
       gg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(mn)).attr('y2', y(mn)).style('stroke', 'var(--bad)').attr('stroke-dasharray', '6 4').attr('opacity', .8);
       gg.append('text').attr('x', m.l + 4).attr('y', y(mn) - 5).attr('font-size', 11).style('fill', 'var(--bad)')
-        .text(abaixo ? `caixa mínimo · abaixo ${abaixo.dia <= hoje ? 'desde hoje' : 'a partir de ' + dm(abaixo.dia)}` : 'caixa mínimo');
+        .text(`caixa mínimo ${compacto(mn)}` + (abaixo ? ` · abaixo ${abaixo.dia <= hoje ? 'desde hoje' : 'a partir de ' + dm(abaixo.dia)}` : ''));
     }
     // barras: entrou para cima, saiu para baixo, o combinado a receber empilhado em cima do que entrou
     const yB = H + HB / 2, maxB = Math.max(1, ...rows.map((r) => Math.max((r.entradas || 0) + (r.receber || 0), r.saidas || 0)));
@@ -840,27 +869,10 @@
     el.innerHTML = cab('Conferir', `<span class="sis-card-sub" style="margin:0">o que o registro ainda não fecha</span>`) + `<ul class="sis-alertas">${a.map((x) => `<li class="sis-alerta${x.bad ? ' bad' : ''}"><span>${x.t}</span></li>`).join('')}</ul>`;
   }
 
-  // ── tabelas (3.11) e a virada em lista no celular ────────
-  // cols: [rótulo, (linha) → html, classe]; grupo: { de, rotulo(chave, linhas) → [texto, subtotal] }; lista(linha) → item
-  function tabela(host, rows, cols, grupo, lista, vazio = 'nada aqui') {
-    if (!rows.length) { host.innerHTML = `<p class="vazio">${vazio}</p>`; return; }
-    if (estreito() && lista) {
-      let at; const out = [];
-      rows.forEach((r) => {
-        if (grupo && grupo.de(r) !== at) { at = grupo.de(r); const [t, s] = grupo.rotulo(at, rows.filter((x) => grupo.de(x) === at)); out.push(`<li class="grupo"><span>${t}</span><b>${s || ''}</b></li>`); }
-        const it = lista(r);
-        out.push(`<li class="sis-item ${it.cls || ''}${it.ic ? '' : ' sem-ic'}">${it.ic || ''}<div class="sis-item-t"><div>${it.t}</div><small>${it.s || ''}</small></div><div class="sis-item-v"><b class="${it.vcls || ''}">${it.v}</b><small>${it.q || ''}</small></div></li>`);
-      });
-      host.innerHTML = `<ul class="sis-lista sis-lista-t">${out.join('')}</ul>`;
-      return;
-    }
-    let at; const tr = [];
-    rows.forEach((r) => {
-      if (grupo && grupo.de(r) !== at) { at = grupo.de(r); const [t, s] = grupo.rotulo(at, rows.filter((x) => grupo.de(x) === at)); tr.push(`<tr class="grupo"><td colspan="${cols.length}">${t}${s ? `<span class="n">${s}</span>` : ''}</td></tr>`); }
-      tr.push(`<tr${r.__marca ? ' class="marcada"' : ''}>${cols.map(([, f, c]) => `<td${c ? ` class="${typeof c === 'function' ? c(r) : c}"` : ''}>${f(r)}</td>`).join('')}</tr>`);
-    });
-    host.innerHTML = `<div class="sis-table-w"><table class="sis-table"><thead><tr>${cols.map(([t, , c]) => `<th${c && /\bn\b/.test(typeof c === 'function' ? 'n' : c) ? ' class="n"' : ''}>${t}</th>`).join('')}</tr></thead><tbody>${tr.join('')}</tbody></table></div>`;
-  }
+  // ── tabelas: a do sistema.js, que ordena pelo cabeçalho e vira lista no celular ──
+  // cols: [rótulo, (linha) → html, classe, valor(linha) para ordenar]; grupo: { de, rotulo(chave, linhas) → [texto, subtotal] }; lista(linha) → item
+  // o.chave liga a ordem pelo cabeçalho; com ordem manual, os grupos por mês somem
+  const tabela = (host, rows, cols, grupo, lista, vazio = 'nada aqui', o = {}) => sis.tabela(host, rows, cols, { grupo, lista, vazio, estreito: estreito(), ...o });
   const situ = (r) => chip(esc(r.situacao || ''), r.dias != null && r.dias < 0 ? 'bad' : r.dias != null && r.dias <= 7 ? 'warn' : '');
 
   // ── 4.2 DRE ──────────────────────────────────────────────
@@ -953,16 +965,16 @@
     const k = $(tipo === 'pagar' ? '#a-kpis' : '#r-kpis');
     if (kr) {
       if (tipo === 'pagar') k.innerHTML = [
-        cartaoKpi({ cls: 'g4', ic: 'alerta', rot: 'Vencido, com multa e juros', valor: brl(kr.vencido_atualizado, 2), estado: kr.vencido_atualizado > 0 ? 'is-bad' : '',
+        sis.kpi({ k: false, cls: 'g4', ic: 'alerta', rot: 'Vencido, com multa e juros', valor: brl(kr.vencido_atualizado, 2), estado: kr.vencido_atualizado > 0 ? 'is-bad' : '',
           chip: kr.vencido_atualizado > 0 ? chip(`${kr.contas_vencidas} ${kr.contas_vencidas === 1 ? 'conta' : 'contas'}`, 'bad') : chip('nada vencido', 'ok'), sub: kr.vencido_atualizado > 0 ? `principal ${brl(kr.vencido, 2)}` : '' }),
-        cartaoKpi({ cls: 'g4', ic: 'pagar', rot: 'A pagar em 30 dias', valor: brl(kr.pagar_30d, 2), sub: 'sem contar o vencido' }),
-        cartaoKpi({ cls: 'g4 solo', ic: 'juros', rot: 'Juros por dia', valor: brl(kr.juros_por_dia, 2), estado: kr.juros_por_dia > 0 ? 'is-bad' : '',
+        sis.kpi({ k: false, cls: 'g4', ic: 'pagar', rot: 'A pagar em 30 dias', valor: brl(kr.pagar_30d, 2), sub: 'sem contar o vencido' }),
+        sis.kpi({ k: false, cls: 'g4 solo', ic: 'juros', rot: 'Juros por dia', valor: brl(kr.juros_por_dia, 2), estado: kr.juros_por_dia > 0 ? 'is-bad' : '',
           sub: kr.acordo_valor > 0 ? `no acordo: ${brl(kr.acordo_valor, 2)} até ${dm(kr.acordo_prazo)}` : 'sobre o vencido' }),
-      ].join('').replaceAll('sis-kpi k ', 'sis-kpi ');
+      ].join('');
       else k.innerHTML = [
-        cartaoKpi({ cls: 'g6', ic: 'receber', rot: 'A receber', valor: brl(kr.receber_total, 2), sub: 'com a certeza registrada em cada conta' }),
-        cartaoKpi({ cls: 'g6', ic: 'alerta', rot: 'Atrasado', valor: brl(kr.receber_atrasado, 2), estado: kr.receber_atrasado > 0 ? 'is-bad' : '', chip: kr.receber_atrasado > 0 ? chip('passou da data', 'bad') : chip('em dia', 'ok') }),
-      ].join('').replaceAll('sis-kpi k ', 'sis-kpi ');
+        sis.kpi({ k: false, cls: 'g6', ic: 'receber', rot: 'A receber', valor: brl(kr.receber_total, 2), sub: 'com a certeza registrada em cada conta' }),
+        sis.kpi({ k: false, cls: 'g6', ic: 'alerta', rot: 'Atrasado', valor: brl(kr.receber_atrasado, 2), estado: kr.receber_atrasado > 0 ? 'is-bad' : '', chip: kr.receber_atrasado > 0 ? chip('passou da data', 'bad') : chip('em dia', 'ok') }),
+      ].join('');
     } else k.innerHTML = '';
     let rows = linhas('contas_resumo').filter((r) => r.tipo === tipo && naConta(r));
     if (tipo === 'pagar') rows = rows.filter((r) => filtroPagar === 'todas' || (filtroPagar === 'vencidas' && r.dias < 0) || (filtroPagar === '30' && r.dias != null && r.dias >= 0 && r.dias <= 30) || (filtroPagar === 'sem' && r.vencimento == null));
@@ -978,42 +990,77 @@
     t.innerHTML = tipo === 'pagar'
       ? cab('Em aberto', `<div class="sis-pills" id="a-filtro" role="group" aria-label="Filtro">${F.map(([f, r]) => `<button type="button" class="sis-pill" data-f="${f}" aria-pressed="${filtroPagar === f}">${r}</button>`).join('')}</div>`)
       : cab('Previsto', '<span class="sis-card-sub" style="margin:0">com a certeza registrada</span>');
+    // total do recorte e o CSV dele
+    const tot = soma_(rows, (r) => (tipo === 'pagar' ? r.valor_atualizado ?? r.valor : r.valor));
+    t.insertAdjacentHTML('beforeend', `<div class="cx-barra"><p class="sis-card-sub" role="status">${rows.length ? `${rows.length} ${rows.length === 1 ? 'conta' : 'contas'} · ${tipo === 'pagar' ? 'atualizado hoje' : 'total'} ${brl(tot, 2)}` : ''}</p>${botaoCsv(tipo)}</div>`);
+    t.querySelector(`[data-csv="${tipo}"]`).disabled = !rows.length;
     const box = t.appendChild(document.createElement('div'));
     if (falha(box, 'contas_resumo')) return;
     const venc = (r) => (r.vencimento ? dm(r.vencimento) : 'sem data');
-    if (tipo === 'pagar') tabela(box, rows, [
-      ['Vence', venc, 'n'], ['Para quem', (r) => esc(r.contraparte)], ['O quê', (r) => esc(r.descricao || ''), 'muted'], ['Conta', (r) => esc(r.conta)], ['Situação', situ],
-      ['Valor', (r) => brl(r.valor, 2), 'n'], ['Multa + juros', (r) => (r.encargos ? brl(r.encargos, 2) : '—'), (r) => (r.encargos ? 'n neg' : 'n')], ['Atualizado hoje', (r) => brl(r.valor_atualizado, 2), 'n'],
-      ['Até o prazo', (r) => (r.valor_no_prazo ? `${brl(r.valor_no_prazo, 2)}${r.limite ? ` · até ${dm(r.limite)}` : ''}` : '—'), 'n'],
-    ], grupo, (r) => ({ ic: ic('cima'), t: esc(r.contraparte), s: esc([r.descricao, r.situacao].filter(Boolean).join(' · ')), v: '−' + brl(r.valor_atualizado ?? r.valor, 2), q: venc(r), cls: r.dias != null && r.dias < 0 ? 'venc' : r.dias != null && r.dias <= 7 ? 'perto' : '' }), 'nada em aberto neste filtro');
-    else tabela(box, rows, [
-      ['Quando', venc, 'n'], ['De quem', (r) => esc(r.contraparte)], ['O quê', (r) => esc(r.descricao || ''), 'muted'], ['Situação', situ], ['Certeza', (r) => (r.certeza ? chip(esc(r.certeza)) : '—')], ['Valor', (r) => '+' + brl(r.valor, 2), 'n pos'],
-    ], grupo, (r) => ({ ic: ic('baixo'), t: esc(r.contraparte), s: esc([r.descricao, r.situacao, r.certeza].filter(Boolean).join(' · ')), v: '+' + brl(r.valor, 2), vcls: 'pos', q: venc(r), cls: r.dias != null && r.dias < 0 ? 'venc' : '' }), 'nada a receber neste recorte');
+    const dia = (r) => quando(r.vencimento);
+    const cols = tipo === 'pagar' ? [
+      ['Vence', venc, 'n', dia], ['Para quem', (r) => esc(r.contraparte), '', (r) => r.contraparte], ['O quê', (r) => esc(r.descricao || ''), 'muted', (r) => r.descricao], ['Conta', (r) => esc(r.conta), '', (r) => r.conta], ['Situação', situ, '', (r) => r.dias],
+      ['Valor', (r) => brl(r.valor, 2), 'n', (r) => r.valor], ['Multa + juros', (r) => (r.encargos ? brl(r.encargos, 2) : '—'), (r) => (r.encargos ? 'n neg' : 'n'), (r) => r.encargos || 0], ['Atualizado hoje', (r) => brl(r.valor_atualizado, 2), 'n', (r) => r.valor_atualizado],
+      ['Até o prazo', (r) => (r.valor_no_prazo ? `${brl(r.valor_no_prazo, 2)}${r.limite ? ` · até ${dm(r.limite)}` : ''}` : '—'), 'n', (r) => r.valor_no_prazo],
+    ] : [
+      ['Quando', venc, 'n', dia], ['De quem', (r) => esc(r.contraparte), '', (r) => r.contraparte], ['O quê', (r) => esc(r.descricao || ''), 'muted', (r) => r.descricao], ['Situação', situ, '', (r) => r.dias], ['Certeza', (r) => (r.certeza ? chip(esc(r.certeza)) : '—'), '', (r) => r.certeza], ['Valor', (r) => '+' + brl(r.valor, 2), 'n pos', (r) => r.valor],
+    ];
+    recorte[tipo] = { chave: tipo, rows, cols };
+    if (tipo === 'pagar') tabela(box, rows, cols, grupo, (r) => ({ ic: ic('cima'), t: esc(r.contraparte), s: esc([r.descricao, r.situacao].filter(Boolean).join(' · ')), v: '−' + brl(r.valor_atualizado ?? r.valor, 2), q: venc(r), cls: r.dias != null && r.dias < 0 ? 'venc' : r.dias != null && r.dias <= 7 ? 'perto' : '' }), 'nada em aberto neste filtro', { chave: 'pagar' });
+    else tabela(box, rows, cols, grupo, (r) => ({ ic: ic('baixo'), t: esc(r.contraparte), s: esc([r.descricao, r.situacao, r.certeza].filter(Boolean).join(' · ')), v: '+' + brl(r.valor, 2), vcls: 'pos', q: venc(r), cls: r.dias != null && r.dias < 0 ? 'venc' : '' }), 'nada a receber neste recorte', { chave: 'receber' });
   }
 
   // ── 4.6 Lançamentos ──────────────────────────────────────
+  // as colunas declaram valor(r) para ordenar; o CSV sai do mesmo recorte, na mesma ordem
+  const quando = (d, h) => (d ? Date.parse(`${d}T${h || '00:00'}:00Z`) : null);
+  const COLS_LANC = [
+    ['Data', (r) => dm(r.data), 'n', (r) => quando(r.data, r.hora)], ['Hora', (r) => esc(r.hora || ''), 'n muted'], ['Contraparte', (r) => esc(r.contraparte), '', (r) => r.contraparte],
+    ['Detalhe', (r) => esc(r.detalhe), 'muted', (r) => r.detalhe], ['Categoria', (r) => (r.categoria ? chip(esc(r.categoria)) : '—'), '', (r) => r.categoria],
+    ['Conta', (r) => esc(r.conta), '', (r) => r.conta], ['Meio', (r) => esc(r.meio || ''), '', (r) => r.meio],
+    ['Valor', (r) => sinal(r.valor_assinado, 2), (r) => (r.valor_assinado > 0 ? 'n pos' : 'n'), (r) => r.valor_assinado],
+  ];
+  const recorte = {};                               // o que cada tabela mostra agora, para o CSV
+  const dataCsv = (d) => (d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : '');
+  const nomeRecorte = () => (mes() === 'tudo' ? 'todos' : mes() === 'ano' ? (hojeISO() || '').slice(0, 4) : mes()) + (escopo() === 'todas' ? '' : '-' + escopo());
+  function baixarCsv(qual) {
+    const rc = recorte[qual]; if (!rc || !rc.rows.length) return;
+    const rows = sis.tabela.ordenar(rc.chave, rc.rows, rc.cols);
+    if (qual === 'lanc') sis.csv(`lancamentos-${nomeRecorte()}${busca.trim() ? '-busca' : ''}.csv`,
+      ['Data', 'Hora', 'Contraparte', 'Detalhe', 'Categoria', 'Conta', 'Meio', 'Sentido', 'Valor (R$)'],
+      rows.map((r) => [dataCsv(r.data), r.hora || '', r.contraparte || '', r.detalhe || '', r.categoria || '', r.conta || '', r.meio || '', r.sentido === 'entrada' ? 'entrada' : 'saída', sis.decimal(r.valor_assinado)]));
+    if (qual === 'pagar') sis.csv(`a-pagar-${nomeRecorte()}.csv`,
+      ['Vence', 'Para quem', 'O quê', 'Conta', 'Situação', 'Valor (R$)', 'Multa + juros (R$)', 'Atualizado hoje (R$)', 'Até o prazo (R$)', 'Prazo'],
+      rows.map((r) => [dataCsv(r.vencimento), r.contraparte || '', r.descricao || '', r.conta || '', r.situacao || '', sis.decimal(r.valor), sis.decimal(r.encargos || 0), sis.decimal(r.valor_atualizado), sis.decimal(r.valor_no_prazo), dataCsv(r.limite)]));
+    if (qual === 'receber') sis.csv(`a-receber-${nomeRecorte()}.csv`,
+      ['Quando', 'De quem', 'O quê', 'Conta', 'Situação', 'Certeza', 'Valor (R$)'],
+      rows.map((r) => [dataCsv(r.vencimento), r.contraparte || '', r.descricao || '', r.conta || '', r.situacao || '', r.certeza || '', sis.decimal(r.valor)]));
+  }
+  const botaoCsv = (qual) => `<button type="button" class="sis-btn secundario cx-csv" data-csv="${qual}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>Baixar CSV</button>`;
   function lancamentos(soTabela) {
     const t = $('#l-tab');
     if (!soTabela || !t.querySelector('#busca')) {
-      t.innerHTML = cab(`Lançamentos · ${mes() === 'tudo' ? 'todos os meses' : mesNome(mes())}`, `<input class="sis-pill cx-busca" id="busca" type="search" placeholder="buscar contraparte, detalhe, categoria…" aria-label="Buscar lançamentos" value="${esc(busca)}">`) + '<div id="l-box"></div>';
+      t.innerHTML = cab(`Lançamentos · ${mes() === 'tudo' ? 'todos os meses' : mesNome(mes())}`, `<input class="sis-pill cx-busca" id="busca" type="search" placeholder="buscar contraparte, detalhe, categoria…" aria-label="Buscar lançamentos" value="${esc(busca)}">`)
+        + `<div class="cx-barra"><p class="sis-card-sub" id="l-resumo" role="status"></p>${botaoCsv('lanc')}</div><div id="l-box"></div>`;
     }
     const box = $('#l-box');
-    if (falha(box, 'lancamentos')) return;
-    const rows = linhas('lancamentos').filter((r) => (escopo() === 'todas' || r.conta === escopo()) && noMes(r.data) && (!busca || [r.contraparte, r.detalhe, r.categoria, r.conta].join(' ').toLowerCase().includes(busca)));
-    tabela(box, rows, [
-      ['Data', (r) => dm(r.data), 'n'], ['Hora', (r) => esc(r.hora || ''), 'n muted'], ['Contraparte', (r) => esc(r.contraparte)], ['Detalhe', (r) => esc(r.detalhe), 'muted'],
-      ['Categoria', (r) => (r.categoria ? chip(esc(r.categoria)) : '—')], ['Conta', (r) => esc(r.conta)], ['Meio', (r) => esc(r.meio || '')],
-      ['Valor', (r) => sinal(r.valor_assinado, 2), (r) => (r.valor_assinado > 0 ? 'n pos' : 'n')],
-    ], {
+    if (falha(box, 'lancamentos')) { $('#l-resumo').textContent = ''; return; }
+    const q = semAcento(busca).trim();
+    const rows = linhas('lancamentos').filter((r) => (escopo() === 'todas' || r.conta === escopo()) && noMes(r.data) && (!q || semAcento([r.contraparte, r.detalhe, r.categoria, r.conta].join(' ')).includes(q)));
+    // o resumo do recorte: a soma exclui 'conciliar' (§4), como os subtotais; a linha a conciliar segue na tabela
+    const c = rows.filter((r) => r.conta !== 'conciliar'), nc = rows.length - c.length;
+    $('#l-resumo').textContent = rows.length ? `${rows.length} ${rows.length === 1 ? 'lançamento' : 'lançamentos'} · entrou ${brl(soma_(c.filter((r) => r.sentido === 'entrada'), (r) => r.valor), 2)} · saiu ${brl(soma_(c.filter((r) => r.sentido === 'saida'), (r) => r.valor), 2)}${nc ? ` · ${nc} a conciliar, fora da soma` : ''}` : '';
+    t.querySelector('[data-csv="lanc"]').disabled = !rows.length;
+    recorte.lanc = { chave: 'lanc', rows, cols: COLS_LANC };
+    tabela(box, rows, COLS_LANC, {
       de: (r) => r.data.slice(0, 7),
       // o subtotal é cálculo: exclui 'conciliar' (§4); a linha a conciliar continua visível na tabela
       rotulo: (g, rs) => { const c = rs.filter((r) => r.conta !== 'conciliar'); return [`${mesNome(g)} · entrou ${brl(soma_(c.filter((r) => r.sentido === 'entrada'), (r) => r.valor), 2)} · saiu ${brl(soma_(c.filter((r) => r.sentido === 'saida'), (r) => r.valor), 2)}`, `${rs.length} ${rs.length > 1 ? 'lançamentos' : 'lançamento'}`]; },
     }, (r) => ({ t: esc(r.contraparte || '—'), s: esc([r.detalhe, r.categoria].filter(Boolean).join(' · ')), v: sinal(r.valor_assinado, 2), vcls: r.valor_assinado > 0 ? 'pos' : '', q: `${dm(r.data)}${r.hora ? ' ' + esc(r.hora) : ''}` }),
-    busca ? `nada com “${esc(busca)}” neste recorte` : 'nenhum lançamento neste recorte');
+    q ? `nada com “${esc(busca.trim())}” neste recorte` : 'nenhum lançamento neste recorte', { chave: 'lanc' });
   }
 
   function desenhar() {
-    $$('.cx-filtros [data-escopo]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.escopo === escopo())));
+    sis.segMarcar($('.cx-filtros .sis-seg'), (b) => b.dataset.escopo === escopo());
     opcoesMes();
     sincronia();
     lateral();
@@ -1027,7 +1074,7 @@
   }
 
   // ── busca (3.21, F6): o que se acha a partir desta página ──
-  function buscarLanc(nome) { busca = nome.toLowerCase(); mesAba.lancamentos = 'tudo'; const i = $('#busca'); if (i) i.value = busca; if (tab === 'lancamentos') desenhar(); else location.hash = 'lancamentos'; }
+  function buscarLanc(nome) { busca = nome; mesAba.lancamentos = 'tudo'; const i = $('#busca'); if (i) i.value = busca; if (tab === 'lancamentos') desenhar(); else location.hash = 'lancamentos'; }
   sis.buscaFonte(() => {
     const out = [];
     const nomes = [...new Set([...linhas('lancamentos').filter((r) => r.conta !== 'conciliar'), ...linhas('contas_resumo')].map((r) => r.contraparte).filter(Boolean))];
@@ -1035,14 +1082,19 @@
     const cz = dash.cruzado ? dash.cruzado() : null, d = cz && cz.projetos;
     if (d) {
       (d.contas || []).forEach((c) => out.push({ grupo: 'Contas', titulo: c.conta, sub: `${c.fase || ''}${c.ativa ? '' : ' · fora das ativas'}`, inicial: c.conta, ir: '/projetos/?conta=' + encodeURIComponent(c.conta) + '#projetos' }));
-      (d.decisoes || []).forEach((x) => out.push({ grupo: 'Decisões', titulo: x.titulo || x.id, sub: `${x.id} · ${x.conta}`, ic: 'decisoes', ir: '/projetos/?dec=' + encodeURIComponent(x.id) + '#decisoes' }));
+      (d.decisoes || []).forEach((x) => out.push({ grupo: 'Decisões', titulo: x.titulo || 'decisão', sub: x.conta === 'casa' ? 'Casa' : x.conta, ic: 'decisoes', ir: '/projetos/?dec=' + encodeURIComponent(x.id) + '#decisoes' }));
       ((d.comercial || {}).itens || []).forEach((i) => out.push({ grupo: 'Comercial', titulo: i.nome, sub: i.etapa_nome || '', ic: 'comercial', ir: '/projetos/?ficha=' + encodeURIComponent(i.nome) + '#comercial' }));
     }
     return out;
   });
+  // o que o teclado faz no Caixa, na folha "?"; F vai ao seletor de mês
+  if (sis.atalho) {
+    sis.atalho('f', 'vai ao seletor de mês', () => { const s = $('#mes'); if (s && s.offsetParent) { s.focus(); try { if (s.showPicker) s.showPicker(); } catch (e) {} } else sis.toast('Esta tela não tem seletor de mês.'); });
+    sis.atalhosSecao('Caixa', [['← →', 'no seletor de conta do topo, troca a conta'], ['← →', 'na régua de dias do gráfico, um dia (Shift: um passo)'], ['Home · End', 'na régua, hoje e o último dia'], ['Enter', 'num cabeçalho da tabela, ordena por ele']]);
+  }
   // vindo da busca do Projetos: ?busca=<contraparte> abre Lançamentos já filtrado (a URL se limpa)
   const qBusca = new URLSearchParams(location.search).get('busca');
-  if (qBusca) { busca = qBusca.toLowerCase(); mesAba.lancamentos = 'tudo'; history.replaceState(null, '', location.pathname + '#lancamentos'); }
+  if (qBusca) { busca = qBusca; mesAba.lancamentos = 'tudo'; history.replaceState(null, '', location.pathname + '#lancamentos'); }
 
   const alvo = location.hash.slice(1);
   if (TELAS.includes(alvo)) tab = alvo;

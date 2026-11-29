@@ -78,9 +78,35 @@ def agora_brt():
     return datetime.datetime.now(BRT)
 
 
-def espelho(fila):
-    """O que vai para a aba: o que espera ✅ e o histórico dos últimos dias. Pedido de ✅ ao comandante fica de fora."""
+def _hora_iso(v):
+    """nao_antes do mensageiro (ISO com fuso) para o timestamptz do espelho; o que não é data vira None (nunca "")."""
+    try:
+        q = datetime.datetime.fromisoformat(str(v).strip().replace("Z", "+00:00")) if v else None
+    except ValueError:
+        return None
+    if q is None:
+        return None
+    return (q if q.tzinfo else q.replace(tzinfo=BRT)).isoformat()
+
+
+def procedencia_sdr(fila, est=None):
+    """16/11/2026 (SDR, lote 5): {id: {procedencia, nao_faz}} do toque do follow-up, lido do rascunho que a rodada guarda na
+    VPS (sdr.procedencia_da_fila). Falha aqui não para o espelho: a tela só não mostra o "de onde vem"."""
+    try:
+        sys.path.insert(0, str(AQUI))
+        import sdr
+        return sdr.procedencia_da_fila(fila, est)
+    except Exception as e:  # noqa: BLE001
+        print(f"mensagens-do-painel: procedência do follow-up fora ({type(e).__name__}: {str(e)[:120]})")
+        return {}
+
+
+def espelho(fila, est=None):
+    """O que vai para a aba: o que espera ✅ e o histórico dos últimos dias. Pedido de ✅ ao comandante fica de fora.
+    16/11/2026 (SDR, lote 5, contrato do plano §10 item 6): o toque do follow-up leva `procedencia` ([{trecho, fonte}], a fonte
+    em frase), `nao_faz` e `nao_antes`; o 024-acao-cadencia.sql grava as três (o mensagens_sincronizar do 011 as ignora)."""
     corte = (agora_brt() - datetime.timedelta(days=DIAS_ESPELHO)).isoformat()
+    proc = procedencia_sdr(fila, est) if any(str(it.get("origem") or "").startswith("sdr:") for it in fila or []) else {}
     itens = []
     for it in fila or []:
         if it.get("comandante") or it.get("origem") == "mensageiro":
@@ -91,7 +117,17 @@ def espelho(fila):
                                     "estado", "criado", "enviado_em", "erro")}
         if it.get("midia"):   # o entregável vai com o PDF; a aba mostra o anexo junto do texto
             x["texto"] = (x["texto"] or "") + f"\n\n📎 {it['midia'].get('fileName')}"
+        p = proc.get(it.get("id")) or {}
+        x["procedencia"], x["nao_faz"] = p.get("procedencia"), p.get("nao_faz")
+        x["nao_antes"] = _hora_iso(it.get("nao_antes"))
         itens.append(x)
+    try:                     # lote 5: o texto do canal manual, que não está na fila (estado `manual`: Abrir no WhatsApp e Já enviei)
+        if _comum.NA_VPS or est is not None:
+            sys.path.insert(0, str(AQUI))
+            import sdr
+            itens += sdr.manuais_do_espelho(est)
+    except Exception as e:  # noqa: BLE001
+        print(f"mensagens-do-painel: textos à mão do follow-up fora ({type(e).__name__}: {str(e)[:120]})")
     return itens
 
 

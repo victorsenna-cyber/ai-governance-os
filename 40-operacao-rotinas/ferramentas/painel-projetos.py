@@ -25,18 +25,28 @@ Uso:
   python3 40-operacao-rotinas/ferramentas/painel-projetos.py               # resumo na tela
   python3 40-operacao-rotinas/ferramentas/painel-projetos.py --json X.json # grava o payload (serve ao brief diário)
   python3 40-operacao-rotinas/ferramentas/painel-projetos.py --verificar   # lista contas com painel inválido ou
-                                                                      # defasado; sai 1 se houver (gate N0)
+                                                                      # defasado; sai 1 se houver (gate N0); lista,
+                                                                      # sem reprovar, o próximo marco a encurtar
   python3 40-operacao-rotinas/ferramentas/painel-projetos.py --publicar    # envia ao Supabase
 
 --publicar lê do ambiente FINANCAS_SUPABASE_URL, FINANCAS_SUPABASE_KEY e FINANCAS_SYNC_TOKEN (os mesmos do
 financeiro). Sem eles avisa e sai 0 — menos no GitHub Action, onde sai 1.
 
-Saúde (calculada, nunca declarada):
-  🔴 marco ou task dura vencida · a receber vencido · decisão com prazo vencido · sem toque > 14 dias em
-     conta construir/operar · frontmatter inválido
-  🟡 prazo em até 7 dias · sem toque > 7 dias · painel defasado > 3 dias em relação ao STATUS · contrato vazio
-     em conta além de proposta
+Saúde (calculada, nunca declarada; por dono e por peso):
+  de quem é o prazo: `nos` = dono operador, Continuum, Claude, Fable, sessão, operação, casa ou vazio; `fora` = o resto
+  🔴 prazo nosso vencido > 3 dias · task dura vencida · a receber vencido > 3 dias · decisão com prazo vencido ·
+     sem conversa > 14 dias em construir/operar · frontmatter inválido · prazo do cliente vencido > 14 dias ·
+     espera de resposta nossa >= 7 dias (sem_resposta.py)
+  🟡 prazo nosso vencido até 3 dias · prazo do cliente vencido até 14 dias · prazo em até 7 dias · sem conversa
+     de 8 a 14 dias · painel defasado > 3 dias em relação ao STATUS · contrato vazio em conta além de proposta
   🟢 o resto
+  Por conta: vencidos_nossos, vencidos_fora, pior_atraso_nosso, pior_atraso_fora (dias), com_quem (voce · cliente · null).
+Texto: o que vai à tela passa pelo texto_tela.py (sem código de decisão, de task, §, ⟲ nem caminho).
+  proximo_marco = curto (até 110) · proximo_marco_completo = limpo inteiro, só quando difere · marcos[].o_que = limpo,
+  o_que_curto só quando difere. O cru fica no PAINEL.md; o acoes_do_painel.py casa o texto limpo com a linha crua.
+Dieta: sai do payload o que a página não lê (tasks: estado, prioridade, arvore; entregáveis: fonte, task,
+  prometido_em, estado, texto quando há mensagem.versoes; enviados só os 10 últimos; régua do onboarding sem ato e
+  nível). --json imprime o tamanho por chave.
 Frontmatter: só `chave: valor` e a lista `marcos:` com itens inline `- { o_que: …, prazo: …, dono: …, duro: … }`.
 Sem PyYAML de propósito: o Action roda com o Python puro do runner.
 """
@@ -57,6 +67,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import onboarding_regras as onb  # noqa: E402
 import comercial_regras as com  # noqa: E402  (08/11/2026: áreas Comercial e Operação)
 import contas_da_casa  # noqa: E402  (08/11/2026: conta em clientes/ ou em parceiros/<P>/PAINEL.md)
+import texto_tela as tt  # noqa: E402  (o texto da tela sem código de decisão, de task nem caminho)
+
+# de quem é o prazo. Nosso = o operador, a Continuum, a operação (Claude, Fable, sessão) ou dono vazio
+# (marco sem dono no PAINEL.md é nosso, como no onboarding_regras.QUEM_E_NOSSO); o resto é do cliente ou de terceiro.
+NOSSO = re.compile(r"operador|continuum|claude|fable|sess[aã]o|\bn[oó]s\b|\bcasa\b|opera[cç][aã]o", re.I)
+
+
+def de_quem(dono):
+    return "nos" if (not (dono or "").strip() or NOSSO.search(dono)) else "fora"
 
 
 def hoje():
@@ -310,6 +329,51 @@ def casador(contas_info):
     return f
 
 
+# ── dieta do dado ───────────────────────────────────────────────────────────
+# O payload inteiro é lido a cada entrada e a cada volta de aba. Sai o que a página não lê (conferido no index.html com
+# grep campo a campo); o que ela lê fica, com o mesmo nome.
+ENVIADOS_ENT = 10               # entregaveis do grupo "enviados": os 10 mais recentes
+ENT_SEM_USO = ("fonte", "task", "prometido_em", "estado")   # a tela não lê (a fonte é a task; o lastro, o arquivo)
+
+
+def dieta_entregaveis(lista):
+    out, enviados = [], []
+    for e in lista:
+        e = dict(e)
+        e["titulo"] = tt.limpar(e.get("titulo"))
+        if e.get("bloqueio"):           # o bloqueio vinha com código de decisão e caminho de sessão
+            e["bloqueio"] = tt.limpar(e["bloqueio"])
+        for k in ENT_SEM_USO:
+            e.pop(k, None)
+        if ((e.get("mensagem") or {}).get("versoes")):          # a tela mostra as versões; o texto cru repete o mesmo
+            e.pop("texto", None)
+        (enviados if e.get("grupo") == "enviados" else out).append(e)
+    enviados.sort(key=lambda e: str(e.get("enviado_em") or ""), reverse=True)
+    return out + enviados[:ENVIADOS_ENT]
+
+
+def ligar_cartoes(despachante, decs):
+    """A task do despachante que espera o operador ganha `decisao_id` quando há cartão aberto dela na aba
+    Decisões: o cartão que o corpo da task cita (`cartoes`, do despachante_painel.py) ou o que cita a task no lastro.
+    A tela abre o cartão; sem cartão, o botão Decidir abre a nota. `cartoes` não vai ao payload."""
+    abertos = {d.get("id"): d for d in decs or []}
+    for t in (despachante or {}).get("tasks") or []:
+        cs = t.pop("cartoes", None) or []
+        if t.get("pasta") != "decisao" and not any("sua decisão" in m for m in t.get("motivos") or []):
+            continue
+        achado = next((c for c in cs if c in abertos), None) or next(
+            (i for i, d in abertos.items() if t["id"] in str(d.get("lastro") or "")), None)
+        if achado:
+            t["decisao_id"] = achado
+
+
+def tamanho_por_chave(payload):
+    """KB por chave do payload, no formato em que ele vai ao Supabase (JSON compacto)."""
+    kb = lambda o: round(len(json.dumps(o, ensure_ascii=False).encode("utf-8")) / 1024, 1)  # noqa: E731
+    return kb(payload), sorted(((k, kb(v)) for k, v in payload.items()), key=lambda x: -x[1])
+
+
+
 # ── montagem ───────────────────────────────────────────────────────────────
 
 def montar():
@@ -364,35 +428,84 @@ def montar():
         marco_prazo = iso(fm.get("marco_prazo"))
         prox = dias(marco_prazo) if marco_prazo else None
 
+        # a saúde pesa por dono. Prazo nosso atrasado é ato nosso; prazo do cliente atrasado é espera. Sem o peso,
+        # qualquer marco vencido de qualquer dono pintava a conta de vermelho.
+        for m in marcos:
+            m["de_quem"] = de_quem(m["dono"])
+        marco_dono = fm.get("marco_dono", "")
+        prox_de_quem = de_quem(marco_dono)
+        prox_txt = fm.get("proximo_marco", "")
+        # o próximo marco entra na conta de atraso só quando não é uma das linhas de marcos: (mesmo prazo e mesmo texto)
+        prox_solto = prox is not None and not any(m["prazo"] == (marco_prazo.isoformat() if marco_prazo else None)
+                                                  and m["o_que"].strip() == prox_txt.strip() for m in marcos)
+        atrasos = [(m["de_quem"], -m["dias"]) for m in marcos if m["vencido"]]
+        if prox_solto and prox < 0:
+            atrasos.append((prox_de_quem, -prox))
+        nossos = sorted((d for q, d in atrasos if q == "nos"), reverse=True)
+        de_fora = sorted((d for q, d in atrasos if q == "fora"), reverse=True)
+        logo = [m["de_quem"] for m in marcos if not m["feito"] and m["dias"] is not None and 0 <= m["dias"] <= 7]
+        if prox_solto and 0 <= prox <= 7:
+            logo.append(prox_de_quem)
+        task_dura = [t for t in minhas_tasks if t["vencido"] and t["duro"]]
+        rec_venc = sorted((-r["dias"] for r in a_receber if r.get("dias") is not None and r["dias"] < 0), reverse=True)
+        dec_venc = [d for d in minhas_dec if d["prazo"] and (dias(iso(d["prazo"])) or 0) < 0]
+
         motivos = []
         if erros:
-            motivos.append(("vermelho", "painel inválido: " + "; ".join(erros[:3])))
+            motivos.append(("vermelho", "a ficha da conta tem erro de formato: " + "; ".join(erros[:3])))
         if ativa:
-            if any(m["vencido"] for m in marcos) or (prox is not None and prox < 0):
-                motivos.append(("vermelho", "marco vencido"))
-            if any(t["vencido"] and t["duro"] for t in minhas_tasks):
-                motivos.append(("vermelho", "task com prazo duro vencida"))
-            if any(r.get("dias") is not None and r["dias"] < 0 for r in a_receber):
-                motivos.append(("vermelho", "a receber vencido"))
-            if any(d["prazo"] and dias(iso(d["prazo"])) < 0 for d in minhas_dec):
-                motivos.append(("vermelho", "decisão com prazo vencido"))
+            if nossos:
+                n = len(nossos)
+                txt = (f"1 prazo nosso atrasado há {nossos[0]} dia{'s' if nossos[0] != 1 else ''}" if n == 1
+                       else f"{n} prazos nossos atrasados, o mais antigo há {nossos[0]} dias")
+                motivos.append(("vermelho" if nossos[0] > 3 else "amarelo", txt))
+            if task_dura:
+                motivos.append(("vermelho", "1 tarefa que não pode atrasar está atrasada" if len(task_dura) == 1
+                                else f"{len(task_dura)} tarefas que não podem atrasar estão atrasadas"))
+            if rec_venc:
+                motivos.append(("vermelho" if rec_venc[0] > 3 else "amarelo",
+                                f"pagamento do cliente atrasado há {rec_venc[0]} dia{'s' if rec_venc[0] != 1 else ''}"))
+            if dec_venc:
+                motivos.append(("vermelho", f"{len(dec_venc)} decisão sua com prazo vencido" if len(dec_venc) == 1
+                                else f"{len(dec_venc)} decisões suas com prazo vencido"))
+            if de_fora:
+                motivos.append(("vermelho" if de_fora[0] > 14 else "amarelo",
+                                f"esperando o cliente há {de_fora[0]} dia{'s' if de_fora[0] != 1 else ''}"))
             if sem_toque is not None and sem_toque > 14 and fase in ("construir", "operar"):
-                motivos.append(("vermelho", f"sem toque há {sem_toque} dias"))
-            if any(not m["feito"] and 0 <= (m["dias"] if m["dias"] is not None else 99) <= 7 for m in marcos) or (prox is not None and 0 <= prox <= 7):
-                motivos.append(("amarelo", "prazo em até 7 dias"))
-            if sem_toque is not None and 7 < sem_toque <= 14:
-                motivos.append(("amarelo", f"sem toque há {sem_toque} dias"))
+                motivos.append(("vermelho", f"sem conversa há {sem_toque} dias"))
+            elif sem_toque is not None and 7 < sem_toque <= 14:
+                motivos.append(("amarelo", f"sem conversa há {sem_toque} dias"))
+            if logo:
+                motivos.append(("amarelo", "prazo nosso nos próximos 7 dias" if "nos" in logo else "prazo do cliente nos próximos 7 dias"))
             if defasagem > 3:
-                motivos.append(("amarelo", f"STATUS mais novo que o painel há {defasagem} dias"))
+                motivos.append(("amarelo", f"a ficha da conta está {defasagem} dias atrás do registro"))
             if not fm.get("contrato") and fase not in ("prospecto", "proposta"):
-                motivos.append(("amarelo", "contrato sem número (n=0)"))
+                motivos.append(("amarelo", "contrato sem valor registrado"))
         saude = "vermelho" if any(c == "vermelho" for c, _ in motivos) else ("amarelo" if motivos else "verde")
+        nosso_logo = "nos" in logo
+        com_quem = ("voce" if (nossos or nosso_logo or task_dura or dec_venc) else
+                    "cliente" if (de_fora or logo) else None) if ativa else None
+        for m in marcos:                                   # o texto que se lê, sem código; o cru fica no PAINEL.md
+            m["o_que"] = tt.limpar(m["o_que"])
+            curto_ = tt.curto(m["o_que"])
+            if curto_ != m["o_que"]:                       # só quando difere (ausente = igual ao o_que)
+                m["o_que_curto"] = curto_
+            if m.get("task") is None:
+                m.pop("task", None)
+        for t in minhas_tasks:
+            t["titulo"] = tt.limpar(t["titulo"])
+        a_receber = [dict(r, descricao=tt.limpar(r.get("descricao")), certeza=tt.limpar(r.get("certeza"))) for r in a_receber]
         saida.append(dict(
-            conta=nome, fase=fase, ativa=ativa, projeto=fm.get("projeto", ""), proximo_marco=fm.get("proximo_marco", ""),
-            marco_prazo=marco_prazo.isoformat() if marco_prazo else None, marco_dias=prox, marco_dono=fm.get("marco_dono", ""),
+            conta=nome, fase=fase, ativa=ativa, projeto=tt.limpar(fm.get("projeto", "")), proximo_marco=tt.curto(prox_txt),
+            **({"proximo_marco_completo": tt.limpar(prox_txt)} if tt.limpar(prox_txt) != tt.curto(prox_txt) else {}),
+            proximo_marco_de_quem=prox_de_quem,
+            vencidos_nossos=len(nossos), vencidos_fora=len(de_fora), pior_atraso_nosso=nossos[0] if nossos else None,
+            pior_atraso_fora=de_fora[0] if de_fora else None, com_quem=com_quem,
+            texto_a_corrigir=(len(prox_txt) > 110 or tt.tem_codigo(prox_txt) or tt.limpar(prox_txt) != prox_txt.strip()),
+            marco_prazo=marco_prazo.isoformat() if marco_prazo else None, marco_dias=prox, marco_dono=marco_dono,
             contrato=num(fm.get("contrato")), recebido=num(fm.get("recebido")), recebido_financeiro=round(recebido_fin, 2),
             recorrencia=(fm.get("recorrencia") or "").strip().lower() or None, mensalidade=num(fm.get("mensalidade")),
-            risco=fm.get("risco", ""), atualizado=atualizado.isoformat() if atualizado else None,
+            risco=tt.limpar(fm.get("risco", "")), atualizado=atualizado.isoformat() if atualizado else None,
             ultimo_registro=ult_status.isoformat() if ult_status else None, ultimo_whatsapp=toque_wa.isoformat() if toque_wa else None,
             sem_toque_dias=sem_toque, defasagem_dias=defasagem, marcos=marcos, tasks=minhas_tasks, decisoes=minhas_dec,
             a_receber=a_receber, saude=saude, motivos=[m for _, m in motivos], erros=erros,
@@ -416,6 +529,7 @@ def montar():
         c["sem_resposta"] = x
         if x and c["ativa"]:
             c["motivos"].append(x["texto"])
+            c["com_quem"] = "voce"                         # quem espera resposta espera de nós
             if x["dias"] >= 7 and c["saude"] != "vermelho":
                 c["saude"] = "vermelho"
             elif c["saude"] == "verde":
@@ -423,7 +537,15 @@ def montar():
     casa_tasks = [t for t in todas_tasks if t["conta"].lower() == "casa"]
     for t in casa_tasks:
         d = dias(iso(t["prazo"])) if t["prazo"] else None
-        t.update(dias=d, vencido=(d is not None and d < 0))
+        t.update(dias=d, vencido=(d is not None and d < 0), titulo=tt.limpar(t["titulo"]))
+    # a tela não lê estes campos da task (a fonte é o arquivo; o avisar-prazos.py lê pelo tasks())
+    for t in casa_tasks + [t for c in saida for t in c["tasks"]]:
+        for k in ("estado", "prioridade", "agendada_para", "depende_de", "arvore"):
+            t.pop(k, None)
+    for c in saida:                                    # a régua do onboarding: a tela não lê o ato nem o nível de cada marco
+        for m in (c.get("onboarding") or {}).get("regua") or []:
+            m.pop("ato", None)
+            m.pop("nivel_vencido", None)
     # 09/11/2026: aba Entregáveis (PLANO-PRODUCAO-DE-ENTREGAVEIS §6); a fonte é a task tipo: entregavel
     try:
         _se = importlib.util.spec_from_file_location("entregaveis", os.path.join(os.path.dirname(os.path.abspath(__file__)), "entregaveis.py"))
@@ -432,6 +554,7 @@ def montar():
     except Exception as e:  # noqa: BLE001  (a aba some, o resto do painel não cai)
         print("! entregaveis:", e)
         entregaveis = []
+    entregaveis = dieta_entregaveis(entregaveis)
     # 11/11/2026: tela Despachante (despachante_painel.py, que importa as regras do despachar.py)
     try:
         import despachante_painel
@@ -439,13 +562,22 @@ def montar():
     except Exception as e:  # noqa: BLE001  (a tela avisa que não leu; o resto do painel não cai)
         print("! despachante:", e)
         despachante = dict(erro=str(e))
+    ligar_cartoes(despachante, todas_dec)
     comercial = com.montar(RAIZ, contas_fm, h, ler, ultimo_toque_openwa)
     for it in comercial["itens"]:                      # prospect (e conta em proposta) com mensagem sem resposta nossa
         x = espera_conta.get(str(it["nome"]).lower())
         if x and it["etapa"] not in ("aceite", "perdido"):
-            it["alertas"].append(dict(nivel=sem_resposta.nivel(x["dias"]), texto=x["texto"], ato=x["ato"]))
-    comercial["resumo"]["alertas_vermelhos"] = sum(1 for i in comercial["itens"] for a in i["alertas"] if a["nivel"] == "vermelho")
-    comercial["resumo"]["alertas_amarelos"] = sum(1 for i in comercial["itens"] for a in i["alertas"] if a["nivel"] == "amarelo")
+            it["alertas"].append(dict(nivel=sem_resposta.nivel(x["dias"]), texto=x["texto"], ato=x["ato"], porque=x.get("porque", ""),
+                                      regra=x.get("regra", "espera_resposta"), classe=x.get("classe", "ato")))
+    for it in comercial["itens"]:                      # texto da tela sem código
+        it["proximo_passo"], it["produto"] = tt.limpar(it["proximo_passo"]), tt.limpar(it["produto"])
+        for campo in ("motivo_perda", "oferta_recomendada", "oferta_gatilho", "dor", "decisor", "origem"):   # a ficha também vai à tela
+            if isinstance(it.get(campo), str):
+                it[campo] = tt.limpar(it[campo])
+        for a in it["alertas"]:
+            a["texto"], a["ato"] = tt.limpar(a["texto"]), tt.limpar(a.get("ato"))
+    # os números do resumo contam só o que pede ato; a arrumação de ficha vai à parte
+    com.recontar(comercial)
     return dict(
         gerado_em=dt.datetime.now(FUSO).strftime("%Y-%m-%d %H:%M"), hoje=h.isoformat(),
         contas=saida, decisoes=todas_dec, tasks_casa=casa_tasks, onboarding=onb.resumo(saida), entregaveis=entregaveis,
@@ -494,7 +626,8 @@ def main():
     p = montar()
     if a.json:
         io.open(a.json, "w", encoding="utf-8").write(json.dumps(p, ensure_ascii=False, indent=1))
-        print("gravado", a.json)
+        total, partes = tamanho_por_chave(p)
+        print("gravado", a.json, f"· {total} KB no Supabase (JSON compacto):", " · ".join(f"{k} {v}" for k, v in partes if v >= 0.5))
     cor = {"vermelho": "🔴", "amarelo": "🟡", "verde": "🟢", None: "⚪"}
     for c in p["contas"]:
         if not (c["ativa"] or c["erros"] or a.verificar):
@@ -513,6 +646,13 @@ def main():
             print(f"✗ {c['conta']}: " + "; ".join(c["erros"] or [f"STATUS mais novo que o painel há {c['defasagem_dias']} dias"]))
         print("✅ painéis íntegros" if not problemas else f"🔴 {len(problemas)} conta(s) a corrigir")
         rc = 1 if problemas else 0
+        # lista, sem reprovar, o próximo marco que a tela recebe cortado ou limpo, para corrigir na fonte
+        textos = [c for c in p["contas"] if c["ativa"] and c.get("texto_a_corrigir")]
+        for c in textos:
+            print(f"  ✎ {c['conta']}: próximo marco com código ou com mais de 110 caracteres no PAINEL.md "
+                  f"(a tela mostra: \"{c['proximo_marco']}\")")
+        if textos:
+            print(f"  {len(textos)} próximo(s) marco(s) a encurtar na fonte (aviso, não reprova)")
     if a.publicar:
         rc = publicar(p) or rc
     return rc

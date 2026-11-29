@@ -12,6 +12,7 @@ Uma operação, igual no local (Windows) e na nuvem (sessão web, branch claude/
 Conflitos:
   AGENTS.md           → resolvido sozinho (é gerado: regenera do CLAUDE.md mesclado)
   logs append-only    → união de linhas (LOGS_APPEND_ONLY: GASTO.jsonl e *.jsonl de tarefas/log/ e tokens/)
+  registro por rodada → as duas versões, a da outra ponta no fim (LOGS_JUNTAR: tarefas/log/RODADA-*.md)
   qualquer outro      → a mescla é desfeita, nada se perde, e o conflito é reportado
 
   5. repositórios vivos de cliente: para cada um listado em
@@ -42,6 +43,10 @@ NOTA_ESPELHO = (
 # Lista explícita aqui; nunca merge=union no .gitattributes (duplica o STATUS.md, CRLF x LF).
 LOGS_APPEND_ONLY = ("40-operacao-rotinas/tarefas/log/GASTO.jsonl",)
 LOGS_APPEND_PREFIXOS = (("40-operacao-rotinas/tarefas/log/", ".jsonl"), ("40-operacao-rotinas/tokens/", ".jsonl"))
+# Registro de rodada do despachante: duas máquinas gravavam o mesmo RODADA-AAAA-MM-DD-HHMM.md na mesma hora e a
+# mescla abortava, deixando um dos clones atrás da main. O nome agora leva a máquina (despachar.py); isto é a rede:
+# o conflito mantém as duas versões, a da outra ponta acrescentada no fim. Não é união de linhas (linha igual é dado).
+LOGS_JUNTAR = (("40-operacao-rotinas/tarefas/log/RODADA-", ".md"),)
 # Estado de uma máquina só. O .gitignore impede a entrada; isto tira o que já entrou (o .lock publicado
 # travaria o despachante da outra máquina). O arquivo local fica: só sai do índice.
 NUNCA_NO_GIT = ("40-operacao-rotinas/tarefas/.lock",)
@@ -93,6 +98,32 @@ def eh_log_append_only(f):
     return any(f.startswith(pre) and f.endswith(suf) for pre, suf in LOGS_APPEND_PREFIXOS)
 
 
+
+def eh_log_juntar(f):
+    return any(f.startswith(pre) and f.endswith(suf) and "/" not in f[len(pre):] for pre, suf in LOGS_JUNTAR)
+
+
+def juntar_versoes(f):
+    """Conflito em registro de rodada: a nossa versão inteira e, no fim, a da outra ponta (se trouxer algo que a nossa
+    não tem). Lado ausente (apagado numa ponta) fica com o que existe. Preserva o fim de linha."""
+    def estagio(n):
+        r = subprocess.run(["git", "show", f":{n}:{f}"], cwd=RAIZ, capture_output=True)
+        return r.stdout if r.returncode == 0 else b""
+    ours, theirs = estagio(2), estagio(3)
+    eol = b"\r\n" if b"\r\n" in (ours or theirs) else b"\n"
+    o = ours.replace(b"\r\n", b"\n").rstrip(b"\n")
+    t = theirs.replace(b"\r\n", b"\n").rstrip(b"\n")
+    if not t or t in o:
+        corpo = o
+    elif not o or o in t:
+        corpo = t
+    else:
+        corpo = o + b"\n\n" + t
+    with open(os.path.join(RAIZ, f), "wb") as fh:
+        fh.write((corpo + b"\n").replace(b"\n", eol) if corpo else b"")
+    git("add", "--", f)
+
+
 def unir_log(f):
     """Resolve conflito de log append-only: linhas de ours + as de theirs que não estão em ours. Preserva o fim de linha."""
     def estagio(n):
@@ -124,7 +155,9 @@ def mesclar_main():
     conflitos = [l for l in git("-c", "core.quotepath=false", "diff", "--name-only", "--diff-filter=U").stdout.splitlines() if l]
     for f in [f for f in conflitos if eh_log_append_only(f)]:
         unir_log(f)
-    duros = [f for f in conflitos if f not in AUTO and not eh_log_append_only(f)]
+    for f in [f for f in conflitos if eh_log_juntar(f)]:
+        juntar_versoes(f)
+    duros = [f for f in conflitos if f not in AUTO and not eh_log_append_only(f) and not eh_log_juntar(f)]
     if duros:
         git("merge", "--abort", ok=True)
         return duros

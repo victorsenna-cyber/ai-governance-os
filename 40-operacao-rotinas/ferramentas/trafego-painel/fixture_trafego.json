@@ -1,0 +1,364 @@
+﻿{
+  "777739433738233": {
+    "campaigns": {
+      "inicio": {
+        "data": [
+          {
+            "id": "101",
+            "name": "Campanha sintética",
+            "effective_status": "ACTIVE",
+            "created_time": "2026-11-01T12:00:00+0000",
+            "objective": "OUTCOME_ENGAGEMENT",
+            "daily_budget": "3100"
+          }
+        ]
+      }
+    },
+    "adsets": {
+      "inicio": {
+        "data": [
+          {
+            "id": "201",
+            "name": "Conjunto sintético",
+            "effective_status": "ACTIVE",
+            "created_time": "2026-11-01T12:00:00+0000",
+            "campaign_id": "101",
+            "optimization_goal": "CONVERSATIONS"
+          }
+        ]
+      }
+    },
+    "ads": {
+      "inicio": {
+        "data": [
+          {
+            "id": "301",
+            "name": "Anúncio 301",
+            "effective_status": "ACTIVE",
+            "created_time": "2026-11-01T12:00:00+0000",
+            "campaign_id": "101",
+            "adset_id": "201",
+            "creative": {
+              "thumbnail_url": "https://example.invalid/301.png"
+            }
+          },
+          {
+            "id": "302",
+            "name": "Anúncio 302",
+            "effective_status": "ACTIVE",
+            "created_time": "2026-11-01T12:00:00+0000",
+            "campaign_id": "101",
+            "adset_id": "201"
+          }
+        ]
+      }
+    },
+    "campaign": {
+      "inicio": {
+        "data": [
+          {
+            "account_name": "Conta sintética",
+            "spend": "8.10",
+            "impressions": "500",
+            "reach": "350",
+            "inline_link_clicks": "6",
+            "ctr": "1.6000",
+            "cpm": "16.20",
+            "campaign_id": "101",
+            "campaign_name": "Campanha sintética",
+            "date_start": "2026-11-20",
+            "actions": [
+              {
+                "action_type": "onsite_conversion.messaging_conversation_started_7d",
+                "value": "2"
+              },
+              {
+                "action_type": "onsite_conversion.instagram_follows",
+                "value": "1"
+              }
+            ],
+            "results": [
+              {
+                "indicator": "actions:onsite_conversion.messaging_conversation_started_7d",
+                "values": [
+                  {
+                    "value": "2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "account_name": "Conta sintética",
+            "spend": "8.10",
+            "impressions": "500",
+            "reach": "350",
+            "inline_link_clicks": "6",
+            "ctr": "1.6000",
+            "cpm": "16.20",
+            "campaign_id": "101",
+            "campaign_name": "Campanha sintética",
+            "date_start": "2026-11-21",
+            "actions": [
+              {
+                "action_type": "onsite_conversion.messaging_conversation_started_7d",
+                "value": "2"
+              },
+              {
+                "action_type": "onsite_conversion.instagram_follows",
+                "value": "1"
+              }
+            ],
+            "results": [
+              {
+                "indicator": "actions:onsite_conversion.messaging_conversation_started_7d",
+                "values": [
+                  {
+                    "value": "2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "campaign_id": "120253601254100334",
+            "campaign_name": "Perfil sintético",
+            "date_start": "2026-11-21",
+            "spend": "10.50",
+            "actions": [
+              {
+                "action_type": "onsite_conversion.instagram_profile_visit",
+                "value": "14"
+              }
+            ],
+            "results": [
+              {
+                "indicator": "actions:profile_visit_view",
+                "values": [
+                  {
+                    "value": "14"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "campaign_id": "120253601254100334",
+            "campaign_name": "Perfil sintético",
+            "date_start": "2026-11-22",
+            "spend": "19.00",
+            "actions": [],
+            "results": [
+              {
+                "indicator": "profile_visit_view",
+                "values": [
+                  {
+                    "value": "38"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "campaign_id": "120253601254100334",
+            "campaign_name": "Perfil sintético",
+            "date_start": "2026-11-23",
+            "spend": "11.25",
+            "actions": [
+              {
+                "action_type": "onsite_conversion.instagram_profile_visit",
+                "value": "9"
+              }
+            ],
+            "results": [
+              {
+                "indicator": "profile_visit_view",
+                "values": [
+                  {
+                    "value": "9"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "adset": {
+      "inicio": {
+        "data": [
+          {
+            "account_name": "Conta sintética",
+            "spend": "8.10",
+            "impressions": "500",
+            "reach": "350",
+            "inline_link_clicks": "6",
+            "ctr": "1.6000",
+            "cpm": "16.20",
+            "campaign_id": "101",
+            "campaign_name": "Campanha sintética",
+            "adset_id": "201",
+            "adset_name": "Conjunto sintético",
+            "date_start": "2026-11-20",
+            "actions": [
+              {
+                "action_type": "onsite_conversion.messaging_conversation_started_7d",
+                "value": "2"
+              },
+              {
+                "action_type": "onsite_conversion.instagram_follows",
+                "value": "1"
+              }
+            ],
+            "results": [
+              {
+                "indicator": "actions:onsite_conversion.messaging_conversation_started_7d",
+                "values": [
+                  {
+                    "value": "2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "account_name": "Conta sintética",
+            "spend": "8.10",
+            "impressions": "500",
+            "reach": "350",
+            "inline_link_clicks": "6",
+            "ctr": "1.6000",
+            "cpm": "16.20",
+            "campaign_id": "101",
+            "campaign_name": "Campanha sintética",
+            "adset_id": "201",
+            "adset_name": "Conjunto sintético",
+            "date_start": "2026-11-21",
+            "actions": [
+              {
+                "action_type": "onsite_conversion.messaging_conversation_started_7d",
+                "value": "2"
+              },
+              {
+                "action_type": "onsite_conversion.instagram_follows",
+                "value": "1"
+              }
+            ],
+            "results": [
+              {
+                "indicator": "actions:onsite_conversion.messaging_conversation_started_7d",
+                "values": [
+                  {
+                    "value": "2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ad": {
+      "inicio": {
+        "data": [
+          {
+            "account_name": "Conta sintética",
+            "spend": "8.10",
+            "impressions": "500",
+            "reach": "350",
+            "inline_link_clicks": "6",
+            "ctr": "1.6000",
+            "cpm": "16.20",
+            "campaign_id": "101",
+            "campaign_name": "Campanha sintética",
+            "adset_id": "201",
+            "adset_name": "Conjunto sintético",
+            "ad_id": "301",
+            "ad_name": "Anúncio 301",
+            "date_start": "2026-11-20",
+            "actions": [
+              {
+                "action_type": "onsite_conversion.messaging_conversation_started_7d",
+                "value": "2"
+              },
+              {
+                "action_type": "onsite_conversion.instagram_follows",
+                "value": "1"
+              }
+            ],
+            "results": [
+              {
+                "indicator": "actions:onsite_conversion.messaging_conversation_started_7d",
+                "values": [
+                  {
+                    "value": "2"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "paging": {
+          "next": "https://example.invalid/page2",
+          "cursors": {
+            "after": "pagina2"
+          }
+        }
+      },
+      "pagina2": {
+        "data": [
+          {
+            "account_name": "Conta sintética",
+            "spend": "8.10",
+            "impressions": "500",
+            "reach": "350",
+            "inline_link_clicks": "6",
+            "ctr": "1.6000",
+            "cpm": "16.20",
+            "campaign_id": "101",
+            "campaign_name": "Campanha sintética",
+            "adset_id": "201",
+            "adset_name": "Conjunto sintético",
+            "ad_id": "302",
+            "ad_name": "Anúncio 302",
+            "date_start": "2026-11-20",
+            "actions": [],
+            "results": []
+          },
+          {
+            "account_name": "Conta sintética",
+            "spend": "8.10",
+            "impressions": "500",
+            "reach": "350",
+            "inline_link_clicks": "6",
+            "ctr": "1.6000",
+            "cpm": "16.20",
+            "campaign_id": "101",
+            "campaign_name": "Campanha sintética",
+            "adset_id": "201",
+            "adset_name": "Conjunto sintético",
+            "ad_id": "302",
+            "ad_name": "Anúncio 302",
+            "date_start": "2026-11-21",
+            "actions": [
+              {
+                "action_type": "profile_visit_view",
+                "value": "3"
+              }
+            ],
+            "results": [
+              {
+                "indicator": "profile_visit_view",
+                "values": [
+                  {
+                    "value": "3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

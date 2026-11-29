@@ -43,6 +43,10 @@
   .k-rot { font-family:"Montserrat"; font-weight:700; font-size:7pt; letter-spacing:2.6pt; text-transform:uppercase; color:var(--fraco); }
   .k-obj { font-family:"Anton", sans-serif; text-transform:uppercase; font-size:31pt; line-height:1.05; color:var(--branco); margin:1.5mm 0 1mm 0; }
   .k-obj span { color:var(--azul-claro); }
+  /* a marca (16/11/2026): a folha não tem capa, então a assinatura fica no topo, à direita do rótulo.
+     O desenho vem de --marca-img (noturno.css, bloco gerado pelo marca.py). */
+  .k-topo { display:flex; justify-content:space-between; align-items:center; }
+  .k-marca { flex:none; width:26mm; height:calc(26mm * 0.3605); margin:-2mm -2mm -2mm 4mm; background:var(--marca-img) right center / contain no-repeat; }
   .k-antes { font-size:8.6pt; color:var(--fraco); border-top:1px solid var(--borda); border-bottom:1px solid var(--borda); padding:1.6mm 0; margin:2mm 0 4mm 0; }
   .k-antes b { font-family:"Montserrat"; font-weight:700; font-size:6.6pt; letter-spacing:1.6pt; color:var(--azul-claro); margin-right:2mm; }
 
@@ -98,7 +102,7 @@
 <body>
 
 <!-- ========== PÁGINA 1 · PAINEL DA CALL ========== -->
-<div class="k-rot">[Conta] · call hoje, [HH]h[MM] · folha interna</div>
+<div class="k-topo"><div class="k-rot">[Conta] · call hoje, [HH]h[MM] · folha interna</div><div class="k-marca"></div></div>
 <div class="k-obj">[Ele/Ela] sai [com o quê]: <span>[o desfecho em 3 a 5 palavras]</span></div>
 <div class="k-antes"><b>ANTES DE ENTRAR</b>[o que fazer antes de abrir a call, numa linha]</div>
 

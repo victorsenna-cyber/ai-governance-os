@@ -1,0 +1,9 @@
+[Unit]
+Description=Recolher os painéis externos preparados pelo vigia
+
+[Timer]
+OnCalendar=*:05,20,35,50
+Persistent=true
+
+[Install]
+WantedBy=timers.target

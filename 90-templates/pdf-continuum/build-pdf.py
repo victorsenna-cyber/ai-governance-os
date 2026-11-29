@@ -52,13 +52,15 @@ PALETAS = {
 }""",
 }
 
-# marca geométrica da capa (círculos concêntricos + vesica) — neutra de propósito
-MARCA = """<svg width="112" height="112" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="56" cy="56" r="53" stroke="%(medio)s" stroke-width=".7"/>
-  <circle cx="56" cy="56" r="40" stroke="%(ouro)s" stroke-width=".7"/>
-  <circle cx="56" cy="56" r="22" stroke="%(ouro)s" stroke-width=".55" opacity=".85"/>
-  <circle cx="56" cy="56" r="7" stroke="%(realce)s" stroke-width=".9"/>
-  <circle cx="56" cy="56" r="1.7" fill="%(ouro)s"/>
+# marca da capa (regra do catálogo: a marca em todos os modelos): o laço a 30 graus,
+# versão completa em uma cor (tinta), copiado de
+# 945-branding/01 - identidade visual/logo-continuum/kit-final/svg/simbolo-uma-cor-preto.svg.
+# Uma cor porque a capa formal troca de paleta: o kit manda a versão de uma tinta sobre cor que não é
+# a da marca. Não girar, não recolorir pela paleta, não redesenhar: mudou no kit, copia-se de novo.
+# (Antes aqui ficavam círculos concêntricos, neutros de propósito; a marca antiga não tinha forma única.)
+MARCA = """<svg width="112" height="112" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M33.49 46.24 L41.18 50.68 L41.18 39.13 L38.49 37.58 Z M66.51 53.76 L58.82 49.32 L58.82 60.87 L61.51 62.42 Z" fill="#0F1013"/>
+  <path d="M35.99 41.91 L18.31 52.11 A10 10 0 0 0 13.31 60.77 L13.31 65.41 A10 10 0 0 0 18.31 74.07 L22.33 76.38 A10 10 0 0 0 32.33 76.38 L45 69.07 A10 10 0 0 0 50 60.41 L50 39.59 A10 10 0 0 1 55 30.93 L67.67 23.62 A10 10 0 0 1 77.67 23.62 L81.69 25.93 A10 10 0 0 1 86.69 34.59 L86.69 39.23 A10 10 0 0 1 81.69 47.89 L64.01 58.09" fill="none" stroke="#0F1013" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
 </svg>"""
 
 EMOJIS = [
@@ -96,11 +98,7 @@ def cor(paleta, nome, padrao):
 def monta_capa(c, paleta):
     if not c:
         return ""
-    marca = MARCA % {
-        "ouro":   cor(paleta, "ouro", "#C9A24B"),
-        "medio":  cor(paleta, "ouro-medio", "#D9C59A"),
-        "realce": cor(paleta, "realce", "#6B1E36"),
-    }
+    marca = MARCA  # uma cor fixa (tinta da marca); não segue a paleta do documento
     subs = "<br>".join(c.get("subtitulo", []))
     metas = "".join(
         "<div><b>%s</b> %s</div>" % (k, v) for k, v in c.get("meta", {}).items()

@@ -11,7 +11,8 @@
 3. **Anexo de escopo:** escrever ANTES do contrato, em linguagem que o cliente entende. O anexo é o anti-scope-creep; o que não está nele, não está no preço.
 4. **Gate de red lines** (`POLITICAS-JURIDICAS.md` §4): rodar o checklist §3 abaixo. Red line alterada = alçada do {{OPERADOR}} + registro do porquê.
 5. **Formalizar no nível certo** (`POLITICAS` §2): site = proposta + aceite escrito (mínimo) · Assessoria/tráfego = contrato assinado (padrão) · societário = só assinado.
-6. **Arquivar:** PDF final + aceite/assinatura + comprovante da entrada, nomeado `AAAA-MM-DD-<cliente>-<produto>`, cópia em drive.
+6. **Gerar o PDF pelo modelo 14:** `python3 -X utf8 90-templates/pdf-contrato/gerar_contrato.py contrato.md saida.pdf --id "<instrumento> · <cliente>"`. Enquanto houver slot, sai como **minuta** (os campos marcados e MINUTA no rodapé). **O que vai para assinatura sai com `--exigir-completo`**, que reprova campo em aberto. A versão para o nosso advogado sai com `--interno` (mantém nota interna e pontos de revisão) e nunca vai à outra parte. O gerador confere que o texto do PDF é idêntico ao do `.md`; reprovado não se envia. Regra: `90-templates/pdf-contrato/README.md`.
+7. **Arquivar:** PDF final + aceite/assinatura + comprovante da entrada, nomeado `AAAA-MM-DD-<cliente>-<produto>`, cópia em drive.
 
 ## 2. Matriz produto → instrumento
 
@@ -35,6 +36,7 @@
 - [ ] Contratante correto (hoje: {{OPERADOR}}, pessoa física; cláusula de cessão ao futuro CNPJ presente)?
 - [ ] Valores, datas e slots conferidos por leitura em voz alta?
 - [ ] O cliente consegue entender o anexo de escopo sem tradutor? (contrato claro fecha mais rápido)
+- [ ] 🔴 **O PDF que vai para assinatura saiu do `gerar_contrato.py --exigir-completo` e foi aprovado** (modelo 14: texto idêntico ao `.md`, nenhum campo em aberto, nenhuma nota interna)? As páginas renderizadas foram olhadas (`--paginas`)?
 
 ## 4. Revisão de contrato de terceiro (quando NOS mandam um)
 

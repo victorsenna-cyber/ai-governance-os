@@ -5,11 +5,11 @@
 
 ## O que é
 
-Um PDF A4 deitado, de uma página só, com o resultado **fechado** de uma ou mais campanhas, no visual do painel de resultado (`40-operacao-rotinas/ferramentas/painel-resultado/`): fundo quase preto, azul petróleo, ciano como único destaque, Plus Jakarta Sans e o logo da casa. **Mostra dados, não tem título nem frase de venda.** Para enviar ao cliente o fechamento de um teste ou de um ciclo. A leitura viva continua sendo o painel.
+Um PDF A4 deitado, de uma página só, com o resultado **fechado** de uma ou mais campanhas, no visual do painel de resultado (`40-operacao-rotinas/ferramentas/painel-resultado/`): fundo quase preto, azul petróleo, ciano como único destaque, Plus Jakarta Sans e a assinatura da casa (kit final, `945-branding/01 - identidade visual/logo-continuum/kit-final/svg/assinatura-horizontal-uma-cor-branco.svg`). **Mostra dados, não tem título nem frase de venda.** Para enviar ao cliente o fechamento de um teste ou de um ciclo. A leitura viva continua sendo o painel.
 
 | Bloco | Conteúdo |
 |---|---|
-| Topo | logo + três chips (cliente · produto, canal, período e estado) |
+| Topo | assinatura da casa + três chips (cliente · produto, canal, período e estado) |
 | 6 números | investido (sobre a verba) · **conversas** · **custo por conversa** (os dois em destaque) · impressões com CPM · visitas ao perfil com custo por visita · seguidores |
 | 2 gráficos | conversas acumuladas (barras, a última em destaque) · custo por conversa acumulado (linha). Eixo único, valor escrito em cada ponto, porque PDF não tem passar o mouse |
 | Tabela | por campanha: investido, conversas, custo/conversa, CPM, impressões, alcance, frequência, visitas, seguidores, conversas por mil impressões. Com mais de uma campanha, a linha de total |
@@ -25,6 +25,8 @@ Um PDF A4 deitado, de uma página só, com o resultado **fechado** de uma ou mai
 3. **Abrir a prévia e olhar** antes de enviar: número cortado, texto quebrando, eixo.
 
 O visual mora em `estilo.css`. Mudou o estilo, muda aqui, nunca no HTML de um cliente.
+
+**A marca da casa:** é o modelo 8. A assinatura horizontal em uma cor (branca, sobre o fundo escuro) fica na faixa do topo e é lida do SVG do kit a cada geração pelo `gerar_dashboard.py`; sem o arquivo do kit, o topo mostra o nome da empresa. Não girar, não recolorir pela paleta da conta, não redesenhar, não colar o desenho no HTML do cliente.
 
 ## Regras
 

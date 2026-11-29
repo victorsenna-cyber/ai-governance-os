@@ -21,8 +21,9 @@ import sys as _sys, os as _os
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))), '40-operacao-rotinas', 'ferramentas'))
 from navegador import chrome_path  # noqa: E402  Chrome em Windows, macOS e Linux (ou CHROME=<caminho>)
 CHROME = chrome_path()
-# Logo opcional: sem o arquivo, o topo mostra o nome da empresa.
-LOGO = GOV / "40-operacao-rotinas/ferramentas/painel-resultado/logo-continuum.png"
+# A marca: a assinatura horizontal do kit final, em branco, lida do kit a cada geração.
+# Opcional: sem o arquivo, o topo mostra o nome da empresa.
+LOGO = GOV / "945-branding/01 - identidade visual/logo-continuum/kit-final/svg/assinatura-horizontal-uma-cor-branco.svg"
 EMPRESA = "{{EMPRESA}}"
 
 
@@ -187,7 +188,7 @@ def gerar(dados_path):
     D = json.loads(dp.read_text(encoding="utf-8"))
     kpis, graficos, tabela = corpo_generico(D) if "kpis" in D else corpo_campanha(D)
     empresa = D.get("empresa") or EMPRESA
-    logo = (f'<img src="data:image/png;base64,{base64.b64encode(LOGO.read_bytes()).decode()}" alt="{empresa}">'
+    logo = (f'<img src="data:image/svg+xml;base64,{base64.b64encode(LOGO.read_bytes()).decode()}" alt="{empresa}">'
             if LOGO.exists() else f'<div class="marca">{empresa}</div>')
     css = (AQUI / "estilo.css").read_text(encoding="utf-8")
     chips = "".join(f'<div class="chip">{c}</div>' for c in D["chips"])

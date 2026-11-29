@@ -26,8 +26,11 @@
   <section id="porta" class="porta" hidden>
     <form id="f-entrar">
       <h1><img src="simbolo.png" alt="">{{EMPRESA}}</h1>
-      <input id="email" type="email" autocomplete="username" placeholder="e-mail" aria-label="E-mail" required>
-      <input id="senha" type="password" autocomplete="current-password" placeholder="senha" aria-label="Senha">
+      <!-- rótulo visível acima de cada campo; o botão de mostrar a senha entra pelo sis.entrada -->
+      <label class="sis-porta-rot" for="email">E-mail</label>
+      <input id="email" type="email" autocomplete="username" placeholder="voce@exemplo.com" required>
+      <label class="sis-porta-rot" for="senha">Senha</label>
+      <input id="senha" type="password" autocomplete="current-password">
       <button type="submit">Entrar</button>
       <button id="pedir-link" class="link" type="button">Primeiro acesso ou esqueceu a senha? Receber link por e-mail</button>
       <p id="porta-msg" role="status"></p>
@@ -38,8 +41,10 @@
     <form id="f-senha">
       <h1><img src="simbolo.png" alt="">{{EMPRESA}}</h1>
       <p class="lead">Crie a senha das próximas entradas. O link por e-mail fica só para quando esquecer.</p>
-      <input id="senha-nova" type="password" autocomplete="new-password" minlength="8" placeholder="nova senha (8 ou mais)" aria-label="Nova senha" required>
-      <input id="senha-conf" type="password" autocomplete="new-password" minlength="8" placeholder="repita a senha" aria-label="Repita a senha" required>
+      <label class="sis-porta-rot" for="senha-nova">Nova senha · 8 caracteres ou mais</label>
+      <input id="senha-nova" type="password" autocomplete="new-password" minlength="8" required>
+      <label class="sis-porta-rot" for="senha-conf">Repita a senha</label>
+      <input id="senha-conf" type="password" autocomplete="new-password" minlength="8" required>
       <button type="submit">Salvar senha e entrar</button>
       <p id="definir-msg" role="status"></p>
     </form>

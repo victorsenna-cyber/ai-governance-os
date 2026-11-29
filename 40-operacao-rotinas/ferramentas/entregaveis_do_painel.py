@@ -12,8 +12,8 @@ O botão WhatsApp chama a Evolution e envia a mensagem por ela, com popup de con
 Caminho: popup confirmado no sistema → pedir_envio_entregavel() → public.entregaveis_envios (012-envio-entregavel.sql) →
 AQUI, na VPS, a cada passada do contexto.service (chamado pelo decisoes-do-painel.py): entregaveis_envios_pendentes(token)
 → confere a task no clone (revisao/, tipo entregavel, estado pronto) → lê o PDF do clone (só sob <conta>/entregaveis/,
-≤ 15 MB) → POST /fila no mensageiro, já aprovado por "operador:painel" (o clique confirmado é o ✅ dele sobre aquele texto)
-→ /fila/<id>/agora (ordem dele fura a janela, nunca os tetos nem o intervalo) → marca 'na_fila'. Nas passadas seguintes:
+≤ 15 MB) → POST /fila/diretriz. A redação e a prova ficam na fila aguardando o ok sobre a versão exibida.
+O pedido fica 'na_fila'. Nas passadas seguintes:
 o mensageiro enviou → a task vai para entregue/ pelo mesmo caminho do "Enviado" (acoes_do_painel.py: enviado_em,
 enviado_por: painel) e o pedido fica 'enviado'; falhou ou foi recusado → 'falhou' com o erro, que a aba mostra.
 
@@ -123,24 +123,21 @@ def rodar(tk, dry=False, so_estado=False):
                           f"{(midia or {}).get('fileName') or '—'} · {erro or 'ok'}")
                     continue
                 if not erro:
-                    corpo = {"para": para, "texto": p["texto"], "origem": "entregavel-painel", "por": "operador:painel",
-                             "aprovado": True, "instancia": p["instancia"], "nome": p.get("nome"), "conta": p.get("conta")}
+                    corpo = dict(para=para, tipo="painel_entregavel", referencia=f"{tid}:{pid}", material=p["texto"],
+                                 instancia=p["instancia"], nome=p.get("nome"), conta=p.get("conta"))
                     if midia:
                         corpo["midia"] = midia
-                    s, r = _comum.mensageiro(env, "POST", "/fila", corpo, tempo=120)
-                    if s != 201:
-                        erro = f"fila HTTP {s}: {str(r)[:200]}"
+                    s, r = _comum.mensageiro(env, "POST", "/fila/diretriz", corpo, tempo=120)
+                    if s != 201 or r.get("estado") not in ("aguardando", "aprovado", "enviado"):
+                        erro = f"redação HTTP {s}: {r.get('estado') or r.get('erro')}"
                     else:
                         fila_id = r["id"]
-                        s, r = _comum.mensageiro(env, "POST", f"/fila/{fila_id}/agora", {"por": "operador:painel"})
-                        if s != 200:
-                            erro = f"na fila ({fila_id}), mas /agora HTTP {s}: {str(r)[:160]}; sai na janela"
                 marcar(tk, pid, fila_id, "na_fila" if fila_id else "falhou", erro)
                 print(("🔴 " if erro else "✅ ") + f"entregável {tid}: " + (erro or f"na fila {fila_id}"))
                 if fila_id:
-                    linhas.append(f"## {quando} · entregável {tid} posto na fila (botão WhatsApp, confirmado no popup) · "
+                    linhas.append(f"## {quando} · entregável {tid} redigido para revisão (botão WhatsApp) · "
                                   f"pelo número {p['instancia']} · {p.get('nome') or p['para']} · `{fila_id}`"
-                                  f"{' · 📎 ' + midia['fileName'] if midia else ''}\n\n{mdp.citar(p['texto'])}")
+                                  f"{' · 📎 ' + midia['fileName'] if midia else ''}\n\n{mdp.citar(r['texto'])}")
                 n += 1
             elif p["estado"] == "na_fila" and p.get("fila_id"):
                 s, it = _comum.mensageiro(env, "GET", f"/fila/{p['fila_id']}")

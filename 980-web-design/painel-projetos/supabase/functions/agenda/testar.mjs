@@ -47,6 +47,7 @@ globalThis.fetch = async (u, init = {}) => {
   if (u.host === 'oauth2.googleapis.com') return resp({ access_token: 'at', expires_in: 3600, refresh_token: 'rt-novo' });
   const m = u.pathname.match(/\/calendar\/v3\/calendars\/primary\/events(?:\/([^/]+))?$/);
   chamadasG.push(`${init.method || 'GET'} ${u.pathname.split('/events')[1] || '/'}?${u.searchParams}`);
+  if (u.pathname.endsWith('/calendars/primary')) return resp({ id: 'agenda@example.com', summary: 'Continuum' });   // a conta vem do id
   if (!m) return resp({ error: { message: 'url' } }, 404);
   const id = m[1] && decodeURIComponent(m[1]), corpo = init.body ? JSON.parse(init.body) : null, met = init.method || 'GET';
   if (!id && met === 'GET') return resp({ summary: 'agenda@example.com', items: [...cal.values()] });

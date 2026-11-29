@@ -6,13 +6,19 @@ Fontes:
   30-comercial/assessoria-prospects/<pasta>/PAINEL.md   ficha do prospect (molde: 90-templates/prospect/PAINEL.md)
   clientes/<Conta>/PAINEL.md com fase prospecto|proposta   a conta que ainda é proposta
   clientes/<Conta>/PAINEL.md com recorrencia/mensalidade   a receita contratada das contas em entrega
+
+Alertas: cada um leva `regra`
+(proposta_vencida · proposta_vence · passo_atrasado · sem_conversa · sem_passo · proposta_incompleta · aceite_sem_conta ·
+dor_hipotese · sem_dor · sem_recomendacao; e espera_resposta, que o painel-projetos.py cola do sem_resposta.py) e `classe`
+(ato · arrumacao). O resumo conta só "ato" (contar_alertas); `alertas_arrumacao` diz quantos a sessão resolve na ficha.
 """
 import datetime as dt
 import os
 import re
 
 ETAPAS = ("contato", "g0", "ancoras", "proposta", "aceite", "perdido")
-NOME_ETAPA = dict(contato="Contato", g0="G0", ancoras="Âncoras", proposta="Proposta", aceite="Aceite → D0", perdido="Perdido")
+# o nome que a tela mostra; a chave da etapa no PAINEL.md não muda
+NOME_ETAPA = dict(contato="Contato", g0="Diagnóstico", ancoras="Números da proposta", proposta="Proposta", aceite="Aceite", perdido="Perdido")
 PROB = dict(contato=10, g0=25, ancoras=40, proposta=60, aceite=100, perdido=0)
 FASE_PARA_ETAPA = dict(prospecto="contato", proposta="proposta")
 
@@ -72,26 +78,36 @@ def _item(nome, pasta_rel, fm, hoje, toque, origem_tipo):
     sem_toque = (hoje - ult).days if ult else None
     alertas = []
     vivo = etapa not in ("aceite", "perdido", None)
+    # todo alerta leva `regra` (chave curta, por onde a tela filtra) e `classe`:
+    # "ato" pede ação do operador ou da operação; "arrumacao" a sessão resolve na ficha. Texto e ato em português de gente;
+    # o porquê do método fica em `porque`, que só aparece no detalhe.
+    def al(nivel, regra, classe, texto, ato, porque=""):
+        alertas.append(dict(nivel=nivel, regra=regra, classe=classe, texto=texto, ato=ato, **({"porque": porque} if porque else {})))
+    dd = lambda n: f"{n} dia{'s' if n != 1 else ''}"  # noqa: E731
     if vivo and validade is not None:
         dv = (validade - hoje).days
         if dv < 0:
-            alertas.append(dict(nivel="vermelho", texto=f"proposta vencida há {-dv} d", ato="renovar a validade por escrito ou dar como perdida"))
+            al("vermelho", "proposta_vencida", "ato", f"proposta venceu há {dd(-dv)}", "renovar a validade por escrito ou encerrar")
         elif dv <= 3:
-            alertas.append(dict(nivel="amarelo", texto=f"proposta vence em {dv} d", ato="follow-up com a validade"))
+            al("amarelo", "proposta_vence", "ato", "proposta vence hoje" if dv == 0 else f"proposta vence em {dd(dv)}",
+               "mandar o follow-up lembrando a validade")
     if vivo and prox is not None and prox < hoje:
-        alertas.append(dict(nivel="amarelo", texto=f"próximo passo vencido há {(hoje - prox).days} d", ato=fm.get("proximo_passo") or "dar o próximo passo"))
+        al("amarelo", "passo_atrasado", "ato", f"próximo passo atrasado há {dd((hoje - prox).days)}", fm.get("proximo_passo") or "dar o próximo passo")
     if vivo and sem_toque is not None and sem_toque > 7:
-        alertas.append(dict(nivel="vermelho" if sem_toque > 21 else "amarelo", texto=f"sem toque há {sem_toque} d",
-                            ato="mensagem com um pedido concreto (silêncio esfria proposta)"))
+        al("vermelho" if sem_toque > 21 else "amarelo", "sem_conversa", "ato", f"sem conversa há {dd(sem_toque)}",
+           "mandar mensagem com um pedido concreto", "silêncio esfria proposta")
     if vivo and not fm.get("proximo_passo"):
-        alertas.append(dict(nivel="amarelo", texto="sem próximo passo", ato="escrever o próximo ato e a data na ficha"))
+        al("amarelo", "sem_passo", "ato", "sem próximo passo combinado", "definir o próximo passo e a data")
     checklist = {k: (fm.get("embarque_" + k) or "").strip().lower() for k in ("jornada", "primeiro_valor", "plano")}
     if etapa == "proposta" and any(v != "sim" for v in checklist.values()):
-        faltam = [dict(jornada="jornada de onboarding", primeiro_valor="primeiro valor datado", plano="esboço do plano")[k] for k, v in checklist.items() if v != "sim"]
-        alertas.append(dict(nivel="amarelo", texto="Embarque incompleto: " + ", ".join(faltam),
-                            ato="a proposta leva a jornada, o primeiro valor com data e o esboço do plano (método §3)"))
+        faltam = [dict(jornada="como começa", primeiro_valor="quando sai o primeiro resultado", plano="o plano")[k] for k, v in checklist.items() if v != "sim"]
+        al("amarelo", "proposta_incompleta", "ato", "a proposta ainda não diz: " + (", ".join(faltam[:-1]) + " e " + faltam[-1] if len(faltam) > 1 else faltam[0]),
+           "completar antes de enviar", "Onboarding Orquestrado, embarque: a proposta leva a jornada, o primeiro valor com data e o esboço do plano")
+    if any(a["regra"] == "proposta_vencida" for a in alertas):
+        # proposta vencida tem um ato só, renovar ou encerrar: completar o texto ou combinar passo vem depois dele
+        alertas[:] = [a for a in alertas if a["regra"] not in ("proposta_incompleta", "sem_passo")]
     if etapa == "aceite" and origem_tipo == "prospect":
-        alertas.append(dict(nivel="vermelho", texto="aceite sem conta aberta", ato="abrir a conta em clientes/ com onb_d0 = data do aceite (trilho, etapa 0)"))
+        al("vermelho", "aceite_sem_conta", "ato", "aceitou e a conta ainda não foi aberta", "abrir a conta com a data do aceite")
     # METODO-DECISAO-DE-OFERTA (passo 1, procedência): só ficha de prospect, só viva
     dor = (fm.get("dor") or "").strip()
     mf = re.match(r"^\s*([DOIVdoiv])(?![A-Za-zÀ-ú])", fm.get("dor_fonte") or "")   # a letra da classe vem primeiro; "<operador>, <data>" não é V
@@ -99,13 +115,13 @@ def _item(nome, pasta_rel, fm, hoje, toque, origem_tipo):
     oferta = (fm.get("produto") or fm.get("oferta_recomendada") or "").strip()
     if vivo and origem_tipo == "prospect":
         if not dor:
-            alertas.append(dict(nivel="amarelo", texto="ficha sem dor", ato="escrever a dor em uma linha e a fonte (D, O, I ou V) no PAINEL.md"))
+            al("amarelo", "sem_dor", "arrumacao", "falta registrar a dor", "a sessão preenche na próxima leitura da conversa")
         elif oferta and fonte in ("I", "V"):
-            quem = "de indicador" if fonte == "I" else "de leitura nossa"
-            alertas.append(dict(nivel="vermelho", texto=f"oferta com dor só {quem}",
-                                ato="a primeira pergunta da conversa confirma a dor com a pessoa (vira D); até lá é hipótese de entrada, não proposta"))
+            al("vermelho", "dor_hipotese", "ato", "a dor ainda vem de um indicador: a pessoa não disse" if fonte == "I"
+               else "a dor ainda é leitura nossa: a pessoa não disse", "confirmar na primeira pergunta, antes de propor",
+               "até a pessoa dizer, é hipótese de entrada, não proposta")
         if (fm.get("produto") or "").strip() and not (fm.get("oferta_recomendada") or "").strip():
-            alertas.append(dict(nivel="amarelo", texto="produto sem recomendação registrada", ato="rodar o METODO-DECISAO-DE-OFERTA e preencher oferta_recomendada e oferta_gatilho"))
+            al("amarelo", "sem_recomendacao", "arrumacao", "falta registrar qual produto recomendamos", "a sessão preenche pela decisão de oferta")
     return dict(
         nome=nome, pasta=pasta_rel, origem_tipo=origem_tipo, etapa=etapa, etapa_nome=NOME_ETAPA.get(etapa) if etapa else "sem etapa",
         produto=fm.get("produto", ""), valor=valor, recorrencia=rec, meses=meses, valor_total=total,
@@ -178,8 +194,22 @@ def montar(raiz, contas_fm, hoje, ler, ultimo_toque_pasta):
             propostas_valor=round(sum(i["valor_total"] or 0 for i in vivos if i["etapa"] == "proposta"), 2),
             sem_valor=sum(1 for i in vivos if i["valor"] is None),
             win_rate=round(100 * len(ganhos) / len(fechados)) if fechados else None, base_win_rate=len(fechados),
-            alertas_vermelhos=sum(1 for i in itens for a in i["alertas"] if a["nivel"] == "vermelho"),
-            alertas_amarelos=sum(1 for i in itens for a in i["alertas"] if a["nivel"] == "amarelo")))
+            **contar_alertas(itens)))
+
+
+def contar_alertas(itens):
+    """Vermelhos e amarelos contam só os alertas de classe "ato"; a arrumação de ficha vai à parte."""
+    al = [a for i in itens for a in i["alertas"]]
+    ato = [a for a in al if a.get("classe", "ato") == "ato"]
+    return dict(alertas_vermelhos=sum(1 for a in ato if a["nivel"] == "vermelho"),
+                alertas_amarelos=sum(1 for a in ato if a["nivel"] == "amarelo"),
+                alertas_arrumacao=len(al) - len(ato))
+
+
+def recontar(comercial):
+    """Depois que o painel-projetos.py acrescenta alertas (quem espera resposta), o resumo se refaz pela mesma régua."""
+    comercial["resumo"].update(contar_alertas(comercial["itens"]))
+    return comercial
 
 
 def receita(contas, recebidas, hoje, casa, lanc=None):

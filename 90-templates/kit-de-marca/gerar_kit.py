@@ -49,6 +49,15 @@ def tokens_css(k):
         v = a.get(t) or k.get("fontes_padrao", {}).get(t)
         if v: linhas.append("  %s: %s;" % (t, v))
     linhas += ["  --raio: %s;" % k.get("raio", "4px"), "  --margem: 84px;", "}", ""]
+    # 15/11/2026 (o fabricante da conta, que reprova fonte que não carregou e fonte do Google): "fontes_locais" no kit.json
+    # = [{"familia", "peso", "estilo", "arquivo"}] vira @font-face com ./fontes/<arquivo>.woff2 e .ttf (estáticas, nunca
+    # variáveis: a variável vira Type3 no PDF). Sem a chave, tokens.css sai como antes.
+    for f in k.get("fontes_locais") or []:
+        linhas.append("@font-face { font-family: '%s'; font-weight: %s; font-style: %s; font-display: block; "
+                      "src: url('./fontes/%s.woff2') format('woff2'), url('./fontes/%s.ttf') format('truetype'); }"
+                      % (f["familia"], f.get("peso", 400), f.get("estilo", "normal"), f["arquivo"], f["arquivo"]))
+    if k.get("fontes_locais"):
+        linhas.append("")
     return "\n".join(linhas)
 
 def pecas_da_prancha(k):

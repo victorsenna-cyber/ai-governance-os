@@ -24,6 +24,7 @@ Teste sem hook:
   python3 -X utf8 gate-fecho.py --testar-sub "texto do relatório"   → idem no SubagentStop
   python3 -X utf8 gate-fecho.py --testar-adiou "texto"              → diz se o Stop-N1 bloquearia
   python3 -X utf8 gate-fecho.py --testar-pediu-tempo "fala dele"    → diz se a fala pede o adiamento (P3)
+  python3 -X utf8 gate-fecho.py --testar-devolveu "texto"           → "decisão é sua" em qualquer ponto, sem item
 """
 import io, json, os, re, sys, time
 
@@ -119,6 +120,21 @@ def julgar_fecho(texto):
     return m.group(0)
 
 
+# O julgar_fecho só lê a cauda e isenta por qualquer palavra da LISTA nos 300 caracteres anteriores; uma decisão
+# devolvida ao operador no MEIO da resposta (depois de ele ter mandado outro modelo decidir) passava. Aqui: a frase
+# em qualquer ponto da resposta, isenta só se a PRÓPRIA frase (ou as 250 letras seguintes) cita o item da lista que a segura.
+DEVOLVEU = re.compile(r"(uma |a |essa |esta )?decis[ãa]o [ée] (sua|tua|do operador)\b|fica (com|a) (voc[êe]|o operador) (decidir|a decis)", re.I)
+
+
+def julgar_devolveu(texto):
+    texto = texto or ""
+    for m in DEVOLVEU.finditer(texto):
+        ini = max(texto.rfind(". ", 0, m.start()), texto.rfind("\n", 0, m.start()), m.start() - 160, 0)
+        if not LISTA.search(texto[ini: m.end() + 250]):
+            return m.group(0)
+    return None
+
+
 def julgar_adiou(texto):
     """Nível 1: a resposta segurou ou adiou o ato pedido por regra mecânica, sem trava da lista 1–4."""
     m = ADIOU.search(texto or "")
@@ -155,6 +171,8 @@ def main():
         r = julgar_fecho(" ".join(a[1:])); print("BLOQUEIA:" if r else "passa", r or ""); return
     if a[:1] == ["--testar-adiou"]:
         r = julgar_adiou(" ".join(a[1:])); print("BLOQUEIA:" if r else "passa", r or ""); return
+    if a[:1] == ["--testar-devolveu"]:
+        r = julgar_devolveu(" ".join(a[1:])); print("BLOQUEIA:" if r else "passa", r or ""); return
     if a[:1] == ["--testar-pediu-tempo"]:
         r = PEDIU_TEMPO.search(" ".join(a[1:])); print("ADIAMENTO DELE:" if r else "não pede tempo", r.group(0) if r else ""); return
     if a[:1] == ["--testar-sub"]:
@@ -190,6 +208,14 @@ def main():
                  "execute agora, escreva a exceção onde a regra age (código ou política), registre e diga no fecho. Só segura "
                  "item 1 a 4 da lista fechada (dinheiro, contrato, mensagem a terceiro, apagar de vez) sem a palavra dele sobre "
                  "o ato; nesse caso, diga qual item. Se ninguém pediu o ato (rotina automática), reescreva o fecho dizendo isso.")
+        return
+    r = julgar_devolveu(texto)
+    if r:
+        registrar("Stop-devolveu", r, sessao)
+        bloquear(f"Gate de fecho (CLAUDE.md §5.2; PROTOCOLO-MULTI-MODELO.md §1-quater-bis): a resposta devolve uma decisão ao "
+                 f"operador (\"{r}\") sem citar o item da lista fechada que a segura. Se ele mandou outro modelo "
+                 "decidir, o veredito dele É a decisão: execute-a, teste e diga no fecho o que foi feito. Só volta para o "
+                 "operador o que é item 1 a 7 da lista (diga qual) ou encolhe a lista / revoga palavra dele (cartão).")
         return
     r = julgar_fecho(texto)
     if r:

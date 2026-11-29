@@ -260,7 +260,7 @@ def montar(r):
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Roteiro do dia</title>
 <link rel="stylesheet" href="noturno.css"><link rel="stylesheet" href="eletrico.css"><style>{ESTILO}</style></head><body>
 <div class="capa"><div class="miolo">
-  <div class="kicker">{' '.join(E(c['kicker']))}</div>
+  <div class="kicker">{E(c['kicker'])}</div>
   <h1>{E(c['titulo'])} <span>{E(c['span'])}</span></h1>
   <p class="lead">{c['lead']}</p>
   <div class="botao">ROTEIRO INTERNO · USO DO OPERADOR</div>

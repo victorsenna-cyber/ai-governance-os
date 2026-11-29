@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>PDF de teste</title>
+<style>body{margin:0;padding:24px;font:15px system-ui,sans-serif;background:#fff;color:#111}</style></head>
+<body><h1>PDF de teste</h1><p>Na bancada, o botão do PDF abre esta página no lugar do PDF da call.</p><p id="c"></p>
+<script>document.getElementById('c').textContent = 'caminho pedido: ' + (new URLSearchParams(location.search).get('caminho') || '');</script>
+</body></html>

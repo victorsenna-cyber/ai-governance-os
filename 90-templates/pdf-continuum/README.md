@@ -111,7 +111,9 @@ Campos do JSON, todos opcionais exceto `titulo`:
 }
 ```
 
-A marca geométrica do canto superior direito — círculos concêntricos com vesica — **é neutra de propósito**. Herda as cores da paleta e não tenta imitar a identidade de nenhum cliente. Quando o cliente tiver logo própria e autorizada, ela substitui a marca, e a troca é feita no `build-pdf.py`, não no documento.
+A marca do canto superior direito é o **laço a 30 graus do kit da Continuum, em uma cor** (tinta `#0F1013`), a constante `MARCA` do `build-pdf.py`, copiada de `945-branding/01 - identidade visual/logo-continuum/kit-final/svg/simbolo-uma-cor-preto.svg`. Não segue a paleta do documento (antes eram círculos concêntricos com vesica, neutros). Quando o cliente tiver logo própria e autorizada, ela substitui a marca, e a troca é feita no `build-pdf.py`, não no documento.
+
+**A marca da casa:** este modelo é o 7 do catálogo e leva só o laço, no canto da capa (regra do catálogo: todo modelo carrega a marca). O desenho vem do kit: se o kit mudar, atualiza-se a `MARCA` a partir do SVG de origem. Não girar, não recolorir pela paleta da conta, não redesenhar.
 
 O rodapé da capa existe para uma coisa: **declarar a regra de leitura do arquivo** antes de a pessoa abrir a primeira seção.
 

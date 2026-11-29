@@ -60,6 +60,20 @@ def agora():
     return datetime.datetime.now(TZ)
 
 
+def maquina():
+    """Nome curto da máquina, o mesmo que o sincronizar.py põe no commit, só [a-z0-9-]."""
+    import socket
+    nome = re.sub(r"[^a-z0-9-]+", "-", (socket.gethostname() or "").split(".")[0].lower()).strip("-")
+    return nome or "maquina"
+
+
+def nome_rodada(quando, onde=None):
+    """RODADA-AAAA-MM-DD-HHMM-<maquina>.md. Sem a máquina, duas máquinas que rodam o despachante gravavam o mesmo
+    nome na mesma hora, a mescla parava em conflito e o clone de uma delas ficava atrás da main. Leitores aceitam o
+    formato antigo."""
+    return f"RODADA-{quando:%Y-%m-%d-%H%M}-{onde or maquina()}.md"
+
+
 def ler(p):
     return io.open(p, encoding="utf-8", newline="").read()
 
@@ -449,7 +463,7 @@ def main():
         return 0
 
     escrever(lock, str(os.getpid()))
-    rodada = [f"# RODADA {hoje:%Y-%m-%d %H:%M}", "", f"fatia: {fatia_rodada:,} tokens · gasto semana antes: {gasto:,}", ""]
+    rodada = [f"# RODADA {hoje:%Y-%m-%d %H:%M} · {maquina()}", "", f"fatia: {fatia_rodada:,} tokens · gasto semana antes: {gasto:,}", ""]
     falhas_seguidas = executadas = 0
     inicio_rodada = time.time()
     try:
@@ -526,7 +540,7 @@ def main():
         if os.path.exists(lock):
             os.remove(lock)
     rodada.append(f"\nexecutadas: {executadas} · falhas seguidas: {falhas_seguidas}")
-    escrever(os.path.join(PASTAS["log"], f"RODADA-{hoje:%Y-%m-%d-%H%M}.md"), "\n".join(rodada) + "\n")
+    escrever(os.path.join(PASTAS["log"], nome_rodada(hoje)), "\n".join(rodada) + "\n")
     print("\n".join(rodada))
     if not a.sem_sync and executadas:
         sync = os.path.join(FER, "sincronizar.py")

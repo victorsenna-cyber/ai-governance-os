@@ -26,10 +26,27 @@ E = html.escape
 #   fundo #05070F · raia #070B1A/#090E20 · borda #1B2544 · caixa #0B1026/#33448A · tracejada #070B1A/#8A93AD
 #   texto #FFFFFF/#9AA4C2 · cabeça #8A93AD · seta #6C7DC0 · mensagem #4A5890 · azul #2F6BFF/#5B8CFF · rótulo #BFD0FF
 # Régua: nenhum matiz entre 150° e 200°; verde só o verde-sinal puro (~142°).
-P = dict(fundo="#FFFFFF", raia_a="#F4F7FB", raia_b="#E8EDF5", borda="#C4CEDD", linha="#A9B6CA",
-         cx="#FFFFFF", cx_b="#5C76A0", sem="#EEF2F8", sem_b="#7D8BA3",
-         tx="#0A2A47", txs="#4F5D74", cab="#4F5D74", seta="#46597A", msg="#7A8DB0",
-         azul="#2563EB", azul_c="#1D4ED8", rot="#17406A")
+# paletas do desenho; a do texto tem o mesmo nome no eletrico-claro.css (as duas se trocam juntas)
+PALETAS = {
+    "marinho": dict(fundo="#FFFFFF", raia_a="#F4F7FB", raia_b="#E8EDF5", borda="#C4CEDD", linha="#A9B6CA",
+                    cx="#FFFFFF", cx_b="#5C76A0", sem="#EEF2F8", sem_b="#7D8BA3",
+                    tx="#0A2A47", txs="#4F5D74", cab="#4F5D74", seta="#46597A", msg="#7A8DB0",
+                    azul="#2563EB", azul_c="#1D4ED8", rot="#17406A"),
+    # grafite sobre branco: puxada para o cinza e o branco, sem azul claro no desenho.
+    "grafite": dict(fundo="#FFFFFF", raia_a="#F8F8F8", raia_b="#EFEFEF", borda="#D0D0D0", linha="#B3B3B3",
+                    cx="#FFFFFF", cx_b="#5A5A5A", sem="#F3F3F3", sem_b="#8C8C8C",
+                    tx="#1C1C1C", txs="#555555", cab="#555555", seta="#4A4A4A", msg="#8C8C8C",
+                    azul="#3A3A3A", azul_c="#1F1F1F", rot="#2B2B2B"),
+}
+P = dict(PALETAS["marinho"])
+
+
+def usar_paleta(nome):
+    """Troca a paleta do desenho em lugar. Os sinais dos estados (SINAL) não mudam: são a leitura do ponto."""
+    if nome not in PALETAS:
+        raise SystemExit(f"paleta '{nome}' não existe no desenho (bpmn_raias.PALETAS): {', '.join(PALETAS)}")
+    P.clear()
+    P.update(PALETAS[nome])
 # estados do ponto, com os sinais do sistema: traço/forma · letra (contraste AA sobre branco e gelo)
 SINAL = {"ar": ("#15803D", "#166534"), "montando": ("#D98A00", "#8A5300"), "planejado": ("#2563EB", "#1D4ED8"),
          "fora": ("#7D8BA3", "#4F5D74"), "combinar": ("#B3211E", "#B3211E")}

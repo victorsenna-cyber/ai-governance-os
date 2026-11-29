@@ -28,14 +28,27 @@ h2 em{font:500 12px 'JetBrains Mono',monospace;color:var(--luz);font-style:norma
 .g{display:grid;gap:16px}figure{margin:0}img{width:100%;display:block;border:1px solid var(--borda);border-radius:4px}
 figcaption{font:12px/1.4 'JetBrains Mono',monospace;color:var(--pedra);margin-top:8px}figcaption b{color:var(--luz);font-weight:500;margin-right:6px}
 figcaption span{display:block;margin-top:4px;opacity:.85}
-@media(max-width:700px){.g{grid-template-columns:repeat(2,1fr)!important}}"""
+.marca{float:right;width:190px;height:68px;margin:-12px -15px 8px 24px;background:right top/contain no-repeat}
+@media(max-width:700px){.g{grid-template-columns:repeat(2,1fr)!important}.marca{width:130px;height:47px;margin:-8px -10px 6px 12px}}"""
+# a marca (regra do catálogo: a marca em todos os modelos): a assinatura horizontal do kit
+# final, em branco, no topo da prancha, à direita do título. O desenho mora no kit e é lido de lá.
+MARCA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "945-branding", "01 - identidade visual",
+                     "logo-continuum", "kit-final", "svg", "assinatura-horizontal-uma-cor-branco.svg")
+
+def marca():
+    """<div> com a assinatura embutida; vazio se o kit não estiver ao alcance (gerador copiado para fora da casa)."""
+    if not os.path.exists(MARCA):
+        return ""
+    import base64
+    dado = base64.b64encode(io.open(MARCA, "rb").read()).decode()
+    return f'<div class="marca" style="background-image:url(data:image/svg+xml;base64,{dado})"></div>'
 FONTES = ("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1"
           "&family=JetBrains+Mono:wght@400;500&family=Instrument+Sans:wght@400;600&display=swap")
 
 def gerar(m):
     h = [f'<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
          f'<title>{e(m.get("titulo", "Prancha") + " " + m.get("titulo_italico", ""))}</title>'
-         f'<link href="{FONTES}" rel="stylesheet"><style>{CSS}</style></head><body><main>',
+         f'<link href="{FONTES}" rel="stylesheet"><style>{CSS}</style></head><body><main>{marca()}',
          f'<h1>{e(m.get("titulo", "Prancha de"))} <i>{e(m.get("titulo_italico", "escolha"))}</i></h1>',
          f'<p class="sub">{e(m.get("subtitulo", ""))}</p>']
     for s in m["secoes"]:

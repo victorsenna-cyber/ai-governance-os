@@ -13,6 +13,8 @@ O que cada ação faz (a fonte continua sendo o .md; o sistema só lê o que ist
   proximo · …               o mesmo sobre `proximo_marco`/`marco_prazo` (e sobre a linha de `marcos:` igual, se houver)
   task · feito/descartar    `estado: entregue|descartada` e o arquivo vai para tarefas/entregue/ (o sistema deixa de mostrar)
   task · nova_data          troca `prazo:`
+  task · reabrir            "Tentar de novo" na tela Despachante: `estado: pronta` e o arquivo volta para
+                            tarefas/fila/, de onde a próxima rodada pega (pede o 021-acao-reabrir.sql no Supabase)
   conta · fase              troca `fase:` (pausada, encerrada e arquivada saem de "Ativas")
   qualquer uma · nota       a nota vai, literal, para o STATUS.md da conta (seção "Registro do sistema", fonte: o operador e a data);
                             na task, também para o corpo dela
@@ -28,7 +30,8 @@ TAR = RAIZ / "40-operacao-rotinas" / "tarefas"
 LOG = TAR / "log" / "ACOES-DO-SISTEMA.md"
 PASTAS_TASK = ("fila", "executando", "revisao", "decisao", "falhou", "entregue")
 BRT = datetime.timezone(datetime.timedelta(hours=-3))
-ROTULO = {"feito": "feito", "descartar": "descartado", "nova_data": "nova data", "nota": "nota", "fase": "fase"}
+ROTULO = {"feito": "feito", "descartar": "descartado", "nova_data": "nova data", "nota": "nota", "fase": "fase",
+          "reabrir": "tentar de novo"}
 CHAVES = r"(o_que|prazo|dono|duro)"
 
 
@@ -67,8 +70,18 @@ def _iso(v):
 
 
 def _mesmo(a, b):
+    """a: o texto cru do PAINEL.md; b: o que a tela devolve. A tela
+    recebe o texto limpo (texto_tela.limpar) e o próximo marco cortado (texto_tela.curto): casa também por eles."""
     norm = lambda s: re.sub(r"\s+", " ", (s or "").strip().lower())
-    return norm(a) == norm(b)
+    if norm(a) == norm(b):
+        return True
+    try:
+        import sys as _sys
+        _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import texto_tela as _tt
+    except ImportError:
+        return False
+    return bool(norm(b)) and norm(b) in (norm(_tt.limpar(a)), norm(_tt.curto(a)), norm(_tt.curto(_tt.limpar(a))))
 
 
 def _pasta(conta):
@@ -204,6 +217,7 @@ def _task(acao, agora):
     conta = (re.search(r"^conta:\s*(.*)$", texto, re.M) or [None, ""])[1].strip()
     titulo = (re.search(r"^titulo:\s*(.*)$", texto, re.M) or [None, tid])[1].strip()
     a = acao["acao"]
+    extra_reg = ""
     if a in ("feito", "descartar"):
         estado = "entregue" if a == "feito" else "descartada"
         texto = re.sub(r"^estado:.*$", f"estado: {estado}", texto, count=1, flags=re.M)
@@ -214,14 +228,30 @@ def _task(acao, agora):
             texto = re.sub(r"^enviado_por:.*$", "enviado_por: painel", texto, count=1, flags=re.M)
     elif a == "nova_data":
         texto = re.sub(r"^prazo:.*$", f"prazo: {acao['valor']}", texto, count=1, flags=re.M)
-    if acao.get("nota") or a in ("feito", "descartar"):
+        # "Adiar" na triagem dos entregáveis prontos move também a data prometida (é ela que a tela
+        # conta como atraso); a anterior fica escrita no registro "Do sistema" da task
+        if re.search(r"^tipo:\s*entregavel\s*$", texto, re.M) and re.search(r"^prometido_para:.*$", texto, re.M):
+            antes = (re.search(r"^prometido_para:\s*(.*)$", texto, re.M) or [None, ""])[1].strip()
+            texto = re.sub(r"^prometido_para:.*$", f"prometido_para: {acao['valor']}", texto, count=1, flags=re.M)
+            if antes and antes != acao["valor"]:
+                extra_reg = f" Data prometida antes: {_br(antes)}."
+    elif a == "reabrir":
+        # "Tentar de novo" na tela Despachante. O que já foi entregue não reabre por aqui
+        if achado.parent.name == "entregue":
+            raise ValueError(f"task {tid} já está entregue: não reabre pelo sistema")
+        if not re.search(r"^estado:.*$", texto, re.M):
+            raise ValueError(f"task {tid} sem campo estado")
+        texto = re.sub(r"^estado:.*$", "estado: pronta", texto, count=1, flags=re.M)
+    if acao.get("nota") or extra_reg or a in ("feito", "descartar", "reabrir"):
         texto = texto.rstrip("\r\n") + nl + nl + f"## Do sistema · {agora}" + nl + nl + \
-            f"O operador marcou **{ROTULO[a]}**{(' (' + _br(acao['valor']) + ')') if a == 'nova_data' else ''} no dashboard." + \
+            f"O operador marcou **{ROTULO[a]}**{(' (' + _br(acao['valor']) + ')') if a == 'nova_data' else ''} no dashboard." + extra_reg + \
             (f" Nota, literal: *\"{acao['nota']}\"*" if acao.get("nota") else "") + nl
     _gravar(achado, texto)
     if a in ("feito", "descartar") and achado.parent.name != "entregue":
         destino = TAR / "entregue" / achado.name
         shutil.move(str(achado), str(destino))
+    if a == "reabrir" and achado.parent.name != "fila":
+        shutil.move(str(achado), str(TAR / "fila" / achado.name))
     return conta, f"task {tid} — {titulo[:90]}"
 
 

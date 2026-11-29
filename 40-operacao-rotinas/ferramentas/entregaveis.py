@@ -16,7 +16,11 @@ O item de promessa é uma task comum de tarefas/ com `tipo: entregavel` (plano �
   python3 entregaveis.py --painel [--saida x.json]   JSON dos entregáveis para o painel-projetos.py (§6)
   python3 entregaveis.py --pdf-pendentes          gera, nesta máquina, os PDFs que a nuvem marcou pdf: pendente-local
 
-Nunca envia nada, nunca cria conta: a conta tem que existir em clientes/ ou parceiros/.
+Nunca envia nada, nunca cria conta: a conta tem que existir em clientes/ ou parceiros/, ou ser uma ficha de prospect.
+
+Ficha de prospect também abre entregável (a proposta pedida no sistema). --conta "30-comercial/assessoria-prospects/<pasta>"
+(ou o `prospect:` do PAINEL.md dela); a saída vai para <pasta>/propostas/AAAA-MM-DD - nome/, com a linha no
+propostas/README.md, e a task leva o nome da pessoa em `conta:`. A conta continua nascendo só pelo aceite.
 """
 import argparse, datetime, importlib.util, io, json, os, re, sys, unicodedata
 
@@ -53,8 +57,38 @@ def nfc(s):
     return unicodedata.normalize("NFC", s)
 
 
+PROSPECTS_REL = "30-comercial/assessoria-prospects"
+SUB_ENT = {"prospect": "propostas"}   # onde mora o entregável, por base (o resto: entregaveis/)
+
+
+def ficha_prospect(conta):
+    """(pasta absoluta, nome) da ficha de prospect, pelo caminho (30-comercial/assessoria-prospects/<pasta>), pela pasta
+    sozinha ou pelo `prospect:` do PAINEL.md (sem diferenciar caixa); (None, None) se não houver."""
+    c = nfc((conta or "").strip().replace("\\", "/").strip("/"))
+    raiz_p = os.path.join(RAIZ, *PROSPECTS_REL.split("/"))
+    if not c or not os.path.isdir(raiz_p):
+        return None, None
+    caminho = c.startswith(PROSPECTS_REL + "/")
+    cands = [os.path.join(RAIZ, *c.split("/"))] if caminho else [os.path.join(raiz_p, d) for d in sorted(os.listdir(raiz_p))]
+    for p in cands:
+        painel = os.path.join(p, "PAINEL.md")
+        if not os.path.isfile(painel):
+            continue
+        txt = io.open(painel, encoding="utf-8", errors="replace").read()
+        fm = txt.split("---")[1] if txt.startswith("---") and txt.count("---") >= 2 else ""
+        m = re.search(r"(?m)^prospect:\s*(.+?)\s*$", fm)
+        nome = nfc(m.group(1).strip().strip("\"'")) if m else os.path.basename(p)
+        if caminho or nome.lower() == c.lower() or os.path.basename(p).lower() == c.lower():
+            return p, nome
+    return None, None
+
+
 def pasta_conta(conta):
-    """(base, pasta do PAINEL.md da conta). Subprojeto de cliente (contas_da_casa.py) → a subpasta dele."""
+    """(base, pasta do PAINEL.md da conta). Subprojeto de cliente (contas_da_casa.py) → a subpasta dele.
+    Ficha de prospect → ("prospect", a pasta dela)."""
+    if nfc((conta or "").replace("\\", "/")).startswith(PROSPECTS_REL + "/"):
+        p, _ = ficha_prospect(conta)
+        return ("prospect", p) if p else (None, None)
     for base in ("clientes", "parceiros"):
         p = os.path.join(RAIZ, base, conta)
         if os.path.isdir(p):
@@ -64,7 +98,18 @@ def pasta_conta(conta):
     p = contas_da_casa.pasta_da_conta(RAIZ, conta)
     if p:
         return os.path.relpath(p, RAIZ).replace(os.sep, "/").split("/")[0], p
+    p, _ = ficha_prospect(conta)
+    if p:
+        return "prospect", p
     return None, None
+
+
+def conta_ref(t):
+    """A conta de uma task para achar a pasta. A task de ficha de prospect leva o nome da pessoa em `conta:` (a tela mostra
+    o nome), e o nome acharia antes uma conta homônima de clientes/; a saída diz a ficha
+    (30-comercial/assessoria-prospects/<pasta>/propostas/…), e é por ela que se resolve. O resto: a própria `conta:`."""
+    m = re.match(r"^(%s/[^/]+)/" % re.escape(PROSPECTS_REL), nfc(str(t.get("saida") or "").replace("\\", "/")))
+    return m.group(1) if m else t.get("conta")
 
 
 def pasta_dos_fatos(conta):
@@ -136,7 +181,7 @@ def chave_ordem(t):
     vencido = 0 if (pp and pp < hoje()) else 1
     duro = 0 if t.get("prazo_duro") == "sim" else 1
     dinheiro = 0 if t.get("dinheiro") == "sim" else 1
-    nova = 0 if conta_nova(t.get("conta")) else 1
+    nova = 0 if conta_nova(conta_ref(t)) else 1
     return (vencido, duro, dinheiro, nova, t.get("prazo") or "9999-12-31", t.get("prometido_em") or "9999-12-31", t.id)
 
 
@@ -181,12 +226,15 @@ def nova(a):
         sys.exit("forma inválida: use " + ", ".join(FORMAS))
     base, pc = pasta_dos_fatos(a.conta)   # subprojeto: o entregável mora no entregaveis/ da conta-mãe
     if not pc:
-        sys.exit("recusado: conta '%s' não existe em clientes/ nem parceiros/ (conta só nasce pelo aceite)." % a.conta)
+        sys.exit("recusado: conta '%s' não existe em clientes/ nem parceiros/, nem como ficha de prospect em %s/ "
+                 "(conta só nasce pelo aceite)." % (a.conta, PROSPECTS_REL))
+    sub = SUB_ENT.get(base, "entregaveis")
+    conta_txt = ficha_prospect(a.conta)[1] if base == "prospect" else a.conta   # a task leva o nome da pessoa, não o caminho
     pem = iso(a.prometido_em) or hoje()
     ppara = iso(a.prometido_para) if a.prometido_para else None
     prazo, vencido = prazo_nosso(pem, ppara)
     nome = slug(a.nome or a.o_que)
-    rel_pasta = "%s/entregaveis/%s - %s" % (nfc(os.path.relpath(pc, RAIZ).replace(os.sep, "/")), hoje().isoformat(), nome)
+    rel_pasta = "%s/%s/%s - %s" % (nfc(os.path.relpath(pc, RAIZ).replace(os.sep, "/")), sub, hoje().isoformat(), nome)
     arquivo = {"mensagem": "mensagem.md", "artefato": "LEIA-ME.md"}.get(a.forma, slug(nome, 40).replace(" ", "-") + ".html")
     saida = rel_pasta + "/" + arquivo
     tid = proximo_id()
@@ -194,7 +242,7 @@ def nova(a):
     molde = re.sub(r"(?s)^<!--.*?-->\s*", "", molde)
     campos = {
         "<ID>": tid, "<TITULO>": a.o_que.replace("\n", " "), "<HOJE>": hoje().isoformat(), "<PRAZO>": prazo.isoformat(),
-        "<PRAZO_DURO>": "sim" if a.prazo_duro else "nao", "<CONTA>": nfc(a.conta), "<ARVORE>": a.arvore,
+        "<PRAZO_DURO>": "sim" if a.prazo_duro else "nao", "<CONTA>": nfc(conta_txt), "<ARVORE>": a.arvore,
         "<INSUMOS>": a.insumos or "", "<SAIDA>": saida, "<PRIORIDADE>": "1" if vencido else "2",
         "<PROMETIDO_EM>": pem.isoformat(), "<PROMETIDO_PARA>": ppara.isoformat() if ppara else "",
         "<DESTINATARIO>": a.destinatario, "<FORMA>": a.forma, "<FONTE>": a.fonte.replace("\n", " "),
@@ -217,7 +265,7 @@ def nova(a):
     io.open(dest, "w", encoding="utf-8", newline="\n").write(molde)
     estado_txt = {"fila": "🟡 em fila · prazo nosso %s" % prazo.strftime("%d/%m"),
                   "revisao": "🟡 pronto · em revisão", "decisao": "🟡 aguardando operador"}[a.estado_inicial]
-    linha_readme(os.path.join(RAIZ, nfc(os.path.relpath(pc, RAIZ)), "entregaveis"), nfc(a.conta),
+    linha_readme(os.path.join(RAIZ, nfc(os.path.relpath(pc, RAIZ)), sub), nfc(conta_txt),
                  os.path.basename(rel_pasta), "%s (%s)" % (a.o_que.replace("\n", " ").replace("|", "/"), tid), estado_txt)
     print("✅ %s em %s/ · prazo nosso %s%s · saída %s" % (tid, a.estado_inicial, prazo.strftime("%d/%m"),
           " · VENCIDO para o cliente" if vencido else "", saida))
@@ -323,13 +371,16 @@ def conferir(raiz=RAIZ):
         rel = os.path.relpath(t.caminho, raiz).replace("\\", "/")
         if t.pasta == "revisao" and t.get("estado") == "pronto":
             # V-ENT-2
-            ok_lugar = bool(re.match(r"^(clientes|parceiros)/[^/]+/entregaveis/\d{4}-\d{2}-\d{2} - ", saida or ""))
+            # a proposta de ficha de prospect mora em <ficha>/propostas/AAAA-MM-DD - nome/
+            m_lugar = re.match(r"^((?:clientes|parceiros)/[^/]+/entregaveis|30-comercial/assessoria-prospects/[^/]+/propostas)/"
+                               r"(\d{4}-\d{2}-\d{2} - [^/]+)", saida or "")
+            ok_lugar = bool(m_lugar)
             existe = bool(saida) and os.path.exists(os.path.join(raiz, saida))
             readme = ""
             if ok_lugar:
-                rp = os.path.join(raiz, "/".join(saida.split("/")[:3]), "README.md")
+                rp = os.path.join(raiz, m_lugar.group(1), "README.md")
                 readme = io.open(rp, encoding="utf-8").read() if os.path.exists(rp) else ""
-            pasta_ent = saida.split("/")[3] if ok_lugar else ""
+            pasta_ent = m_lugar.group(2) if ok_lugar else ""
             if not (ok_lugar and existe and pasta_ent in readme):
                 falhas += 1
                 linhas.append("🔴 V-ENT-2 pronto sem arquivo: %s (%s%s%s)" % (t.id, "fora de entregaveis/; " if not ok_lugar else "",
@@ -533,10 +584,12 @@ def destinos(conta, destinatario):
             _MAPA = json.load(io.open(MAPA_EVOLUTION, encoding="utf-8")).get("conversas") or []
         except Exception:  # noqa: BLE001
             _MAPA = []
-    _, pc = pasta_conta(conta) if conta else (None, None)   # subprojeto conversa pelas conversas da mãe
+    base, pc = pasta_conta(conta) if conta else (None, None)   # subprojeto conversa pelas conversas da mãe
     sys.path.insert(0, FER)
     import contas_da_casa
     mae =os.path.basename(os.path.dirname(os.path.normpath(pc))) if pc and contas_da_casa.eh_subprojeto(RAIZ, pc) else None
+    if base == "prospect":   # no mapa, a conversa da ficha leva a pasta dela, não o nome
+        mae = os.path.basename(os.path.normpath(pc))
     alvo = _sem_acento(nfc(mae or conta or ""))
     lista = [dict(jid=c["jid"], nome=c.get("nome") or c["jid"], tipo=c.get("tipo") or "privada") for c in _MAPA
              if _sem_acento(c.get("pasta")) == alvo and c.get("relacao") != "ignorar" and c.get("jid")]
@@ -592,7 +645,7 @@ def painel():
             msg = mensagens_do_arquivo(arq)
             texto = io.open(arq, encoding="utf-8").read()
         arq_ent = arquivo_do_entregavel(saida)   # mensagem que leva anexo (o PDF do Max) também mostra o anexo
-        dest, dest_padrao = destinos(t.get("conta"), t.get("destinatario")) if grupo == "prontos" else ([], None)
+        dest, dest_padrao = destinos(conta_ref(t), t.get("destinatario")) if grupo == "prontos" else ([], None)
         out.append(dict(
             id=t.id, grupo=grupo, pasta=t.pasta, titulo=t.get("titulo"), conta=t.get("conta"), destinatario=t.get("destinatario"),
             forma=t.get("forma"), prometido_em=t.get("prometido_em") or None, prometido_para=t.get("prometido_para") or None,

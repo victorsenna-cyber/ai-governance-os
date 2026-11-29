@@ -12,6 +12,8 @@
 
 **Uma folha de estilo única, escura, que preserva no PDF a leitura que o `.md` tem renderizado.** Fundo `#1e1e20`, texto `#d8d6d3`, destaque `#e9a183`.
 
+**A marca da casa:** toda capa carrega a assinatura horizontal do kit (`945-branding/01 - identidade visual/logo-continuum/kit-final/svg/`, uma cor: `-branco` nas folhas escuras, `-preto` na `eletrico-claro.css`), no topo, por `.capa::before` (`--marca-img`, `--marca-l`: 46 mm no A4, 30 mm no celular); o documento não escreve nada, e a folha de call (modelo 11) a leva em `.k-topo` / `.k-marca`. O bloco entre `/* >>> MARCA CONTINUUM` e `/* <<< MARCA CONTINUUM */` em `noturno.css`, `noturno-celular.css`, `eletrico.css` e `eletrico-claro.css` é **gerado**: não se edita à mão. Marca mudou no kit: `python3 -X utf8 marca.py` reescreve o bloco (o kit precisa estar na pasta acima), e regeram-se as amostras de `exemplos/`. `python3 -X utf8 marca.py --conferir` devolve código 1 se o bloco divergir do kit. Não girar, não recolorir pela paleta da conta, não redesenhar.
+
 **Por que existe, e não é preferência estética:** o `.md` é o formato de trabalho e **só é legível dentro de um leitor que renderize**. Aberto em bloco de notas, vira texto com sinais de marcação — e quem recebe não vê nada do que foi construído. **O PDF é o que carrega a leitura para fora da casa.**
 
 ---

@@ -13,3 +13,8 @@ h2 { font-size: 14pt; margin-top: 0; }
 .capa .rodape { margin-top: 16mm; }
 table { font-size: 8.8pt; }
 .destaque, .nota { break-inside: avoid; }
+
+/* >>> MARCA CONTINUUM: na página de 90mm a assinatura tem 30mm (ainda acima do mínimo de 24mm).
+   Gerado por marca.py: não editar à mão. */
+:root { --marca-l: 30mm; }
+/* <<< MARCA CONTINUUM */

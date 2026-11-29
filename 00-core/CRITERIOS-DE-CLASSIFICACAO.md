@@ -8,7 +8,7 @@ revisar → AUDITORIA · entender → CONSCIÊNCIA · construir → CONSTRUÇÃO
 
 ## Passo 3 — Setor dominante (escolher 1)
 Estratégia · Comercial · Marketing · Onboarding/CS · Financeiro · Operações · Analytics/BI · Cultura/Governança · Tecnologia/IA · Sistêmico.
-→ Mapeia para a skill em `10-skills/` (ver tabela no `CLAUDE.md`, §6).
+→ Mapeia para a skill em `10-skills/` (pela árvore do pedido, `CLAUDE.md` §6).
 
 ## Passo 4 — Cruzamento
 Só cruzar setores com dependência clara e operacional.

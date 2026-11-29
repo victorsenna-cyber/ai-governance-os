@@ -14,7 +14,8 @@ Caminho: painel (clique) → Supabase public.decisoes_escolhas (escolher_decisao
 tarefas/log/decisoes-pagina.json → propagar-decisoes.py (cartão para "Decididas" + DECISOES.md da conta + autonomia) →
 sincronizar.py (commit e publicação na main) → decisoes_marcar(token, ids, commit). O PC recebe na próxima sincronia.
 
-Quem roda: a VPS, dentro do laço do contexto.service (a cada 2 min, com a trava do clone). Sem escolha pendente, a rodada
+Quem roda: a VPS, dentro do laço do contexto.service (a cada 2 min, com a trava do clone). Desde 16/11/2026, a mesma
+passada roda também a rodada do SDR de follow-up (sdr.py, S20), depois das ações e das mensagens do painel. Sem escolha pendente, a rodada
 é uma chamada HTTP e nada mais. Pode rodar no PC também (é idempotente: cartão já decidido não se move duas vezes),
 mas a VPS é o escritor normal.
 
@@ -99,6 +100,21 @@ def registrar(linhas):
             f.write(l + "\n")
 
 
+def rodada_sdr():
+    """16/11/2026 (SDR de follow-up, S20; 60-planos/comercial-sdr-2026-11-16/PLANO-SDR-FOLLOWUP.md): a rodada do SDR, dentro
+    deste laço, depois do aplicador de ações e das mensagens do painel, sob a mesma trava do clone. Sem ficha ligada é uma
+    leitura de pasta e nada mais. Só na VPS (sdr.rodada_da_ponte não roda no PC). Devolve (linhas, mudou o repositório)."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("sdr", FERR / "sdr.py")
+        sdr = importlib.util.module_from_spec(spec)
+        sys.path.insert(0, str(FERR))
+        spec.loader.exec_module(sdr)
+        return sdr.rodada_da_ponte()
+    except Exception as e:  # noqa: BLE001 — o SDR nunca derruba a ponte
+        return [f"🔴 SDR: {type(e).__name__}: {e}"], False
+
+
 def main():
     for s in (sys.stdout, sys.stderr):
         try:
@@ -178,6 +194,7 @@ def main():
     acoes = buscar("acoes_pendentes", "008-acoes.sql")      # feito, descartar, nova data, nota, fase
     if msgs_repo:
         msg.append("mensagens do sistema")
+    sdr_feito = False
     if a.estado or not (pend or acoes or msgs_repo):
         for p in pend:
             print(f"{p['id']}: {p['escolha']}{' · ' + p['ajuste'] if p.get('ajuste') else ''} · {p.get('conta') or '?'} · clicada {quando_brt(p['escolhido_em'])}")
@@ -185,7 +202,17 @@ def main():
             print(f"ação #{x['id']}: {x['acao']} · {x['alvo']} · {x.get('conta') or ''} · {(x.get('ref') or '')[:60]}")
         if not (pend or acoes):
             print("decisoes-do-painel: nenhuma escolha esperando")
-        return 0
+        if a.estado or a.dry_run:
+            return 0
+        linhas, sdr_repo = rodada_sdr()              # nada do painel: o SDR roda assim mesmo
+        sdr_feito = True
+        for l in linhas:
+            if sdr_repo or l.startswith("🔴"):
+                print(("✅ SDR: " if sdr_repo and not l.startswith("🔴") else "") + l)
+        if not sdr_repo:
+            return 0
+        msgs_repo = True
+        msg.append("follow-up (SDR)")
 
     feitas = []
     if pend:
@@ -229,6 +256,14 @@ def main():
             print(f"🔴 ação #{k}: {v}")
         if aplicadas:
             msg.append(f"{len(aplicadas)} ação(ões)")
+    if not sdr_feito:                                  # depois do aplicador (AP) e das mensagens (MP): a ficha já mudou
+        linhas, sdr_repo = rodada_sdr()
+        for l in linhas:
+            if sdr_repo or l.startswith("🔴"):
+                print(("✅ SDR: " if sdr_repo and not l.startswith("🔴") else "") + l)
+        if sdr_repo:
+            msgs_repo = True
+            msg.append("follow-up (SDR)")
     if not (feitas or aplicadas or erros or msgs_repo):
         return 0
 

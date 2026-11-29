@@ -166,3 +166,12 @@ td strong { color: var(--branco); }
   letter-spacing:-.05pt; color:#FFFFFF; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14);
   border-radius:1.2mm; padding:1.6mm 2mm; margin:1.2mm 0 3mm; text-decoration:none; }
 .caminho-rotulo { font-family:"Montserrat"; font-weight:700; font-size:5.8pt; letter-spacing:1pt; text-transform:uppercase; color:#8A8A8A; margin-top:2.4mm; }
+
+/* >>> MARCA CONTINUUM: na capa elétrica a assinatura sai do fluxo e fica no topo, alinhada à
+   margem do miolo (8mm), descontada a área de respiro que já vem no arquivo.
+   Gerado por marca.py: não editar à mão. */
+.capa::before {
+  position: absolute; margin: 0;
+  left: calc(8mm - var(--marca-l) * 0.078); top: calc(11mm - var(--marca-l) * 0.078);
+}
+/* <<< MARCA CONTINUUM */

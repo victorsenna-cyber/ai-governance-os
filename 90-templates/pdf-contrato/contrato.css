@@ -1,0 +1,157 @@
+/* ==========================================================================
+   CONTRATO CONTINUUM — folha de estilo do padrão de contrato (17/11/2026)
+   Não editar por documento. O gerar_contrato.py troca os marcadores em maiúsculas entre dois
+   sublinhados (não se escrevem aqui no comentário, senão seriam trocados também):
+     FONTES          os @font-face, com as fontes estáticas embutidas
+     CABECALHO       o desenho do topo (ornamentos.py, com a assinatura lida do kit)
+     RODAPE          o desenho do fim
+     RODAPE_TEXTO    como o texto do rodapé se assenta na variante
+     RODAPE_FRASE    identificação curta + "Página X de Y"
+     MARCA_DAGUA     o C de linhas escritas, lido do kit
+     ESCALA          1 no padrão; 1.134 com --letra-maior (corpo de 11 pt, para quem pede letra maior)
+   Cor: só tinta e sinal, sobre papel branco (imprime em casa sem gastar tinta de fundo).
+   ========================================================================== */
+
+__FONTES__
+
+:root{
+  --tinta:#0F1013; --sinal:#FF6B35; --grafite:#4A4D55; --fio:#C9CBD1;
+  --campo:#FFE8DD;                 /* fundo do campo em aberto: sinal a 15% */
+  --margem:26mm;                   /* margem lateral do texto (igual à do ornamentos.py) */
+  --escala:__ESCALA__;             /* tamanho da letra do texto: tudo o que é corpo multiplica por isto */
+  --recuo:calc(11.5mm * var(--escala));   /* coluna do número da cláusula */
+}
+
+/* A página: margens laterais em zero, para o topo e o fim irem de borda a borda.
+   O texto ganha a margem dele no .contrato. Uma caixa só em cima e uma só embaixo:
+   desenho sem emenda. counter(pages) dá o "de Y" (Chrome 131 ou mais novo). */
+@page{
+  size:A4; margin:30mm 0 20mm 0;
+  @top-center{
+    content:""; width:210mm; height:30mm;
+    background:__CABECALHO__ left top / 210mm 30mm no-repeat;
+  }
+  @bottom-center{
+    content:__RODAPE_FRASE__;
+    width:210mm; height:20mm; box-sizing:border-box;
+    padding-left:var(--margem); padding-right:26mm; text-align:right;
+    font-family:'JetBrains Mono',monospace; font-weight:400; font-size:6.6pt;
+    letter-spacing:.07em; text-transform:uppercase; line-height:1.3;
+    __RODAPE_TEXTO__
+    background:__RODAPE__ left top / 210mm 20mm no-repeat;
+  }
+}
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  font-family:'Inter',Arial,sans-serif; font-weight:400; font-size:calc(9.7pt * var(--escala)); line-height:1.5;
+  color:var(--tinta); hyphens:manual; text-align:left;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+
+/* ---------------- a marca-d'água: o C de linhas escritas, em toda página ----------------
+   Símbolo secundário do kit: "fundo, textura, papelaria; tom sobre tom e grande".
+   9% de tinta: dá para reconhecer o C por trás do texto sem brigar com ele (a referência
+   da contabilidade usa perto de 10%), e quase não gasta tinta no papel. */
+.marca-dagua{
+  position:fixed; z-index:-1; left:50%; top:50%;
+  width:128mm; height:128mm; margin:-69mm 0 0 -64mm;      /* 5mm acima do centro da área de texto = centro da folha */
+  background:__MARCA_DAGUA__ center / contain no-repeat; opacity:.09;
+}
+/* O rodapé é caixa de margem, e caixa de margem não puxa fonte sozinha: sem este caractere
+   invisível a JetBrains Mono não carrega e o rodapé sai na fonte do sistema. */
+.marca-dagua::before{ content:"0"; font-family:'JetBrains Mono'; visibility:hidden; position:absolute; }
+
+.contrato{ padding:0 var(--margem); }
+
+/* ---------------- título do instrumento e dos anexos ---------------- */
+h1{
+  font-family:'Inter Tight','Inter',sans-serif; font-weight:800; font-size:calc(14.5pt * var(--escala)); line-height:1.22;
+  letter-spacing:.005em; margin:2mm 0 7mm 0; max-width:150mm;
+  break-after:avoid; break-inside:avoid;
+}
+h1::after{                                  /* uma linha escrita sob o título */
+  content:""; display:block; width:20mm; height:1.25mm; border-radius:1mm;
+  background:var(--tinta); margin-top:4mm;
+}
+h1.anexo{ break-before:page; }
+/* anexos em sequência: o gerador liga quando um anexo por página deixaria página rala */
+.anexos-em-sequencia h1.anexo{ break-before:auto; margin-top:11mm; padding-top:8mm;
+  border-top:.8pt solid var(--tinta); }
+h1 .sub{ display:block; font-weight:700; font-size:calc(11pt * var(--escala)); line-height:1.3; margin-top:1.6mm; }
+h2.secao{ font-size:calc(12.5pt * var(--escala)); margin-top:7mm; }
+
+/* ---------------- cláusula ---------------- */
+h2{
+  font-family:'Inter Tight','Inter',sans-serif; font-weight:700; font-size:calc(11pt * var(--escala)); line-height:1.3;
+  margin:5.8mm 0 2.2mm 0; break-after:avoid; break-inside:avoid;
+}
+h3{ font-weight:600; font-size:calc(9.7pt * var(--escala)); margin:5mm 0 2mm 0; break-after:avoid; }
+
+p{ margin:0 0 2.2mm 0; orphans:2; widows:2; }
+strong{ font-weight:600; }
+em{ font-style:italic; }
+a{ color:inherit; text-decoration:none; }
+
+/* item numerado (1.1., 5.1-bis., a)): o número fica pendurado na coluna da esquerda */
+p.item{ padding-left:var(--recuo); text-indent:calc(var(--recuo) * -1); }
+p.item .n{ display:inline-block; min-width:calc(var(--recuo) - .28em); text-indent:0; font-weight:500;
+  font-variant-numeric:tabular-nums; }
+p.item.sub{ margin-left:var(--recuo); padding-left:7mm; text-indent:-7mm; }
+p.item.sub .n{ min-width:calc(7mm - .28em); }
+
+/* qualificação das partes */
+p.parte{ border-left:1.4pt solid var(--tinta); padding:.6mm 0 .6mm 4.5mm; margin:0; }
+p.parte + p.parte{ padding-top:2.4mm; }
+p.parte.fim{ margin-bottom:5.5mm; }
+p.parte strong:first-child{ font-weight:700; letter-spacing:.045em; }
+
+/* listas: o marcador é uma linha escrita pequena.
+   Marcador e caixa são flutuantes, nunca position: o texto de elemento posicionado vai para o
+   fim do PDF, e a ordem de leitura (e a conferência do texto) quebra. */
+ul{ list-style:none; margin:0 0 3mm 0; padding:0; }
+ul > li{ padding-left:6.5mm; margin-bottom:1.8mm; }
+ul > li::before{ content:""; float:left; width:3.2mm; height:.95mm; margin:2.1mm 0 0 -6.5mm;
+  border-radius:.6mm; background:var(--tinta); }
+ul > li.marcar::before{ content:none; }
+ul > li.marcar{ padding-left:7.5mm; margin-bottom:3.2mm; }
+.caixa{ float:left; width:3.6mm; height:3.6mm; margin:.7mm 0 0 -7.5mm; border:.9pt solid var(--tinta);
+  border-radius:.5mm; }
+.caixa.x{ background:var(--tinta); box-shadow:inset 0 0 0 .55mm #fff; }
+ol{ margin:0 0 3mm 0; padding-left:var(--recuo); }
+li p{ margin:0 0 1.2mm 0; }
+
+/* tabela, quando o contrato tiver uma */
+table{ width:100%; border-collapse:collapse; margin:3mm 0 4.5mm 0; font-size:calc(8.8pt * var(--escala)); line-height:1.38; }
+thead{ display:table-header-group; }
+tr{ break-inside:avoid; }
+th{ text-align:left; font-weight:600; padding:1.3mm 3mm 1.3mm 0; border-bottom:.8pt solid var(--tinta); }
+td{ vertical-align:top; padding:1.35mm 3mm 1.35mm 0; border-bottom:.35pt solid var(--fio); }
+
+blockquote{ margin:3mm 0 4mm 0; padding-left:4.5mm; border-left:1pt solid var(--fio); color:var(--grafite); }
+hr{ border:0; border-top:.35pt solid var(--fio); margin:6mm 0; }
+
+/* ---------------- campo em aberto: [assim] ou {{assim}} ----------------
+   Fica visível enquanto ninguém preencher: fundo em sinal claro e fio em sinal.
+   Em preto e branco vira cinza claro com o colchete escrito: continua visível. */
+.campo{ background:var(--campo); box-shadow:0 .9pt 0 var(--sinal); border-radius:.4mm;
+  padding:0 .5mm; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+
+/* campo de formulário de anexo ([campo: x]): preenche-se depois, não é pendência da minuta */
+.campo-form{ border-bottom:.8pt dotted var(--tinta); padding:0 .4mm; }
+/* ponto para o nosso advogado: só aparece na versão --interno */
+.marca-adv{ font-family:'JetBrains Mono',monospace; font-size:6.8pt; letter-spacing:.03em;
+  border:.6pt solid var(--tinta); border-radius:.6mm; padding:.1mm 1mm; }
+code{ font-family:inherit; font-size:inherit; }
+
+/* ---------------- local, data e assinaturas ---------------- */
+/* o fecho (último parágrafo + local e data + assinaturas) não se parte entre páginas */
+.fecho{ break-inside:avoid; }
+p.data{ margin-top:7mm; break-after:avoid; }
+.assinaturas{ display:grid; grid-template-columns:1fr 1fr; column-gap:14mm; row-gap:4mm;
+  margin:4mm 0 8mm 0; break-inside:avoid; }
+.assinaturas .assina{ padding-top:19mm; }
+.assinaturas .linha{ border-top:.7pt solid var(--tinta); }
+.assinaturas .inteiro{ white-space:nowrap; }
+.assinaturas .quem{ font-size:calc(8.8pt * var(--escala)); line-height:1.35; padding-top:1.6mm; }

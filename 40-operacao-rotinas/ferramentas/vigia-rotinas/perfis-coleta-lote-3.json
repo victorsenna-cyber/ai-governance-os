@@ -1,0 +1,16 @@
+{
+  "t-2026-11-10-016": [["delta_por_versao", "sem_divergencia"], ["delta_por_versao", "task_de_divergencia"]],
+  "t-2026-10-28-016": [["projeto_na_data_de_referencia"]],
+  "manual-v2-puxar": [["revisao_efetiva_no_host"]],
+  "manual-painel-rebuild": [["revisao_servida"]],
+  "infra-casa": [["manutencao_validada"]],
+  "gha-projetos-painel": [["projeto_servido", "versao_servida"]],
+  "gha-financas-painel": [["posicao_do_periodo", "versao_servida"]],
+  "gha-agenda-pdfs": [["arquivo_privado_baixado"]],
+  "gha-disparo-campanha": [["executor_registrado", "desfecho_da_task"]],
+  "check-diario": [["registro_datado_legivel"]],
+  "producao-entregaveis": [["arquivo_versionado", "revisao_da_entrega"]],
+  "gha-projetos-push": [["projeto_servido", "versao_servida"]],
+  "gha-financas-push": [["posicao_do_periodo", "versao_servida"]],
+  "t-2026-11-09-020": [["decisao_no_consolidado"]]
+}

@@ -28,6 +28,8 @@ conversa (WhatsApp, call) → sessão: compromisso, dívida,├→ .md no repo �
 | A pagar · A receber | contas abertas, com situação, prazo real e certeza |
 | Lançamentos | extrato com busca |
 
+**Ordenar, somar e baixar.** Lançamentos, A pagar e A receber ordenam pelo cabeçalho (crescente, decrescente, a ordem da página; com ordem manual os grupos por mês somem; no celular, um seletor "Ordenar" em cima da lista), mostram o total do recorte e baixam o recorte em CSV (`;`, vírgula decimal, com BOM, na ordem da tela). A busca de Lançamentos compara sem acento e guarda o texto como digitado. Visão: a legenda do saldo em duas linhas, "tracejado = projeção" no subtítulo, o valor do caixa mínimo no rótulo do gráfico; o alerta do acordo lê `kpis.acordo_texto` (a nota da linha do acordo no registro; sem ela, "Acordo: pagar {{VALOR}} até dd/mm"), e o rodapé diz "Atualizado há N" com caminhos e commit no "de onde vem". O `kpis` precisa trazer a coluna `acordo_texto` (só acrescenta). As peças comuns moram no `sistema.js` (bloco "peças comuns": `sis.kpi`, `sis.chip`, `sis.cab`, `sis.stat`, `sis.dataBR`, `sis.seg`, `sis.tabela`, `sis.csv`, `sis.arrastar`, `sis.entrada`, `sis.erroEntrada`); a porta de entrada do `runtime.js` é o `sis.entrada` (rótulo visível, mostrar a senha, erro do Supabase em português com o original no `title`).
+
 Seletor **Tudo · Pessoal · Empresa** e o seletor de mês no topo.
 
 ## O site e o artefato

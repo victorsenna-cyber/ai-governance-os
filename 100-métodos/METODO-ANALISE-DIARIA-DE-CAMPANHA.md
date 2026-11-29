@@ -160,4 +160,36 @@ Em `40-operacao-rotinas/tarefas/modelos/`: `analise-campanha-1-coleta.md` (N2, d
 - O `coletar-campanha.py` (N0) é a próxima peça; nasce em `40-operacao-rotinas/ferramentas/`, reutiliza o token e o `insights` do `painel-resultado/servir.py`, e grava o mesmo `diario/AAAA-MM-DD.md`.
 
 ---
+
+## 9-bis. Replicar (molde `90-templates/METODO-DE-AGENTE.md` §9)
+
+> Quando o {{OPERADOR}} pedir para pôr uma conta na análise diária (cliente ou frente nossa), é esta seção que se abre. O §7 já descreve a mecânica; aqui ficam a fronteira, os testes e o veto.
+
+**Da casa × da conta.**
+
+| Da casa (vai junto, igual em toda réplica) | Da conta (se escreve de novo) |
+|---|---|
+| Este método (§1 a §8) e a régua do §8 · os três modelos `40-operacao-rotinas/tarefas/modelos/analise-campanha-1-coleta.md`, `-2-analise.md`, `-3-implementacao.md` · os moldes `90-templates/trafego-cliente/diario/` (`AAAA-MM-DD.md`, `-ANALISE.md`, `-BRIEFING.md`, `README.md`) · os contratos literais do §6 · a tabela de alçada por `tipo_decisao` do §5 · a tabela de regras `METODO-TRAFEGO-PAGO.md` §7.3 | `<Cliente>`, `NN` da pasta, `act_<id>` · `PLANO-DE-MIDIA.md` (CPA alvo, verba/dia, thresholds) · `LOG-DECISOES.md` · `painel.json` · `estrutura-campanhas.md` · `matriz-criativos.md` · os diários · o horário e a `conta:` das tasks · a fonte de verdade (vendas) |
+
+**Passo a passo (destino a: outra conta ou frente nossa).**
+1. **Sessão:** confirmar que `clientes/<Cliente>/NN - tráfego pago/` tem `PLANO-DE-MIDIA.md` **do canal em que a campanha roda** (§3.1), `LOG-DECISOES.md`, `painel.json` e `diario/` (se faltar a pasta, criar do molde `90-templates/trafego-cliente/diario/`). Veto: plano de outro canal ou *"nada criado"* com campanha ativa para a análise.
+2. **Sessão:** copiar os três modelos para `40-operacao-rotinas/tarefas/fila/`, trocar `<Cliente>`, `NN`, `act_<id>`, `AAAA-MM-DD` e os ids de `depende_de` (coleta → análise → implementação); `recorrencia: diaria`. O despachante **não lê `modelos/`** (`tarefas/README.md`).
+3. **Enquanto o `coletar-campanha.py` não existir (§9):** a coleta roda **na sessão**, subagente `haiku` pelo §6.1 com o conector da plataforma de anúncios, porque a execução fora de sessão não tem o conector; a análise é a sessão do modelo do §6.2 (§7). Agendar a coleta só quando o coletor N0 existir.
+4. **{{OPERADOR}}:** a ordem dele é o gatilho da rodada; ordem A1 do briefing espera a aprovação dele (§5). Ato de plataforma do cliente nunca sai sem ordem aprovada.
+5. **Sessão:** preencher `diario/README.md` da conta e registrar a conta na fila e no `PAINEL.md` dela (`ARVORE-CONTA.md`).
+
+**Destino b: cliente que opera o próprio tráfego.** O cliente recebe **mecanismo e resultado**: o repositório dele leva o molde de `90-templates/trafego-cliente/` e as ferramentas que a §11.6 já propaga. **O `100-métodos/` nunca vai a cliente** (`CLAUDE.md` §11.7): este método não é copiado; o que vai é o molde do diário e o resultado (diários, análises e briefings da própria conta).
+
+**Testes que provam que subiu** (réplica sem eles em ✅ não está no ar):
+- `python3 -X utf8 40-operacao-rotinas/ferramentas/despachar.py --dry-run` lê a fila sem erro e lista as três tasks da conta na ordem coleta → análise → implementação.
+- A verificação da task de coleta (campo `verificacao:`) sai 0 quando `diario/<hoje>.md` existe.
+- A primeira rodada na sessão fecha o gate do §8 sem item em branco; o Sonnet executa só com o briefing aberto.
+- **Isolamento:** `grep -rn "<Cliente de origem>" clientes/<Cliente nova>/` volta vazio; a conta nova não lê nem grava `diario/`, `painel.json` ou `LOG-DECISOES.md` de outra.
+- `python3 -X utf8 40-operacao-rotinas/ferramentas/verificar-propagacao.py` em ✅.
+
+**O que nunca vai junto.** Dado de conta (números, ids `act_`, nomes de campanha e de anúncio, diários, análises, briefings) · o token da plataforma (fica fora do repositório; o do cliente é dele) · o `LOG-DECISOES.md` e o `DECISOES.md` de outra conta · o diário de cliente em N1 (§2.2) · estado de execução (filas, logs do despachante) · o `100-métodos/` para cliente.
+
+**O que se aprendeu replicando.** Uma linha por réplica feita (data, destino, o que quebrou, o que mudou aqui). Vazio se escreve *"nenhuma réplica ainda"*.
+
+---
 *Regra da casa (três modelos, três estágios, arquivo no repo do cliente). A análise passou do Opus para o Fable, e a saída do estágio 2 virou dois arquivos: o Sonnet lê só o briefing.*

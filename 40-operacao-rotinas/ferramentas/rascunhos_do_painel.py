@@ -96,9 +96,11 @@ def aplicar_em_task(r, dry=False):
     txt = f.read_text(encoding="utf-8")
     if campo(txt, "tipo") != "entregavel":
         raise ValueError(f"task {r['task_id']} não é entregável")
-    if ent.nfc(campo(txt, "conta")) != ent.nfc(r["conta"]):
-        raise ValueError(f"task {r['task_id']} é da conta '{campo(txt, 'conta')}', não de '{r['conta']}'")
     saida = campo(txt, "saida")
+    # 16/11/2026 (SDR, S27): a conta da task de ficha de prospect é o nome da pessoa; o rascunho pode vir pelo nome ou pela pasta
+    # da ficha (ref), e a conferência é pela pasta que a saída diz, nunca por uma conta homônima de clientes/
+    if ent.nfc(r["conta"]) not in {ent.nfc(campo(txt, "conta")), ent.nfc(ent.conta_ref({"saida": saida, "conta": campo(txt, "conta")}) or "")}:
+        raise ValueError(f"task {r['task_id']} é da conta '{campo(txt, 'conta')}', não de '{r['conta']}'")
     pasta_rel = Path(saida).parent.as_posix() if saida else ""
     if not pasta_rel or pasta_rel == ".":
         raise ValueError(f"task {r['task_id']} sem saida: — não sei a pasta do entregável")
@@ -123,11 +125,13 @@ def aplicar_em_task(r, dry=False):
 
 
 def criar_entregavel(r, dry=False):
-    base, pc = ent.pasta_conta(r["conta"])
+    # 16/11/2026 (SDR, S27): a pasta sai da conta resolvida (a ficha de prospect pelo caminho dela, em propostas/), não do nome
+    base, pc = ent.pasta_dos_fatos(r["conta"])
     if not pc:
         raise ValueError(f"conta '{r['conta']}' não existe em clientes/ nem parceiros/")
     titulo = (r.get("titulo") or "").strip()
-    pasta_rel = f"{base}/{ent.nfc(r['conta'])}/entregaveis/{ent.hoje().isoformat()} - {ent.slug(titulo)}"
+    pasta_rel = (f"{ent.nfc(os.path.relpath(pc, ent.RAIZ).replace(os.sep, '/'))}/{ent.SUB_ENT.get(base, 'entregaveis')}/"
+                 f"{ent.hoje().isoformat()} - {ent.slug(titulo)}")
     rasc_rel = pasta_rel + "/RASCUNHOS.md"
     if dry:
         return f"novo: '{titulo}' em {pasta_rel}/ ← R-{r['id']}"
@@ -142,7 +146,7 @@ def criar_entregavel(r, dry=False):
             ent.nova(a)
     except SystemExit as e:
         raise ValueError(str(e.code))
-    m = re.search(r"T-\d{4}-\d{2}-\d{2}-\d{3}", saida.getvalue())
+    m = re.search(r"T-\d{4}-\d{2}-\d{2}-\d{3,}\b", saida.getvalue())
     if not m:
         raise ValueError("entregaveis.py não devolveu o id: " + saida.getvalue().strip()[:200])
     gravar_rascunho(pasta_rel, r)
@@ -234,7 +238,27 @@ def testar():
         res, _ = aplicar([dict(r1, id=5, conta="Ninguém")])
         assert res[0][2] and len(list(Path(ent.TAR, "fila").glob("*.md"))) == antes
         ok += 1
-        print(f"✅ {ok}/5 casos")
+        # 6. 16/11/2026 (SDR, S27): ficha de prospect com o mesmo nome de uma conta de clientes/ — resolve pela pasta (ref)
+        (tmp / "clientes" / "Fabi Teste").mkdir(parents=True)
+        (tmp / "clientes" / "Fabi Teste" / "PAINEL.md").write_text("---\nconta: Fabi Teste\n---\n", encoding="utf-8")
+        fp = tmp / "30-comercial" / "assessoria-prospects" / "fabi-teste"
+        fp.mkdir(parents=True)
+        (fp / "PAINEL.md").write_text("---\nprospect: Fabi Teste\netapa: proposta\n---\n", encoding="utf-8")
+        r6 = dict(r1, id=6, conta="30-comercial/assessoria-prospects/fabi-teste", titulo="Proposta")
+        res, _ = aplicar([r6])
+        tid6 = res[0][1]
+        assert tid6 and not res[0][2], res
+        t6 = Path(ent.TAR, "fila", f"{tid6}.md").read_text(encoding="utf-8")
+        assert campo(t6, "saida").startswith("30-comercial/assessoria-prospects/fabi-teste/propostas/"), campo(t6, "saida")
+        assert next((fp / "propostas").glob("*/RASCUNHOS.md")).exists() and not (tmp / "clientes" / "Fabi Teste" / "entregaveis").exists()
+        res, _ = aplicar([dict(r6, id=7, task_id=tid6, titulo=None, texto="ajuste")])          # pela pasta
+        assert not res[0][2], res
+        res, _ = aplicar([dict(r6, id=8, task_id=tid6, conta="Fabi Teste", titulo=None, texto="ajuste 2")])   # pelo nome da task
+        assert not res[0][2], res
+        assert ent.conta_ref({"saida": campo(t6, "saida"), "conta": "Fabi Teste"}) == "30-comercial/assessoria-prospects/fabi-teste"
+        assert ent.pasta_conta(ent.conta_ref({"saida": campo(t6, "saida"), "conta": "Fabi Teste"}))[0] == "prospect"
+        ok += 1
+        print(f"✅ {ok}/6 casos")
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

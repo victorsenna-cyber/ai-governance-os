@@ -110,6 +110,9 @@ def commitar(msg):
 
 def mesclar_main():
     """Mescla origin/main no HEAD. Devolve os arquivos em conflito (vazio = ok)."""
+    if not git("ls-remote", "--heads", "origin", "main", ok=True).stdout.strip() and git("ls-remote", "--heads", "origin", ok=True).returncode == 0:
+        print("   ↳ primeira publicação: o remoto ainda não tem a main; sem fetch nem mescla, o push abaixo a cria")
+        return []
     git("fetch", "-q", "origin", "main")
     if git("merge-base", "--is-ancestor", "origin/main", "HEAD", ok=True).returncode == 0:
         return []
@@ -135,7 +138,41 @@ def backup(avisos):
             avisos.append(f"⚠️ backup local não rodou ({e})")
 
 
+USO = """uso: sincronizar.py [-m "mensagem"] [--hook] [--sem-push] [--autor NOME] [-h|--help]
+  -m MENSAGEM    mensagem do commit
+  --hook         modo hook: lê o JSON do Claude Code no stdin
+  --sem-push     commita e mescla, mas não publica
+  --autor NOME   quem pediu a mudança (a Governança Continuum passa --autor Continuum)
+  -h, --help     imprime este uso e sai com 0
+Argumento desconhecido: imprime este uso e sai com 2, sem commitar nem publicar."""
+_FLAGS_SEM_VALOR = ("--hook", "--sem-push")
+_FLAGS_COM_VALOR = ("-m", "--autor")
+
+
+def validar_argv(argv):
+    """25/11/2026: a flag desconhecida era ignorada e o script rodava o modo que publica (`--help` commitou e publicou a main da Governança;
+    o mesmo vício morava aqui). Devolve (None, "") se os argumentos são válidos; (0, USO) para -h/--help; (2, aviso + USO) para o resto."""
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a in ("-h", "--help"):
+            return 0, USO
+        if a in _FLAGS_SEM_VALOR:
+            i += 1
+        elif a in _FLAGS_COM_VALOR:
+            if i + 1 >= len(argv):
+                return 2, f"sincronizar.py: {a} pede um valor\n" + USO
+            i += 2
+        else:
+            return 2, f"sincronizar.py: argumento desconhecido: {a}\n" + USO
+    return None, ""
+
+
 def main():
+    codigo, texto = validar_argv(sys.argv[1:])
+    if codigo is not None:
+        print(texto, file=sys.stdout if codigo == 0 else sys.stderr)
+        sys.exit(codigo)
     hook = "--hook" in sys.argv
     sem_push = "--sem-push" in sys.argv
     msg = sys.argv[sys.argv.index("-m") + 1] if "-m" in sys.argv else None

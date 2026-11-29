@@ -21,9 +21,15 @@ O que NÃO pede resposta (regra simples, por mensagem):
   · marcadores da captura: figurinha, reação, mensagem apagada;
   · texto só de emoji/pontuação;
   · texto curto (até 4 palavras) formado só de fórmulas de cortesia/ciência: ok, blz, beleza, certo, show, valeu, obrigado(a),
-    vlw, top, perfeito, combinado, fechado, tmj, boa, massa, entendi, bom dia/tarde/noite, kkk… (lista `CORTESIA`, editável aqui).
+    vlw, top, perfeito, combinado, fechado, tmj, boa, massa, entendi, bom dia/tarde/noite, kkk… (lista `CORTESIA`, editável aqui);
+  · elogio curto (18/11/2026; caso: "Que lindooo" em resposta a um reel, que virava "espera a sua resposta há 36 dias" e
+    barrava o follow-up como retorno atrasado): até 4 palavras só de elogio e cortesia, com a letra esticada reduzida
+    ("lindooo" = "lindo"): que lindo, amei, adorei, maravilhoso, uau… (lista `ELOGIO`).
   Pergunta ("?") nunca é cortesia. Imagem, documento, vídeo, áudio e contato PEDEM resposta (alguém mandou algo a nós);
   mídia sem baixar (`_voice [mídia …`) também. Erra para o lado de avisar: falso alerta custa um olhar, silêncio custa o cliente.
+
+Cada linha leva (16/11/2026, I09 do 60-planos/sistema-iteracao-2026-11-16/): `texto` ("<quem> espera sua resposta há N dias"),
+`ato`, `porque`, `regra` = espera_resposta e `classe` = ato — os mesmos campos dos alertas do comercial e do onboarding.
 
 Uso:
   python3 -X utf8 sem_resposta.py --listar [--min 3] [--todas]     lista de hoje (padrão: só a partir de 3 dias)
@@ -58,8 +64,17 @@ CORTESIA = {
 }
 
 
+ELOGIO = {"que", "lindo", "linda", "lindos", "lindas", "amei", "adorei", "maravilhoso", "maravilhosa", "maravilha", "incrivel",
+          "sensacional", "arrasou", "arrasaram", "uau", "nossa", "ameii", "fofo", "fofa", "bonito", "bonita", "delicia", "chique"}
+
+
 def _sem_acento(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
+
+def _sem_esticar(p):
+    """'lindooo' → 'lindo', 'ameiii' → 'amei', 'noooossa' → 'nossa': a letra esticada da conversa não muda a palavra."""
+    return re.sub(r"(.)\1+$", r"\1", re.sub(r"(.)\1{2,}", r"\1\1", p))
 
 
 def pede_resposta(texto):
@@ -77,6 +92,9 @@ def pede_resposta(texto):
         return False
     norm = [_sem_acento(p.lower()) for p in pal]
     if len(pal) <= 4 and all(p in CORTESIA or RISADA.match(p) for p in norm):
+        return False
+    curto = [_sem_esticar(p) for p in norm]             # elogio curto, com a letra esticada reduzida (lista ELOGIO)
+    if len(pal) <= 4 and any(p in ELOGIO and p != "que" for p in curto) and all(p in ELOGIO or p in CORTESIA or RISADA.match(p) for p in curto):
         return False
     # até 6 palavras com uma fórmula forte de ciência/agradecimento ou risada e sem pergunta ("Obrigado meu amor", "Deus me livre kkkk")
     if len(pal) <= 6 and any(p.startswith("obrigad") or p in FORTES or RISADA.match(p) for p in norm):
@@ -171,25 +189,25 @@ def _contas(raiz):
         for nome, pasta, _rel in contas_da_casa.contas(raiz):
             if contas_da_casa.eh_subprojeto(raiz, pasta):
                 continue                     # a captura mora na conta-mãe; não duplica o alerta
+            if os.path.basename(pasta).endswith(contas_da_casa.SUFIXO_PROSPECT):
+                continue                     # prospect em clientes/<Nome> - prospect entra abaixo, como prospect
             out.append((nome, pasta, "parceiro" if os.sep + "parceiros" + os.sep in pasta else "cliente"))
     except ImportError:
         cli = os.path.join(raiz, "clientes")
         for n in sorted(os.listdir(cli)) if os.path.isdir(cli) else []:
             if not n.startswith(("_", ".")) and os.path.isdir(os.path.join(cli, n)):
                 out.append((n, os.path.join(cli, n), "cliente"))
-    base = os.path.join(raiz, "30-comercial", "assessoria-prospects")
-    for p in sorted(os.listdir(base)) if os.path.isdir(base) else []:
-        pasta = os.path.join(base, p)
-        if os.path.isdir(pasta) and not p.startswith(("_", ".")):
-            nome = p
-            try:
-                with open(os.path.join(pasta, "PAINEL.md"), encoding="utf-8-sig") as f:
-                    mm = re.search(r"^prospect:\s*(.+)$", f.read(3000), re.M)
-                if mm:
-                    nome = mm.group(1).strip().strip("\"'")
-            except OSError:
-                pass
-            out.append((nome, pasta, "prospect"))
+    import contas_da_casa
+    for p, pasta in contas_da_casa.pastas_de_prospect(raiz):
+        nome = p[: -len(contas_da_casa.SUFIXO_PROSPECT)] if p.endswith(contas_da_casa.SUFIXO_PROSPECT) else p
+        try:
+            with open(os.path.join(pasta, "PAINEL.md"), encoding="utf-8-sig") as f:
+                mm = re.search(r"^prospect:\s*(.+)$", f.read(3000), re.M)
+            if mm:
+                nome = mm.group(1).strip().strip("\"'")
+        except OSError:
+            pass
+        out.append((nome, pasta, "prospect"))
     return out
 
 
@@ -208,8 +226,11 @@ def calcular(raiz=RAIZ, agora=None, minimo=LIMIAR):
             if r and r["dias"] >= minimo:
                 out.append(dict(r, conta=nome, tipo=tipo, conversa=c["nome"], chat=chave,
                                 pasta=os.path.relpath(pasta, raiz).replace(os.sep, "/"),
-                                texto=f"{r['quem']} espera resposta há {r['dias']} d — abrir com a régua do retorno atrasado",
-                                ato="abrir com a régua do retorno atrasado (ARVORE-ESCRITA §7): falha nomeada, sem desculpa, mini bônus"))
+                                # 16/11/2026 (I09): texto e ato na língua da tela; a régua do método fica em `porque`
+                                texto=f"{r['quem']} espera sua resposta há {r['dias']} dia{'s' if r['dias'] != 1 else ''}",
+                                ato="responder reconhecendo o atraso, sem desculpa, com algo a mais",
+                                porque="régua do retorno atrasado: falha nomeada, sem desculpa, mini bônus",
+                                regra="espera_resposta", classe="ato"))
     # a mesma conversa chega por dois ids (lid × telefone) nas duas capturas: uma linha por conta, quem e instante
     vistos, unicos = set(), []
     for x in sorted(out, key=lambda x: (-x["dias"], x["conta"])):

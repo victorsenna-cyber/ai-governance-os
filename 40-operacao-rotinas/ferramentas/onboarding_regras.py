@@ -6,6 +6,8 @@ Uma fonte só: se um prazo ou um peso muda, muda aqui e no §5/§6 do método, n
 
 Entrada: o frontmatter do PAINEL.md da conta (campos onb_*) + o que o painel já calcula (silêncio, a receber, marcos).
 Saída: etapa, régua de marcos com estado, saúde (0–100 com os critérios abertos) e alertas com o porquê e o ato mínimo.
+Alerta: nivel · regra · classe (ato | arrumacao) · texto · ato · porque · fonte;
+o resumo conta só "ato". pendencias_cliente: as 6 primeiras, com o total em pendencias_cliente_total.
 
 Campos no PAINEL.md (todos opcionais, datas AAAA-MM-DD):
   onb_d0                 aceite da proposta / assinatura: o dia em que a janela do remorso abre
@@ -31,8 +33,12 @@ import datetime as dt
 METODO_DESDE = dt.date(2026, 11, 8)          # dia em que o método entrou na casa
 ETAPAS = ("embarque", "passagem", "kickoff", "adocao", "revisao", "expansao")
 NOME_ETAPA = dict(embarque="Embarque", passagem="Passagem de bastão", kickoff="Kickoff", adocao="Adoção",
-                  revisao="Revisão", expansao="Expansão", sem_d0="Sem D0")
+                  revisao="Revisão", expansao="Expansão", sem_d0="Sem data do aceite")
 QUEM_E_NOSSO = ("operador", "sessão", "sessao", "casa", "")
+
+# todo alerta leva `regra` e `classe` (ato · arrumacao). A régua
+# é ato, menos a passagem interna, que a sessão responde na conta. O resumo conta só "ato".
+CLASSE_REGUA = dict(passagem_interna="arrumacao")
 
 # critério de saúde → peso (soma 100). Livro p.205-207: poucos critérios, pesos diferentes, verde/amarelo/vermelho.
 PESOS = dict(marcos=25, primeiro_valor=25, cliente_em_dia=15, contato=15, pagamento=15, temperatura=5)
@@ -52,6 +58,10 @@ def _num(s):
         return float(str(s).strip()) if s not in (None, "") else None
     except ValueError:
         return None
+
+
+def _dias(n):
+    return f"{n} dia{'s' if n != 1 else ''}"
 
 
 def _mais(d, n):
@@ -154,54 +164,57 @@ def calcular(fm, hoje, fase, ativa, sem_toque_dias=None, a_receber=None, marcos_
         if not pv and hoje > _mais(d0, 90) and _mais(d0, 90) >= desde:
             pvm["estado"], pvm["nivel_vencido"] = "vencido", "vermelho"
         for m in regua:
+            classe = CLASSE_REGUA.get(m["chave"], "ato")
             if m["estado"] == "vencido":
-                alertas.append(dict(nivel=m["nivel_vencido"], regra=m["chave"],
-                                    texto=f"{m['nome']}: venceu há {-m['dias']} dia(s)", porque=m["porque"], fonte=m["fonte"], ato=m["ato"]))
+                alertas.append(dict(nivel=m["nivel_vencido"], regra=m["chave"], classe=classe,
+                                    texto=f"{m['nome']}: venceu há {_dias(-m['dias'])}", porque=m["porque"], fonte=m["fonte"], ato=m["ato"]))
             elif m["estado"] == "vence_logo":
-                alertas.append(dict(nivel="amarelo", regra=m["chave"],
-                                    texto=f"{m['nome']}: vence em {m['dias']} dia(s)", porque=m["porque"], fonte=m["fonte"], ato=m["ato"]))
-            elif m["estado"] == "sem_prazo" and m["chave"] == "golive" and (kickoff or passagem) and not golive:
-                alertas.append(dict(nivel="amarelo", regra="golive", texto="Primeiro no ar sem data no plano",
+                alertas.append(dict(nivel="amarelo", regra=m["chave"], classe=classe,
+                                    texto=f"{m['nome']}: " + ("vence hoje" if m["dias"] == 0 else f"vence em {_dias(m['dias'])}"),
                                     porque=m["porque"], fonte=m["fonte"], ato=m["ato"]))
+            elif m["estado"] == "sem_prazo" and m["chave"] == "golive" and (kickoff or passagem) and not golive:
+                alertas.append(dict(nivel="amarelo", regra="golive_sem_data", classe="ato", texto="a primeira entrega no ar está sem data",
+                                    porque=m["porque"], fonte=m["fonte"], ato="pôr a data no plano"))
         orfas = _num(fm.get("onb_promessas_orfas"))
         if orfas:
-            alertas.append(dict(nivel="vermelho", regra="promessas", texto=f"{int(orfas)} promessa(s) da venda sem lastro no escopo",
+            alertas.append(dict(nivel="vermelho", regra="promessas", classe="ato", texto=f"{int(orfas)} promessa(s) da venda sem lastro no escopo",
                                 porque="o vendedor 'solista' promete o que o cliente quer ouvir; o pós-venda paga em heroísmo", fonte="livro p.94, p.101",
                                 ato="pôr no plano ou corrigir por escrito com o cliente"))
         if revisao and not prox_rev:
-            alertas.append(dict(nivel="amarelo", regra="proxima_revisao", texto="Revisão feita sem a próxima marcada",
+            alertas.append(dict(nivel="amarelo", regra="proxima_revisao", classe="ato", texto="revisão feita sem a próxima marcada",
                                 porque="toda revisão termina com a próxima no calendário", fonte="livro p.150",
                                 ato="marcar a próxima revisão com o decisor"))
     elif etapa == "sem_d0" and ativa:
-        alertas.append(dict(nivel="amarelo", regra="sem_d0", texto="Conta em entrega sem D0: fora da régua",
+        alertas.append(dict(nivel="amarelo", regra="sem_d0", classe="arrumacao", texto="falta a data do aceite",
                             porque="sem a data do aceite não há como medir a janela do remorso nem o primeiro valor",
-                            fonte="método §4", ato="pôr onb_d0 no PAINEL.md (data do aceite)"))
+                            fonte="Onboarding Orquestrado, seção 4", ato="a sessão registra a data do aceite"))
 
     # ── sinais que vêm do resto do sistema ─────────────────────────────────
     em_entrega = ativa and pos_venda
     janela_1 = bool(d0 and hoje <= _mais(d0, 30))
     limite_silencio = 7 if janela_1 else 14
     if em_entrega and sem_toque_dias is not None and sem_toque_dias > limite_silencio:
-        alertas.append(dict(nivel="vermelho" if sem_toque_dias > 2 * limite_silencio else "amarelo", regra="silencio",
-                            texto=f"Sem contato há {sem_toque_dias} dias",
+        alertas.append(dict(nivel="vermelho" if sem_toque_dias > 2 * limite_silencio else "amarelo", regra="silencio", classe="ato",
+                            texto=f"sem conversa há {_dias(sem_toque_dias)}",
                             porque="interação inexistente conta como negativa: o viés de confirmação trabalha contra", fonte="livro p.43, p.206",
                             ato="mandar a atualização da semana com um pedido concreto"))
     vencidos = [r for r in a_receber if r.get("dias") is not None and r["dias"] < 0]
     if em_entrega and vencidos:
-        alertas.append(dict(nivel="vermelho", regra="pagamento", texto=f"A receber vencido ({len(vencidos)})",
+        alertas.append(dict(nivel="vermelho", regra="pagamento", classe="ato",
+                            texto=f"{len(vencidos)} pagamentos atrasados" if len(vencidos) > 1 else "pagamento atrasado",
                             porque="adiar pagamento é efeito clássico de onboarding falho", fonte="livro p.28, p.206",
                             ato="entender o porquê antes de cobrar: é sintoma, não causa"))
     do_cliente = [m for m in marcos_conta if (m.get("dono") or "").strip().lower() not in QUEM_E_NOSSO]
     cliente_vencidas = [m for m in do_cliente if m.get("vencido")]
     if em_entrega and cliente_vencidas:
-        alertas.append(dict(nivel="vermelho" if len(cliente_vencidas) > 1 else "amarelo", regra="cliente",
-                            texto=f"Pendência do cliente vencida ({len(cliente_vencidas)})",
+        alertas.append(dict(nivel="vermelho" if len(cliente_vencidas) > 1 else "amarelo", regra="cliente", classe="ato",
+                            texto=f"{len(cliente_vencidas)} pendências do cliente atrasadas" if len(cliente_vencidas) > 1 else "1 pendência do cliente atrasada",
                             porque="o cliente que não faz a parte dele trava a adoção (o elo que mais quebra)", fonte="livro p.120, p.243",
                             ato="relembrar a parte dele com o prazo e o que trava se não vier"))
     if em_entrega and temp in ("nao", "talvez"):
-        alertas.append(dict(nivel="vermelho" if temp == "nao" else "amarelo", regra="renovacao",
-                            texto="Temperatura de renovação: " + ("não" if temp == "nao" else temp), porque="a renovação se decide no onboarding, não no vencimento",
-                            fonte="livro p.45, p.145", ato="revisão de valor antes da próxima fatura"))
+        alertas.append(dict(nivel="vermelho" if temp == "nao" else "amarelo", regra="renovacao", classe="ato",
+                            texto="sinal de renovação: " + ("não" if temp == "nao" else temp), porque="a renovação se decide no onboarding, não no vencimento",
+                            fonte="livro p.45, p.145", ato="conversar sobre valor antes da próxima fatura"))
 
     # ── saúde (0–100) ───────────────────────────────────────────────────────
     crit = {}
@@ -238,7 +251,9 @@ def calcular(fm, hoje, fase, ativa, sem_toque_dias=None, a_receber=None, marcos_
         proxima_revisao=_iso(prox_rev), renovacao=temp, desde=_iso(desde), regua=regua,
         saude=dict(score=score, faixa=faixa, criterios=crit, pesos=PESOS), alertas=alertas,
         proximo=dict(nome=proximo["nome"], prazo=proximo["prazo"], estado=proximo["estado"]) if proximo else None,
-        pendencias_cliente=[dict(o_que=m["o_que"], prazo=m.get("prazo"), dono=m.get("dono"), vencido=m.get("vencido")) for m in do_cliente if not m.get("feito")])
+        # a tela mostra 6; vão as 6 primeiras e o total
+        pendencias_cliente=[dict(o_que=m["o_que"], prazo=m.get("prazo"), dono=m.get("dono"), vencido=m.get("vencido")) for m in do_cliente if not m.get("feito")][:6],
+        pendencias_cliente_total=sum(1 for m in do_cliente if not m.get("feito")))
 
 
 def resumo(contas):
@@ -263,5 +278,7 @@ def resumo(contas):
         em_embarque=sum(1 for o in obs if o["etapa"] == "embarque"),
         ttfv_mediano=ttfvs[len(ttfvs) // 2] if ttfvs else None,
         pct_primeiro_valor=round(100 * len(com_pv) / len(maduras)) if maduras else None, base_primeiro_valor=len(maduras),
-        alertas_vermelhos=sum(1 for a in alertas if a["nivel"] == "vermelho"),
-        alertas_amarelos=sum(1 for a in alertas if a["nivel"] == "amarelo"), revisoes_14d=len(revs))
+        # contam só os alertas que pedem ato; a arrumação de ficha vai à parte
+        alertas_vermelhos=sum(1 for a in alertas if a["nivel"] == "vermelho" and a.get("classe", "ato") == "ato"),
+        alertas_amarelos=sum(1 for a in alertas if a["nivel"] == "amarelo" and a.get("classe", "ato") == "ato"),
+        alertas_arrumacao=sum(1 for a in alertas if a.get("classe") == "arrumacao"), revisoes_14d=len(revs))

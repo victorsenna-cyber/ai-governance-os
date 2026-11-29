@@ -1,0 +1,9 @@
+[Unit]
+Description=OpenWA: reinicio diario 04h30 BRT (07h30 UTC), antes da rodada das 05h
+
+[Timer]
+OnCalendar=*-*-* 07:30:00 UTC
+Persistent=false
+
+[Install]
+WantedBy=timers.target

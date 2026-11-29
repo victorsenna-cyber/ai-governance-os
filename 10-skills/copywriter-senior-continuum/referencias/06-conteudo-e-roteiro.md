@@ -71,9 +71,42 @@ Framework destilado da comparação entre peças curtas de alto e de baixo desem
 | 5 | **Gravação** | gravar e depois descobrir o que era | **intenção antes**: gancho, roteiro e CTA decididos antes de ligar a câmera |
 | 6 | **Direção geral** | improviso solto | **estrutura**: gancho, desenvolvimento, um passo final |
 
-**Detalhe do eixo 3.** Abrir genérico amplia o alcance; aterrissar específico qualifica quem fica. Fechar o público na primeira linha ("doutor, é isso que esvazia sua agenda") entrega a peça só para quem já se identifica, e é o alcance que traz gente nova. A ordem certa é: tensão que muita gente reconhece, depois o exemplo que só o seu público entende por dentro.
+**Detalhe do eixo 3.** Abrir genérico amplia o alcance; aterrissar específico qualifica quem fica. Fechar o público na primeira linha ("doutor, é isso que esvazia sua agenda") entrega a peça só para quem já se identifica, e é o alcance que traz gente nova. A ordem certa é: tensão que muita gente reconhece, depois o exemplo que só o seu público entende por dentro. Para o público do §11.2-bis, "genérico primeiro" é o comportamento que muita gente reconhece; o número concreto vem na frase seguinte, antes de qualquer conceito.
 
 **Detalhe do eixo 5.** Roteiro pronto não engessa: libera. Quem sabe onde vai chegar fala com mais naturalidade, porque não está procurando o fim enquanto grava.
+
+## 11.2-bis Público que opera um negócio: a conta antes do conceito
+
+Vale quando quem assiste é dono ou gestor que está na operação, e quem fala vende a ele um método, um serviço ou uma ferramenta. Régua tirada da leitura de vídeo curto de alto alcance nesse público (grau `R`: estrutura de terceiro, nunca texto). Vigência provisória até a segunda rodada de leitura conferida.
+
+**O assunto é a operação de quem assiste. O que quem fala vende entra no último terço, como conserto.** Ferramenta, tecnologia e nome de método ficam fora do hook, do título de tela e da primeira linha da legenda.
+
+A ordem da peça:
+
+| # | Passo | O que entra |
+|---|---|---|
+| 1 | **Cena** | um objeto ou um número da rotina dele, ou um comportamento dele em segunda pessoa ("é assim que você faz?") |
+| 2 | **Conta ou achado** | a conta feita em voz alta, com número pequeno e redondo, ou o achado concreto de quem viu por dentro |
+| 3 | **Virada** | o resultado que contraria o que ele achava |
+| 4 | **Conserto** | um gesto que ele consegue fazer amanhã |
+| 5 | **Lei** | uma frase, por último. Só aqui entra o nome do conceito ou do mecanismo |
+| 6 | **Passo** | uma ação pequena: responder com uma palavra ou um número, salvar |
+
+Cinco regras:
+
+1. **Número antes de nome.** O termo técnico e o nome do mecanismo vêm depois do exemplo. Quem assiste não precisa conhecer o conceito para acompanhar a peça; sai conhecendo.
+2. **Um conceito por peça.** Duas ideias viram duas peças.
+3. **O hook descreve um comportamento, nunca um tema.** A acusação vai para o hábito; a pessoa fica de pé.
+4. **História de dentro tem quatro tempos:** a crença dele, a investigação, o achado concreto, a virada. A autoridade vem de ter visto, nunca de título. Entra sem nome, sem traço que identifique e sem resultado numérico que a conta não tenha autorizado.
+5. **A palavra dele pode mudar de sentido.** Um termo que ele usa todo dia passa a querer dizer outra coisa, numa frase que ele repete depois.
+
+**Número de exemplo é dito como exemplo** ("põe dez"), e a conta fecha na frente dele. Número apresentado como fato pede fonte.
+
+**Marcador de porte.** A cena carrega um sinal do tamanho de quem compra (equipe, função, frota, carteira de clientes). Sem ele, a peça atrai quem se reconhece na dor e não tem como comprar a solução.
+
+*Exemplo fictício.* Fraco: "Hoje vou explicar por que processo documentado é a base da escala." Forte: "Quantas vezes essa semana você explicou a mesma coisa pra duas pessoas diferentes? Põe três vezes, dez minutos cada." A palavra "processo" só aparece na última frase.
+
+**Como se encaixa no resto do módulo.** O sentimento continua sendo escolhido antes do assunto (§11.1-bis): a conta entrega surpresa ou aprendizado; a história de dentro, curiosidade ou tensão. Bloco de espelho segue na régua de procedência: pergunta ao público e conta com premissa dita não afirmam o que ele vive; cena afirmada pede fonte direta. Em mídia paga, o que vem de vídeo de alto alcance é hipótese de abertura e entra como exploração declarada (§11.3).
 
 ## 11.3 Ajuste para mídia paga
 
@@ -133,7 +166,10 @@ A proporção de referência é aproximadamente 60 / 25 / 15, e ela se ajusta ao
 - [ ] Um passo final só.
 - [ ] **Tipo de rodada declarado.** Exploração exige conceitos distintos (não cabe na mesma frase de pivô que outra peça da leva). Iteração exige base documentada, componente identificado e hipótese. Variação do mesmo pivô não conta como ângulo novo.
 - [ ] Voz do cliente aplicada e gate anti-slop rodado.
-- [ ] 🔴 **Todo bloco de espelho aponta ID e grau no banco de léxico do ICP.** Nenhum de grau `I`. **É o único item desta lista que reprova sozinho**, porque é o único que não tem sintoma: os outros sete se veem lendo a peça, e cena inventada lê-se perfeita.
+- [ ] **Público que opera um negócio (§11.2-bis):** o primeiro número ou objeto aparece antes do primeiro conceito; o nome do mecanismo aparece depois do exemplo; a peça carrega um conceito só.
+- [ ] **Ferramenta, tecnologia e nome de método fora do hook, do título de tela e da primeira linha da legenda**, quando o público é dono ou gestor de operação.
+- [ ] **A cena carrega um marcador de porte** do público comprador.
+- [ ] 🔴 **Todo bloco de espelho aponta ID e grau no banco de léxico do ICP.** Nenhum de grau `I`. **É o único item desta lista que reprova sozinho**, porque é o único que não tem sintoma: os outros se veem lendo a peça, e cena inventada lê-se perfeita.
 - [ ] 🔴 **A pauta nasceu de dor colhida, com ID** — não de tema, não de calendário, não de "o que costuma performar".
 
 ---

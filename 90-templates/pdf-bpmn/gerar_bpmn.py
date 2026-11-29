@@ -42,6 +42,7 @@ ESTILO = "\n".join(f"  .estado.{c} {{ color: {COR_ESTADO[e]}; }}" for e, c in CL
   .grupos td { font-size: 7.6pt; }
   .passo .txt { font-size: 8.4pt; line-height: 1.42; }
   .passo .txt span { color: var(--fraco); }
+  .destaque, .nota, .numeros { break-inside: avoid; }
 """
 
 
@@ -288,11 +289,15 @@ def bloco(b, ctx):
             q = f' <span>· {p["quando"]}</span>' if p.get("quando") else ""
             o.append(f'<div class="passo"><div class="num">{i}</div><div class="txt"><strong>{p["titulo"]}{q}</strong>{p.get("texto", "")}</div></div>')
         return "\n".join(o)
+    if "numeros" in b:
+        # três colunas do .numeros do noturno.css: [[número, legenda], ...] (15/11/2026: o mapa que estima dinheiro)
+        cols = "".join(f'<div class="col"><span class="n">{n}</span><span class="lbl">{l}</span></div>' for n, l in b["numeros"])
+        return f'<div class="numeros">{cols}</div>'
     if "macro" in b:
         return svg_macro(b["macro"], ctx["med6"], ctx["estado"])
     if "legenda" in b:
         return svg_legenda(ctx["titulo_sistema"])
-    falha(f"bloco desconhecido: {list(b)} (h2 · p · nota · destaque · tabela · passos · macro · legenda)")
+    falha(f"bloco desconhecido: {list(b)} (h2 · p · nota · destaque · tabela · passos · numeros · macro · legenda)")
 
 
 def cabeca(num, pg):
@@ -359,6 +364,8 @@ def montar(cfg):
             corpo.append("\n".join(partes))
         anterior = tipo
     c = cfg["capa"]
+    # css_extra: folhas da própria pasta do JSON, ligadas por último (ex.: a camada de letra maior de uma conta)
+    extra = "".join(f'\n<link rel="stylesheet" href="{E(f)}">' for f in cfg.get("css_extra", []))
     return sub(f"""<!DOCTYPE html>
 <!-- {E(cfg.get("titulo", "Mapa BPMN"))} · gerado por 90-templates/pdf-bpmn/gerar_bpmn.py (modelo 13): não editar à mão.
      A fonte é o mapa.json desta pasta. -->
@@ -367,7 +374,7 @@ def montar(cfg):
 <link rel="stylesheet" href="noturno.css">
 <link rel="stylesheet" href="eletrico.css">
 <link rel="stylesheet" href="eletrico-claro.css">
-<style>{ESTILO}</style>
+<style>{ESTILO}</style>{extra}
 </head>
 <body>
 

@@ -9,7 +9,13 @@ Options -Indexes
   <FilesMatch "\.(html|js|css)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  # 16/11/2026: o manifesto do app instalado (manifest.webmanifest): cache curto, dez minutos
+  <FilesMatch "\.webmanifest$">
+    Header set Cache-Control "public, max-age=600"
+  </FilesMatch>
 </IfModule>
+# o manifesto sai com o tipo que o navegador espera
+AddType application/manifest+json .webmanifest
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} off

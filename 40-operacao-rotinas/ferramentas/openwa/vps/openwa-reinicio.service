@@ -1,0 +1,8 @@
+# O Chrome do whatsapp-web.js cresce em memória até o teto do servidor e o kernel o mata por OOM.
+# Reinício diário do contêiner, antes da rodada das 05h: a credencial fica no volume, volta sem QR.
+[Unit]
+Description=OpenWA: reinicio diario do conteiner (memoria do Chrome)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/docker restart openwa-api

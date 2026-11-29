@@ -125,12 +125,12 @@ def sessao_pronta(preferida):
             time.sleep(2); continue
         if preferida: ss = [s for s in ss if preferida in (s.get("id"), s.get("name"))]
         if not ss:
-            sys.exit("nenhuma sessão no OpenWA. Abra o app OpenWA, crie a sessão e escaneie o QR.")
+            sys.exit("nenhuma sessão no OpenWA da VPS: precisa de sessão e QR novos — peça à sessão do Claude o QR da VPS.")
         prontas = [s for s in ss if s.get("status") == "ready"]
         if prontas: return prontas[0]
         st = ", ".join(f"{s.get('name')}={s.get('status')}" for s in ss)
         if any(s.get("status") in ("qr_ready", "action_required", "failed") for s in ss):
-            sys.exit(f"sessão sem conexão ({st}). Abra o app OpenWA e reconecte pelo QR.")
+            sys.exit(f"a sessão do WhatsApp na VPS caiu (status {st}): precisa de QR novo — peça à sessão do Claude o QR da VPS.")
         if i % 5 == 0: log("sessão ainda não pronta:", st)
         time.sleep(2)
     sys.exit("o OpenWA não ficou pronto em 90 s. Confira o Docker Desktop e o container openwa-api.")
@@ -466,8 +466,17 @@ RE_SENSIVEL = [
     re.compile(r"\b\d{8,10}:AA[A-Za-z0-9_-]{30,}"),
 ]
 
+# 16/11/2026: link de convite/reset com token (mesmos padrões do evolution/puxar.py)
+RE_CONVITE = [
+    re.compile(r"(?i)https?://[^\s<>\"')]*/invite/[^\s<>\"')]+"),
+    re.compile(r"(?i)https?://[^\s<>\"')]*reset-password/[^\s<>\"')]*"),
+    re.compile(r"(?i)https?://[^\s<>\"')]*[?&#](?:invite_?token|token|access_token|refresh_token|reset_?token)=[^\s<>\"')]+"),
+    re.compile(r"(?i)\b(?:invite_?token|reset_?token)=[^\s<>\"')&]+"),
+]
+
 def limpar(texto):
     if not texto: return texto
+    for rx in RE_CONVITE: texto = rx.sub("[link de convite removido]", texto)
     texto = RE_SENHA.sub(MARCA_SENHA, texto)
     for rx in RE_SENSIVEL: texto = rx.sub("[dado sensível removido]", texto)
     return texto

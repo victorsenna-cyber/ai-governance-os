@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moldura 390 · bancada</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 16px; background: #1b1b1b; color: #ccc; font: 13px system-ui, sans-serif; }
+  p { margin: 0 0 10px; }
+  iframe { display: block; width: 390px; height: 844px; border: 1px solid #444; border-radius: 18px; background: #0a0a0a; }
+</style>
+</head>
+<body>
+<p id="rot"></p>
+<iframe id="tela" width="390" height="844" title="tela em 390 por 844"></iframe>
+<script>
+  // ?tela=projetos/index.html%23decisoes (o caminho é relativo a esta moldura; pode levar ?cenario=)
+  const tela = new URLSearchParams(location.search).get('tela') || 'projetos/index.html#operacao';
+  document.getElementById('tela').src = tela;
+  document.getElementById('rot').textContent = '390 × 844 · ' + tela;
+</script>
+</body>
+</html>

@@ -6,6 +6,8 @@
 
 Intenção: o motor roda e o Claude capta os dados das conversas do {{OPERADOR}} para alimentar o repo, em vez de printar, salvar áudios e transcrever à mão a cada vez. A etiqueta é o interruptor (fácil de aplicar a qualquer momento), e há uma pasta com 1 script para cada grupo e cada pessoa individual.
 
+> **Modo servidor (opcional).** O motor pode rodar num servidor (VPS) em vez do PC: `vps/compose.yml` sobe o contêiner `openwa-api` só em `127.0.0.1:2785`, a sessão do WhatsApp se leva do PC sem novo QR (`publicar.py --migrar-sessao`, uma vez) e a rodada diária roda lá pelo `openwa-rodada.timer` (05h, horário de Brasília), como usuário de serviço, num clone do repositório que publica na `main`, com Whisper `medium` em CPU (`TRANSCREVER_MODELO`). Com `OPENWA_SERVIDOR=usuario@host` no ambiente, o botão *Capturar WhatsApp* e os `por-conversa/` chamam o servidor por SSH e depois sincronizam o PC. Publicar ou conferir: `python3 publicar.py` · `--conferir` · `--rodar`. 🔴 **A sessão não pode rodar em dois lugares:** depois da migração, não se sobe o contêiner local de novo; os dados do PC ficam guardados na pasta do motor. O que segue sobre Docker no PC vale para o modo local.
+
 ## Como se usa
 
 | Quero… | Faço |

@@ -13,3 +13,5 @@
 6. Registre a escolha **literal** no `DECISOES.md` da conta antes de tocar nos tokens.
 
 **Uma variável por linha. De 2 a 4 opções. Nada que não assinaríamos.** (método §4 e §5)
+
+**A marca da casa:** é o modelo 9. A função `marca()` do `gerar_prancha.py` põe a assinatura horizontal em uma cor no topo da prancha, à direita do título, lida do SVG do kit (`945-branding/01 - identidade visual/logo-continuum/kit-final/svg/`) a cada geração; se o kit não estiver ao alcance, a prancha sai sem marca. Não girar, não recolorir pela paleta da conta, não redesenhar, não colar o desenho no manifesto.

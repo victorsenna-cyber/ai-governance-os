@@ -4,6 +4,9 @@
 agenda.py — a agenda do operador (Google Calendar) pelo repo, para rotinas e tasks que
 não têm o conector MCP Google Calendar. Fala com a Edge Function `agenda` do Supabase (a mesma que a tela Agenda do
 painel do sistema usa); a credencial do Google mora lá, nunca aqui. Criar, editar e excluir eventos vale pela tela e pelo repo.
+A função alcança o Google pela ponte no Apps Script, que roda como o dono da agenda
+(980-web-design/painel-projetos/google/ponte-agenda.gs); conta de serviço e OAuth ficam como reserva. Este script não
+muda com o modo: `estado` diz qual está ligado.
 
 Configuração: AGENDA_FUNCAO_URL (a URL da Edge Function `agenda`) e AGENDA_CHAVE_PUBLICA (a chave publicável do projeto).
 
@@ -103,6 +106,7 @@ def main():
 
     if a.cmd == "estado":
         r = chamar({"acao": "estado"})
+        print(f'modo: {r.get("modo") or "nenhum (falta conectar)"} · autorizado: {"sim" if r.get("autorizado") else "não"} · conta: {r.get("conta") or "?"}')
         print(json.dumps(r, ensure_ascii=False, indent=2)); return 0 if r.get("autorizado") else 1
     if a.cmd == "listar":
         r = chamar({"acao": "listar", "de": a.de, "ate": a.ate})

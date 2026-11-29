@@ -10,6 +10,8 @@ não se versiona em repositório público). Lista de nomes de memória não é g
 
 O que olha num repositório: o conteúdo de hoje E o histórico inteiro, nomes de arquivo, autor e mensagem de
 commit, branches e tags, texto e metadados de PDF, bytes de binários (caminho local, e-mail), segredos.
+Desde 18/11/2026 (controle WEB-07): o metadado de imagem e de PDF. Reprova localização (GPS), autor ou dono, número
+de série, nome do computador, comentário e miniatura embutida, pelo metadado.py, ao lado (limpar: metadado.py --limpar).
 
 Uso (da raiz do repo):
   python3 40-operacao-rotinas/ferramentas/varrer-publico.py --repo <pasta>            # repositório, com histórico
@@ -22,7 +24,7 @@ Uso (da raiz do repo):
 Saída: 0 limpo · 1 achou ou não conseguiu ler (não publique) · 2 erro de uso.
 Só leitura, exceto --instalar-hook e --relatorio. Os achados têm nome: nunca colar relatório em lugar público.
 """
-import argparse, io, json, os, re, shutil, ssl, subprocess, sys, tempfile, unicodedata, urllib.request
+import argparse, hashlib, io, json, os, re, shutil, ssl, subprocess, sys, tempfile, unicodedata, urllib.request
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -68,7 +70,8 @@ class Dicionario:
             for n in sorted(os.listdir(d)):
                 if not os.path.isdir(os.path.join(d, n)) or n.startswith((".", "_")):
                     continue
-                ws = re.findall(r"[a-z0-9]+", norm(n))
+                # 18/11/2026: o sufixo " - prospect" é da pasta, não do nome da pessoa; sem isto "prospect" viraria termo proibido
+                ws = re.findall(r"[a-z0-9]+", norm(n[:-len(" - prospect")] if n.endswith(" - prospect") else n))
                 if len(ws) >= 2:
                     self.termos.setdefault(" ".join(ws), f"{tipo}: {n}")
                 for w in ws:
@@ -138,8 +141,34 @@ def e_texto(nome):
     return b.endswith(TEXTO) or b in SEM_EXTENSAO or "." not in b
 
 
+try:                                   # o gate de metadado mora ao lado; derivado que ainda não o recebeu segue sem ele, avisado
+    sys.path.insert(0, AQUI)
+    import metadado as METADADO
+except Exception:                      # noqa: BLE001
+    METADADO = None
+META_EXT = (".pdf", ".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".heic", ".heif", ".avif")
+_META_AVISADO = []
+
+
+def conferir_metadado(laudo, onde, b, nome):
+    """WEB-07: imagem e PDF não vão a público com dado pessoal escondido no arquivo."""
+    if not nome.lower().endswith(META_EXT):
+        return
+    if METADADO is None:
+        if not _META_AVISADO:
+            _META_AVISADO.append(1)
+            print("aviso: metadado.py não está ao lado deste script; metadado de imagem e PDF não conferido")
+        return
+    pes, _inf, erro = METADADO.ler(b, nome)
+    if erro and erro.startswith("sem o "):
+        laudo.nao_lidos.append(f"{onde}: metadado não conferido ({erro})")
+    for p in sorted(pes):
+        laudo.add(f"{onde}#metadado", p, "dado pessoal no arquivo", "limpar com metadado.py --limpar")
+
+
 def ler_bytes(d, laudo, onde, b, nome):
     baixo = nome.lower()
+    conferir_metadado(laudo, onde, b, nome)
     if baixo.endswith(".pdf"):
         try:
             import fitz
@@ -242,7 +271,10 @@ def baixar(u):
     ctx = ssl.create_default_context()
     req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 varrer-publico"})
     with urllib.request.urlopen(req, timeout=25, context=ctx) as r:
-        return r.read(6_000_000).decode("utf-8", "replace"), r.status
+        corpo = r.read(6_000_001)
+        if len(corpo) > 6_000_000:
+            raise ValueError("página acima do limite de leitura")
+        return corpo.decode("utf-8", "replace"), r.status
 
 
 def varrer_url(d, u, laudo):
@@ -256,9 +288,23 @@ def varrer_url(d, u, laudo):
     if u.rstrip("/") in d.urls_ok:
         return
     ler_texto(d, laudo, u, t)
+    return hashlib.sha256(t.encode("utf-8")).hexdigest()
 
 
-def paginas_do_sitemap(u, vistos=None):
+def marca_vigia(tipo, nome, versao):
+    ident = hashlib.sha256(f"{tipo}\0{nome}".encode("utf-8")).hexdigest()
+    return {"id": ident, "versao": versao}
+
+
+def versao_refs(bruto):
+    refs = sorted(l.strip().decode("utf-8") for l in bruto.splitlines() if l.strip())
+    if not refs or any(not re.fullmatch(r"[a-f0-9]{40,64}\s+refs/(?:heads|tags)/\S+", l) for l in refs):
+        return None
+    normal = [" ".join(l.split()) for l in refs]
+    return hashlib.sha256("\n".join(normal).encode()).hexdigest()
+
+
+def paginas_do_sitemap(u, vistos=None, *, estrito=False):
     vistos = vistos if vistos is not None else set()
     if u in vistos:
         return []
@@ -266,11 +312,13 @@ def paginas_do_sitemap(u, vistos=None):
     try:
         t, _ = baixar(u)
     except Exception:
+        if estrito:
+            raise
         return []
     locs = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", t)
     saida = []
     for l in locs:
-        saida += paginas_do_sitemap(l, vistos) if l.endswith(".xml") else [l]
+        saida += paginas_do_sitemap(l, vistos, estrito=estrito) if l.endswith(".xml") else [l]
     return saida
 
 
@@ -315,6 +363,7 @@ def main():
         return 2
     d = Dicionario(permite_operador=a.permite_operador)
     laudo = Laudo()
+    cobertura_vigia = []
     print(f"dicionário: {len(d.termos)} termos, das pastas de conta e de {os.path.basename(CONFIG)}")
     if not d.termos:
         print(f"🔴 dicionário vazio: crie {os.path.basename(CONFIG)} a partir de varrer-publico.exemplo.txt (ao lado deste script) antes de publicar. Gate recusado.")
@@ -341,26 +390,37 @@ def main():
                     laudo.nao_lidos.append(f"{repo['nameWithOwner']}: clone falhou")
                     continue
                 antes = len(laudo.itens)
+                nao_lidos_antes = len(laudo.nao_lidos)
                 nc, nb = varrer_repo(d, tmp, laudo)
                 for i in range(antes, len(laudo.itens)):
                     o, t, q, x = laudo.itens[i]
                     laudo.itens[i] = (f"{repo['nameWithOwner']} · {o}", t, q, x)
                 print(f"público {repo['nameWithOwner']}: {nc} commit(s), {nb} arquivo(s)")
+                refs = git(tmp, "for-each-ref", "--format=%(objectname) %(refname)", "refs/heads", "refs/tags")
+                if refs.returncode == 0 and len(laudo.nao_lidos) == nao_lidos_antes:
+                    if ver := versao_refs(refs.stdout):
+                        cobertura_vigia.append(marca_vigia("repo", repo["nameWithOwner"], ver))
             finally:
                 shutil.rmtree(tmp, ignore_errors=True)
         dsite = Dicionario(permite_operador=True)
         paginas = list(d.urls)
         for s in d.sitemaps:
-            paginas += paginas_do_sitemap(s)
+            try:
+                paginas += paginas_do_sitemap(s, estrito=True)
+            except (OSError, ValueError):
+                laudo.nao_lidos.append(f"{s}: sitemap indisponível")
         paginas = sorted(set(paginas))
         for u in paginas:
-            varrer_url(dsite, u, laudo)
+            if ver := varrer_url(dsite, u, laudo):
+                cobertura_vigia.append(marca_vigia("url", u, ver))
         print(f"páginas no ar: {len(paginas)}")
     achados = sorted(set(laudo.itens))
     linhas = [f"- `{o}` «{t}» ({q}) …{c}…" for o, t, q, c in achados] + [f"- não lido: {n}" for n in laudo.nao_lidos]
     if a.relatorio:
         with open(a.relatorio, "w", encoding="utf-8", newline="\n") as f:
             f.write("# Varredura do que é público\n\n> Tem nome: não colar em lugar público.\n\n" + ("\n".join(linhas) or "Nada achado.") + "\n")
+            if a.todos:
+                f.write("\n<!-- VIGIA-PUBLICO " + json.dumps(cobertura_vigia, separators=(",", ":")) + " -->\n")
     if achados or laudo.nao_lidos:
         print(f"🔴 {len(achados)} achado(s), {len(laudo.nao_lidos)} não lido(s). Não publique.")
         for l in linhas[:120]:

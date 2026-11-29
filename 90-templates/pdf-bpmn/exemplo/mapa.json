@@ -2,7 +2,28 @@
   "titulo": "Mapa BPMN da operação · Oficina Alvorada (amostra)",
   "saida": "MODELO-13-BPMN.pdf",
   "html": "modelo-13-bpmn.html",
-  "paleta": "marinho",
+  "paleta": "preto",
+  "sinais": "mono",
+  "telas": {
+    "antes": {"titulo": "Segunda, 08:40 · tudo passa por você", "abas": ["ChatGPT", "Claude", "Lovable", {"texto": "Pedidos.xlsx", "ativa": true}, "WhatsApp"], "colunas": 2, "rodape": "3 abas de IA abertas, e nenhuma sabe o que a outra fez", "rodape_icone": "alerta",
+      "paineis": [
+        {"tipo": "fila", "span": 2, "titulo": "Esperando por você", "pessoa": "Você", "texto": "nada anda sem a sua resposta", "itens": ["Orçamento da cozinha planejada", "Medida das chapas para o corte", "Aprovar a compra de MDF 18 mm", "Endereço novo para a montagem", "Conferir a nota antes de lançar"]},
+        {"tipo": "conversa", "titulo": "Vendas", "sub": "digitando...", "mensagens": [{"de": "eles", "texto": "O cliente quer o preço hoje. Faço como?", "hora": "08:12"}, {"de": "eles", "texto": "Vou esperar você chegar.", "hora": "08:13"}, {"de": "nos", "texto": "Me manda a medida que eu calculo.", "hora": "08:31"}]},
+        {"tipo": "vazio", "titulo": "Novo chat", "texto": "o mesmo pedido, explicado de novo", "campo": "Escreva sua mensagem", "nota": "Começar do zero, de novo"}
+      ]},
+    "depois": {"titulo": "Segunda, 07:00 · o sistema rodou de madrugada", "abas": [{"texto": "Painel da oficina", "ativa": true}], "endereco": "painel da oficina / hoje", "colunas": 2, "rodape": "2 agentes rodando · nenhuma tarefa esperando por você", "rodape_icone": "agente",
+      "paineis": [
+        {"tipo": "log", "span": 2, "titulo": "Rodou sozinho esta noite", "contador": 4, "linhas": [["02:10", "Orçamento da cozinha calculado pela tabela e enviado", ["Feito", "cheio"]], ["02:40", "Plano de corte gerado com a medida do pedido", ["Feito", "cheio"]], ["05:30", "MDF 18 mm abaixo do mínimo: pedido de compra montado", ["Aprovar", "contorno"]], ["06:55", "Resumo do dia enviado no seu WhatsApp", ["Feito", "cheio"]]]},
+        {"tipo": "quadro", "titulo": "Tarefas", "colunas": [{"titulo": "Fazendo", "cartoes": [{"texto": "Separar as chapas do pedido 214", "dono": "agente", "dono_icone": "agente", "selo": ["Rodando", "contorno"]}]}, {"titulo": "Feito", "cartoes": [{"texto": "Nota conferida e lançada", "dono": "sem dono", "dono_icone": "agente", "selo": ["Feito", "cheio"]}]}]},
+        {"tipo": "notificacoes", "titulo": "Avisos", "itens": [{"titulo": "Uma decisão é sua hoje", "texto": "a compra de MDF, com o pedido pronto", "hora": "07:00", "icone": "alerta"}, {"titulo": "Montagem avisada", "texto": "endereço novo confirmado", "hora": "06:20", "icone": "check"}]}
+      ]},
+    "semana": {"titulo": "Painel da oficina · semana 48", "abas": [{"texto": "Painel da oficina", "ativa": true}, "Pedidos", "Compras", "Montagem"], "colunas": 3, "rodape": "última execução 06:55 · próxima 12:00", "rodape_icone": "relogio",
+      "paineis": [
+        {"tipo": "cartoes", "span": 3, "itens": [{"valor": "31", "legenda": "tarefas feitas sem dono na semana"}, {"valor": "0", "legenda": "pedidos esperando a sua resposta"}, {"valor": "5", "legenda": "decisões suas, todas com o pedido pronto"}, {"valor": "06:55", "legenda": "hora do resumo no seu WhatsApp"}]},
+        {"tipo": "lista", "span": 2, "titulo": "Fila de hoje", "contador": 3, "itens": [{"texto": "Orçamento do guarda-roupa", "sub": "calculado pela tabela de chapa e enviado ao cliente", "icone": "agente", "selo": ["Feito", "cheio"], "hora": "02:10"}, {"texto": "Corte do pedido 214", "sub": "plano gerado; a oficina recebe às 07:30", "icone": "agente", "selo": ["Rodando", "contorno"], "hora": "02:40"}, {"texto": "Compra de MDF 18 mm", "sub": "pedido montado; espera o seu sim", "icone": "pessoa", "selo": ["Sua decisão", "tracejado"], "hora": "05:30"}]},
+        {"tipo": "conversa", "titulo": "Agente da oficina", "sub": "resumo da manhã", "icone": "agente", "mensagens": [{"de": "eles", "texto": "Bom dia. 4 tarefas feitas de madrugada e 1 compra para aprovar.", "hora": "06:55"}, {"de": "nos", "texto": "Aprovado.", "hora": "07:12"}, {"de": "eles", "texto": "Pedido de MDF enviado ao fornecedor.", "hora": "07:12"}]}
+      ]}
+  },
   "estado_em": "14/11",
   "legenda_sistema": "Onde o sistema entra",
   "contagem": {"fora": ["erp"], "dono_raia": "dono", "dono_prefixo": "dono"},
@@ -281,6 +302,8 @@
          {"titulo": "O que fica fora ou a combinar", "texto": "Tela na parede e área de cotação. Pontos 6 e 13."}]},
        {"destaque": {"lead": "A ordem segue o dado, não a vontade.", "texto": "O sistema só fala com a oficina depois de saber o que foi vendido e o que está agendado."}}
      ]},
+    {"tipo": "antes_depois", "rotulo": "antes e depois", "titulo": "Você no meio,", "destaque": "e o sistema rodando", "sub": "A mesma segunda-feira, duas vezes. Amostra com conta fictícia: o conteúdo de cada tela vem do <code>mapa.json</code>.", "antes": {"tela": "antes", "rotulo": "com você no meio", "legenda": "Cada pedido para na sua mesa. A equipe espera, você explica de novo para a IA, e o trabalho recomeça do zero a cada aba."}, "depois": {"tela": "depois", "rotulo": "rodando sozinho", "legenda": "O que é regra roda de madrugada. Chega a você só o que é decisão, com o pedido pronto."}},
+    {"tipo": "texto", "rotulo": "a semana do sistema", "titulo": "O que roda", "destaque": "sem você", "sub": "Uma tela na largura da página (bloco <code>tela</code>).", "blocos": [{"tela": {"id": "semana", "legenda": "Amostra: números de conta fictícia, para mostrar o formato."}}]},
     {"tipo": "texto", "rotulo": "o que falta", "titulo": "O que ainda", "destaque": "precisa existir",
      "sub": "Dito com clareza, porque cronograma feito sobre otimismo estoura.",
      "blocos": [

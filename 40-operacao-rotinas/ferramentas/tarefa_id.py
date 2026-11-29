@@ -6,12 +6,12 @@ Por quê: duas tasks ganharam o mesmo id no mesmo minuto, uma aberta no PC e out
 contava só os arquivos da própria máquina; as duas se mesclaram na main com o mesmo id.
 
 Como não repete:
-  1. FAIXA POR ORIGEM no NNN (o formato que as réguas e o painel leem não muda):
-       pc 001–499 · vps 500–799 · nuvem 800–999
+  1. FAIXA POR ORIGEM no NNN (mínimo de três dígitos; a contagem cresce por milhar):
+       pc 001–499 · vps 500–799 · nuvem 800–999, em cada milhar do mesmo dia
      Duas máquinas diferentes nunca disputam o mesmo número, mesmo sem se verem.
   2. Dentro da faixa, o próximo é o maior já usado + 1, olhando as pastas-estado locais E a origin/main já buscada
      (`git ls-tree`, só leitura; sem rede, sem mudar estado) — pega o que outra sessão da mesma origem já publicou.
-  3. RESERVA atômica (O_EXCL) em ~/.cache/continuum-tarefa-id/<dia>/ — dois processos na mesma máquina, no mesmo
+  3. RESERVA atômica (O_EXCL), preservada na virada do dia, em ~/.cache/continuum-tarefa-id/<dia>/ — dois processos na mesma máquina, no mesmo
      segundo (ordens.service e contexto.service dividem o clone na VPS), não pegam o mesmo número.
   O dia é o de Brasília (UTC-3) em toda máquina: a VPS roda em UTC e, sem isso, abriria a task no dia seguinte.
 
@@ -33,6 +33,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 TAREFAS = os.path.normpath(os.path.join(AQUI, "..", "tarefas"))
@@ -40,7 +41,7 @@ RAIZ = os.path.normpath(os.path.join(AQUI, "..", ".."))
 BRT = datetime.timezone(datetime.timedelta(hours=-3))
 FAIXAS = {"pc": (1, 499), "vps": (500, 799), "nuvem": (800, 999)}
 PASTAS_ESTADO = ("fila", "executando", "revisao", "decisao", "entregue", "falhou")
-RE_ID = re.compile(r"^(T-\d{4}-\d{2}-\d{2})-(\d{3})\.md$", re.I)
+RE_ID = re.compile(r"^(T-\d{4}-\d{2}-\d{2})-(\d{3,})\.md$", re.I)
 
 
 def hoje():
@@ -92,22 +93,19 @@ def _numeros_origin_main(tarefas, dia):
     return nums
 
 
-def _dir_reservas(dia, base=None):
+def _base_reservas(base=None):
     base = base or os.environ.get("CONTINUUM_ID_CACHE") or os.path.join(os.path.expanduser("~"), ".cache", "continuum-tarefa-id")
     try:
         os.makedirs(base, exist_ok=True)
     except Exception:
         base = os.path.join(tempfile.gettempdir(), "continuum-tarefa-id")
         os.makedirs(base, exist_ok=True)
-    try:  # limpa dias velhos (reserva só serve no dia)
-        for d in os.listdir(base):
-            if re.match(r"^\d{4}-\d{2}-\d{2}$", d) and d < dia:
-                pd = os.path.join(base, d)
-                for x in os.listdir(pd):
-                    os.remove(os.path.join(pd, x))
-                os.rmdir(pd)
-    except Exception:
-        pass
+    return base
+
+
+def _dir_reservas(dia, base=None):
+    base = _base_reservas(base)
+    # Um trabalhador pode terminar a reserva do dia anterior depois da meia-noite.
     pd = os.path.join(base, dia)
     os.makedirs(pd, exist_ok=True)
     return pd
@@ -124,20 +122,42 @@ def proximo(dia=None, tarefas=None, origem=None, olhar_origin=True, cache=None):
         usados |= _numeros_origin_main(tarefas, dia)
     res = _dir_reservas(dia, cache)
     usados |= {int(x) for x in os.listdir(res) if x.isdigit()}
-    na_faixa = [n for n in usados if lo <= n <= hi]
+    na_faixa = [n for n in usados if lo <= n % 1000 <= hi]
     n = max(na_faixa) + 1 if na_faixa else lo
-    while n <= hi:
+    while True:
+        if not lo <= n % 1000 <= hi:
+            n += (lo - n) % 1000
         try:
             fd = os.open(os.path.join(res, "%03d" % n), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            os.write(fd, origem.encode())
-            os.close(fd)
+            try:
+                os.write(fd, origem.encode())
+            finally:
+                os.close(fd)
+            if n >= 1000:
+                try:
+                    pasta = Path(res).parent / "volume"
+                    pasta.mkdir(exist_ok=True)
+                    marca = pasta / (dia + "-" + origem)
+                    if not marca.with_suffix(".aceito").exists():
+                        marca.touch(exist_ok=False)
+                        print(f"[volume] tasks {origem} excederam a primeira faixa em {dia}.", file=sys.stderr)
+                except FileExistsError:
+                    pass
+                except OSError as exc:
+                    print(f"[volume] sinal local pendente ({type(exc).__name__})", file=sys.stderr)
             return "T-%s-%03d" % (dia, n)
         except FileExistsError:
             n += 1
-    raise RuntimeError("faixa %s (%03d–%03d) esgotada em %s" % (origem, lo, hi, dia))
+
 
 
 # ---------- conferência: id repetido entre as pastas-estado ----------
+def volumes_pendentes(cache=None):
+    pasta = Path(_base_reservas(cache)) / "volume"
+    if not pasta.is_dir():
+        return []
+    return sorted(p for p in pasta.iterdir() if re.fullmatch(r"\d{4}-\d{2}-\d{2}-vps", p.name))
+
 def _campo(caminho, chave):
     try:
         cab = io.open(caminho, encoding="utf-8", errors="replace").read(3000)

@@ -1,0 +1,11 @@
+{
+  "t-2026-11-09-001": [["relatorio_do_intervalo"]],
+  "t-2026-11-09-003": [["medicao_da_amostra"]],
+  "t-2026-11-12-010": [["medicao_da_populacao"]],
+  "t-2026-11-20-901": [["medicao_da_publicacao", "legenda_se_devida"]],
+  "t-2026-10-27-001": [["medicao_de_contexto", "propagacao_confirmada"]],
+  "t-2026-11-03-001": [["revisao_do_destino"]],
+  "t-2026-11-09-006": [["pdf_legivel", "vinculo_confirmado"]],
+  "n0-pontuais": [["artefato_da_task", "revisao_validada"]],
+  "amostra-revisao": [["parecer_gravado"]]
+}

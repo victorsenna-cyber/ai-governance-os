@@ -26,7 +26,13 @@
     setLink(nome) { history.replaceState(null, '', '#' + nome); },
     refresh() { carregar(); },
     cruzado: () => cruz,   // F6: o estado do Projetos e a fila de mensagens, para os contadores cruzados e a busca
+    // I44 · I45 (16/11/2026): "Paguei", "Recebi" e "Classificar" gravam em public.painel_acoes (alvo financeiro, 023-acao-financeiro.sql)
+    // pela mesma registrar_acao do Projetos; a VPS leva ao .md. acoes() = as do Caixa (null se a leitura falhou)
+    rpc: (nome, args) => sb.rpc(nome, args),
+    acoes: () => acoesFin,
+    lerAcoes: () => lerAcoes().then(() => { avisar(); return acoesFin; }),
   };
+  let acoesFin = [];
   let cruz = { lido: false, projetos: null, mensagens: null };
 
   let largura = window.innerWidth, t;
@@ -38,16 +44,32 @@
   const $ = (s) => document.querySelector(s);
   let carregando = false;
 
+  // I21 · I39 (16/11/2026): do estado do Projetos o Caixa lê só o que a barra lateral e a busca usam (contas, decisões,
+  // comercial e o resumo das chaves pesadas, `parcial`), por caminho no JSON; payload sem `parcial` lê o documento inteiro
+  async function lerProjetos() {
+    const r = await sb.from('projetos_estado').select('contas:dados->contas, decisoes:dados->decisoes, comercial:dados->comercial, parcial:dados->parcial').eq('id', 1).maybeSingle().then((x) => x, () => ({ error: true }));
+    if (r.error || !r.data) return null;
+    const pc = r.data.parcial;
+    if (pc && Array.isArray(pc.pesadas)) return { contas: r.data.contas, decisoes: r.data.decisoes, comercial: r.data.comercial, entregaveis: pc.entregaveis, despachante: pc.despachante, gasto_api: pc.gasto_api, seguranca: pc.seguranca };
+    const t = await sb.from('projetos_estado').select('dados').eq('id', 1).maybeSingle().then((x) => x, () => ({ error: true }));
+    return t.error || !t.data ? null : t.data.dados;
+  }
+  async function lerAcoes() {
+    const r = await sb.from('painel_acoes').select('id, alvo, ref, acao, valor, nota, criado_em, aplicado_em, erro').eq('alvo', 'financeiro')
+      .order('id', { ascending: false }).limit(200).then((x) => x, () => ({ error: true }));
+    acoesFin = r.error ? null : r.data || [];
+  }
   async function carregar() {
     if (carregando) return;
     carregando = true;
     // as mesmas leituras que o Projetos faz (mesma sessão, mesma RLS); a que falhar fica null e o contador some (F6)
     const [{ data, error }, pj, mf] = await Promise.all([
       sb.rpc('painel_dados'),
-      sb.from('projetos_estado').select('dados').eq('id', 1).maybeSingle().then((r) => r, () => ({ error: true })),
+      lerProjetos(),
       sb.from('mensagens_fila').select('id, estado').order('criado', { ascending: false }).limit(200).then((r) => r, () => ({ error: true })),
+      lerAcoes(),
     ]);
-    cruz = { lido: true, projetos: pj.error || !pj.data ? null : pj.data.dados, mensagens: mf.error ? null : mf.data || [] };
+    cruz = { lido: true, projetos: pj, mensagens: mf.error ? null : mf.data || [] };
     carregando = false;
     DATASETS.forEach((id) => {
       estado[id] = error ? { status: 'error', data: [], message: error.message } : { status: 'ok', data: (data && data[id]) || [], message: '' };
@@ -56,81 +78,11 @@
     avisar();
   }
 
-  // três telas: porta (e-mail + senha, ou link), definir (senha nova) e painel
-  const tela = (qual) => ['porta', 'definir', 'painel'].forEach((id) => { $('#' + id).hidden = id !== qual; });
-
-  function entrar() {
-    tela('painel');
-    avisar(); // os gráficos medem a largura: redesenha com o painel visível
-    carregar();
-  }
-
-  function porta(msg) {
-    tela('porta');
-    $('#porta-msg').textContent = msg || '';
-    try { const e = localStorage.getItem('caixa.email'); if (e) { $('#email').value = e; $('#senha').focus(); } } catch (e) {}
-  }
-
-  function definir(msg) {
-    tela('definir');
-    $('#definir-msg').textContent = msg || '';
-    $('#senha-nova').value = ''; $('#senha-conf').value = '';
-    $('#senha-nova').focus();
-  }
-
-  // quem entrou pelo link e ainda não criou senha cria agora; quem já tem senha vai direto ao painel
-  const comSessao = (sess) => {
-    const em = (sess.user && sess.user.email) || '';
-    document.querySelectorAll('[data-sis-conta]').forEach((b) => { b.textContent = (em[0] || '·').toUpperCase(); b.title = em; });
-    return sess.user && sess.user.user_metadata && sess.user.user_metadata.senha_definida ? entrar() : definir();
-  };
-
-  const lembrar = (email) => { try { localStorage.setItem('caixa.email', email); } catch (e) {} };
-  const ocupado = (form, sim) => form.querySelectorAll('button, input').forEach((el) => { el.disabled = sim; });
-
-  document.addEventListener('DOMContentLoaded', () => {
-    $('#f-entrar').addEventListener('submit', async (ev) => {
-      ev.preventDefault();
-      const email = $('#email').value.trim(), password = $('#senha').value;
-      if (!email) return;
-      if (!password) { $('#porta-msg').textContent = 'Digite a senha, ou peça o link abaixo.'; return; }
-      lembrar(email);
-      ocupado(ev.target, true);
-      $('#porta-msg').textContent = 'entrando…';
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      ocupado(ev.target, false);
-      if (error) { $('#porta-msg').textContent = /invalid/i.test(error.message) ? 'E-mail ou senha não conferem. Primeiro acesso? Peça o link abaixo.' : 'Não foi: ' + error.message; return; }
-      comSessao(data.session);
-    });
-
-    $('#pedir-link').addEventListener('click', async () => {
-      const email = $('#email').value.trim();
-      if (!email) { $('#porta-msg').textContent = 'Digite o e-mail primeiro.'; $('#email').focus(); return; }
-      lembrar(email);
-      ocupado($('#f-entrar'), true);
-      $('#porta-msg').textContent = 'enviando…';
-      const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
-      ocupado($('#f-entrar'), false);
-      $('#porta-msg').textContent = error ? 'Não foi: ' + error.message : 'Link enviado. Abra o e-mail neste aparelho: ao entrar, você cria a senha.';
-    });
-
-    $('#f-senha').addEventListener('submit', async (ev) => {
-      ev.preventDefault();
-      const a = $('#senha-nova').value, b = $('#senha-conf').value;
-      if (a.length < 8) { $('#definir-msg').textContent = 'A senha precisa de 8 caracteres ou mais.'; return; }
-      if (a !== b) { $('#definir-msg').textContent = 'As duas senhas não são iguais.'; return; }
-      ocupado(ev.target, true);
-      $('#definir-msg').textContent = 'salvando…';
-      const { error } = await sb.auth.updateUser({ password: a, data: { senha_definida: true } });
-      ocupado(ev.target, false);
-      if (error) { $('#definir-msg').textContent = 'Não foi: ' + error.message; return; }
-      entrar();
-    });
-
-    $('#trocar-senha').addEventListener('click', () => definir());
-    $('#sair').addEventListener('click', async () => { await sb.auth.signOut(); porta(''); });
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !$('#painel').hidden) carregar(); });
-    sb.auth.onAuthStateChange((ev, sess) => { if (ev === 'SIGNED_IN' && sess && !$('#porta').hidden) comSessao(sess); });
-    sb.auth.getSession().then(({ data }) => (data.session ? comSessao(data.session) : porta()));
+  // a porta de entrada (e-mail + senha, ou link; senha nova; sair) é a do sistema.js, a mesma das duas páginas (I33, 16/11/2026);
+  // aqui fica só o que é do Caixa: ao entrar, desenha com o painel visível (os gráficos medem a largura) e lê os dados
+  sis.entrada(sb, {
+    aoEntrar() { avisar(); carregar(); },
+    aoSair() { DATASETS.forEach((id) => { estado[id] = { status: 'loading', data: [], message: '' }; }); cruz = { lido: false, projetos: null, mensagens: null }; acoesFin = []; },
   });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !$('#painel').hidden) carregar(); });
 })();

@@ -141,6 +141,31 @@ def main():
                     f"- soma das cargas de abertura na janela: {fmt(sum(cargas))} tokens "
                     f"({100 * sum(cargas) / max(1, sum(tot[f] for f in CAMPOS)):.1f}% de tudo o que foi lido ou gerado)",
                     "- é o custo do `CLAUDE.md` + `00-core/` + `STATUS.md` + árvore antes do primeiro pedido; o gate de contexto fixo da T2/T4 se mede aqui.", ""]
+        # 18/11/2026 (dieta do kernel): a carga fixa medida NOS ARQUIVOS (medir-contexto.py) entra no relatório semanal,
+        # com a variação contra a semana anterior. É o número do teto (CLAUDE.md §3); o de cima é o que o transcrito mostra.
+        try:
+            import importlib.util as _ilu, json as _json
+            _sp = _ilu.spec_from_file_location("medir_contexto", os.path.join(RAIZ, "40-operacao-rotinas", "ferramentas", "medir-contexto.py"))
+            _mc = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_mc)
+            _m = _mc.medir(RAIZ); _teto_ok, _ = _mc.conferir_teto(RAIZ)
+            _hist = os.path.join(PASTA_SAIDA, "CARGA-FIXA-SEMANAL.json")
+            try:
+                _h = _json.load(io.open(_hist, encoding="utf-8"))
+            except (OSError, ValueError):
+                _h = {}
+            _chave = f"{ano}-S{semana:02d}"
+            _antes = sorted(k for k in _h if k < _chave)
+            _var = f" · contra {_antes[-1]}: {_m['total'] - _h[_antes[-1]]['total']:+d} caracteres" if _antes else ""
+            out += ["### Carga fixa nos arquivos (`medir-contexto.py`)", "",
+                    f"- `CLAUDE.md`: {_m['kernel_chars']} caracteres, {_m['kernel_linhas']} linhas, {_m['kernel_vermelhos']} 🔴 · `00-core/` que carrega sempre: {_m['core_fixo']} · "
+                    f"**total: {_m['total']} caracteres (~{int(_m['total'] / 3.5)} tokens)**{_var}",
+                    f"- teto (30.000 caracteres, 220 linhas e 8 🔴 no kernel; 77.000 de carga fixa): {'✅ dentro' if _teto_ok else '🔴 estourado, rodar `medir-contexto.py --teto`'}", ""]
+            if not a.so_tela:
+                _h[_chave] = {"total": _m["total"], "kernel": _m["kernel_chars"], "core": _m["core_fixo"]}
+                os.makedirs(PASTA_SAIDA, exist_ok=True)
+                io.open(_hist, "w", encoding="utf-8").write(_json.dumps(_h, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+        except Exception as _e:
+            out += ["### Carga fixa nos arquivos", "", f"- não medida: {_e!r}", ""]
         dias_com_uso = len(por_dia)
         total = sum(tot[f] for f in CAMPOS)
         out += ["### Semana", "", f"- média por dia com uso: **{fmt(total // max(1, dias_com_uso))} tokens** · projeção de 7 dias: {fmt(7 * total // max(1, dias_com_uso))}"]

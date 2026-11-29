@@ -6,7 +6,9 @@ html,body{background:var(--bg);color:var(--ink);font-family:var(--f)}
 .pg{width:297mm;height:210mm;padding:22px 28px;display:flex;flex-direction:column;gap:14px;
 background:radial-gradient(1200px 500px at 85% -10%,rgba(17,43,51,.75),transparent 60%),var(--bg)}
 .top{display:flex;align-items:center;justify-content:space-between;height:52px}
-.top img{height:52px}
+/* a marca (16/11/2026): assinatura do kit final. O arquivo traz a área de respiro dentro dele
+   (21,7% da altura em cada lado); as margens negativas devolvem o desenho à borda da faixa. */
+.top img{height:84px;margin:-16px 0 -16px -18px}
 .meta{display:flex;gap:8px}
 .chip{font-size:11px;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.03)}
 .chip b{color:var(--ink);font-weight:600}

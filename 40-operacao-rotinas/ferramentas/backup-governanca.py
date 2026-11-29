@@ -78,7 +78,11 @@ def backup(marco=None):
     r_local = empurrar(RAIZ, LOCAL, tags)
     # 2. backup local → GitHub (do bare, para o GitHub receber exatamente o que o local tem)
     # O 1º envio ao GitHub é do operador, à mão; depois disso, segue sozinho.
-    if not git("ls-remote", "github", "refs/heads/main", cwd=LOCAL, ok=True).stdout.strip():
+    rls = git("ls-remote", "github", "refs/heads/main", cwd=LOCAL, ok=True)
+    if rls.returncode != 0:
+        # ls-remote que falha (rede, credencial) não é "falta o 1º envio": sem esta distinção, a falha vira pedido falso ao operador.
+        gh = "⚠️ GitHub inacessível agora (tenta na próxima sincronia): " + (rls.stderr or "").strip()[-160:]
+    elif not rls.stdout.strip():
         gh = "aguardando o 1º envio do operador: git -C \"" + LOCAL + "\" push github --all; git -C \"" + LOCAL + "\" push github --tags"
     else:
         r_gh = git("push", "-q", "github", "refs/heads/*:refs/heads/*", "refs/tags/backup/*:refs/tags/backup/*", cwd=LOCAL, ok=True)

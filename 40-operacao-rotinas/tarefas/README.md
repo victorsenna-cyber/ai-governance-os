@@ -45,6 +45,7 @@ depende_de:                   # ids separados por ,
 tipo_decisao:                 # se produz decisão: o tipo (para a escada A0–A3)
 prioridade: 2                 # 1 fogo · 2 esta semana · 3 quando couber
 recorrencia:                  # vazio · diaria · semanal
+recorrer_em_revisao:          # true = a recorrente que sai em revisao/ também renasce em fila/ (só o brief diário)
 estado: pronta                # planejada pronta executando em_revisao aguardando_operador entregue bloqueada falhou
 agendada_para:                # ISO; vazio = já
 # — só tipo: entregavel (nasce por `entregaveis.py --nova`) —
