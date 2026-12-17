@@ -143,6 +143,8 @@ def estrutura(raiz):
             falhas.append(f"índice: a pasta {d}/ não aparece no README.md")
 
     # 3. referências: todo caminho entre crases existe
+    # `arquivo.md:31` ou `arquivo.md:16-18` cita a linha; o sufixo não é parte do nome
+    LINHA = re.compile(r":\d+(?:[-–]\d+)?$")
     prefixos = set(raiz_dirs)
     numeradas_ref = [d for d in raiz_dirs if re.match(r"^\d+", d)]
     raiz_arqs = {f for f in os.listdir(raiz) if os.path.isfile(os.path.join(raiz, f))}
@@ -152,7 +154,7 @@ def estrutura(raiz):
             continue
         texto = open(os.path.join(raiz, rel), encoding="utf-8", errors="replace").read()
         for trecho in re.findall(r"`([^`\n]+)`", texto):
-            inteiro = trecho.strip().strip(".,;:()[]\"'").split("#")[0].rstrip()
+            inteiro = LINHA.sub("", trecho.strip().strip(".,;:()[]\"'").split("#")[0].rstrip())
             # caminho com espaço (`00 - projeto/STATUS.md`): testa o trecho inteiro antes de quebrar em palavras
             if (" " in inteiro and "/" in inteiro and inteiro.split("/")[0] in prefixos
                     and not any(c in inteiro for c in "<>{}*$|") and not re.search(r"AAAA|MM-DD|\bNN\b|\.\.\.", inteiro)):
@@ -161,7 +163,7 @@ def estrutura(raiz):
                     falhas.append(f"referência: {rel} cita `{inteiro}`, que não existe")
                 continue
             for cand in trecho.split():
-                cand = cand.strip(".,;:()[]\"'").split("#")[0]
+                cand = LINHA.sub("", cand.strip(".,;:()[]\"'").split("#")[0])
                 if (not cand or any(c in cand for c in "<>{}*$|") or cand.startswith(("http", "~", "/"))
                         or re.search(r"AAAA|MM-DD|\bNN\b|\.\.\.", cand)):   # caminho-modelo, não arquivo
                     continue

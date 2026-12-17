@@ -1,0 +1,902 @@
+[
+{
+"arq": "painel-projetos/projetos-nucleo.js",
+"l": 489,
+"chamada": "brl(r.valor)",
+"ctx": "(c.a_receber || []).forEach((r) => out.push({ tipo: 'receber', conta: c.conta, o_que: `${brl(r.valor)} · ${r.descricao || ''}`, prazo: r.vencimento, di"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 157,
+"chamada": "brl(c.contrato)",
+"ctx": "<p class=\"pj-din1\"><span>contrato <b>${brl(c.contrato)}</b></span><span>recebido <b>${brl(c.recebido !="
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 157,
+"chamada": "brl(c.recebido != null ? c.recebido : c.recebido_financeiro)",
+"ctx": "<p class=\"pj-din1\"><span>contrato <b>${brl(c.contrato)}</b></span><span>recebido <b>${brl(c.recebido != null ? c.recebido : c.recebido_financeiro)}</b>${c.recebido_financeiro && c.recebido != null"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 157,
+"chamada": "brl(c.recebido_financeiro)",
+"ctx": "!= null && Math.round(c.recebido) !== Math.round(c.recebido_financeiro) ? ' (no Caixa ' + brl(c.recebido_financeiro) + ')' : ''}</span><span>a receber <b>${brl(aReceb"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 157,
+"chamada": "brl(aReceberDe(c))",
+"ctx": "eiro) ? ' (no Caixa ' + brl(c.recebido_financeiro) + ')' : ''}</span><span>a receber <b>${brl(aReceberDe(c))}</b></span></p>"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 174,
+"chamada": "brl(aReceberDe(c))",
+"ctx": "['A receber', (c) => (aReceberDe(c) ? brl(aReceberDe(c)) : '—'), 'n', (c) => aReceberDe(c) || null],"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 227,
+"chamada": "brl(v)",
+"ctx": "0 ? `<div class=\"pj-entrou\" role=\"img\" aria-label=\"${esc(partes.map(([, r, v]) => `${r} ${brl(v)}`).join(', '))}\">${partes.filter((p) => p[2] > 0)"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 230,
+"chamada": "brl(entrou)",
+"ctx": "<div class=\"sis-hero-l\"><b class=\"n\">${brl(entrou)}</b>${contratada != null ? chip(`recorrente contr"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 230,
+"chamada": "brl(contratada)",
+"ctx": "\">${brl(entrou)}</b>${contratada != null ? chip(`recorrente contratada: <span class=\"n\">${brl(contratada)}</span> por mês (recebido <span class=\"n\">${brl(r"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 230,
+"chamada": "brl(recebida)",
+"ctx": "contratada: <span class=\"n\">${brl(contratada)}</span> por mês (recebido <span class=\"n\">${brl(recebida)}</span>)`, contratada && (recebida || 0) + 0.5 <"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 231,
+"chamada": "brl(v)",
+"ctx": "a}<p class=\"pj-entrou-leg\">${partes.map(([c, r, v]) => `<span class=\"${c}\">${r} <strong>${brl(v)}</strong></span>`).join('')}${semTipo ? `<span>${"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 244,
+"chamada": "brl(mensal ? l.mensalidade : l.recebido_mes)",
+"ctx": "nte\" href=\"#projetos\" data-filtrar-conta=\"${esc(l.conta)}\" aria-label=\"${esc(l.conta)}: ${brl(mensal ? l.mensalidade : l.recebido_mes)} ${mensal ? 'por mês' : l.recorrencia ? 'de proje"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 246,
+"chamada": "brl(mensal ? l.mensalidade : l.recebido_mes)",
+"ctx": "<b class=\"n\">${brl(mensal ? l.mensalidade : l.recebido_mes)}<small>${mensal ? '/mês' : l.recorrencia ? 'proje"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 254,
+"chamada": "brl(k.caixa_estimado)",
+"ctx": "estimado', href: '/index.html#visao', cls: 'pj-kcaixa', valor: k.caixa_estimado != null ? brl(k.caixa_estimado) : '—', neg: k.caixa_estimado < 0, estado: runway"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 256,
+"chamada": "brl(receberVenc)",
+"ctx": "kpi({ ic: 'receber', rot: 'A receber atrasado', href: '/index.html#receber', valor: brl(receberVenc), estado: receberVenc > 0 ? 'is-bad' : '', chip: r"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 257,
+"chamada": "brl(cm.pipeline_ponderado)",
+"ctx": "kpi({ ic: 'pipeline', rot: 'Propostas na mesa', href: '#comercial', valor: brl(cm.pipeline_ponderado), sub: `valor pesado pela chance de fechar · ${cm."
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 302,
+"chamada": "brl(r.valor)",
+"ctx": "eza ? ' · ' + esc(r.certeza) : ''}</small></div><div class=\"sis-item-v\"><b class=\"pos\">+${brl(r.valor)}</b><small>${r.vencimento ? dataBR(r.vencimento)"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 337,
+"chamada": "brl(r.valor)",
+"ctx": ".forEach((r) => crit.push({ conta: c.conta, texto: `a receber vencido há ${-r.dias} d · ${brl(r.valor)}`, ato: 'entender o porquê antes de cobrar', area"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 343,
+"chamada": "brl(l.mensalidade)",
+"ctx": "(l) => l.divergencia).forEach((l) => aten.push({ conta: l.conta, texto: `mensalidade de ${brl(l.mensalidade)} sem entrada no mês`, ato: 'conferir o pagamento"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 405,
+"chamada": "brl(i.valor)",
+"ctx": "const valorTxt = (i) => i.valor == null ? 'sem valor' : (i.recorrencia === 'mensal' ? `${brl(i.valor)}/mês${i.meses ? ' × ' + i.meses : ''}` : brl(i.va"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 405,
+"chamada": "brl(i.valor)",
+"ctx": ": (i.recorrencia === 'mensal' ? `${brl(i.valor)}/mês${i.meses ? ' × ' + i.meses : ''}` : brl(i.valor));"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 628,
+"chamada": "brl(r.pipeline_ponderado)",
+"ctx": "<div class=\"sis-hero-l\"><b class=\"n\">${brl(r.pipeline_ponderado)}</b>${chip('valor pesado pela chance de fechar')}"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 629,
+"chamada": "brl(r.pipeline_bruto)",
+"ctx": "<p class=\"sis-hero-comp\"><span>Sem pesar <strong>${brl(r.pipeline_bruto)}</strong></span><span class=\"sep\">·</span><span>P"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 629,
+"chamada": "brl(r.propostas_valor)",
+"ctx": "peline_bruto)}</strong></span><span class=\"sep\">·</span><span>Propostas abertas <strong>${brl(r.propostas_valor)}</strong></span></p>"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 635,
+"chamada": "brl(r.propostas_valor)",
+"ctx": "sta', rot: 'Propostas abertas', valor: r.propostas_abertas ?? 0, sub: r.propostas_valor ? brl(r.propostas_valor) : '' }),"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 646,
+"chamada": "brl(porMes[meses[ativoP]])",
+"ctx": "const prevV = ativoP >= 0 ? `<div class=\"pj-v\"><span class=\"sis-card-v\" id=\"prev-v\">${brl(porMes[meses[ativoP]])}</span><small id=\"prev-m\">em ${rotMes(meses[ativo"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 649,
+"chamada": "brl(porMes[m])",
+"ctx": "ev\"]')?.replaceWith(sis.barras(meses.map((m) => ({ rot: rotMes(m), valor: porMes[m], txt: brl(porMes[m]), aria: `${rotMes(m)}: ${brl(porMes[m])} ponderado"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 649,
+"chamada": "brl(porMes[m])",
+"ctx": "p((m) => ({ rot: rotMes(m), valor: porMes[m], txt: brl(porMes[m]), aria: `${rotMes(m)}: ${brl(porMes[m])} ponderado` })),"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 650,
+"chamada": "brl(porMes[meses[i]])",
+"ctx": "ed', String(j === i))); const v = $('#prev-v'), mm = $('#prev-m'); if (v) v.textContent = brl(porMes[meses[i]]); if (mm) mm.textContent = 'em ' + rotMes(meses[i]"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 1483,
+"chamada": "brl(Number(l.valor))",
+"ctx": "onst valorLead = (l) => (l.valor != null && l.valor !== '' && isFinite(Number(l.valor)) ? brl(Number(l.valor)) : '');"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 2299,
+"chamada": "usd(v, 3)",
+"ctx": "const usdP = (v) => v == null ? '—' : (v > 0 && v < 0.1 ? usd(v, 3) : usd(v, 2));"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 2299,
+"chamada": "usd(v, 2)",
+"ctx": "const usdP = (v) => v == null ? '—' : (v > 0 && v < 0.1 ? usd(v, 3) : usd(v, 2));"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 2311,
+"chamada": "brl(v * cb, 2)",
+"ctx": "const rs = (v) => (cb && v != null ? brl(v * cb, 2) : usd(v));"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 2311,
+"chamada": "usd(v)",
+"ctx": "const rs = (v) => (cb && v != null ? brl(v * cb, 2) : usd(v));"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 2312,
+"chamada": "brl(v * cb, 2)",
+"ctx": "const rsU = (v, c) => (cb && v != null ? `${brl(v * cb, 2)}<small class=\"ga-usd\">${usd(v, c)}</small>` : usd"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 2312,
+"chamada": "usd(v, c)",
+"ctx": "const rsU = (v, c) => (cb && v != null ? `${brl(v * cb, 2)}<small class=\"ga-usd\">${usd(v, c)}</small>` : usd(v, c));"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 2312,
+"chamada": "usd(v, c)",
+"ctx": "c) => (cb && v != null ? `${brl(v * cb, 2)}<small class=\"ga-usd\">${usd(v, c)}</small>` : usd(v, c));"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 2313,
+"chamada": "brl(v * cb, 2)",
+"ctx": "const rsP = (v) => (v == null ? '—' : cb ? `${brl(v * cb, 2)}<small class=\"ga-usd\">${usdP(v)}</small>` : usdP("
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 2339,
+"chamada": "usd(D.custo_usd)",
+"ctx": "${st(rs(D.custo_usd), `hoje · ${D.respostas || 0} respostas`, tomPct(T.pct_dia), usd(D.custo_usd))}"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 2340,
+"chamada": "usd(S.custo_usd)",
+"ctx": "${st(rs(S.custo_usd), 'últimos 7 dias', '', usd(S.custo_usd))}"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 2341,
+"chamada": "usd(M.custo_usd)",
+"ctx": "usd), T.teto_mes ? `no mês · ${pctTxt(T.pct_mes)} do teto` : 'no mês', tomPct(T.pct_mes), usd(M.custo_usd))}"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 2342,
+"chamada": "usd(proj)",
+"ctx": "proj), 'no fim do mês, no ritmo de hoje', projPct != null && projPct >= 100 ? 'bad' : '', usd(proj)) : ''}"
+},
+{
+"arq": "painel-projetos/projetos-telas.js",
+"l": 2456,
+"chamada": "R$ ${String(cb).replace('.', ',')}",
+"ctx": "${cb ? `<p class=\"pj-meta\" style=\"margin-top:6px\">Real a R$ ${String(cb).replace('.', ',')} por dólar${g.cambio.hipotese ? ' (hipótese)' : ''"
+},
+{
+"arq": "painel-projetos/projetos-trafego.js",
+"l": 42,
+"chamada": "brl(n, 2)",
+"ctx": "const dinheiro = (n) => brl(n, 2);"
+},
+{
+"arq": "painel-projetos/projetos-trafego.js",
+"l": 316,
+"chamada": "R$ ${compactar.format(topoGasto * nivel / 4)}",
+"ctx": "<text x=\"${margem - 5}\" y=\"${yy}\" text-anchor=\"end\" dominant-baseline=\"middle\">R$ ${compactar.format(topoGasto * nivel / 4)}</text>"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 157,
+"chamada": "brl(Math.abs(v), casas)",
+"ctx": "const sinal = (v, casas) => (v < 0 ? '−' : '+') + brl(Math.abs(v), casas);"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 158,
+"chamada": "R$ ${Math.round(a)}",
+"ctx": "t compacto = (v) => { const a = Math.abs(v), s = v < 0 ? '−' : ''; return a < 1000 ? `${s}R$ ${Math.round(a)}` : a < 1e6 ? `${s}R$ ${(a / 1000).toLocaleString("
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 158,
+"chamada": "R$ ${(a / 1000).toLocaleString('pt-BR', { maximumFractionDigits: a < 1e4 ? 1 : 0 }",
+"ctx": "bs(v), s = v < 0 ? '−' : ''; return a < 1000 ? `${s}R$ ${Math.round(a)}` : a < 1e6 ? `${s}R$ ${(a / 1000).toLocaleString('pt-BR', { maximumFractionDigits: a < 1e4 ? 1 : 0 })} mil` : `${s}R$ ${(a / 1e6).toLocaleString('pt-B"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 158,
+"chamada": "R$ ${(a / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }",
+"ctx": "/ 1000).toLocaleString('pt-BR', { maximumFractionDigits: a < 1e4 ? 1 : 0 })} mil` : `${s}R$ ${(a / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mi`; };"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 298,
+"chamada": "brl(v, 2)",
+"ctx": "const b = (v) => `<b class=\"n\">${brl(v, 2)}</b>`;"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 358,
+"chamada": "brl(kr.caixa_estimado, 2)",
+"ctx": "<div class=\"sis-hero-l\"><b class=\"n${kr.caixa_estimado < 0 ? ' neg' : ''}\">${brl(kr.caixa_estimado, 2)}</b>${folego(kr)}</div>"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 359,
+"chamada": "brl(kr.caixa_conferido, 2)",
+"ctx": "<p class=\"sis-hero-comp\"><span>Conferido <strong>${brl(kr.caixa_conferido, 2)}</strong> em <strong>${dm(kr.caixa_conferido_em)}"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 360,
+"chamada": "sinal(f, 2)",
+"ctx": "<span>Movimento desde então <strong>${f < 0 ? '↘' : '↗'} ${sinal(f, 2)}</strong></span></p>"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 405,
+"chamada": "brl(kr.encargos_vencidos)",
+"ctx": "bV = `${kr.contas_vencidas} ${kr.contas_vencidas === 1 ? 'conta' : 'contas'} · encargos ${brl(kr.encargos_vencidos)}`;"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 406,
+"chamada": "brl(kr.acordo_valor)",
+"ctx": "if (kr.acordo_valor > 0) subV = `no acordo até ${dm(kr.acordo_prazo)}: ${brl(kr.acordo_valor)}`;"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 425,
+"chamada": "brl(kr.vencido_atualizado)",
+"ctx": "dos: { filtroPagar: 'vencidas' }, ic: 'alerta', rot: 'Vencido, com multa e juros', valor: brl(kr.vencido_atualizado), estado: venc ? 'is-bad' : 'is-ok',"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 426,
+"chamada": "brl(kr.juros_por_dia, 2)",
+"ctx": "chip: venc ? chip(`+ ${brl(kr.juros_por_dia, 2)} por dia`, 'bad') : chip('nada vencido', 'ok'), s"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 427,
+"chamada": "brl(kr.pagar_30d)",
+"ctx": "f: '#pagar', dados: { filtroPagar: '30' }, ic: 'pagar', rot: 'A pagar em 30 dias', valor: brl(kr.pagar_30d), sub: `em 7 dias: ${brl(sete)}`,"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 427,
+"chamada": "brl(sete)",
+"ctx": "' }, ic: 'pagar', rot: 'A pagar em 30 dias', valor: brl(kr.pagar_30d), sub: `em 7 dias: ${brl(sete)}`,"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 429,
+"chamada": "brl(kr.receber_total)",
+"ctx": "sis.kpi({ href: '#receber', ic: 'receber', rot: 'A receber', valor: brl(kr.receber_total), estado: kr.receber_atrasado > 0 ? 'is-bad' : '',"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 430,
+"chamada": "brl(kr.receber_atrasado)",
+"ctx": "chip: kr.receber_atrasado > 0 ? chip(`${brl(kr.receber_atrasado)} atrasado`, 'bad') : '', spark: sis.spark(faixas("
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 431,
+"chamada": "brl(kr.saiu_mes)",
+"ctx": "sis.kpi({ href: '#lancamentos', ic: 'saiu', rot: 'Saiu no mês', valor: brl(kr.saiu_mes), chip: chipS, sub: `entrou ${brl(kr.entrou_mes)}`"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 431,
+"chamada": "brl(kr.entrou_mes)",
+"ctx": "os', ic: 'saiu', rot: 'Saiu no mês', valor: brl(kr.saiu_mes), chip: chipS, sub: `entrou ${brl(kr.entrou_mes)}`,"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 491,
+"chamada": "brl(rp.menor_saldo)",
+"ctx": "valor = `<div class=\"cx-v\"><span class=\"sis-card-v${rp.menor_saldo < 0 ? ' neg' : ''}\">${brl(rp.menor_saldo)}<small>menor saldo em 30 dias</small></span><smal"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 492,
+"chamada": "brl(rp.fim_conservador)",
+"ctx": "or = `<div class=\"cx-v\"><span class=\"sis-card-v${rp.fim_conservador < 0 ? ' neg' : ''}\">${brl(rp.fim_conservador)}<small>em ${dm(rp.ate)}, sem nova entrada</small>"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 492,
+"chamada": "brl(rp.fim_com_receber)",
+"ctx": "dor)}<small>em ${dm(rp.ate)}, sem nova entrada</small></span><small>com o combinado: <b>${brl(rp.fim_com_receber)}</b></small></div>`;"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 533,
+"chamada": "compacto(t)",
+"ctx": "const ml = Math.max(44, 8 + Math.max(...ticks.map((t) => compacto(t).length)) * 6.2);"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 544,
+"chamada": "brl(rp.menor_saldo)",
+"ctx": "ws[rows.length - 1].dia)}.` + (rp && rp.menor_saldo != null ? ` Menor saldo em 30 dias: ${brl(rp.menor_saldo)} em ${dm(rp.dia_menor_saldo)}.` : '')"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 545,
+"chamada": "brl(mn)",
+"ctx": "+ (mn ? ` Caixa mínimo, um mês de saídas pela média dos meses fechados: ${brl(mn)}.` : '') + (abaixo ? ` Abaixo do caixa mínimo a p"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 554,
+"chamada": "compacto(t)",
+"ctx": "4).attr('text-anchor', 'end').attr('font-size', 11).style('fill', 'var(--fg-muted)').text(compacto(t));"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 565,
+"chamada": "compacto(mn)",
+"ctx": ".text(`caixa mínimo ${compacto(mn)}` + (abaixo ? ` · abaixo ${abaixo.dia <= hoje ? '"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 624,
+"chamada": "brl(r.saldo_conservador)",
+"ctx": "\">${data}${fimP}</span><div><i style=\"background:var(--chart-1)\"></i>sem nova entrada<b>${brl(r.saldo_conservador)}</b></div>`"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 625,
+"chamada": "brl(r.saldo_com_receber)",
+"ctx": "+ (r.projetado ? `<div><i style=\"background:var(--chart-2)\"></i>com o combinado<b>${brl(r.saldo_com_receber)}</b></div>` : '')"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 626,
+"chamada": "brl(r.entradas || 0)",
+"ctx": "+ `<div><i style=\"background:var(--fg-2)\"></i>entrou<b>${brl(r.entradas || 0)}</b></div>`"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 627,
+"chamada": "brl(r.receber)",
+"ctx": "ceber ? `<div><i style=\"background:var(--chart-2);opacity:.6\"></i>combinado a receber<b>${brl(r.receber)}</b></div>` : '')"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 628,
+"chamada": "brl(r.saidas || 0)",
+"ctx": "v><i style=\"background:var(--bad);opacity:.6\"></i>${r.projetado ? 'a pagar' : 'saiu'}<b>${brl(r.saidas || 0)}</b></div>`"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 629,
+"chamada": "brl(seteDias()[0])",
+"ctx": "seteDias()[0] > 0 ? `<div><i style=\"background:var(--bad)\"></i>vence hoje, em aberto<b>${brl(seteDias()[0])}</b></div>` : '');"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 634,
+"chamada": "brl(r.saldo_conservador)",
+"ctx": "nt = `${r.rot || porExtenso(r.dia)}${r.projetado ? ', projeção' : ''}: sem nova entrada ${brl(r.saldo_conservador)}${r.projetado ? `; com o combinado ${brl(r.saldo_"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 634,
+"chamada": "brl(r.saldo_com_receber)",
+"ctx": "' : ''}: sem nova entrada ${brl(r.saldo_conservador)}${r.projetado ? `; com o combinado ${brl(r.saldo_com_receber)}` : ''}.`;"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 676,
+"chamada": "brl(tot)",
+"ctx": "'' : chip('nada vence em 7 dias', 'ok')) + `<div class=\"cx-v\"><span class=\"sis-card-v\">${brl(tot)}</span><small>a pagar, de hoje a ${dm(soma(hoje,"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 679,
+"chamada": "brl(x)",
+"ctx": "return { rot: k ? diaCurto(d).slice(0, 3) : 'hoje', valor: x, txt: brl(x), aria: `${porExtenso(d)}: ${brl(x)} a pagar` };"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 679,
+"chamada": "brl(x)",
+"ctx": ": k ? diaCurto(d).slice(0, 3) : 'hoje', valor: x, txt: brl(x), aria: `${porExtenso(d)}: ${brl(x)} a pagar` };"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 687,
+"chamada": "brl(dr.entradas)",
+"ctx": "de foi · ${mr ? mesNome(mr) : ''}`) + (dr ? `<div class=\"cx-v\"><span class=\"sis-card-v\">${brl(dr.entradas)}</span><small>entrou · saiu <b>${brl(dr.saidas)}<"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 687,
+"chamada": "brl(dr.saidas)",
+"ctx": "class=\"cx-v\"><span class=\"sis-card-v\">${brl(dr.entradas)}</span><small>entrou · saiu <b>${brl(dr.saidas)}</b></small></div>` : '') + '<div class=\"sis-flux"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 708,
+"chamada": "brl(c.v)",
+"ctx": "tyle=\"width:${((c.v / (cats[0].v || 1)) * 100).toFixed(1)}%\"></i></span><span class=\"v\">${brl(c.v)}</span></div>`).join('') || '<p class=\"vazio\">nen"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 725,
+"chamada": "brl(E)",
+"ctx": "svg.setAttribute('aria-label', `Em ${mesLongo(mr)}: entrou ${brl(E)} e saiu ${brl(S)}. ` + dir.map((d) => `${d.nome}"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 725,
+"chamada": "brl(S)",
+"ctx": "svg.setAttribute('aria-label', `Em ${mesLongo(mr)}: entrou ${brl(E)} e saiu ${brl(S)}. ` + dir.map((d) => `${d.nome} ${brl(d.v)}`).joi"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 725,
+"chamada": "brl(d.v)",
+"ctx": ", `Em ${mesLongo(mr)}: entrou ${brl(E)} e saiu ${brl(S)}. ` + dir.map((d) => `${d.nome} ${brl(d.v)}`).join(', '));"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 745,
+"chamada": "brl(n.v)",
+"ctx": "g.dataset.busca = n.nome; g.dataset.mes = mr; g.setAttribute('aria-label', `${n.nome}: ${brl(n.v)}. Ver os lançamentos`); }"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 748,
+"chamada": "brl(n.v)",
+"ctx": "const ti = document.createElementNS(NS, 'title'); ti.textContent = `${n.nome}: ${brl(n.v)}`;"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 757,
+"chamada": "compacto(n.v)",
+"ctx": "if (n.h >= 34) { linha(n.y + 15, [[n.nome, '']]); linha(n.y + 29, [[compacto(n.v), 'v']]); }"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 758,
+"chamada": "compacto(n.v)",
+"ctx": "else linha(n.y + n.h / 2 + 4, [[n.nome + ' ', ''], [compacto(n.v), 'v']]);"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 774,
+"chamada": "sinal(dr.resultado)",
+"ctx": "`<div class=\"cx-v\"><span class=\"sis-card-v${dr && dr.resultado < 0 ? ' neg' : ''}\">${dr ? sinal(dr.resultado) : '—'}</span>${margem}</div>`;"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 787,
+"chamada": "brl(top[1].v)",
+"ctx": "as por dia, de ${dm(de)} a ${dm(hoje)}: ${dias.length} dias com saída${top ? `, a maior ${brl(top[1].v)} em ${dm(top[0])}` : ''}.`,"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 788,
+"chamada": "brl(reg.v, 2)",
+"ctx": "rotulo: (d, reg) => (reg ? `${diaCurto(d)} · saiu ${brl(reg.v, 2)} · ${reg.n} ${reg.n === 1 ? 'lançamento' : 'lança"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 798,
+"chamada": "brl(v)",
+"ctx": "<div class=\"sis-item-v\"><b class=\"${rec ? 'pos' : ''}\">${rec ? '+' : '−'}${brl(v)}</b><small>${c.vencimento ? dm(c.vencimento) : 's"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 836,
+"chamada": "sinal(dr.resultado, 2)",
+"ctx": "<div class=\"sis-hero-l\"><b class=\"n${dr && dr.resultado < 0 ? ' neg' : ''}\">${dr ? sinal(dr.resultado, 2) : '—'}</b>${dr && dr.margem != null ? chip(PCT.fo"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 837,
+"chamada": "brl(dr.entradas, 2)",
+"ctx": "{dr ? `<p class=\"sis-hero-comp\"><span>${empresa ? 'Receita bruta' : 'Entradas'} <strong>${brl(dr.entradas, 2)} ↗</strong></span><span class=\"sep\">·</span><span"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 837,
+"chamada": "brl(dr.saidas, 2)",
+"ctx": "pan><span class=\"sep\">·</span><span>${empresa ? 'Custos e despesas' : 'Saídas'} <strong>${brl(dr.saidas, 2)} ↘</strong></span></p>` : ''}"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 845,
+"chamada": "brl(sel.entradas)",
+"ctx": "? `<span class=\"sis-card-sub\" style=\"margin:0\">${mesNome(sel.mes)}: entrou <b class=\"n\">${brl(sel.entradas)}</b> · saiu <b class=\"n\">${brl(sel.saidas)}</b></"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 845,
+"chamada": "brl(sel.saidas)",
+"ctx": "\">${mesNome(sel.mes)}: entrou <b class=\"n\">${brl(sel.entradas)}</b> · saiu <b class=\"n\">${brl(sel.saidas)}</b></span>` : '');"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 847,
+"chamada": "brl(r.entradas)",
+"ctx": "[+r.mes.slice(5, 7) - 1], e: r.entradas, s: r.saidas, aria: `${mesLongo(r.mes)}: entrou ${brl(r.entradas)}, saiu ${brl(r.saidas)}` })),"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 847,
+"chamada": "brl(r.saidas)",
+"ctx": "e: r.entradas, s: r.saidas, aria: `${mesLongo(r.mes)}: entrou ${brl(r.entradas)}, saiu ${brl(r.saidas)}` })),"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 857,
+"chamada": "brl(r.entradas, 2)",
+"ctx": "['Mês', (r) => mesNome(r.mes)], [empresa ? 'Receita bruta' : 'Entradas', (r) => brl(r.entradas, 2), 'n'], [empresa ? '(−) Custos' : '(−) Saídas', (r"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 857,
+"chamada": "brl(r.saidas, 2)",
+"ctx": "ntradas', (r) => brl(r.entradas, 2), 'n'], [empresa ? '(−) Custos' : '(−) Saídas', (r) => brl(r.saidas, 2), 'n'],"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 858,
+"chamada": "sinal(r.resultado, 2)",
+"ctx": "['Resultado', (r) => sinal(r.resultado, 2), (r) => (r.resultado < 0 ? 'n neg' : 'n')], ['Mar"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 859,
+"chamada": "brl(r.entradas)",
+"ctx": "], null, (r) => ({ t: mesNome(r.mes), s: `entrou ${brl(r.entradas)} · saiu ${brl(r.saidas)}`, v: sinal(r.resultado),"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 859,
+"chamada": "brl(r.saidas)",
+"ctx": "], null, (r) => ({ t: mesNome(r.mes), s: `entrou ${brl(r.entradas)} · saiu ${brl(r.saidas)}`, v: sinal(r.resultado), vcls: r.resultado < 0 ?"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 859,
+"chamada": "sinal(r.resultado)",
+"ctx": ", (r) => ({ t: mesNome(r.mes), s: `entrou ${brl(r.entradas)} · saiu ${brl(r.saidas)}`, v: sinal(r.resultado), vcls: r.resultado < 0 ? 'neg' : '', q: r.margem"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 865,
+"chamada": "brl(r.valor, 2)",
+"ctx": "' ? 'entrada' : 'saída')], ['Categoria', (r) => chip(esc(r.categoria))], ['Valor', (r) => brl(r.valor, 2), (r) => (r.sentido === 'entrada' ? 'n pos' : 'n')"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 866,
+"chamada": "brl(r.valor)",
+"ctx": "entrada' : 'saída'} · ${r.lancamentos} lanç.`, v: (r.sentido === 'entrada' ? '+' : '−') + brl(r.valor), vcls: r.sentido === 'entrada' ? 'pos' : '' }));"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 891,
+"chamada": "brl(a.entrou + a.entra_previsto)",
+"ctx": "pan class=\"sis-card-sub\" style=\"margin:0\">Semana de ${dm(a.semana)}: entra <b class=\"n\">${brl(a.entrou + a.entra_previsto)}</b> · sai <b class=\"n\">${brl(a.saiu + a.sai_prev"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 891,
+"chamada": "brl(a.saiu + a.sai_previsto)",
+"ctx": "semana)}: entra <b class=\"n\">${brl(a.entrou + a.entra_previsto)}</b> · sai <b class=\"n\">${brl(a.saiu + a.sai_previsto)}</b></span>` : '');"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 897,
+"chamada": "brl(r.entrou)",
+"ctx": "aria: `Semana de ${dm(r.semana)}: entrou ${brl(r.entrou)}, saiu ${brl(r.saiu)}, entra previsto ${brl(r.ent"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 897,
+"chamada": "brl(r.saiu)",
+"ctx": "aria: `Semana de ${dm(r.semana)}: entrou ${brl(r.entrou)}, saiu ${brl(r.saiu)}, entra previsto ${brl(r.entra_previsto)}, sai pr"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 897,
+"chamada": "brl(r.entra_previsto)",
+"ctx": "Semana de ${dm(r.semana)}: entrou ${brl(r.entrou)}, saiu ${brl(r.saiu)}, entra previsto ${brl(r.entra_previsto)}, sai previsto ${brl(r.sai_previsto)}` })),"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 897,
+"chamada": "brl(r.sai_previsto)",
+"ctx": "(r.entrou)}, saiu ${brl(r.saiu)}, entra previsto ${brl(r.entra_previsto)}, sai previsto ${brl(r.sai_previsto)}` })),"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 907,
+"chamada": "brl(v, 2)",
+"ctx": "const z = (v) => (v ? brl(v, 2) : '—');"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 911,
+"chamada": "brl(r.entra_previsto)",
+"ctx": "], null, (r) => ({ t: `${dm(r.semana)} a ${dm(fimSem(r.semana))}`, s: `previsto: entra ${brl(r.entra_previsto)} · sai ${brl(r.sai_previsto)}`, v: `${brl(r.entro"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 911,
+"chamada": "brl(r.sai_previsto)",
+"ctx": "semana)} a ${dm(fimSem(r.semana))}`, s: `previsto: entra ${brl(r.entra_previsto)} · sai ${brl(r.sai_previsto)}`, v: `${brl(r.entrou - r.saiu)}`, q: `entrou ${b"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 911,
+"chamada": "brl(r.entrou - r.saiu)",
+"ctx": "na))}`, s: `previsto: entra ${brl(r.entra_previsto)} · sai ${brl(r.sai_previsto)}`, v: `${brl(r.entrou - r.saiu)}`, q: `entrou ${brl(r.entrou)} · saiu ${brl(r.sai"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 911,
+"chamada": "brl(r.entrou)",
+"ctx": "ra_previsto)} · sai ${brl(r.sai_previsto)}`, v: `${brl(r.entrou - r.saiu)}`, q: `entrou ${brl(r.entrou)} · saiu ${brl(r.saiu)}`, cls: r.semana === semana"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 911,
+"chamada": "brl(r.saiu)",
+"ctx": "l(r.sai_previsto)}`, v: `${brl(r.entrou - r.saiu)}`, q: `entrou ${brl(r.entrou)} · saiu ${brl(r.saiu)}`, cls: r.semana === semanaAtiva ? 'perto' : '' }"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 920,
+"chamada": "brl(kr.vencido_atualizado, 2)",
+"ctx": "sis.kpi({ k: false, cls: 'g4', ic: 'alerta', rot: 'Vencido, com multa e juros', valor: brl(kr.vencido_atualizado, 2), estado: kr.vencido_atualizado > 0 ? 'is-bad' : '"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 921,
+"chamada": "brl(kr.vencido, 2)",
+"ctx": "as'}`, 'bad') : chip('nada vencido', 'ok'), sub: kr.vencido_atualizado > 0 ? `principal ${brl(kr.vencido, 2)}` : '' }),"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 922,
+"chamada": "brl(kr.pagar_30d, 2)",
+"ctx": "sis.kpi({ k: false, cls: 'g4', ic: 'pagar', rot: 'A pagar em 30 dias', valor: brl(kr.pagar_30d, 2), sub: 'sem contar o vencido' }),"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 923,
+"chamada": "brl(kr.juros_por_dia, 2)",
+"ctx": "sis.kpi({ k: false, cls: 'g4 solo', ic: 'juros', rot: 'Juros por dia', valor: brl(kr.juros_por_dia, 2), estado: kr.juros_por_dia > 0 ? 'is-bad' : '',"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 924,
+"chamada": "brl(kr.acordo_valor, 2)",
+"ctx": "sub: kr.acordo_valor > 0 ? `no acordo: ${brl(kr.acordo_valor, 2)} até ${dm(kr.acordo_prazo)}` : 'sobre o vencido'"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 927,
+"chamada": "brl(kr.receber_total, 2)",
+"ctx": "sis.kpi({ k: false, cls: 'g6', ic: 'receber', rot: 'A receber', valor: brl(kr.receber_total, 2), sub: 'com a certeza registrada em cada conta' })"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 928,
+"chamada": "brl(kr.receber_atrasado, 2)",
+"ctx": "sis.kpi({ k: false, cls: 'g6', ic: 'alerta', rot: 'Atrasado', valor: brl(kr.receber_atrasado, 2), estado: kr.receber_atrasado > 0 ? 'is-bad' : '',"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 947,
+"chamada": "brl(tot, 2)",
+"ctx": ".length === 1 ? 'conta' : 'contas'} · ${tipo === 'pagar' ? 'atualizado hoje' : 'total'} ${brl(tot, 2)}` : ''}</p>${botaoCsv(tipo)}</div>`);"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 955,
+"chamada": "brl(r.valor, 2)",
+"ctx": "['Valor', (r) => brl(r.valor, 2), 'n', (r) => r.valor], ['Multa + juros', (r) => ("
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 955,
+"chamada": "brl(r.encargos, 2)",
+"ctx": "or', (r) => brl(r.valor, 2), 'n', (r) => r.valor], ['Multa + juros', (r) => (r.encargos ? brl(r.encargos, 2) : '—'), (r) => (r.encargos ? 'n neg' : 'n'), (r)"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 955,
+"chamada": "brl(r.valor_atualizado, 2)",
+"ctx": "(r) => (r.encargos ? 'n neg' : 'n'), (r) => r.encargos || 0], ['Atualizado hoje', (r) => brl(r.valor_atualizado, 2), 'n', (r) => r.valor_atualizado],"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 956,
+"chamada": "brl(r.valor_no_prazo, 2)",
+"ctx": "['Até o prazo', (r) => (r.valor_no_prazo ? `${brl(r.valor_no_prazo, 2)}${r.limite ? `<small class=\"cx-sub-n\">até ${dm(r."
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 959,
+"chamada": "brl(r.valor, 2)",
+"ctx": "> (r.certeza ? chip(esc(r.certeza)) : '—'), '', (r) => r.certeza], ['Valor', (r) => '+' + brl(r.valor, 2), 'n pos', (r) => r.valor],"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 963,
+"chamada": "brl(r.valor_atualizado ?? r.valor, 2)",
+"ctx": "c(r.contraparte), s: esc([r.descricao, r.situacao].filter(Boolean).join(' · ')), v: '−' + brl(r.valor_atualizado ?? r.valor, 2), q: venc(r), cls: r.dias != null && r.dias < 0 ?"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 964,
+"chamada": "brl(r.valor, 2)",
+"ctx": "arte), s: esc([r.descricao, r.situacao, r.certeza].filter(Boolean).join(' · ')), v: '+' + brl(r.valor, 2), vcls: 'pos', q: venc(r), cls: r.dias != null &&"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 974,
+"chamada": "sinal(r.valor_assinado, 2)",
+"ctx": "['Valor', (r) => sinal(r.valor_assinado, 2), (r) => (r.valor_assinado > 0 ? 'n pos' : 'n'), ("
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 1012,
+"chamada": "sinal(r.valor_assinado, 2)",
+"ctx": "c(r.contraparte || '—'), s: esc([r.detalhe, r.categoria].filter(Boolean).join(' · ')), v: sinal(r.valor_assinado, 2), vcls: r.valor_assinado > 0 ? 'pos' : '', q: `${d"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 1046,
+"chamada": "brl(notaDe(p).valor, 2)",
+"ctx": "if (p) return regHTML(p, `${tipo === 'pagar' ? 'pago' : 'recebido'} em ${quandoDe(p)}, ${brl(notaDe(p).valor, 2)}`);"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 1137,
+"chamada": "R$ ${valorBR(r.unitario)}",
+"ctx": "const dica = diaria ? `R$ ${valorBR(r.unitario)} por noite, a partir de ${dm(r.vencimento)}: o val"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 1139,
+"chamada": "brl(r.valor_atualizado, 2)",
+"ctx": ": pagar && r.encargos ? `Com multa e juros de hoje: ${brl(r.valor_atualizado, 2)} (principal ${brl(r.valor, 2)}). Valor menor que"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 1139,
+"chamada": "brl(r.valor, 2)",
+"ctx": "ar && r.encargos ? `Com multa e juros de hoje: ${brl(r.valor_atualizado, 2)} (principal ${brl(r.valor, 2)}). Valor menor que o principal abate e a conta se"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 1143,
+"chamada": "brl(pagar ? r.valor_atualizado ?? r.valor : r.valor, 2)",
+"ctx": "ub: [r.contraparte, r.descricao, r.vencimento ? 'vence ' + dm(r.vencimento) : 'sem data', brl(pagar ? r.valor_atualizado ?? r.valor : r.valor, 2)].filter(Boolean).join(' · '),"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 1145,
+"chamada": "valorBR(padrao)",
+"ctx": ": 'recebido'} (R$)<input id=\"cx-b-valor\" inputmode=\"decimal\" autocomplete=\"off\" value=\"${valorBR(padrao)}\"></label><p class=\"cx-modal-dica\">${esc(dica)}</"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 1153,
+"chamada": "brl(r.unitario, 2)",
+"ctx": "if (diaria && v < r.unitario - 0.005) { msg.textContent = `Uma noite é ${brl(r.unitario, 2)}.`; return; }"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 1154,
+"chamada": "brl(r.valor, 2)",
+"ctx": "if (serie && v < r.valor - 0.005) { msg.textContent = `A parcela é ${brl(r.valor, 2)}; menos que isso, registre pela sessão.`; return;"
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 1157,
+"chamada": "brl(v, 2)",
+"ctx": "`${pagar ? 'Pago' : 'Recebido'}: ${r.contraparte}, ${brl(v, 2)} em ${dm(d)}${noites ? ` (${noites} ${noites ==="
+},
+{
+"arq": "painel-financeiro/artefato/index.html",
+"l": 1173,
+"chamada": "brl(r.valor, 2)",
+"ctx": "a ? ' ' + r.hora : ''}`, r.contraparte, `${r.sentido === 'entrada' ? 'entrou' : 'saiu'} ${brl(r.valor, 2)}`, r.detalhe].filter(Boolean).join(' · '),"
+}
+]

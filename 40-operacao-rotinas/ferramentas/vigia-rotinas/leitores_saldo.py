@@ -14,13 +14,24 @@ from vigia_rotinas import catalogo, instante
 ROTINA = "atendente-saldo"
 FATOS = ("franquia", "usados_mes", "restantes", "respostas_restantes", "pontos_por_resposta",
          "pontos_por_peca", "renova", "conta_bateu")
+# 17/12/2026 (T-2026-12-16-536): o mensageiro só aceita evento em grupo admitido pela escuta 044 (o retrato publicado ao
+# lado do atendente.json, `escuta.GRUPOS_ATIVOS`); grupo fora dele (pasta «- prospect», fase fora) recusa com «evento exige
+# conversa autorizada» todo dia, e o vigia cobrava essa obrigação que não existe (FALTOU de 26/11 a 16/12).
+GRUPOS_ATIVOS = Path(".cache") / "grupos-ativos-044.json"
+
+
+def grupos_admitidos(config):
+    dados = ler_json(Path(config).parent / GRUPOS_ATIVOS)
+    if not isinstance(dados, dict):
+        raise ValueError("retrato da escuta ilegível")
+    return set(dados)
 
 
 def chaves(chave, dia, conta, grupo):
     return digest(ROTINA, dia, conta, grupo, chave=chave), digest("saldo-grupo", dia, conta, grupo, chave=chave)
 
 
-def grupos_devidos(cfg, estado, api, janela, agora, fuso, origem_gasto):
+def grupos_devidos(cfg, estado, api, janela, agora, fuso, origem_gasto, admitidos):
     local = janela.astimezone(fuso)
     dia = local.date()
     carteira = cfg["carteira"]
@@ -33,7 +44,7 @@ def grupos_devidos(cfg, estado, api, janela, agora, fuso, origem_gasto):
     por_conta = defaultdict(list)
     for c in cfg["conversas"]:
         conta, grupo = c.get("conta") or "", str(c.get("jid") or "")
-        if (c.get("ligado") and grupo.endswith("@g.us") and conta.split("/")[0] in raizes
+        if (c.get("ligado") and grupo.endswith("@g.us") and grupo in admitidos and conta.split("/")[0] in raizes
                 and (c.get("perfil") or "cliente") == "cliente" and c.get("saldo_no_grupo", True)):
             por_conta[conta].append(c)
 
@@ -58,9 +69,9 @@ def grupos_devidos(cfg, estado, api, janela, agora, fuso, origem_gasto):
         yield conta, alvo["jid"]
 
 
-def origem(cfg, estado, api, janela, agora, fuso, origem_gasto, chave):
+def origem(cfg, estado, api, janela, agora, fuso, origem_gasto, chave, admitidos):
     dia = janela.astimezone(fuso).date().isoformat()
-    for conta, grupo in grupos_devidos(cfg, estado, api, janela, agora, fuso, origem_gasto):
+    for conta, grupo in grupos_devidos(cfg, estado, api, janela, agora, fuso, origem_gasto, admitidos):
         ident, versao = chaves(chave, dia, conta, grupo)
         yield item_origem(ident, versao, janela)
 
@@ -111,7 +122,8 @@ def main():
                 return destino(args.fila, j, a, fuso, chave)
             sys.path.insert(0, str(args.ferramentas.resolve()))
             api = importlib.import_module("atendimento")
-            return origem(ler_json(args.config), ler_json(args.estado), api, j, a, fuso, args.origem_gasto, chave)
+            return origem(ler_json(args.config), ler_json(args.estado), api, j, a, fuso, args.origem_gasto, chave,
+                          grupos_admitidos(args.config))
 
         agora = datetime.now(timezone.utc)
         print(exportar(linha, args.lado, args.janela, agora, args.saida, ler))

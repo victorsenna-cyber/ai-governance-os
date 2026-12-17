@@ -141,6 +141,9 @@
   const soma_ = (rs, f) => rs.reduce((s, r) => s + (+f(r) || 0), 0);
   const estreito = () => matchMedia('(max-width: 760px)').matches;
   const minimo = () => matchMedia('(max-width: 560px)').matches;
+  // unslop D1b (subtítulo): o número no cabeçalho de um cartão com tabela segue o formato da tabela na mesma largura:
+  // exato no computador, inteiro no celular, onde a tabela vira lista e arredonda (sis.tabela, estreito)
+  const casasTab = () => (estreito() ? 0 : 2);
   const ICO = {
     alerta: '<path d="M12 4 3 19.5h18z"/><path d="M12 10v4.5M12 17h.01"/>',
     pagar: '<path d="M7 17 17 7M9 7h8v8"/>',
@@ -273,16 +276,17 @@
   }
 
   // os seis alertas condicionais (as mesmas condições de antes) e o aviso do pé da barra lateral
-  function alertas(kr) {
+  function alertas(kr, resume = true) {
     if (!kr) return [];
-    const b = (v) => `<b class="n">${brl(v, 2)}</b>`;
+    // unslop D1b (adendo A1 v2): o saldo e o unitário saem exatos; o resto segue a tela: inteiro na Visão (igual ao cartão), exato nas telas de conferir
+    const b = (v) => `<b class="n">${brl(v, 2)}</b>`, i = (v) => `<b class="n">${brl(v, resume ? 0 : 2)}</b>`;
     return [
       kr.caixa_estimado < 0 && { k: 'negativo', bad: true, t: `O caixa calculado está em ${b(kr.caixa_estimado)}: há saídas registradas sem a entrada que as pagou. Conferir o saldo no app e lançar a entrada que falta.` },
       kr.dias_desde_conferido > 7 && { k: 'conferido', t: `Último saldo conferido há <b class="n">${kr.dias_desde_conferido}</b> dias.` },
       // I32: o número e a data são cálculo; a narrativa do acordo vem da nota da linha no registro (kpis.acordo_texto), nunca do código
-      kr.acordo_valor > 0 && { k: 'acordo', bad: true, t: `Acordo: pagar ${b(kr.acordo_valor)} até <b class="n">${dm(kr.acordo_prazo)}</b>${kr.acordo_texto ? ` · ${esc(kr.acordo_texto)}` : ''}` },
-      kr.contas_vencidas > 0 && { k: 'vencidas', bad: true, t: `<b class="n">${kr.contas_vencidas}</b> conta(s) vencida(s): ${b(kr.vencido)} de principal, ${b(kr.vencido_atualizado)} com multa e juros, que crescem ${b(kr.juros_por_dia)} por dia.` },
-      kr.receber_atrasado > 0 && { k: 'atrasado', t: `${b(kr.receber_atrasado)} a receber já passou da data.` },
+      kr.acordo_valor > 0 && { k: 'acordo', bad: true, t: `Acordo: pagar ${i(kr.acordo_valor)} até <b class="n">${dm(kr.acordo_prazo)}</b>${kr.acordo_texto ? ` · ${esc(kr.acordo_texto)}` : ''}` },
+      kr.contas_vencidas > 0 && { k: 'vencidas', bad: true, t: `<b class="n">${kr.contas_vencidas}</b> conta(s) vencida(s): ${i(kr.vencido)} de principal, ${i(kr.vencido_atualizado)} com multa e juros, que crescem ${b(kr.juros_por_dia)} por dia.` },
+      kr.receber_atrasado > 0 && { k: 'atrasado', t: `${i(kr.receber_atrasado)} a receber já passou da data.` },
       kr.a_conciliar > 0 && { k: 'conciliar', t: `<b class="n">${kr.a_conciliar}</b> lançamento(s) esperando conciliação.` },
     ].filter(Boolean)
       // por gravidade, crítico primeiro: o aviso mini do pé da barra lateral é o primeiro desta lista [hipótese H3]
@@ -295,7 +299,7 @@
     const cz = dash.cruzado ? dash.cruzado() : null;
     if (cz && cz.lido) sis.contadoresProjetos(cz.projetos, cz.mensagens);
     if (!kt) { sis.aviso(null); return; }
-    const a = alertas(kpi());
+    const a = alertas(kpi(), tab === 'visao');   // a barra lateral aparece em toda tela do Caixa: o formato é o da tela (A1 v2)
     const txt = (h) => h.replace(/<[^>]+>/g, '');
     if (!a.length) sis.aviso({ estado: 'saudavel', palavra: 'Em dia', motivo: 'nada a conferir no caixa', href: '#visao' });
     else sis.aviso({ estado: GRAVE.includes(a[0].k) ? 'critica' : 'atencao', motivo: txt(a[0].t), href: '#visao' });   // [hipótese H3]
@@ -371,7 +375,14 @@
 
   function kpisVisao() {
     const el = $('#v-kpis');
-    if (!ok('kpis')) { el.innerHTML = ['Vencido, com multa e juros', 'A pagar em 30 dias', 'A receber', 'Saiu no mês'].map((r) => sis.kpi({ ic: 'alerta', rot: r, valor: '<span class="sis-esq">—</span>' })).join(''); return; }
+    if (!ok('kpis')) {
+      // unslop D14 (refeito): com erro, o cartão imita o herói desta tela (l.352): '—' no lugar do número e 'não lido'
+      // na linha de apoio, sem ponto e sem frase; a frase de falha() fica uma vez, no gráfico e nas listas. Carregando segue o esqueleto.
+      const caiu = ['error', 'connect', 'declined', 'missing'].includes(dash.data('kpis').status);
+      el.innerHTML = ['Vencido, com multa e juros', 'A pagar em 30 dias', 'A receber', 'Saiu no mês'].map((r) => sis.kpi({ ic: 'alerta', rot: r,
+        valor: caiu ? '—' : '<span class="sis-esq">—</span>', sub: caiu ? 'não lido' : '' })).join('');
+      return;
+    }
     const kr = kpi(); if (!kr) return;
     const hoje = hojeISO(), ma = mesAtual();
     // 1 · vencido
@@ -397,7 +408,7 @@
     const serie = meses.filter((x) => x >= prim).map((x) => (dreDe(x) || { saidas: 0 }).saidas);
     el.innerHTML = [
       sis.kpi({ href: '#pagar', dados: { filtroPagar: 'vencidas' }, ic: 'alerta', rot: 'Vencido, com multa e juros', valor: brl(kr.vencido_atualizado), estado: venc ? 'is-bad' : 'is-ok',
-        chip: venc ? chip(`+ ${brl(kr.juros_por_dia, 2)} por dia`, 'bad') : chip('nada vencido', 'ok'), sub: venc ? subV : '' }),
+        chip: venc ? chip(`+${brl(kr.juros_por_dia, 2)} por dia`, 'bad') : chip('nada vencido', 'ok'), sub: venc ? subV : '' }),
       sis.kpi({ href: '#pagar', dados: { filtroPagar: '30' }, ic: 'pagar', rot: 'A pagar em 30 dias', valor: brl(kr.pagar_30d), sub: `em 7 dias: ${brl(sete)}`,
         spark: sis.spark(faixas('pagar', 0, 7, 5, 'valor'), { tipo: 'barras' }) }),
       sis.kpi({ href: '#receber', ic: 'receber', rot: 'A receber', valor: brl(kr.receber_total), estado: kr.receber_atrasado > 0 ? 'is-bad' : '',
@@ -658,7 +669,7 @@
   function fluxoMes(card, h) {
     const mr = mesRef();
     const dr = mr ? dreDe(mr) : null;
-    card.innerHTML = cab(`Para onde foi · ${mr ? mesNome(mr) : ''}`) + (dr ? `<div class="cx-v"><span class="sis-card-v">${brl(dr.entradas)}</span><small>entrou · saiu <b>${brl(dr.saidas)}</b></small></div>` : '') + '<div class="sis-fluxo"></div>';
+    card.innerHTML = cab(`Para onde foi · ${mr ? mesNome(mr) : ''}`) + (dr ? `<div class="cx-v"><span class="sis-card-v">${brl(dr.entradas, card.id === 'd-fluxo' ? casasTab() : 0)}</span><small>entrou · saiu <b>${brl(dr.saidas, card.id === 'd-fluxo' ? casasTab() : 0)}</b></small></div>` : '') + '<div class="sis-fluxo"></div>';
     const el = card.querySelector('.sis-fluxo');
     if (falha(el, 'lancamentos', 'kpis')) return;
     const ls = lancs().filter((r) => r.data.slice(0, 7) === mr);
@@ -759,17 +770,19 @@
     const top = dias.sort((a, b) => b[1].v - a[1].v)[0];
     box.append(sis.calor(mp, { de, ate: hoje, hoje, modo: 'estatico',
       resumo: `Saídas por dia, de ${dm(de)} a ${dm(hoje)}: ${dias.length} dias com saída${top ? `, a maior ${brl(top[1].v)} em ${dm(top[0])}` : ''}.`,
-      rotulo: (d, reg) => (reg ? `${diaCurto(d)} · saiu ${brl(reg.v, 2)} · ${reg.n} ${reg.n === 1 ? 'lançamento' : 'lançamentos'}` : `${diaCurto(d)} · nada saiu`) }));
+      rotulo: (d, reg) => (reg ? `${diaCurto(d)} · saiu ${brl(reg.v)} · ${reg.n} ${reg.n === 1 ? 'lançamento' : 'lançamentos'}` : `${diaCurto(d)} · nada saiu`) }));
     const sub = document.createElement('p'); sub.className = 'sis-card-sub'; sub.textContent = 'cada quadrado, o que saiu no dia'; box.append(sub);
   }
 
   // ── agenda (3.10) ────────────────────────────────────────
+  // unslop D1c: lista mista (a pagar e a receber); o sinal vem da peça sinal(), pelo valor com o sinal do tipo:
+  // estorno a receber sai '−R$', nunca '−−' nem '+−'
   function itemConta(c) {
     const rec = c.tipo === 'receber';
     const cls = c.dias != null && c.dias < 0 ? 'venc' : c.dias != null && c.dias <= 7 ? 'perto' : '';
     const v = rec ? c.valor : (c.valor_atualizado ?? c.valor);
     return `<li class="sis-item ${cls}">${ic(rec ? 'baixo' : 'cima')}<div class="sis-item-t"><div>${esc(c.contraparte)}</div><small>${esc([c.descricao, c.situacao].filter(Boolean).join(' · '))}</small></div>
-      <div class="sis-item-v"><b class="${rec ? 'pos' : ''}">${rec ? '+' : '−'}${brl(v)}</b><small>${c.vencimento ? dm(c.vencimento) : 'sem data'}</small></div></li>`;
+      <div class="sis-item-v"><b class="${rec ? 'pos' : ''}">${sinal(rec ? v : -v)}</b><small>${c.vencimento ? dm(c.vencimento) : 'sem data'}</small></div></li>`;
   }
   function agenda() {
     const el = $('#v-agenda');
@@ -816,7 +829,7 @@
     const ms = linhas('dre_mensal').filter((r) => r.escopo === escopo()).sort((a, b) => a.mes.localeCompare(b.mes)).slice(-12);
     const at = ms.findIndex((r) => r.mes === mr);
     const sel = ms[at];
-    el.innerHTML = cab('Por mês', sel ? `<span class="sis-card-sub" style="margin:0">${mesNome(sel.mes)}: entrou <b class="n">${brl(sel.entradas)}</b> · saiu <b class="n">${brl(sel.saidas)}</b></span>` : '');
+    el.innerHTML = cab('Por mês', sel ? `<span class="sis-card-sub" style="margin:0">${mesNome(sel.mes)}: entrou <b class="n">${brl(sel.entradas, casasTab())}</b> · saiu <b class="n">${brl(sel.saidas, casasTab())}</b></span>` : '');
     if (!falha(el.appendChild(document.createElement('div')), 'dre_mensal')) {
       el.lastChild.replaceWith(ms.length ? sis.barras(ms.map((r) => ({ rot: MES[+r.mes.slice(5, 7) - 1], e: r.entradas, s: r.saidas, aria: `${mesLongo(r.mes)}: entrou ${brl(r.entradas)}, saiu ${brl(r.saidas)}` })),
         { tipo: 'par', ativo: at, trilho: 140, onClick: (i) => { mesAba.dre = ms[i].mes; desenhar(); } }) : Object.assign(document.createElement('p'), { className: 'vazio', textContent: 'sem meses com lançamento' }));
@@ -862,7 +875,7 @@
     if (!semanaAtiva || !ss.some((r) => r.semana === semanaAtiva)) semanaAtiva = corrente ? corrente.semana : (ss[ss.length - 1] || {}).semana || null;
     const at = ss.findIndex((r) => r.semana === semanaAtiva), a = ss[at];
     const el = $('#f-semanas');
-    el.innerHTML = cab('Por semana', a ? `<span class="sis-card-sub" style="margin:0">Semana de ${dm(a.semana)}: entra <b class="n">${brl(a.entrou + a.entra_previsto)}</b> · sai <b class="n">${brl(a.saiu + a.sai_previsto)}</b></span>` : '');
+    el.innerHTML = cab('Por semana', a ? `<span class="sis-card-sub" style="margin:0">Semana de ${dm(a.semana)}: entra <b class="n">${brl(a.entrou + a.entra_previsto, casasTab())}</b> · sai <b class="n">${brl(a.saiu + a.sai_previsto, casasTab())}</b></span>` : '');
     const box = el.appendChild(document.createElement('div'));
     if (!falha(box, 'semanas', 'kpis')) {
       if (!ss.length) box.innerHTML = '<p class="vazio">sem semanas neste recorte</p>';
@@ -932,8 +945,8 @@
       ['Quando', venc, 'n', dia], ['De quem', (r) => esc(r.contraparte), '', (r) => r.contraparte], ['O quê', (r) => esc(r.descricao || ''), 'muted', (r) => r.descricao], ['Situação', situ, '', (r) => r.dias], ['Certeza', (r) => (r.certeza ? chip(esc(r.certeza)) : '—'), '', (r) => r.certeza], ['Valor', (r) => '+' + brl(r.valor, 2), 'n pos', (r) => r.valor],
     ];
     recorte[tipo] = { chave: tipo, rows, cols };
-    if (tipo === 'pagar') tabela(box, rows, cols, grupo, (r) => ({ ic: ic('cima'), t: esc(r.contraparte), s: esc([r.descricao, r.situacao].filter(Boolean).join(' · ')), v: '−' + brl(r.valor_atualizado ?? r.valor, 2), q: venc(r), cls: r.dias != null && r.dias < 0 ? 'venc' : r.dias != null && r.dias <= 7 ? 'perto' : '' }), 'nada em aberto neste filtro', { chave: 'pagar' });
-    else tabela(box, rows, cols, grupo, (r) => ({ ic: ic('baixo'), t: esc(r.contraparte), s: esc([r.descricao, r.situacao, r.certeza].filter(Boolean).join(' · ')), v: '+' + brl(r.valor, 2), vcls: 'pos', q: venc(r), cls: r.dias != null && r.dias < 0 ? 'venc' : '' }), 'nada a receber neste recorte', { chave: 'receber' });
+    if (tipo === 'pagar') tabela(box, rows, cols, grupo, (r) => ({ ic: ic('cima'), t: esc(r.contraparte), s: esc([r.descricao, r.situacao].filter(Boolean).join(' · ')), v: brl(r.valor_atualizado ?? r.valor, 2), q: venc(r), cls: r.dias != null && r.dias < 0 ? 'venc' : r.dias != null && r.dias <= 7 ? 'perto' : '' }), 'nada em aberto neste filtro', { chave: 'pagar' });
+    else tabela(box, rows, cols, grupo, (r) => ({ ic: ic('baixo'), t: esc(r.contraparte), s: esc([r.descricao, r.situacao, r.certeza].filter(Boolean).join(' · ')), v: brl(r.valor, 2), vcls: 'pos', q: venc(r), cls: r.dias != null && r.dias < 0 ? 'venc' : '' }), 'nada a receber neste recorte', { chave: 'receber' });
   }
 
   // ── 4.6 Lançamentos ──────────────────────────────────────

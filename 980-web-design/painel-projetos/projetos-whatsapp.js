@@ -49,7 +49,7 @@
     const perfil = [i.perfil, i.numero_fim ? 'final ' + i.numero_fim : ''].filter(Boolean).map(esc).join(' · ');
     let corpo = '';
     if (q && q.conectou) {
-      corpo = `<div class="wp-ok" role="status"><b>✅ Conectado</b><span>O WhatsApp reconheceu o aparelho. Pode fechar a tela.</span><button type="button" class="sis-btn fantasma" data-wp-fechar="${esc(i.nome)}">Ok</button></div>`;
+      corpo = `<div class="wp-ok" role="status"><b class="sis-estado saudavel">Conectado</b><span>O WhatsApp reconheceu o aparelho. Pode fechar a tela.</span><button type="button" class="sis-btn fantasma" data-wp-fechar="${esc(i.nome)}">Ok</button></div>`;
     } else if (i.aberto) {
       corpo = '<p class="wp-nota">Conectado. O QR aparece aqui assim que a conexão cair.</p>';
     } else if (i.estado === 'ausente') {
@@ -78,7 +78,7 @@
   function whatsappHTML() {
     if (!wp.iniciada) { wp.iniciada = true; setTimeout(() => { wpCarregar(); wpLigar(); }, 0); }
     const topo = `<section class="sis-card wp-topo"><div class="wp-barra"><h2>Conexões do WhatsApp<small>QR e código de pareamento para religar na hora${wp.carregando ? ' · lendo…' : ''}</small></h2><button type="button" class="sis-btn fantasma" data-wp-atualizar>Atualizar</button></div>
-      <p class="wp-seg">🔒 O QR dá acesso ao seu WhatsApp: só aparece para você, nunca é gravado e some ao sair desta tela.</p></section>`;
+      <p class="wp-seg">O QR dá acesso ao seu WhatsApp: só aparece para você, nunca é gravado e some ao sair desta tela.</p></section>`;
     if (wp.erro && !wp.est) return `<div id="wp-corpo">${topo}<section class="sis-card"><p class="vazio">Não consegui ler as conexões: ${esc(wp.erro)}. <button type="button" class="pj-link" data-wp-atualizar>Tentar de novo</button></p></section></div>`;
     if (!wp.est) return `<div id="wp-corpo">${topo}<section class="sis-card"><p class="vazio">lendo as conexões…</p></section></div>`;
     return `<div id="wp-corpo">${topo}${wp.erro ? `<p class="wp-msg erro" role="alert">Não consegui atualizar agora: ${esc(wp.erro)}. Mostrando o último estado lido.</p>` : ''}<div class="wp-grade">${wp.est.instancias.map(wpCartao).join('')}</div>${wpHistorico()}</div>`;
@@ -110,7 +110,7 @@
     try {
       const est = await wpChamar('GET', '/estado');
       wp.est = est; wp.erro = ''; wp.ultimo = Date.now();
-      // o que estava em QR e agora está aberto conectou: o QR sai da memória e a tela diz ✅
+      // o que estava em QR e agora está aberto conectou: o QR sai da memória e a tela diz Conectado (estado com ponto, unslop D6)
       est.instancias.forEach((i) => { const q = wp.qr[i.nome]; if (i.aberto && q && (q.modo || q.pedindo)) wp.qr[i.nome] = { conectou: true }; });
     } catch (e) { wp.erro = wpMotivoErro(e); wp.erroStatus = e.status || 0; }
     wp.carregando = false; wp.indo = false;

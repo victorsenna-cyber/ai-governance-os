@@ -1,0 +1,122 @@
+{
+  "rotulo": "depois",
+  "quando": "2026-12-07T02:03:40.644Z",
+  "casos": [
+    {
+      "tela": "Mensagens",
+      "caso": "1 · um acionamento",
+      "rotulo_antes": "Enviar as 3 como estão",
+      "rotulo_armado": "Confirmar envio de 3",
+      "anuncio_armado": "Envio de 3 mensagens armado. Acione de novo em até 4 segundos para confirmar.",
+      "envios": 0,
+      "anuncio": "Envio de 3 mensagens armado. Acione de novo em até 4 segundos para confirmar.",
+      "erros": [],
+      "rede_barrada": [
+        "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family"
+      ]
+    },
+    {
+      "tela": "Mensagens",
+      "caso": "2 · dois acionamentos, 700 ms entre eles",
+      "rotulo_antes": "Enviar as 3 como estão",
+      "envios": 3,
+      "anuncio": "Envio de 3 mensagens armado. Acione de novo em até 4 segundos para confirmar.",
+      "erros": [],
+      "rede_barrada": [
+        "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family"
+      ]
+    },
+    {
+      "tela": "Mensagens",
+      "caso": "3 · dois acionamentos, 4,5 s entre eles",
+      "rotulo_antes": "Enviar as 3 como estão",
+      "rotulo_ao_voltar": "Enviar as 3 como estão",
+      "envios": 0,
+      "anuncio": "Envio de 3 mensagens armado. Acione de novo em até 4 segundos para confirmar.",
+      "erros": [],
+      "rede_barrada": [
+        "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family"
+      ]
+    },
+    {
+      "tela": "Mensagens",
+      "caso": "4 · Enter segurado (~1 s)",
+      "rotulo_antes": "Enviar as 3 como estão",
+      "envios": 0,
+      "anuncio": "Envio de 3 mensagens armado. Acione de novo em até 4 segundos para confirmar.",
+      "erros": [],
+      "rede_barrada": [
+        "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family"
+      ]
+    },
+    {
+      "tela": "Mensagens",
+      "caso": "5 · Enter duas vezes, 200 ms entre elas",
+      "rotulo_antes": "Enviar as 3 como estão",
+      "envios": 0,
+      "anuncio": "Envio de 3 mensagens armado. Acione de novo em até 4 segundos para confirmar.",
+      "erros": [],
+      "rede_barrada": [
+        "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family"
+      ]
+    },
+    {
+      "tela": "Comercial",
+      "caso": "1 · um acionamento",
+      "rotulo_antes": "Enviar as 2 como estão",
+      "rotulo_armado": "Confirmar envio de 2",
+      "anuncio_armado": "Envio de 2 mensagens armado. Acione de novo em até 4 segundos para confirmar.",
+      "envios": 0,
+      "anuncio": "Envio de 2 mensagens armado. Acione de novo em até 4 segundos para confirmar.",
+      "erros": [],
+      "rede_barrada": [
+        "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family"
+      ]
+    },
+    {
+      "tela": "Comercial",
+      "caso": "2 · dois acionamentos, 700 ms entre eles",
+      "rotulo_antes": "Enviar as 2 como estão",
+      "envios": 2,
+      "anuncio": "Envio de 2 mensagens armado. Acione de novo em até 4 segundos para confirmar.",
+      "erros": [],
+      "rede_barrada": [
+        "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family"
+      ]
+    },
+    {
+      "tela": "Comercial",
+      "caso": "3 · dois acionamentos, 4,5 s entre eles",
+      "rotulo_antes": "Enviar as 2 como estão",
+      "rotulo_ao_voltar": "Enviar as 2 como estão",
+      "envios": 0,
+      "anuncio": "Envio de 2 mensagens armado. Acione de novo em até 4 segundos para confirmar.",
+      "erros": [],
+      "rede_barrada": [
+        "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family"
+      ]
+    },
+    {
+      "tela": "Comercial",
+      "caso": "4 · Enter segurado (~1 s)",
+      "rotulo_antes": "Enviar as 2 como estão",
+      "envios": 0,
+      "anuncio": "Envio de 2 mensagens armado. Acione de novo em até 4 segundos para confirmar.",
+      "erros": [],
+      "rede_barrada": [
+        "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family"
+      ]
+    },
+    {
+      "tela": "Comercial",
+      "caso": "5 · Enter duas vezes, 200 ms entre elas",
+      "rotulo_antes": "Enviar as 2 como estão",
+      "envios": 0,
+      "anuncio": "Envio de 2 mensagens armado. Acione de novo em até 4 segundos para confirmar.",
+      "erros": [],
+      "rede_barrada": [
+        "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family"
+      ]
+    }
+  ]
+}

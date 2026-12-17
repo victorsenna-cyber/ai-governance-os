@@ -237,6 +237,9 @@ def nova(a):
     rel_pasta = "%s/%s/%s - %s" % (nfc(os.path.relpath(pc, RAIZ).replace(os.sep, "/")), sub, hoje().isoformat(), nome)
     arquivo = {"mensagem": "mensagem.md", "artefato": "LEIA-ME.md"}.get(a.forma, slug(nome, 40).replace(" ", "-") + ".html")
     saida = rel_pasta + "/" + arquivo
+    if getattr(a, "saida", None):   # --saida explícita vale (peça já pronta noutra pasta da conta)
+        saida = nfc(a.saida.replace("\\", "/"))
+        rel_pasta = saida.rsplit("/", 1)[0]
     tid = proximo_id()
     molde = io.open(MOLDE, encoding="utf-8").read()
     molde = re.sub(r"(?s)^<!--.*?-->\s*", "", molde)

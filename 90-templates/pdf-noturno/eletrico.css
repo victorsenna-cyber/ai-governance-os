@@ -175,3 +175,6 @@ td strong { color: var(--branco); }
   left: calc(8mm - var(--marca-l) * 0.078); top: calc(11mm - var(--marca-l) * 0.078);
 }
 /* <<< MARCA CONTINUUM */
+
+/* 16/12/2026: o Chrome nao carrega fonte usada so em caixa de margem; sem texto em Montserrat 400 na pagina, o rodape saia em serifa. */
+html::after { content: "0"; font-family: "Montserrat"; font-weight: 400; position: absolute; top: 0; left: 0; visibility: hidden; }

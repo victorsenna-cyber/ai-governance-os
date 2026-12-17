@@ -1,0 +1,17 @@
+/* Tela Acessos: só o que os componentes não têm (a caixa de setores e os botões da linha). Só tokens. */
+.setores { border: 0; margin: 0; padding: 0; }
+.setores legend { padding: 0; margin-bottom: var(--e-1); font-weight: var(--peso-numero); font-size: var(--txt-corpo-p); color: var(--txt-medio); }
+.setores__opcoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--e-2); }
+.setores__opcao {
+  display: flex; align-items: center; gap: var(--e-2);
+  min-height: var(--alvo-min); padding: 0 var(--e-3);
+  background: var(--sup-elevada); border: 1px solid var(--borda-forte); border-radius: var(--raio-m); box-shadow: var(--sombra-1);
+  color: var(--txt-forte); font-weight: var(--peso-medio); cursor: pointer;
+  transition: border-color var(--t-estado) var(--curva), background-color var(--t-estado) var(--curva);
+}
+.setores__opcao:hover { border-color: var(--borda-campo); background: var(--sup-elevada-2); }
+.setores__opcao input { width: 1.125rem; height: 1.125rem; accent-color: var(--foco); }
+.setores__opcao:has(input:checked) { border-color: var(--cor-marca); background: var(--sup-elevada-2); font-weight: var(--peso-numero); }
+.setores__opcao:has(input:focus-visible) { border-color: var(--foco); box-shadow: var(--anel-foco); }
+.setores__opcao:has(input:disabled) { cursor: default; color: var(--txt-suave); box-shadow: none; }
+.acessos__botoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--e-2); }

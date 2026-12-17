@@ -1,0 +1,12 @@
+== A8 · depois
+Mensagens · 1 · um acionamento · "Enviar as 3 como estão" → "Confirmar envio de 3" · envios 0 · anúncio: Envio de 3 mensagens armado. Acione de novo em até 4 segundos para confirmar.
+Mensagens · 2 · dois acionamentos, 700 ms entre eles · "Enviar as 3 como estão" · envios 3
+Mensagens · 3 · dois acionamentos, 4,5 s entre eles · "Enviar as 3 como estão" → (4,5 s) "Enviar as 3 como estão" · envios 0
+Mensagens · 4 · Enter segurado (~1 s) · "Enviar as 3 como estão" · envios 0
+Mensagens · 5 · Enter duas vezes, 200 ms entre elas · "Enviar as 3 como estão" · envios 0
+Comercial · 1 · um acionamento · "Enviar as 2 como estão" → "Confirmar envio de 2" · envios 0 · anúncio: Envio de 2 mensagens armado. Acione de novo em até 4 segundos para confirmar.
+Comercial · 2 · dois acionamentos, 700 ms entre eles · "Enviar as 2 como estão" · envios 2
+Comercial · 3 · dois acionamentos, 4,5 s entre eles · "Enviar as 2 como estão" → (4,5 s) "Enviar as 2 como estão" · envios 0
+Comercial · 4 · Enter segurado (~1 s) · "Enviar as 2 como estão" · envios 0
+Comercial · 5 · Enter duas vezes, 200 ms entre elas · "Enviar as 2 como estão" · envios 0
+rede barrada (não saiu): https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family

@@ -80,6 +80,8 @@
   --font-num: "Space Grotesk", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --t-hero: clamp(34px, 3.4vw, 48px); --t-value: 24px; --t-kpi: 22px; --t-stat: 20px;
   --t-body: 14px; --t-small: 13px; --t-label: 12px; --t-micro: 11px;
+  /* unslop D5 (04/12/2026, adendo A2): a escala é 48 · 24 · 22 · 20 · 16 · 15 · 14 · 13 · 12 · 11 */
+  --t-lead: 16px; --t-title: 15px;
 
   --ease: cubic-bezier(.2, .7, .2, 1); --dur: 180ms;
 
@@ -140,14 +142,15 @@ a.sis-card:hover::before, a.sis-card:focus-visible::before { opacity: 1; }
                   background: var(--tex-dots) 0 0 / 6px 6px;
                   -webkit-mask-image: radial-gradient(120% 120% at 100% 0, #000, transparent 70%); mask-image: radial-gradient(120% 120% at 100% 0, #000, transparent 70%); }
 .sis-kpi-t { display: flex; align-items: center; gap: 8px; font-size: var(--t-label); color: var(--fg-2); position: relative; z-index: 1; min-width: 0; }
-.sis-kpi-t span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* unslop D15 (04/12/2026): o rótulo do indicador quebra em até duas linhas em vez de cortar a palavra que informa */
+.sis-kpi-t span:last-child { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; line-height: 1.3; }
 .sis-ic { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--panel-3); display: grid; place-items: center; color: var(--fg); }
 .sis-ic svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .is-bad .sis-ic::after { content: ""; position: absolute; top: 0; right: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--bad-strong); box-shadow: 0 0 0 2px var(--panel); }
 .sis-kpi b { display: block; font-size: var(--t-kpi); font-weight: 600; line-height: 1.1; color: var(--fg); white-space: nowrap; margin-top: auto; }
 .sis-kpi b.neg { color: var(--bad); }
 .sis-kpi-p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 20px; padding-right: 78px; }
-.sis-kpi-p small { font-size: var(--t-micro); color: var(--fg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.sis-kpi-p small { font-size: var(--t-micro); color: var(--fg-muted); overflow: hidden; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.3; max-width: 100%; }   /* unslop 0021: a linha de apoio quebra em até duas linhas, como o rótulo (D15) */
 .sis-kpi .sis-spark { position: absolute; right: 14px; bottom: 14px; }
 .sis-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); padding: 0; }
 .sis-stats > div { padding: 12px 16px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
@@ -179,6 +182,10 @@ button.sis-add b { color: var(--fg); font-weight: 500; }
 .sis-chip { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px; border-radius: var(--r-pill); font-size: var(--t-micro); font-weight: 600;
             line-height: 1; white-space: nowrap; background: var(--panel-3); color: var(--fg-2); box-sizing: border-box; }
 .sis-chip .n, .sis-chip b { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 600; }
+/* unslop D10 (04/12/2026): o algarismo que a peça embrulha (sis.chip) não engrossa a linha do chip: a fonte dos números tem ascendente maior */
+.sis-chip > .sis-chip-t .n { line-height: 0; font-size: inherit; color: inherit; }
+/* o embrulho do texto numerado herda do chip e não de regra de contexto (ex.: .sis-stats span, l.161) */
+.sis-chip > .sis-chip-t { font: inherit; color: inherit; letter-spacing: inherit; flex-shrink: 0; max-width: 100%; }   /* sem encolher: meio pixel de arredondamento quebrava a última palavra */
 .sis-chip.ok { background: var(--ok-soft); color: var(--ok); }
 .sis-chip.bad { background: var(--bad-soft); color: var(--bad); }
 .sis-chip.warn { background: var(--warn-soft); color: var(--warn); }
@@ -261,7 +268,7 @@ input.sis-pill::placeholder { color: var(--fg-muted); }
 .sis-linha svg text { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
 .sis-linha svg text.rot { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
 .sis-linha .marcador { transition: transform var(--dur) var(--ease); }
-.sis-balao { position: absolute; z-index: 3; pointer-events: none; background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: 12px; padding: 8px 10px;
+.sis-balao { position: absolute; z-index: 3; pointer-events: none; background: var(--panel-2); border: 1px solid var(--line-strong); border-radius: var(--r-inner); padding: 8px 10px;
              box-shadow: var(--shadow-popover); font-size: var(--t-label); white-space: nowrap; color: var(--fg); transition: left var(--dur) var(--ease), top var(--dur) var(--ease); }
 .sis-balao .d { display: block; font-size: var(--t-micro); color: var(--fg-muted); margin-bottom: 3px; }
 .sis-balao div { display: flex; align-items: center; gap: 6px; }
@@ -306,7 +313,7 @@ input.sis-pill::placeholder { color: var(--fg-muted); }
 .sis-barras.par .sis-barra[aria-pressed="true"] { background: var(--hover); }
 /* variante etapas */
 .sis-barras.etapas .sis-barra { text-decoration: none; }
-.sis-barras.etapas .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 16px; font-weight: 600; color: var(--fg); }
+.sis-barras.etapas .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: var(--t-lead); font-weight: 600; color: var(--fg); }
 
 /* ── 3.15 fluxo (sankey) ── */
 .sis-fluxo { position: relative; }
@@ -323,7 +330,9 @@ input.sis-pill::placeholder { color: var(--fg-muted); }
 .sis-fluxo .no.sobra text { fill: var(--ok); }
 .sis-fluxo a.no { cursor: pointer; }
 .sis-fluxo a.no:focus { outline: none; }
-.sis-fluxo a.no:focus-visible rect, .sis-fluxo a.no:hover rect { stroke: var(--fg); stroke-width: 1.5; }
+.sis-fluxo a.no:hover rect { stroke: var(--fg); stroke-width: 1.5; }
+/* unslop D3 (04/12/2026): o foco do nó é o anel da casa (--focus, 2 px), desenhado no próprio nó para a borda do gráfico não cortar */
+.sis-fluxo a.no:focus-visible rect { stroke: var(--focus); stroke-width: 2; }
 .sis-fluxo.foco .fita { opacity: .4; }
 .sis-fluxo.foco .fita.acesa { opacity: 1; fill: color-mix(in srgb, var(--chart-ribbon) 100%, var(--chart-ribbon)); filter: brightness(1.6); }
 :root[data-theme="light"] .sis-fluxo.foco .fita.acesa { filter: brightness(.6); }
@@ -451,21 +460,21 @@ dialog.sis-modal { box-sizing: border-box; width: min(480px, 100vw - 32px); max-
   background: var(--panel); color: var(--fg); border: 1px solid var(--line-strong); border-radius: var(--r-card); box-shadow: var(--shadow-popover); }
 dialog.sis-modal::backdrop { background: var(--backdrop); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
 .sis-modal-corpo { display: grid; gap: 12px; }
-.sis-modal h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; }
+.sis-modal h3 { margin: 0; font-size: var(--t-lead); font-weight: 600; line-height: 1.3; }
 .sis-modal-sub { margin: -6px 0 0; font-size: var(--t-label); color: var(--fg-muted); }
 .sis-modal-nota { margin: 0; font-size: var(--t-small); color: var(--fg-2); }
 .sis-modal-msg { margin: 0; min-height: 1em; font-size: var(--t-micro); color: var(--bad); }
 .sis-modal-acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 @media (prefers-reduced-motion: no-preference) {
-  dialog.sis-modal[open], dialog.sis-busca[open] { animation: sis-sobe 200ms var(--ease); }   /* sem preenchimento: se a animação não correr, o painel já está visível */
+  dialog.sis-modal[open], dialog.sis-busca[open] { animation: sis-sobe var(--dur) var(--ease); }   /* sem preenchimento: se a animação não correr, o painel já está visível */
 }
 
 /* ── 3.19 barra lateral ── */
-#painel { display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); min-height: 100dvh; transition: grid-template-columns 200ms var(--ease); }
+#painel { display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); min-height: 100dvh; transition: grid-template-columns var(--dur) var(--ease); }
 #painel.recolhida { grid-template-columns: var(--side-w-min) minmax(0, 1fr); }
 .sis { position: sticky; top: 0; height: 100dvh; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 14px 12px 14px;
        background: var(--side); border-right: 1px solid var(--line); font-size: var(--t-small); z-index: 30; }
-.sis .marca { display: flex; align-items: center; gap: 9px; padding: 4px 6px 14px; font-family: var(--font-sans); font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: var(--fg); }
+.sis .marca { display: flex; align-items: center; gap: 9px; padding: 4px 6px 14px; font-family: var(--font-sans); font-size: var(--t-title); font-weight: 600; letter-spacing: -.01em; color: var(--fg); }
 .sis .marca img { width: 22px; height: 22px; flex: none; object-fit: contain; }
 .sis .marca span { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .sis .marca .sis-recolher { flex: none; width: 28px; height: 28px; min-height: 28px; padding: 0; display: grid; place-items: center; border-radius: 8px; color: var(--fg-muted); }
@@ -516,7 +525,7 @@ dialog.sis-modal::backdrop { background: var(--backdrop); -webkit-backdrop-filte
 .sis-menu { display: none; }
 .sis-conta { position: relative; }
 .sis-menu-conta { position: absolute; right: 0; top: 42px; z-index: 40; min-width: 180px; padding: 6px; background: var(--panel-2); border: 1px solid var(--line-strong);
-                  border-radius: 12px; box-shadow: var(--shadow-popover); display: flex; flex-direction: column; }
+                  border-radius: var(--r-inner); box-shadow: var(--shadow-popover); display: flex; flex-direction: column; }
 .sis-menu-conta button { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: var(--fg); font: inherit; font-size: var(--t-small); text-align: left; cursor: pointer; }
 .sis-menu-conta button:hover { background: var(--hover); }
 .sis-menu-conta svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; color: var(--fg-2); }
@@ -539,7 +548,7 @@ dialog.sis-busca { box-sizing: border-box; width: min(560px, 100vw - 32px); max-
 dialog.sis-busca::backdrop { background: var(--backdrop); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
 .sis-busca-campo { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--fg-muted); }
 .sis-busca-campo svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
-.sis-busca-campo input { flex: 1; min-width: 0; height: 44px; border: 0; background: none; color: var(--fg); font: inherit; font-size: 15px; outline: none; }
+.sis-busca-campo input { flex: 1; min-width: 0; height: 44px; border: 0; background: none; color: var(--fg); font: inherit; font-size: var(--t-title); outline: none; }
 .sis-busca-campo input::placeholder { color: var(--fg-muted); }
 .sis-busca-lista { list-style: none; margin: 0; padding: 6px; max-height: min(60vh, 440px); overflow: auto; }
 .sis-busca-lista .g { padding: 10px 10px 4px; font-size: var(--t-micro); text-transform: uppercase; letter-spacing: .08em; color: var(--fg-muted); }
@@ -557,9 +566,9 @@ dialog.sis-busca::backdrop { background: var(--backdrop); -webkit-backdrop-filte
 .porta { min-height: 100dvh; display: grid; place-items: center; padding: 16px; box-sizing: border-box; background: var(--glow) no-repeat top right / 100% 760px, var(--bg); }
 .porta form { width: min(360px, 100%); box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: var(--r-card);
               background: var(--card-sheen), var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-card); }
-.porta h1 { display: flex; align-items: center; gap: 10px; font-family: var(--font-sans); font-weight: 600; font-size: 18px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 6px; }
+.porta h1 { display: flex; align-items: center; gap: 10px; font-family: var(--font-sans); font-weight: 600; font-size: 20px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 6px; }
 .porta h1 img { width: 24px; height: 24px; }
-.porta input { font: inherit; font-size: var(--t-body); height: 38px; box-sizing: border-box; border-radius: 12px; padding: 0 12px; border: 1px solid var(--field); background: var(--panel-2); color: var(--fg); }
+.porta input { font: inherit; font-size: var(--t-body); height: 38px; box-sizing: border-box; border-radius: var(--r-inner); padding: 0 12px; border: 1px solid var(--field); background: var(--panel-2); color: var(--fg); }
 .porta input:focus { outline: none; border-color: var(--fg); }
 .porta button[type="submit"] { height: 38px; border: 0; border-radius: var(--r-pill); background: var(--accent); color: var(--accent-fg); font: inherit; font-size: var(--t-small); font-weight: 600; cursor: pointer; }
 :root[data-theme="light"] .porta button[type="submit"] { box-shadow: inset 0 0 0 1px var(--accent-mark); }
@@ -576,7 +585,7 @@ dialog.sis-busca::backdrop { background: var(--backdrop); -webkit-backdrop-filte
 
 /* ── 3.23 movimento: entrada das peças ── */
 @media (prefers-reduced-motion: no-preference) {
-  .sis-entra > * { animation: sis-sobe 240ms var(--ease) both; }
+  .sis-entra > * { animation: sis-sobe var(--dur) var(--ease) both; }
   .sis-entra > :nth-child(2) { animation-delay: 20ms; } .sis-entra > :nth-child(3) { animation-delay: 40ms; } .sis-entra > :nth-child(4) { animation-delay: 60ms; }
   .sis-entra > :nth-child(5) { animation-delay: 80ms; } .sis-entra > :nth-child(6) { animation-delay: 100ms; } .sis-entra > :nth-child(7) { animation-delay: 120ms; }
   .sis-entra > :nth-child(n+8) { animation-delay: 140ms; }
@@ -595,7 +604,7 @@ dialog.sis-busca::backdrop { background: var(--backdrop); -webkit-backdrop-filte
   :root { --pad: 16px; }
   #painel, #painel.recolhida { grid-template-columns: minmax(0, 1fr); }
   /* barra nova: gaveta */
-  .sis[data-sis-nav] { position: fixed; left: 0; top: 0; bottom: 0; width: 280px; height: 100dvh; transform: translateX(-102%); transition: transform 200ms var(--ease); z-index: 60; }
+  .sis[data-sis-nav] { position: fixed; left: 0; top: 0; bottom: 0; width: 280px; height: 100dvh; transform: translateX(-102%); transition: transform var(--dur) var(--ease); z-index: 60; }
   #painel.gaveta .sis[data-sis-nav] { transform: none; box-shadow: var(--shadow-popover); }
   #painel.gaveta .sis-fundo { display: block; position: fixed; inset: 0; z-index: 55; background: var(--backdrop); }
   .sis[data-sis-nav] .marca .sis-recolher { display: none; }
@@ -616,7 +625,7 @@ dialog.sis-busca::backdrop { background: var(--backdrop); -webkit-backdrop-filte
   .sis-busca-pe { display: none; }
 }
 @media (max-width: 560px) {
-  dialog.sis-modal, dialog.sis-busca { width: 100vw; max-height: 92dvh; margin: auto 0 0; border-radius: 18px 18px 0 0; border-bottom: 0; }
+  dialog.sis-modal, dialog.sis-busca { width: 100vw; max-height: 92dvh; margin: auto 0 0; border-radius: var(--r-card) var(--r-card) 0 0; border-bottom: 0; }
   .sis-modal-acoes { flex-direction: column-reverse; }
   .sis-modal-acoes .sis-btn { width: 100%; }
 }
@@ -692,7 +701,7 @@ dialog.sis-modal.sis-teclas { width: min(720px, 100vw - 32px); }
 .sis-g-dica { position: fixed; left: 50%; top: 64px; z-index: 121; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 8px 12px;
   border-radius: 10px; border: 1px solid var(--line-strong); background: var(--panel-2); color: var(--fg-2); font-size: var(--t-micro); box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
 .sis-g-dica b { color: var(--fg); font-family: var(--font-num); }
-.sis-g-dica kbd { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 5px; border: 1px solid var(--line); font: 600 10px/1 var(--font-num); color: var(--fg); }
+.sis-g-dica kbd { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 5px; border: 1px solid var(--line); font: 600 11px/1 var(--font-num); color: var(--fg); }
 .sis-g-dica[hidden] { display: none; }
 
 /* ── I29 · a busca que age: o comando que pede texto (16/11/2026) ── */
@@ -746,6 +755,8 @@ dialog.sis-busca.pedindo .sis-busca-campo, dialog.sis-busca.pedindo .sis-busca-l
   .sis-toast-x { min-width: 40px; }
   .sis-day { min-height: 40px; }
   #dash-root summary { min-height: 40px; box-sizing: border-box; padding-block: 10px; }
+  /* unslop D4 (04/12/2026): o botão de grupo da gaveta ficava em 23 a 33 px (l.716 zera o min-height); o rótulo segue no pé */
+  .sis .sis-g .grupo { min-height: 40px; align-items: flex-end; }
 }
 @media (max-width: 760px) {
   /* os botões redondos do topo (menu, busca, tema) passam de 34 para 40 px no celular */
@@ -763,7 +774,7 @@ dialog.sis-busca.pedindo .sis-busca-campo, dialog.sis-busca.pedindo .sis-busca-l
   .sis-baixo span:not(.n) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sis-baixo svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .sis-baixo [aria-current="page"] { color: var(--fg); background: var(--panel-2); }
-  .sis-baixo .sis-chip { position: absolute; top: 3px; left: calc(50% + 6px); height: 16px; padding: 0 5px; font-size: 10px; }
+  .sis-baixo .sis-chip { position: absolute; top: 3px; left: calc(50% + 6px); height: 16px; padding: 0 5px; font-size: var(--t-micro); }
   .sis-main { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
   .sis-toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
   #painel.gaveta .sis-baixo { visibility: hidden; }

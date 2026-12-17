@@ -1,12 +1,14 @@
-"""Monta o site do painel Caixa a partir do código do artefato, sem tocar nele.
+"""Monta o site do painel Caixa a partir da casca e do artefato.
 
     python3 montar.py
 
-- index.html  = casca.html com artefato/index.html dentro de #dash-root, byte a byte.
+- index.html  = casca.html com artefato/index.html dentro de #dash-root. É saída: não se edita à mão.
 - supabase/004-painel-dados.sql = a função public.painel_dados(), que devolve as oito consultas de
-  artefato/datasets/*.sql, também sem alteração, num objeto só.
+  artefato/datasets/*.sql, sem alteração, num objeto só.
 
-Mudou o artefato? Copia de novo a página e as consultas para artefato/, roda isto, aplica o SQL e publica.
+Desde 11/11/2026 artefato/index.html é fonte: corrige-se ali (ou na casca), roda-se isto e o index.html
+regenerado vai no mesmo commit. A regra antiga, cópia byte a byte de um artefato de fora, está aposentada.
+Mudou uma consulta? Roda isto, aplica o SQL e publica.
 """
 from pathlib import Path
 

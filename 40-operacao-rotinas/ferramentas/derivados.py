@@ -10,6 +10,9 @@ Registro: 40-operacao-rotinas/derivados/DERIVADOS.json (tipos, bases, quarentena
                                                    se houver pendente e nenhuma task de porte aberta
   python3 -X utf8 derivados.py --registrar NOME --base HASH [--base-derivado HASH]
                                                    depois de um porte fechado: anda a base (só assim ela anda)
+  python3 -X utf8 derivados.py --bloco-unidade PASTA [--escrever]
+                                                   tipo unidade (holding, 05/12/2026): troca só o bloco casa:inicio…casa:fim
+                                                   do CLAUDE.md da unidade pelo do molde 90-templates/repo-unidade/
 
 O meio automático é este: a casa muda → o delta sai sozinho (task semanal) → a task de porte abre sozinha →
 o modelo porta, respeitando a quarentena e o EXCECOES-DA-CASA.md do derivado → gates → --registrar.
@@ -224,12 +227,50 @@ def proximo_id():
     return tarefa_id.proximo(dia=datetime.datetime.now(TZ).date().isoformat(), tarefas=TAR)
 
 
+BLOCO_INI, BLOCO_FIM = "<!-- casa:inicio -->", "<!-- casa:fim -->"
+MOLDE_UNIDADE = os.path.join(RAIZ, "90-templates", "repo-unidade", "CLAUDE-modelo.md")
+
+
+def bloco_da_casa(texto):
+    """O trecho entre os marcadores casa:inicio e casa:fim, marcadores incluídos; None se faltar um deles."""
+    i, f = texto.find(BLOCO_INI), texto.find(BLOCO_FIM)
+    if i < 0 or f < i:
+        return None
+    return texto[i:f + len(BLOCO_FIM)]
+
+
+def aplicar_bloco_casa(texto_unidade, texto_molde):
+    """Tipo `unidade` (HOLDING.md §7, 05/12/2026): troca só o bloco da casa no CLAUDE.md da unidade pelo do molde.
+    Fora dos marcadores nada muda. Erro se o molde ou a unidade não tiverem os dois marcadores."""
+    novo, velho = bloco_da_casa(texto_molde), bloco_da_casa(texto_unidade)
+    if novo is None:
+        raise ValueError("molde sem os marcadores casa:inicio/casa:fim")
+    if velho is None:
+        raise ValueError("CLAUDE.md da unidade sem os marcadores casa:inicio/casa:fim: o porte não escreve fora deles")
+    crlf = "\r\n" in texto_unidade
+    if crlf:
+        novo = novo.replace("\r\n", "\n").replace("\n", "\r\n")
+    return texto_unidade.replace(velho, novo, 1)
+
+
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--bloco-unidade", metavar="PASTA", help="tipo unidade: mostra (ou, com --escrever, grava) o CLAUDE.md da unidade com o bloco da casa atualizado")
+    ap.add_argument("--escrever", action="store_true")
     ap.add_argument("--estado", action="store_true"); ap.add_argument("--delta", action="store_true")
     ap.add_argument("--abrir-task", action="store_true"); ap.add_argument("--repo")
     ap.add_argument("--registrar"); ap.add_argument("--base"); ap.add_argument("--base-derivado")
     a = ap.parse_args()
+    if a.bloco_unidade:
+        alvo = os.path.join(a.bloco_unidade, "CLAUDE.md")
+        with io.open(MOLDE_UNIDADE, encoding="utf-8", newline="") as h: molde = h.read()
+        with io.open(alvo, encoding="utf-8", newline="") as h: atual = h.read()
+        novo = aplicar_bloco_casa(atual, molde)
+        if not a.escrever:
+            print("igual: nada a portar" if novo == atual else "diferente: rode com --escrever para gravar o bloco da casa em %s" % alvo); return
+        if novo != atual:
+            with io.open(alvo, "w", encoding="utf-8", newline="") as h: h.write(novo)
+        print("✅ bloco da casa %s em %s" % ("gravado" if novo != atual else "já em dia", alvo)); return
     reg = carregar()
     if a.registrar:
         r = next((x for x in reg["repos"] if x["nome"] == a.registrar), None)

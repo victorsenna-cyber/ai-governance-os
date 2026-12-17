@@ -11,6 +11,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -40,7 +41,19 @@ def fases(cfg_path):
     ]
 
 
+def vigiar_checklist():
+    try:
+        subprocess.run([str(PY), "-B", "-X", "utf8", str(AQUI.parent / "checklist-diario/vigia_computador.py"),
+                        str(BASE), DESTINO], capture_output=True, timeout=60, check=True)
+    except (OSError, subprocess.SubprocessError):
+        with (BASE / "vigia-pc.log").open("a", encoding="utf-8") as log:
+            log.write("Passada independente do checklist falhou.\n")
+
+
 def main():
+    # O receptor precisa estar instalado antes da primeira chamada. Não atrasa os leitores.
+    if (BASE / "checklist-ligado").is_file():
+        threading.Thread(target=vigiar_checklist, daemon=False).start()
     cfg = BASE / "leitores.json"
     if not cfg.is_file():
         return 0

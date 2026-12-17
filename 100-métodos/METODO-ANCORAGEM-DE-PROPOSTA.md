@@ -515,6 +515,8 @@ As horas do repositório foram herdadas por analogia com operação de agência 
 Depois das sete âncoras, antes de a proposta sair.
 
 > 🔴 **Gates D, E e F acrescentados** pelas réguas estruturais do §0-ter. **São seis, não três.**
+>
+> 🔴 **Gate G, a condição de pagamento, é mecânico:** `python3 40-operacao-rotinas/ferramentas/condicao-pagamento.py <proposta.md|.html>` em ✅ antes do PDF. Implementação: valor cheio ou cartão em até 12×, nunca Pix dividido (regra da casa; condição de pagamento em POLÍTICAS §5). Exceção só pela palavra do {{OPERADOR}} sobre aquela conta, marcada na linha.
 
 ### Gate A — procedência de todo número
 

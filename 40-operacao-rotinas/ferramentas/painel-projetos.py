@@ -272,8 +272,8 @@ def tasks():
 def decisoes():
     # 12/11/2026 (PLANO-DECISOES-NO-PAINEL §4.2): o leitor é o decisoes_cartao.py, a fonte única do formato; sem corte
     # de 600. Cartão = face (titulo, em_jogo, numeros, opcoes[letra, rotulo, efeito], porque, supondo) + lastro inteiro.
-    # Os nomes antigos ficam (id, conta, titulo, tipo, autonomia, prazo, recomendado: avisar-prazos e foto-da-operacao) e
-    # os apelidos opcoes[].texto = rótulo e contexto = "Em jogo" seguram a aba antiga aberta num navegador.
+    # Os nomes antigos ficam (id, conta, titulo, tipo, autonomia, prazo, recomendado: avisar-prazos e foto-da-operacao).
+    # Os apelidos opcoes[].texto e contexto saíram em 03/12/2026 (T-2026-11-12-011).
     _sc = importlib.util.spec_from_file_location("decisoes_cartao", os.path.join(os.path.dirname(os.path.abspath(__file__)), "decisoes_cartao.py"))
     _dc = importlib.util.module_from_spec(_sc); _sc.loader.exec_module(_dc)
     return _dc.ler(ler(PENDENTES))

@@ -7,7 +7,7 @@ seu .maestri/roles/<id>/.claude/settings.json com o perfil dele (00-core/PROTOCO
   execução (todo papel que não é Fable nem Orquestrador): gate-idade-meta + gate-delegacao com GATE_DELEGACAO=0
       (regras 3-5) + gate-fecho no SubagentStop;
   Fable: gate-idade-meta + gate-delegacao completo (1-5, com UserPromptSubmit) + gate-fecho no SubagentStop;
-  Orquestrador: gate-idade-meta + gate-delegacao com GATE_DELEGACAO=0 + gate-fecho no Stop e no SubagentStop.
+  Orquestrador (e o papel Maestro, que orquestra os orquestradores): gate-idade-meta + gate-delegacao com GATE_DELEGACAO=0 + gate-fecho no Stop e no SubagentStop.
 Em nenhum papel: sincronizar.py em hook (a sincronia é do ritual de fecho). Papel sem o arquivo ou fora do perfil
 REPROVA, para papel novo não nascer sem os gates (Regra Nº 1).
 Isento (27/11/2026): papel cujos terminais não são Claude Code e não leem .claude/settings.json: o que tem pasta de
@@ -42,7 +42,8 @@ def _comandos(hooks, evento, matcher=None):
 
 def perfil(nome):
     n = (nome or "").casefold()
-    return "orquestrador" if n.startswith("orquestrador") else "decisor" if "fable" in n else "execucao"
+    # Maestro: orquestra os orquestradores e fala direto com o operador; tem o perfil do Orquestrador.
+    return "orquestrador" if n.startswith(("orquestrador", "maestro")) else "decisor" if "fable" in n else "execucao"
 
 
 def conferir_papel(pasta):

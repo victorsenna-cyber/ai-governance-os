@@ -15,7 +15,7 @@ Agendamento: Windows = Agendador de Tarefas · macOS = LaunchAgent (ferramentas/
 Estado = pasta (fila → executando → revisao|entregue|falhou|decisao). Trava: tarefas/.lock.
 PAUSA em tarefas/ para tudo. Três falhas seguidas param a rodada.
 """
-import argparse, datetime, io, json, os, re, shutil, subprocess, sys, time
+import argparse, datetime, hashlib, io, json, os, re, shutil, subprocess, sys, time
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TAR = os.path.join(RAIZ, "40-operacao-rotinas", "tarefas")
@@ -83,11 +83,29 @@ def escrever(p, t):
 
 
 # ---------- task ----------
+def inicio_log(texto):
+    """Só o título da seção, nunca uma menção, citação ou exemplo cercado."""
+    cerca = None
+    pos = 0
+    for linha in texto.splitlines(keepends=True):
+        conteudo = linha.rstrip("\r\n")
+        if cerca:
+            if re.fullmatch(r" {0,3}" + cerca + r"[ \t]*", conteudo):
+                cerca = None
+        elif abertura := re.match(r" {0,3}(`{3,}|~{3,})", conteudo):
+            marca = abertura[1]
+            cerca = marca[0] + "{" + str(len(marca)) + ",}"
+        elif re.fullmatch(r"## Log[ \t]*", conteudo):
+            return pos
+        pos += len(linha)
+    return None
+
+
 class Task:
     def __init__(self, caminho):
         self.caminho = caminho
         self.texto = ler(caminho)
-        self.nl = "\r\n" if "\r\n" in self.texto else "\n"
+        self.nl = "\r\n" if self.texto.startswith("---\r\n") else "\n"
         m = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", self.texto, re.S)
         if not m:
             raise ValueError("sem frontmatter")
@@ -106,7 +124,7 @@ class Task:
     @property
     def pronto_quando(self):
         m = re.search(r"## Pronto quando\s*\r?\n(.*?)(?:\r?\n## |\Z)", self.corpo, re.S)
-        return (m.group(1).strip() if m else "")
+        return re.sub(r"<!--.*?-->", "", m[1], flags=re.S).strip() if m else ""
 
     @property
     def pedido(self):
@@ -115,16 +133,21 @@ class Task:
 
     def set(self, k, v):
         self.fm[k] = v
-        self.texto = re.sub(rf"(?m)^{re.escape(k)}:.*$", f"{k}: {v}", self.texto, count=1)
-        if not re.search(rf"(?m)^{re.escape(k)}:", self.texto):
-            self.texto = self.texto.replace("---" + self.nl, "---" + self.nl + f"{k}: {v}" + self.nl, 1)
+        cab = cabecalho(self.texto)
+        if not cab:
+            raise ValueError("sem frontmatter")
+        novo, alterou = re.subn(rf"(?m)^{re.escape(k)}:[^\r\n]*", lambda _: f"{k}: {v}", cab, count=1)
+        if not alterou:
+            novo = cab.replace("---" + self.nl, "---" + self.nl + f"{k}: {v}" + self.nl, 1)
+        self.texto = novo + self.texto[len(cab):]
 
     def log(self, msg):
         linha = f"- {agora():%Y-%m-%d %H:%M} · {msg}"
-        if "## Log" in self.texto:
-            self.texto = self.texto.rstrip("\r\n") + self.nl + linha + self.nl
-        else:
-            self.texto = self.texto.rstrip("\r\n") + self.nl + "## Log" + self.nl + linha + self.nl
+        if not self.texto.endswith("\n"):
+            self.texto += self.nl
+        if inicio_log(self.texto) is None:
+            self.texto += "## Log" + self.nl
+        self.texto += linha + self.nl
 
     def salvar(self):
         escrever(self.caminho, self.texto)
@@ -397,10 +420,55 @@ def destino_pos_execucao(t, nivel, verif):
     return "revisao"
 
 
+def recorrente(t):
+    return t.get("recorrencia") in ("horaria", "diaria", "semanal") and t.get("estado") != "cancelada"
+
+
+def deve_recorrer(t, destino):
+    return recorrente(t) and destino in ("entregue", "revisao", "falhou", "decisao")
+
+
+def adiar_por_orcamento(t, hoje, rodadas, rodada):
+    intervalo = max(1, 24 // max(1, rodadas))
+    prox = hoje.replace(minute=0, second=0, microsecond=0) + datetime.timedelta(hours=intervalo - hoje.hour % intervalo)
+    if t.get("nivel_minimo") == "N5":
+        prox = (hoje + datetime.timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    elif 2 <= prox.hour < 6:
+        prox = prox.replace(hour=6)
+    n = int(t.get("adiamentos_orcamento", "0")) + 1
+    t.set("adiamentos_orcamento", str(n))
+    t.set("agendada_para", prox.strftime("%Y-%m-%dT%H:%M"))
+    msg = f"orçamento insuficiente, adiamento {n} para {prox:%Y-%m-%d %H:%M}"
+    t.log(msg)
+    t.salvar()
+    rodada.append(f"- {t.id}: {msg}")
+
+
+def agrupar_falha(t, destino, saida, verificacao):
+    if not recorrente(t):
+        return False
+    if destino != "falhou":
+        t.set("falhas_iguais", "0")
+        t.set("assinatura_falha", "")
+        return False
+    texto = " ".join([saida or "", verificacao or ""]).casefold()
+    texto = re.sub(r"\d+(?:[.:,/-]\d+)*", "#", texto)
+    assinatura = hashlib.sha256(" ".join(texto.split()).encode()).hexdigest()
+    n = int(t.get("falhas_iguais","0")) + 1 if assinatura == t.get("assinatura_falha") else 1
+    t.set("assinatura_falha", assinatura)
+    t.set("falhas_iguais", str(n))
+    if n >= 3:
+        t.log(f"{n} falhas iguais agrupadas. A recorrência continua na próxima janela.")
+    return n >= 3
+
+
 def recorrer(t):
+    if not recorrente(t):
+        return False
     rec = t.get("recorrencia")
-    if rec not in ("diaria", "semanal", "horaria"):
-        return
+    destino = os.path.join(PASTAS["fila"], os.path.basename(t.caminho))
+    if os.path.exists(os.path.join(PASTAS["executando"], os.path.basename(destino))):
+        return False
     novo = Task(t.caminho)
     if rec == "horaria":  # gerar-pdf-pendentes (PLANO-PRODUCAO-DE-ENTREGAVEIS §4.5)
         prox = (agora() + datetime.timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
@@ -409,9 +477,16 @@ def recorrer(t):
         prox = (agora() + datetime.timedelta(days=dias)).replace(hour=5, minute=0, second=0, microsecond=0)
     novo.set("agendada_para", prox.strftime("%Y-%m-%dT%H:%M"))
     novo.set("estado", "pronta")
-    novo.texto = re.sub(r"## Log.*\Z", "## Log" + novo.nl, novo.texto, flags=re.S)
-    novo.caminho = os.path.join(PASTAS["fila"], os.path.basename(t.caminho))
-    novo.salvar()
+    corte = inicio_log(novo.texto)
+    if corte is not None:
+        novo.texto = novo.texto[:corte] + "## Log" + novo.nl
+    try:
+        # A execução anterior fica como prova no destino. Nunca substituir uma janela já viva.
+        with io.open(destino, "x", encoding="utf-8", newline="") as arq:
+            arq.write(novo.texto)
+    except FileExistsError:
+        return False
+    return True
 
 
 # ---------- rodada ----------
@@ -467,6 +542,18 @@ def main():
     falhas_seguidas = executadas = 0
     inicio_rodada = time.time()
     try:
+        # Depois dos filtros e da trava, inclusive se a rodada atingir o limite de workers.
+        for t in cands:
+            if (not t.pronto_quando and t.get("estado", "pronta") == "pronta"
+                    and t.get("tipo") not in ("retencao", "revisao_codigo", "entregavel")
+                    and (not so or t.get("nivel_minimo") in so)):
+                if os.path.exists(os.path.join(PASTAS["decisao"], os.path.basename(t.caminho))):
+                    rodada.append(f"- {t.id}: decisão já existente, conferir conflito de cartões")
+                    continue
+                t.set("estado", "aguardando_operador")
+                t.log("Sem 'Pronto quando'. Preencher o critério antes de devolver à fila.")
+                t.mover("decisao")
+                rodada.append(f"- {t.id}: para decisão por falta de 'Pronto quando'")
         for t in cands:
             if executadas >= a.max or falhas_seguidas >= 3:
                 break
@@ -484,8 +571,14 @@ def main():
                 if n5_na_rodada or (hoje.hour >= 2 and not a.task):
                     continue
                 if est > saldo_n5 and t.get("orcamento") != "isento":
+                    if recorrente(t):
+                        adiar_por_orcamento(t, hoje, orc["rodadas_por_dia"], rodada)
+                        continue
                     rodada.append(f"- {t.id}: N5 fica (estimativa {est:,} > saldo N5 {saldo_n5:,})"); continue
             elif nivel in LLM and est > fatia_rodada and t.get("orcamento") != "isento":
+                if recorrente(t):
+                    adiar_por_orcamento(t, hoje, orc["rodadas_por_dia"], rodada)
+                    continue
                 # escada quando o orçamento bate. `orcamento: isento` (ordem direta do operador) ignora a fatia:
                 # o limite é o do plano da assinatura, e a ordem é dele.
                 if t.get("prazo") and t.get("prazo_duro", "nao") != "sim":
@@ -501,6 +594,8 @@ def main():
                     rodada.append(f"- {t.id}: fica na fila (estimativa {est:,} > fatia restante {fatia_rodada:,})")
                 continue
             # executa
+            if t.get("adiamentos_orcamento"):
+                t.set("adiamentos_orcamento", "0")
             t.set("estado", "executando"); t.log(f"início · nível {nivel}"); t.mover("executando")
             cab0 = cabecalho(t.texto)
             ini = time.time()
@@ -518,6 +613,7 @@ def main():
                 t.log("o worker mexeu no cabeçalho da task: restaurado (comando, verificação e ferramentas não mudam por dentro)")
             verif, vsaida = (verificar(t) if ok else (False, "worker falhou"))
             dest = destino_pos_execucao(t, nivel, verif) if ok else "falhou"
+            agrupar_falha(t, dest, saida, vsaida)
             t.log(f"fim · nível {nivel} · {dur}s · {'ok' if ok else 'FALHOU'} · tokens {uso.get('tokens','—')} · verificação: {verif if verif is not None else 'sem'} → {dest}")
             if saida:
                 t.log("saída do worker: " + saida.replace("\r", "").replace("\n", " ⏎ ")[:600])
@@ -525,14 +621,15 @@ def main():
                 t.log("verificação: " + vsaida.replace("\r", "").replace("\n", " ⏎ ")[:300])
             t.set("estado", {"entregue": "entregue", "revisao": "em_revisao", "decisao": "aguardando_operador", "falhou": "falhou"}[dest])
             t.mover(dest)
+            if deve_recorrer(t, dest):
+                agendada = recorrer(t)
+                rodada.append(f"- {t.id}: " + ("próxima janela agendada" if agendada else "já existe instância viva"))
             registrar_gasto({"task": t.id, "nivel": nivel, "modelo": MODELO.get(nivel, nivel), "tokens": uso.get("tokens", 0),
                              "cache_lido": uso.get("cache_lido", 0), "custo_usd": uso.get("custo_usd"), "segundos": dur, "resultado": dest})
             if nivel in LLM:
                 fatia_rodada -= uso.get("tokens", est)
             if nivel == "N5":
                 n5_na_rodada += 1; saldo_n5 -= uso.get("tokens", est)
-            if dest == "entregue":
-                recorrer(t)
             executadas += 1 if nivel in LLM else 0  # o --max conta só N2 a N5
             falhas_seguidas = falhas_seguidas + 1 if dest == "falhou" else 0
             rodada.append(f"- {t.id} · {nivel} · {dur}s · {dest}")

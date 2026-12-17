@@ -1,0 +1,226 @@
+/* ==========================================================================
+   Sistema de design da Qxfaby · tokens · pele MARINHO
+   10/11/2026 a pele · 13/11/2026 a régua da cor · 13/11/2026 (noite) a PROFUNDIDADE
+   Os nomes de token antigos continuam todos aqui: tela que já existe não muda uma linha.
+
+   A regra da pele, em quatro frases:
+   1. Superfície sólida, em TRÊS NÍVEIS: afundada (poço, campo, vazio) · base (o gelo da tela)
+      · elevada (cartão branco). O que separa um nível do outro é sombra em camadas e borda fina,
+      nunca cor nova.
+   2. O neutro é marinho, gelo e branco. Cor só aparece onde há juízo:
+      verde = bom · âmbar = pendente · vermelho = atenção · azul = informação.
+   3. Degradê só TONAL: marinho para marinho (menu, destaque, botão) e gelo para gelo (o alto da
+      tela). Nunca entre duas cores, nunca vidro, foto, grade, halo ou brilho.
+   4. Uma letra só, em três vozes: rótulo pequeno em caixa alta · título pesado · número grande.
+
+   Um tema (marinho), dois modos:
+     claro  = padrão. Menu marinho, fundo gelo, cartão branco.
+     escuro = o do mapa de telas em PDF. Fundo quase preto, azul só em letra, número e botão.
+   Régua do Qxasse (13/11/2026): nenhum fundo quadriculado ou grade decorativa; nenhum
+   verde-azulado, petróleo, teal ou ciano em lugar nenhum (matiz de 150° a 200°). Marinho e o
+   azul da logo são a identidade; verde só como sinal de "bom", verde puro (matiz ~142°).
+   O azul da logo mora só na própria logo (design/logo-qxfabe.png, design/marca-gpr.png).
+   ========================================================================== */
+
+
+:root {
+  /* ---------- escala de letra (corpo de 16) ---------- */
+  --txt-rotulo:   0.6875rem; /* 11 · rótulo em caixa alta (indicador, cabeça de tabela, marcação) */
+  --txt-micro:    0.75rem;   /* 12 · pílula, legenda */
+  --txt-corpo-p:  0.8125rem; /* 13 · linha secundária */
+  --txt-corpo:    1rem;      /* 16 · leitura */
+  --txt-titulo-p: 1.125rem;  /* 18 · título de seção */
+  --txt-titulo:   1.625rem;  /* 26 · título de tela no celular */
+  --txt-titulo-g: 2.125rem;  /* 34 · título de tela no computador */
+  --txt-kpi:      2rem;      /* 32 · número de indicador */
+  --txt-numero:   3.25rem;   /* 52 · número do destaque */
+  /* tamanhos que o produto aprovado em 27/11 já usava, escritos à mão; viraram token em 04/12 (unslop D1) */
+  --txt-controle: 0.9375rem; /* 15 · botão, tabela, estado vazio, menu de baixo */
+  --txt-frase:    1.0625rem; /* 17 · frase do bloco de destaque, nome no alto */
+  --txt-kpi-p:    1.75rem;   /* 28 · número de indicador no celular */
+  --txt-titulo-entrada: clamp(2.5rem, 3.6vw, 3.25rem); /* 40 a 52 · título da tela Entrar no computador */
+  --lh-corpo: 1.5; --lh-titulo: 1.12;
+  --peso-normal: 400; --peso-medio: 500; --peso-forte: 600; --peso-numero: 700; --peso-titulo: 800;
+  --entreletra-mono: 0.09em;      /* rótulo em caixa alta (o nome ficou do tema antigo) */
+  --entreletra-titulo: -0.025em;
+  --entreletra-numero: -0.035em;  /* número grande: mais fechado que o título */
+
+  /* ---------- espaço (base 4) ---------- */
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 20px;
+  --e-6: 24px; --e-7: 32px; --e-8: 48px; --e-9: 64px;
+  --alvo-min: 44px;
+  --altura-campo: 48px;
+  --largura-tela: 1200px;
+  --largura-pagina: 1040px;   /* a coluna de leitura no computador */
+  --largura-menu: 248px;
+
+  /* ---------- movimento: funcional ---------- */
+  --t-estado: 140ms; --t-entrada: 220ms; --curva: cubic-bezier(.2, .8, .2, 1);
+
+  /* ---------- forma e letra ---------- */
+  --fonte-corpo: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-numero: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* raio: um por papel. pílula = status e seletor · p = marca pequena · m = controle (botão, campo,
+     item de menu) · g = cartão · gg = bloco de destaque e cartão de entrada */
+  --raio-p: 8px; --raio-m: 12px; --raio-g: 16px; --raio-gg: 20px; --raio-pilula: 999px;
+
+  /* ---------- cor que não muda com o modo ---------- */
+  --contorno-pino: #ffffff;   /* contorno do pino do mapa de Clientes, igual no claro e no escuro */
+
+  /* ---------- o que a pele não usa (ficam para tela antiga não quebrar) ---------- */
+  --grade: none; --grade-tam: auto;
+  --halo: none;
+  --brilho: 0px; --brilho-numero: none;
+}
+
+/* ---------- MARINHO · claro (padrão) ---------- */
+:root, [data-tema="marinho"], [data-tema="marinho"][data-modo="claro"] {
+  /* superfícies: três níveis */
+  --sup-afundada: #e6ebf3;      /* poço: trilho do seletor, vazio, fundo de campo desligado */
+  --sup-base: #eef2f8;          /* fundo da tela: gelo neutro, puxado para o marinho (matiz 216°) */
+  --sup-base-alto: #e1e8f2;     /* o alto da tela, um tom abaixo: o gelo escurece para cima */
+  --sup-elevada: #ffffff;       /* cartão */
+  --sup-elevada-2: #f4f7fb;     /* cabeça de tabela, item sob o dedo */
+  --sup-menu: #0a2a47;          /* menu e bloco de destaque: marinho cheio */
+  --sup-menu-sobre: #113457;    /* item do menu sob o ponteiro */
+  --sup-menu-ativo: #17406a;    /* item do menu da tela aberta */
+  --sup-destaque: #0a2a47;
+  /* degradê tonal: marinho → marinho, gelo → gelo */
+  --grad-fundo: linear-gradient(180deg, #e1e8f2 0%, #eef2f8 100%);
+  --grad-menu: linear-gradient(180deg, #0e3255 0%, #0a2a47 40%, #071e36 100%);
+  --grad-destaque: linear-gradient(135deg, #12395f 0%, #0a2a47 52%, #071f38 100%);
+  --grad-acao: linear-gradient(180deg, #123c63 0%, #0a2a47 100%);
+  --grad-cartao: linear-gradient(180deg, #ffffff 0%, #f8fafd 100%);
+  --grad-acao-destaque: none;                   /* o botão sobre o marinho é branco liso */
+  --sup-pilula-ativa: #e1e8f2;                  /* a pílula atrás do ícone da tela aberta, no celular */
+  --forma-destaque: rgba(255, 255, 255, .05);   /* o círculo sólido no canto do bloco marinho */
+  --linha-menu: rgba(255, 255, 255, .10);
+  /* letra */
+  --txt-forte: #0b2440; --txt-medio: #3c4a60; --txt-suave: #5a6880;
+  --txt-menu: #c9d5e5; --txt-menu-ativo: #ffffff; --acento-menu: #8ab4f8;
+  --txt-destaque: #ffffff; --txt-destaque-suave: #bccbdd;
+  --cor-marca: #0a2a47;
+  --cor-acento: #0a2a47; --txt-sobre-acento: #ffffff;
+  --acento-destaque: #ffffff; --txt-sobre-acento-destaque: #0a2a47;
+  --numero-destaque: #ffffff;
+  /* sinal: letra · fundo tingido · borda tingida · cheio */
+  --sinal-ok: #15803d; --sinal-atencao: #8a5300; --sinal-erro: #b3211e; --sinal-info: #1d4ed8;
+  --sinal-ok-fundo: #dcfce7; --sinal-atencao-fundo: #ffe9c4; --sinal-erro-fundo: #fce4e1; --sinal-info-fundo: #e3ebff;
+  --sinal-ok-borda: #b4efc8; --sinal-atencao-borda: #f6d08a; --sinal-erro-borda: #f3c1bb; --sinal-info-borda: #c2d2ff;
+  --sinal-ok-cheio: #16a34a; --sinal-atencao-cheio: #d98a00; --sinal-erro-cheio: #b3211e; --sinal-info-cheio: #2563eb;
+  --faixa-otimo: #0a2a47; --faixa-ideal: #16a34a; --faixa-atencao: #b3211e;
+  --txt-sobre-faixa: #ffffff; --txt-sobre-sinal: #ffffff;   /* a letra do balão da régua: sobre o marinho · sobre o verde e o vermelho */
+  /* borda */
+  --borda-sutil: #dce3ee; --borda-forte: #c4cedd; --borda-destaque: transparent; --borda-campo: #7d8ba3;
+  --foco: #2563eb;
+  --anel-foco: 0 0 0 4px rgba(37, 99, 235, .20);
+  /* elevação: 1 = encostado (linha de lista, botão) · 2 = cartão · 3 = o que flutua (entrada, destaque) */
+  --sombra-1: 0 1px 2px rgba(10, 42, 71, .08), 0 1px 1px rgba(10, 42, 71, .04);
+  --sombra-2: 0 1px 2px rgba(10, 42, 71, .06), 0 4px 10px -2px rgba(10, 42, 71, .08), 0 16px 28px -16px rgba(10, 42, 71, .18);
+  --sombra-3: 0 2px 4px rgba(10, 42, 71, .08), 0 12px 24px -6px rgba(10, 42, 71, .16), 0 36px 56px -24px rgba(10, 42, 71, .32);
+  --sombra-destaque: 0 2px 4px rgba(7, 31, 56, .16), 0 16px 28px -12px rgba(7, 31, 56, .45), inset 0 1px 0 rgba(255, 255, 255, .10);
+  --sombra-acao: 0 1px 2px rgba(7, 31, 56, .30), 0 6px 14px -6px rgba(7, 31, 56, .55), inset 0 1px 0 rgba(255, 255, 255, .14);
+  --sombra-acao-sobre: 0 2px 4px rgba(7, 31, 56, .30), 0 10px 20px -8px rgba(7, 31, 56, .60), inset 0 1px 0 rgba(255, 255, 255, .18);
+  --sombra-campo: inset 0 1px 2px rgba(10, 42, 71, .08);
+  --sombra-poco: inset 0 1px 2px rgba(10, 42, 71, .10);
+  --sombra-nav: 0 -1px 0 #dce3ee, 0 -12px 28px -16px rgba(10, 42, 71, .28);
+  --sombra-menu: 1px 0 0 rgba(7, 31, 56, .40), 8px 0 28px -16px rgba(7, 31, 56, .45);
+  --sombra-selo: 0 1px 2px rgba(3, 14, 28, .30), 0 10px 20px -10px rgba(3, 14, 28, .60);
+  --sombra: var(--sombra-1);    /* nome antigo: vale a elevação 1 */
+  color-scheme: light;
+}
+
+/* ---------- MARINHO · escuro (o do mapa de telas em PDF) ---------- */
+[data-tema="marinho"][data-modo="escuro"] {
+  --sup-afundada: #03050b;
+  --sup-base: #05070f;
+  --sup-base-alto: #090d1c;
+  --sup-elevada: #0c1122;
+  --sup-elevada-2: #121935;
+  --sup-menu: #0a0e1d;
+  --sup-menu-sobre: #121935;
+  --sup-menu-ativo: #18214a;
+  --sup-destaque: #0e1630;
+  --grad-fundo: linear-gradient(180deg, #090d1c 0%, #05070f 100%);
+  --grad-menu: linear-gradient(180deg, #0e1329 0%, #0a0e1d 45%, #070a16 100%);
+  --grad-destaque: linear-gradient(135deg, #15214a 0%, #0e1630 55%, #0a1026 100%);
+  --grad-acao: linear-gradient(180deg, #2a64f5 0%, #1f52d8 100%);
+  --grad-cartao: linear-gradient(180deg, #0e1428 0%, #0c1122 100%);
+  --grad-acao-destaque: linear-gradient(180deg, #2a64f5 0%, #1f52d8 100%);
+  --sup-pilula-ativa: #18214a;
+  --forma-destaque: rgba(91, 140, 255, .07);
+  --linha-menu: rgba(255, 255, 255, .07);
+  --txt-forte: #f2f5fc; --txt-medio: #c3cbdd; --txt-suave: #8a93ad;
+  --txt-menu: #a9b3cc; --txt-menu-ativo: #ffffff; --acento-menu: #5b8cff;
+  --txt-destaque: #ffffff; --txt-destaque-suave: #a9b3cc;
+  --cor-marca: #5b8cff;
+  --cor-acento: #2a64f5; --txt-sobre-acento: #ffffff;
+  --acento-destaque: #2a64f5; --txt-sobre-acento-destaque: #ffffff;
+  --numero-destaque: #5b8cff;
+  --sinal-ok: #4ade80; --sinal-atencao: #ffc25a; --sinal-erro: #ff7a7a; --sinal-info: #7da4ff;
+  --sinal-ok-fundo: rgba(74, 222, 128, .14); --sinal-atencao-fundo: rgba(255, 194, 90, .14);
+  --sinal-erro-fundo: rgba(255, 122, 122, .14); --sinal-info-fundo: rgba(91, 140, 255, .16);
+  --sinal-ok-borda: rgba(74, 222, 128, .32); --sinal-atencao-borda: rgba(255, 194, 90, .32);
+  --sinal-erro-borda: rgba(255, 122, 122, .32); --sinal-info-borda: rgba(91, 140, 255, .36);
+  --sinal-ok-cheio: #22c55e; --sinal-atencao-cheio: #f0a92e; --sinal-erro-cheio: #f05d5d; --sinal-info-cheio: #2f6bff;
+  --faixa-otimo: #2a64f5; --faixa-ideal: #22c55e; --faixa-atencao: #f05d5d;
+  --txt-sobre-faixa: #ffffff; --txt-sobre-sinal: #05070f;   /* no escuro o verde e o vermelho são claros: a letra do balão é escura */
+  --borda-sutil: #1b2544; --borda-forte: #2a3763; --borda-destaque: #27407f; --borda-campo: #5a6b99;
+  --foco: #5b8cff;
+  --anel-foco: 0 0 0 4px rgba(91, 140, 255, .26);
+  /* no escuro a elevação é luz na borda de cima e sombra preta embaixo */
+  --sombra-1: inset 0 1px 0 rgba(255, 255, 255, .03), 0 1px 2px rgba(0, 0, 0, .50);
+  --sombra-2: inset 0 1px 0 rgba(255, 255, 255, .04), 0 12px 24px -14px rgba(0, 0, 0, .85);
+  --sombra-3: inset 0 1px 0 rgba(255, 255, 255, .05), 0 28px 48px -22px rgba(0, 0, 0, .95);
+  --sombra-destaque: inset 0 1px 0 rgba(255, 255, 255, .06), 0 16px 28px -14px rgba(0, 0, 0, .90);
+  --sombra-acao: inset 0 1px 0 rgba(255, 255, 255, .18), 0 6px 16px -8px rgba(47, 107, 255, .55);
+  --sombra-acao-sobre: inset 0 1px 0 rgba(255, 255, 255, .22), 0 10px 22px -8px rgba(47, 107, 255, .65);
+  --sombra-campo: inset 0 1px 2px rgba(0, 0, 0, .50);
+  --sombra-poco: inset 0 1px 2px rgba(0, 0, 0, .60);
+  --sombra-nav: 0 -1px 0 #1b2544, 0 -12px 28px -16px rgba(0, 0, 0, .90);
+  --sombra-menu: 1px 0 0 #1b2544;
+  --sombra-selo: 0 1px 2px rgba(0, 0, 0, .50), 0 10px 20px -10px rgba(0, 0, 0, .80);
+  --sombra: var(--sombra-1);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) { :root { --t-estado: 0ms; --t-entrada: 0ms; } }
+
+/* Escala aprovada para o sistema. Pranchas e outros consumidores mantêm sua escala. */
+:root[data-ui="sistema"] {
+  --raio-m: var(--e-1);
+  --raio-g: var(--e-2);
+  --raio-gg: var(--e-3);
+  --largura-menu: 192px;
+  --gutter: var(--e-4);
+  --medida-texto: 66ch;
+}
+@media (min-width: 960px) {
+  :root[data-ui="sistema"] { --gutter: var(--e-6); }
+}
+
+/* Interface operacional: níveis sólidos e tipografia das telas do app. */
+:root[data-ui="sistema"] {
+  --txt-titulo: 1.5rem;
+  --lh-titulo: 1.25;
+  --t-entrada: 0ms;
+  --grad-fundo: none;
+  --grad-menu: none;
+  --grad-destaque: none;
+  --grad-acao: none;
+  --grad-cartao: none;
+  --grad-acao-destaque: none;
+  --forma-destaque: transparent;
+  --sombra-1: none;
+  --sombra-destaque: none;
+  --sombra-acao: none;
+  --sombra-acao-sobre: none;
+  --sombra-campo: none;
+  --sombra-poco: none;
+  --sombra-nav: none;
+  --sombra-selo: none;
+}
+:root[data-ui="sistema"][data-modo="escuro"] {
+  --cor-acento: #5B8CFF;
+  --txt-sobre-acento: #05070F;
+}

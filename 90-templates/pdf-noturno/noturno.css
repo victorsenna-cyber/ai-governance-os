@@ -180,3 +180,6 @@ li::marker { color: #e9a183; }
   background: var(--marca-img) left top / contain no-repeat;
 }
 /* <<< MARCA CONTINUUM */
+
+/* 05/12/2026: bloco de código ou diagrama em texto não se parte entre páginas */
+pre { break-inside: avoid; page-break-inside: avoid; }

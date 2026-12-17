@@ -192,7 +192,10 @@ def conferir_gate(raiz):
     novos_git = {x for x in _git(raiz, "log", f"--since={DESDE}T00:00:00-03:00", "-M", "--diff-filter=A", "--name-only", "-z", "--format=").split("\0") if x}
     novos_git -= {x for x in _git(raiz, "log", f"--until={DESDE}T00:00:00-03:00", "-M", "--diff-filter=A", "--name-only", "-z", "--format=").split("\0") if x}
     novos_git -= fronteira
-    cand = [x for x in rastreados + soltos if x.lower().endswith(EXT_IMG) and em_escopo(x)]
+    # 04/12/2026 (T-2026-12-04-003): o `ls-files` lê o índice; o print já convertido por `--pasta` (original removido do
+    # disco, remoção ainda não commitada) seguia reprovando até a próxima sincronia. Só conta o que existe no disco.
+    cand = [x for x in rastreados + soltos if x.lower().endswith(EXT_IMG) and em_escopo(x)
+            and os.path.exists(os.path.join(raiz, x))]
     soltos_s, rast_s = set(soltos), set(rastreados)
     novos = sorted(x for x in cand if x in soltos_s or (x in novos_git and x in rast_s))
     legado = len(cand) - len(novos)

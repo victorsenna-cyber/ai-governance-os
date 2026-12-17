@@ -31,13 +31,22 @@ PALETAS = {
     "marinho": dict(fundo="#FFFFFF", raia_a="#F4F7FB", raia_b="#E8EDF5", borda="#C4CEDD", linha="#A9B6CA",
                     cx="#FFFFFF", cx_b="#5C76A0", sem="#EEF2F8", sem_b="#7D8BA3",
                     tx="#0A2A47", txs="#4F5D74", cab="#4F5D74", seta="#46597A", msg="#7A8DB0",
-                    azul="#2563EB", azul_c="#1D4ED8", rot="#17406A"),
+                    azul="#2563EB", azul_c="#1D4ED8", rot="#17406A", chx="#0A2A47", cht="#FFFFFF", chs="#C9D4E5"),
     # grafite sobre branco: puxada para o cinza e o branco, sem azul claro no desenho.
     "grafite": dict(fundo="#FFFFFF", raia_a="#F8F8F8", raia_b="#EFEFEF", borda="#D0D0D0", linha="#B3B3B3",
                     cx="#FFFFFF", cx_b="#5A5A5A", sem="#F3F3F3", sem_b="#8C8C8C",
                     tx="#1C1C1C", txs="#555555", cab="#555555", seta="#4A4A4A", msg="#8C8C8C",
-                    azul="#3A3A3A", azul_c="#1F1F1F", rot="#2B2B2B"),
+                    azul="#3A3A3A", azul_c="#1F1F1F", rot="#2B2B2B", chx="#1C1C1C", cht="#FFFFFF", chs="#CFCFCF"),
+    # preto e branco, nessa ordem: preto domina, branco desenha,
+    # cinza só para hierarquia. Liga "sinais": "mono" sozinho (gerar_bpmn.py): cor de estado não tem contraste aqui.
+    "preto": dict(fundo="#000000", raia_a="#0A0A0A", raia_b="#141414", borda="#3A3A3A", linha="#5C5C5C",
+                  cx="#000000", cx_b="#E6E6E6", sem="#0D0D0D", sem_b="#9A9A9A",
+                  tx="#FFFFFF", txs="#B5B5B5", cab="#9A9A9A", seta="#D6D6D6", msg="#8F8F8F",
+                  azul="#E6E6E6", azul_c="#FFFFFF", rot="#E0E0E0", chx="#FFFFFF", cht="#000000", chs="#3A3A3A"),
 }
+# 02/12/2026 (modo leitor): chx · cht · chs = fundo, título e segunda linha da caixa CHEIA (raia de gente). No preto,
+# caixa branca com letra preta; a raia da IA fica com a caixa de contorno (cx · cx_b). É o contraste que mostra quem trabalha.
+ESCURAS = {"preto"}   # paletas de fundo escuro: sinais sempre na tinta
 P = dict(PALETAS["marinho"])
 
 
@@ -48,7 +57,8 @@ def usar_paleta(nome):
     P.clear()
     P.update(PALETAS[nome])
 # estados do ponto, com os sinais do sistema: traço/forma · letra (contraste AA sobre branco e gelo)
-SINAL = {"ar": ("#15803D", "#166534"), "montando": ("#D98A00", "#8A5300"), "planejado": ("#2563EB", "#1D4ED8"),
+# 02/12/2026: "ponto" = forma única do modo leitor (disco com o número, sem legenda de estados)
+SINAL = {"ponto": ("#1F2937", "#1F2937"), "ar": ("#15803D", "#166534"), "montando": ("#D98A00", "#8A5300"), "planejado": ("#2563EB", "#1D4ED8"),
          "fora": ("#7D8BA3", "#4F5D74"), "combinar": ("#B3211E", "#B3211E")}
 
 
@@ -65,18 +75,34 @@ class Medidor:
 
 
 class Diagrama:
-    """raias: [(id, nome, altura)] · x0: largura da faixa do nome da raia."""
+    """raias: [(id, nome, altura)] ou [(id, nome, altura, {"grupo": "HOJE", "cheia": True})] · x0: largura da faixa
+    do nome da raia. 02/12/2026 (modo leitor): raias com "grupo" ganham, à esquerda do nome, uma faixa com o nome do
+    grupo cobrindo as raias dele, e um divisor grosso entre um grupo e o seguinte; "cheia" pinta as caixas daquela raia."""
 
     T_PX, S_PX, T_LH, S_LH, PAD = 12, 10, 14, 12, 9
+    NOTA_PX, NOTA_LH = 12.5, 16
+    XG = 24   # largura da faixa do grupo, quando há grupo
 
     def __init__(self, prefixo, largura, raias, fontes: Path, x0=30, topo=0):
-        self.p, self.W, self.x0 = prefixo, largura, x0
+        com_grupo = any(len(r) > 3 and (r[3] or {}).get("grupo") for r in raias)
+        self.xg = self.XG if com_grupo else 0
+        self.p, self.W, self.x0 = prefixo, largura, x0 + self.xg
         self.m6, self.m4 = Medidor(fontes / "inter-600.woff2"), Medidor(fontes / "inter-400.woff2")
+        self.mc = Medidor(fontes / "montserrat-700.woff2")   # nome da raia (29/11/2026: conferido contra a altura)
         self.raias, y = {}, topo
-        for i, (rid, nome, alt) in enumerate(raias):
-            self.raias[rid] = dict(nome=nome, y=y, h=alt, i=i)
+        for i, r in enumerate(raias):
+            rid, nome, alt = r[0], r[1], r[2]
+            op = (r[3] if len(r) > 3 else None) or {}
+            self.raias[rid] = dict(nome=nome, y=y, h=alt, i=i, grupo=op.get("grupo"), cheia=bool(op.get("cheia")))
             y += alt
         self.H = y
+        # grupos: raias seguidas com o mesmo nome de grupo
+        self.grupos = []
+        for r in self.raias.values():
+            if r["grupo"] and self.grupos and self.grupos[-1]["nome"] == r["grupo"] and self.grupos[-1]["y1"] == r["y"]:
+                self.grupos[-1]["y1"] = r["y"] + r["h"]; self.grupos[-1]["n"] += 1
+            elif r["grupo"]:
+                self.grupos.append(dict(nome=r["grupo"], y0=r["y"], y1=r["y"] + r["h"], n=1))
         self.nos, self.setas, self.marcas, self.extras, self.erros, self.textos = {}, [], [], [], [], []
         self.rotulos = []   # (dono, x0, y0, x1, y1) de todo rótulo solto, para a conferência
 
@@ -138,7 +164,21 @@ class Diagrama:
         h = 2 * self.PAD + len(lt) * self.T_LH + (len(ls) * self.S_LH + 2 if ls else 0)
         cy = self._cy(raia, dy)
         self.nos[nid] = dict(t="tarefa", raia=raia, x=x, y=cy - h / 2, w=w, h=h, cx=x + w / 2, cy=cy,
-                             lt=lt, ls=ls, sem=sem_registro)
+                             lt=lt, ls=ls, sem=sem_registro, cheia=self.raias[raia]["cheia"])
+        return self.nos[nid]
+
+    def nota(self, nid, raia, xa, xb, texto, dy=0):
+        """02/12/2026 (modo leitor): texto solto, centrado na raia entre xa e xb, sem caixa e sem seta. Não é tarefa:
+        fica fora da contagem. Não cabe entre xa e xb: erro (quebra-se à mão com \n)."""
+        linhas = texto.split("\n")
+        for l in linhas:
+            self._anotar(l, self.m4)
+        w = max(self.m4.larg(l, self.NOTA_PX) for l in linhas)
+        if w > xb - xa:
+            self.erros.append(f"{nid}: a nota ({w:.0f} px) não cabe entre x {xa:.0f} e {xb:.0f}")
+        h = len(linhas) * self.NOTA_LH
+        cx, cy = (xa + xb) / 2, self._cy(raia, dy)
+        self.nos[nid] = dict(t="nota", raia=raia, x=cx - w / 2, y=cy - h / 2, w=w, h=h, cx=cx, cy=cy, linhas=linhas)
         return self.nos[nid]
 
     def evento(self, nid, raia, cx, tipo="inicio", rotulo="", dy=0, rot_lado="b"):
@@ -201,6 +241,17 @@ class Diagrama:
         y = n["y"] if canto[0] == "t" else n["y"] + n["h"]
         self.marcas.append(dict(n=numero, x=x, y=y, estado=estado, no=no))
 
+    def faixa(self, titulo, xa, xb):
+        """29/11/2026: rótulo de um grupo de colunas, acima das raias (precisa de topo > 0). Não cabe entre xa e xb: erro."""
+        t = titulo.upper()
+        self._anotar(t, self.m6)
+        w = self.m6.larg(t, 8.5) + 1.8 * len(t)
+        if w > xb - xa - 8:
+            self.erros.append(f"faixa {titulo!r}: não cabe entre x {xa:.0f} e {xb:.0f}")
+        if not hasattr(self, "faixas"):
+            self.faixas = []
+        self.faixas.append((t, xa, xb))
+
     def texto(self, x, y, linhas, cls="s", ancora="start"):
         for l in linhas:
             self._anotar(l, self.m4)
@@ -216,6 +267,20 @@ class Diagrama:
     def conferir(self):
         er = list(self.erros)
         nos = list(self.nos.items())
+        for g in self.grupos:
+            w = self.mc.larg(g["nome"].upper(), 9) + 2 * len(g["nome"])
+            if w > g["y1"] - g["y0"] - 6:
+                er.append(f"grupo {g['nome']!r}: o nome ({w:.0f} px) não cabe na altura das raias dele ({g['y1'] - g['y0']:.0f} px)")
+        # 29/11/2026: o nome da raia (girado, Montserrat 8,5 com 1,8 de espaço) cabe na altura dela e na faixa do nome.
+        # Antes não se conferia: um nome de raia longo saía da raia num mapa de conta.
+        for rid, r in self.raias.items():
+            linhas = r["nome"].split("\n")
+            if len(linhas) * 11 > self.x0 - self.xg + 4:
+                er.append(f"raia {rid}: {len(linhas)} linhas no nome não cabem na faixa do nome ({self.x0 - self.xg} px)")
+            for l in linhas:
+                w = self.mc.larg(l.upper(), 8.5) + 1.8 * len(l)
+                if w > r["h"] - 3:
+                    er.append(f"raia {rid}: o nome {l!r} ({w:.0f} px) não cabe na altura da raia ({r['h']} px)")
         for nid, n in nos:
             r = self.raias[n["raia"]]
             if n["y"] < r["y"] + 3 or n["y"] + n["h"] > r["y"] + r["h"] - 3:
@@ -315,20 +380,36 @@ class Diagrama:
   .{p}-g {{ font-family:Inter; font-size:10px; font-weight:600; fill:{P['rot']}; }}
   .{p}-c {{ font-family:Montserrat; font-size:8.5px; font-weight:700; letter-spacing:1.8px; fill:{P['cab']}; text-anchor:middle; }}
   .{p}-n {{ font-family:Inter; font-size:10.5px; font-weight:700; text-anchor:middle; }}
+  .{p}-tc {{ font-family:Inter; font-size:{self.T_PX}px; font-weight:600; fill:{P['cht']}; text-anchor:middle; }}
+  .{p}-sc {{ font-family:Inter; font-size:{self.S_PX}px; font-weight:400; fill:{P['chs']}; text-anchor:middle; }}
+  .{p}-o {{ font-family:Inter; font-size:{self.NOTA_PX}px; font-weight:400; fill:{P['txs']}; text-anchor:middle; }}
+  .{p}-gr {{ font-family:Montserrat; font-size:9px; font-weight:700; letter-spacing:2px; fill:{P['tx']}; text-anchor:middle; }}
 </style>
 <defs>
   <marker id="{p}-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="{P['seta']}"/></marker>
   <marker id="{p}-m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0,0.8 L10,5 L0,9.2 z" fill="{P['msg']}"/></marker>
 </defs>""")
+        xr = self.xg + 0.5 if self.xg else 0.5
         for rid, r in self.raias.items():
             fundo = P["raia_a"] if r["i"] % 2 == 0 else P["raia_b"]
-            o.append(f'<rect x="0.5" y="{r["y"] + 0.5}" width="{self.W - 1}" height="{r["h"]}" fill="{fundo}" stroke="{P["borda"]}"/>')
+            o.append(f'<rect x="{xr}" y="{r["y"] + 0.5}" width="{self.W - xr - 0.5:g}" height="{r["h"]}" fill="{fundo}" stroke="{P["borda"]}"/>')
             o.append(f'<line x1="{self.x0}" y1="{r["y"]}" x2="{self.x0}" y2="{r["y"] + r["h"]}" stroke="{P["borda"]}"/>')
             cy = r["y"] + r["h"] / 2
             linhas = r["nome"].split("\n")
             for k, l in enumerate(linhas):
-                xx = self.x0 / 2 + 3.2 + (k - (len(linhas) - 1) / 2) * 11
+                xx = self.xg + (self.x0 - self.xg) / 2 + 3.2 + (k - (len(linhas) - 1) / 2) * 11
                 o.append(f'<text class="{p}-c" transform="translate({xx:.1f},{cy:.1f}) rotate(-90)">{E(l.upper())}</text>')
+        # 02/12/2026: grupo de raias (modo leitor): faixa com o nome à esquerda e divisor grosso entre grupos
+        for k, g in enumerate(self.grupos):
+            o.append(f'<rect x="0.5" y="{g["y0"] + 0.5}" width="{self.xg}" height="{g["y1"] - g["y0"]}" fill="{P["raia_b"]}" stroke="{P["borda"]}"/>')
+            gy = (g["y0"] + g["y1"]) / 2
+            o.append(f'<text class="{p}-gr" transform="translate({self.xg / 2 + 3.3:.1f},{gy:.1f}) rotate(-90)">{E(g["nome"].upper())}</text>')
+            if k:
+                o.append(f'<line x1="0" y1="{g["y0"]}" x2="{self.W}" y2="{g["y0"]}" stroke="{P["tx"]}" stroke-width="3"/>')
+        for t, xa, xb in getattr(self, "faixas", []):
+            yb = min(r["y"] for r in self.raias.values()) - 4
+            o.append(f'<line x1="{xa + 2:.1f}" y1="{yb:.1f}" x2="{xb - 2:.1f}" y2="{yb:.1f}" stroke="{P["linha"]}" stroke-width="1"/>')
+            o.append(f'<text class="{p}-c" x="{(xa + xb) / 2:.1f}" y="{yb - 6:.1f}">{E(t)}</text>')
         # setas por baixo dos nós
         for s in self.setas:
             d = " ".join(f"{x:.1f},{y:.1f}" for x, y in s["pts"])
@@ -341,14 +422,20 @@ class Diagrama:
             if n["t"] == "tarefa":
                 if n["sem"]:
                     o.append(f'<rect x="{n["x"]}" y="{n["y"]:.1f}" width="{n["w"]}" height="{n["h"]:.1f}" rx="7" fill="{P["sem"]}" stroke="{P["sem_b"]}" stroke-width="1.1" stroke-dasharray="4 3"/>')
+                elif n.get("cheia"):
+                    o.append(f'<rect x="{n["x"]}" y="{n["y"]:.1f}" width="{n["w"]}" height="{n["h"]:.1f}" rx="7" fill="{P["chx"]}" stroke="{P["chx"]}" stroke-width="1.1"/>')
                 else:
                     o.append(f'<rect x="{n["x"]}" y="{n["y"]:.1f}" width="{n["w"]}" height="{n["h"]:.1f}" rx="7" fill="{P["cx"]}" stroke="{P["cx_b"]}" stroke-width="1.1"/>')
+                ct, cs = (f"{p}-tc", f"{p}-sc") if n.get("cheia") else (f"{p}-t", f"{p}-s")
                 y = n["y"] + self.PAD + self.T_LH - 3.6
                 for l in n["lt"]:
-                    o.append(f'<text class="{p}-t" x="{n["cx"]:.1f}" y="{y:.1f}">{E(l)}</text>'); y += self.T_LH
+                    o.append(f'<text class="{ct}" x="{n["cx"]:.1f}" y="{y:.1f}">{E(l)}</text>'); y += self.T_LH
                 y += 1.2
                 for l in n["ls"]:
-                    o.append(f'<text class="{p}-s" x="{n["cx"]:.1f}" y="{y:.1f}">{E(l)}</text>'); y += self.S_LH
+                    o.append(f'<text class="{cs}" x="{n["cx"]:.1f}" y="{y:.1f}">{E(l)}</text>'); y += self.S_LH
+            elif n["t"] == "nota":
+                for k, l in enumerate(n["linhas"]):
+                    o.append(f'<text class="{p}-o" x="{n["cx"]:.1f}" y="{n["y"] + 12 + k * self.NOTA_LH:.1f}">{E(l)}</text>')
             elif n["t"] == "decisao":
                 cx, cy, r = n["cx"], n["cy"], n["w"] / 2
                 o.append(f'<polygon points="{cx},{cy - r} {cx + r},{cy} {cx},{cy + r} {cx - r},{cy}" fill="{P["cx"]}" stroke="{P["rot"]}" stroke-width="1.1"/>')
@@ -426,7 +513,7 @@ class Diagrama:
             o.append(f'<text class="{cls}" x="{x:.1f}" y="{y:.1f}" style="text-anchor:{a}">{E(l)}</text>')
 
 
-ESTADOS = {"ar": "NO AR", "montando": "MONTANDO", "planejado": "PLANEJADO", "fora": "FORA DO CONTRATO", "combinar": "A COMBINAR"}
+ESTADOS = {"ponto": "PONTO", "ar": "NO AR", "montando": "MONTANDO", "planejado": "PLANEJADO", "fora": "FORA DO CONTRATO", "combinar": "A COMBINAR"}
 
 
 def selo(numero, x, y, estado, cls=None, r=9.5):
@@ -434,9 +521,11 @@ def selo(numero, x, y, estado, cls=None, r=9.5):
     ar = disco cheio · montando = anel grosso · planejado = anel tracejado · fora = quadrado cinza ·
     combinar = quadrado cinza tracejado. cls=None: o número leva o estilo no próprio elemento (uso fora do diagrama)."""
     traco, cor = SINAL[estado]
-    if estado == "ar":
-        forma = f'<circle cx="{x}" cy="{y}" r="{r}" fill="{traco}" stroke="#FFFFFF" stroke-width="1.2"/>'
-        cor = "#FFFFFF"
+    if estado in ("ar", "ponto"):
+        # 29/11/2026: número e contorno no fundo da paleta (era #FFFFFF fixo: no preto com sinais mono, o disco
+        # branco levava número branco e sumia). Nas paletas claras o fundo é #FFFFFF: nada muda.
+        forma = f'<circle cx="{x}" cy="{y}" r="{r}" fill="{traco}" stroke="{P["fundo"]}" stroke-width="1.2"/>'
+        cor = P["fundo"]
     elif estado == "montando":
         forma = f'<circle cx="{x}" cy="{y}" r="{r}" fill="{P["fundo"]}" stroke="{traco}" stroke-width="2.6"/>'
     elif estado == "planejado":

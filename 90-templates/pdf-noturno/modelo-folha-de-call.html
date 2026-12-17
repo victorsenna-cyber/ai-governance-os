@@ -9,6 +9,10 @@
   - Página 1 = o PAINEL. Lê-se a um braço de distância:
       topo: conta · hora · "folha interna"; o OBJETIVO numa linha, em Anton grande
       ("Ele sai escolhendo: A ou B", "Ela sai com X marcado"); uma linha de ANTES DE ENTRAR.
+      linha NO AR (.k-ar), logo abaixo, em TODA folha (04/12/2026: numa call, o que se anunciou como
+      no ar não carregou na tela do cliente): a hora se escreve depois do TESTE com o usuário do
+      cliente, nunca de memória; sem teste, sai em branco. Cliente sem nada no ar (prospect):
+      troca-se o texto por "NADA NO AR PARA ESTE CLIENTE". A linha não se apaga.
       passos numerados (4 a 7): título curto + 2 a 5 palavras-chave + A FRASE EXATA entre aspas.
       Nunca instrução no lugar da fala: escreve-se o que o operador diz.
       o passo obrigatório (o número que falta, a pergunta que sem ela nada roda) vai em .ob, com o selo.
@@ -46,9 +50,12 @@
   /* a marca (16/11/2026): a folha não tem capa, então a assinatura fica no topo, à direita do rótulo.
      O desenho vem de --marca-img (noturno.css, bloco gerado pelo marca.py). */
   .k-topo { display:flex; justify-content:space-between; align-items:center; }
-  .k-marca { flex:none; width:26mm; height:calc(26mm * 0.3605); margin:-2mm -2mm -2mm 4mm; background:var(--marca-img) right center / contain no-repeat; }
+  .k-marca { flex:none; width:26mm; height:calc(26mm * 0.3605); margin:-2mm 0 -2mm 4mm; background:var(--marca-img) right center / contain no-repeat; }
   .k-antes { font-size:8.6pt; color:var(--fraco); border-top:1px solid var(--borda); border-bottom:1px solid var(--borda); padding:1.6mm 0; margin:2mm 0 4mm 0; }
   .k-antes b { font-family:"Montserrat"; font-weight:700; font-size:6.6pt; letter-spacing:1.6pt; color:var(--azul-claro); margin-right:2mm; }
+  /* linha NO AR (04/12/2026): fixa em toda folha; preenche-se por teste, com o usuário do cliente */
+  .k-ar { border:1px solid #4A4A4A; border-radius:2px; padding:1.4mm 2.4mm; margin:-2mm 0 4mm 0; font-family:"Montserrat"; font-weight:700; font-size:7.4pt; letter-spacing:1.3pt; text-transform:uppercase; color:var(--branco); }
+  .k-ar span { font-weight:600; color:var(--fraco); margin-left:2mm; }
 
   /* ---------- passos ---------- */
   .k-p { display:flex; gap:4mm; margin:0 0 5mm 0; break-inside:avoid; }
@@ -105,6 +112,7 @@
 <div class="k-topo"><div class="k-rot">[Conta] · call hoje, [HH]h[MM] · folha interna</div><div class="k-marca"></div></div>
 <div class="k-obj">[Ele/Ela] sai [com o quê]: <span>[o desfecho em 3 a 5 palavras]</span></div>
 <div class="k-antes"><b>ANTES DE ENTRAR</b>[o que fazer antes de abrir a call, numa linha]</div>
+<div class="k-ar">No ar, conferido às ___:___ com o usuário do cliente<span>teste, não memória</span></div>
 
 <div class="k-p">
   <div class="k-n">1</div>
@@ -176,17 +184,17 @@
 <div class="page-break"></div>
 <div class="k-rot">[Conta] · o que estou vendendo</div>
 <div class="k-obj">[Produto]: <span>[o que é, numa linha]</span></div>
-<div class="k-antes"><b>EM UMA FRASE PARA [ELE/ELA]</b>"[A frase que explica o produto.]"</div>
+<div class="k-antes"><b>EM UMA FRASE PARA [ELE/ELA]</b>"[A frase que explica o produto, nas palavras de quem ouve: o que é e o que muda para essa pessoa.]"</div>
 <div class="q-h">Escopo <small>[ONDE NA PROPOSTA]</small></div>
 <div class="m-esc">
-  <div><div class="v">Antes</div><div class="l">[O que ele/ela manda]</div></div>
-  <div><div class="v">[duração]</div><div class="l">[O encontro]</div></div>
-  <div><div class="v">[prazo]</div><div class="l">[Até a entrega]</div></div>
-  <div><div class="v">[duração]</div><div class="l">[A devolutiva]</div></div>
+  <div><div class="v">Antes</div><div class="l">[O que ele/ela manda antes do encontro, e até quando]</div></div>
+  <div><div class="v">[duração]</div><div class="l">[O encontro: quem participa e o que se faz nele]</div></div>
+  <div><div class="v">[prazo]</div><div class="l">[Até a entrega, contado a partir de qual data]</div></div>
+  <div><div class="v">[duração]</div><div class="l">[A devolutiva: o que se apresenta e o que se decide]</div></div>
 </div>
 <div class="q-duas">
-  <div><div class="q-h">O que ele lê</div><table class="q"><tr><td class="n">1</td><td><strong>[Dimensão]</strong> · [o que responde]</td></tr></table></div>
-  <div><div class="q-h">O que ele produz</div><table class="q"><tr><td class="n">1</td><td><strong>[Entrega]</strong> · [em uma linha]</td></tr></table></div>
+  <div><div class="q-h">O que ele lê</div><table class="q"><tr><td class="n">1</td><td><strong>[Dimensão]</strong> · [a pergunta do negócio que ela responde, em uma linha]</td></tr></table></div>
+  <div><div class="q-h">O que ele produz</div><table class="q"><tr><td class="n">1</td><td><strong>[Entrega]</strong> · [em uma linha: o que fica nas mãos de quem compra]</td></tr></table></div>
 </div>
 <div class="k-nao"><div class="h">Não inclui</div><span>[termo]</span><span>[termo]</span></div>
 

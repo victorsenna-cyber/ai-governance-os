@@ -201,6 +201,31 @@ def janelas_transportaveis(linha, agora):
         dia += timedelta(days=1)
 
 
+def encaminhar_checklist(dados):
+    # A cópia isolada do receptor não importa código do clone. O serviço confere tudo novamente.
+    import socket
+    doc = json.loads(dados, object_pairs_hook=unicos)
+    if type(doc.get("checklist")) is not int or doc["checklist"] not in (1, 2, 3):
+        raise ValueError
+    if doc["checklist"] == 1 and set(doc) == {"checklist", "tarefas"}:
+        itens = doc["tarefas"]
+        if itens is not None and (not isinstance(itens, list) or not 1 <= len(itens) <= 512 or any(
+                not isinstance(t, list) or len(t) != 5 or any(type(n) is not int for n in t) for t in itens)):
+            raise ValueError
+    elif set(doc) != {"checklist"}:
+        raise ValueError
+    with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as sock:
+        sock.settimeout(5)
+        sock.connect("/run/checklist-pc.sock")
+        sock.sendall(dados)
+        sock.shutdown(socket.SHUT_WR)
+        resposta = json.loads(sock.makefile("rb").read(256))
+        if type(resposta) is not bool and not (isinstance(resposta, list) and len(resposta) == 4
+                                               and all(type(n) is int for n in resposta)):
+            raise ValueError
+        print(json.dumps(resposta))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--catalogo", type=Path, default=Path(__file__).with_name("rotinas.tsv"))
@@ -221,7 +246,12 @@ def main():
             if os.environ.get("SSH_ORIGINAL_COMMAND"):
                 raise ValueError("o receptor recebe somente stdin")
             os.umask(0o027)
-            dados = sys.stdin.buffer.read(MAX_BYTES + 1)
+            dados = sys.stdin.buffer.read(65537)
+            if len(dados) > 65536:
+                raise ValueError
+            doc = json.loads(dados, object_pairs_hook=unicos)
+            if isinstance(doc, dict) and "checklist" in doc:
+                return encaminhar_checklist(dados)
             def devolver(arq):
                 sys.stdout.buffer.write(ler_arquivo(arq.with_name("recibo.json")) + b"\n")
             receber(a.evidencias, dados, linhas, agora, confirmar=devolver)

@@ -34,7 +34,7 @@ pasta-do-documento/
 python3 90-templates/pdf-noturno/gerar_pdf.py pasta-do-documento/documento.html --png pasta-do-documento/
 ```
 
-🔴 ⭐ **Todo PDF desta pasta sai pelo `gerar_pdf.py`.** Ele imprime pelo Chrome e **reprova**, com código 1, o PDF com fonte Type3, com fita da capa que não chega às duas bordas com texto, ou com página em branco. **Reprovado não se entrega.** Para conferir um PDF já pronto: `python3 gerar_pdf.py --conferir arquivo.pdf --html documento.html`. Depois de aprovado, olhar o PNG da capa: o script confere o que se mede, o olho confere o resto.
+🔴 ⭐ **Todo PDF desta pasta sai pelo `gerar_pdf.py`.** Ele imprime pelo Chrome e **reprova**, com código 1, o PDF com fonte Type3, com fita da capa que não chega às duas bordas com texto, com página em branco ou com folha de estilo citada no HTML e ausente da pasta (o Chrome imprime sem ela, em silêncio, e sai letra preta em fundo preto). **Reprovado não se entrega.** Para conferir um PDF já pronto: `python3 gerar_pdf.py --conferir arquivo.pdf --html documento.html`. Depois de aprovado, olhar o PNG da capa: o script confere o que se mede, o olho confere o resto.
 
 🔴 **Destino do documento de cliente: `clientes/<Conta>/entregaveis/<AAAA-MM-DD - nome>/`, HTML e PDF juntos, com linha no `entregaveis/README.md`.** Nunca na raiz da conta nem numa pasta de entregas solta.
 

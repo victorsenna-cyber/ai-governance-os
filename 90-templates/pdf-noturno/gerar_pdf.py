@@ -286,6 +286,51 @@ def contar_fitas_visiveis(html: Path) -> int:
     return n if visivel else 0
 
 
+def aviso_paleta(html: Path) -> str:
+    """data-paleta pedida no <html> sem nenhuma folha que a defina cai, em silêncio, na paleta padrão
+    (uma paleta retirada do kit seguia pedida por uma peça, que saiu nas cores padrão sem ninguém notar).
+    Só avisa; quem produz decide ao olhar a página."""
+    src = html.read_text(encoding="utf-8", errors="ignore")
+    m = re.search(r'<html\b[^>]*\bdata-paleta="([^"]+)"', src)
+    if not m:
+        return ""
+    folhas = re.findall(r"<style[^>]*>(.*?)</style>", src, flags=re.S)
+    for href in re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', src):
+        if href.startswith("file:"):
+            p = Path(url2pathname(unquote(urlparse(href).path)))
+        elif "://" in href:
+            continue
+        else:
+            p = (html.parent / unquote(href)).resolve()
+        if p.exists():
+            folhas.append(p.read_text(encoding="utf-8", errors="ignore"))
+    if any(f'[data-paleta="{m.group(1)}"]' in css for css in folhas):
+        return ""
+    nomes = sorted({n for css in folhas for n in re.findall(r'\[data-paleta="([a-z0-9-]+)"\]', css)})
+    return (f'aviso: paleta "{m.group(1)}" não existe nas folhas carregadas; a peça saiu na paleta padrão. '
+            f'Existem: {", ".join(nomes) or "nenhuma"}.')
+
+
+def conferir_estilos(html: Path):
+    """Folha de estilo citada e ausente: o Chrome imprime sem ela, em silêncio, e sai letra preta em fundo preto."""
+    texto = re.sub(r"<!--.*?-->", "", html.read_text(encoding="utf-8", errors="ignore"), flags=re.S)
+    faltam = []
+    for tag in re.findall(r"<link\b[^>]*>", texto, flags=re.I):
+        href = re.search(r"""href\s*=\s*["']([^"']+)["']""", tag, flags=re.I)
+        if not href or not re.search(r"""rel\s*=\s*["']?stylesheet""", tag, flags=re.I):
+            continue
+        alvo = href[1]
+        if re.match(r"(?:https?:)?//|data:", alvo, flags=re.I):
+            continue
+        if alvo.lower().startswith("file:"):
+            caminho = Path(url2pathname(unquote(urlparse(alvo).path)))
+        else:
+            caminho = html.parent / unquote(alvo.split("?")[0].split("#")[0])
+        if not caminho.is_file():
+            faltam.append(alvo)
+    return [f"folha de estilo não encontrada: {a}. Copie o arquivo para a pasta do HTML e gere de novo" for a in faltam]
+
+
 def conferir(pdf: Path, html: Path | None, livres=frozenset()):
     doc = fitz.open(pdf)
     n_fitas = contar_fitas_visiveis(html) if html and html.exists() else 0
@@ -298,6 +343,11 @@ def conferir(pdf: Path, html: Path | None, livres=frozenset()):
     print("densidade: " + " | ".join(relatorio))
     if motivo:
         print(f"páginas livres declaradas no HTML: {motivo}")
+    if html and html.exists():
+        erros += conferir_estilos(html)
+    paleta = aviso_paleta(html) if html and html.exists() else ""
+    if paleta:
+        print(paleta)
     return doc, erros
 
 

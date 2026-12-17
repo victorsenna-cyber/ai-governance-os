@@ -1,0 +1,12 @@
+== A4 · antes · 564 medidas (761 a 900 de 1 em 1, mais 390 e 1.440; dois temas; ponteiro fino e toque)
+dark · fino · passa da borda: 77 larguras, de 761 a 837 · pior: div.ent-adiar-m passa 77 px a 761
+dark · toque · passa da borda: 1 larguras, de 390 a 390 · pior: div.ent-adiar-m passa 79 px a 390
+light · fino · passa da borda: 77 larguras, de 761 a 837 · pior: div.ent-adiar-m passa 77 px a 761
+light · toque · passa da borda: 1 larguras, de 390 a 390 · pior: div.ent-adiar-m passa 79 px a 390
+  390 toque: cartão 16,374 · motivo [55,151,150,40] · confirmar [55,107,159,40] · adiar [277,151,51,40] · menu [277,195,160,130] · FORA: div.ent-adiar-m 79px, button 74px, button 74px, button 74px
+  768 fino: cartão 84,748 · motivo [352,47,150,28] · confirmar [189,47,159,28] · adiar [574,47,51,28] · menu [574,79,160,109] · FORA: div.ent-adiar-m 70px, button 65px, button 65px, button 65px
+  768 toque: cartão 252,748 · motivo [55,91,150,40] · confirmar [189,47,159,40] · adiar [277,91,51,40] · menu [277,135,160,130]
+  900 fino: cartão 84,880 · motivo [352,47,150,28] · confirmar [189,47,159,28] · adiar [574,47,51,28] · menu [574,79,160,109]
+  900 toque: cartão 252,880 · motivo [352,47,150,40] · confirmar [189,47,159,40] · adiar [55,91,51,40] · menu [55,135,160,130]
+  1440 fino: cartão 88,1416 · motivo [1032,11,150,28] · confirmar [869,11,159,28] · adiar [1254,11,51,28] · menu [1145,43,160,109]
+rede barrada (não saiu): nada

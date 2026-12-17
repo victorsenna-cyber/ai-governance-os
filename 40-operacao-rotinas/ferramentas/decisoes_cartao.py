@@ -116,10 +116,8 @@ def ler_cartao(did, cab, corpo):
     # "⟲ **Adendo DD/MM, HH:MM–HH:MM (Evolution):**" → "DD/MM, HH:MM–HH:MM" (a hora tem ':'; para no parêntese ou no fim do negrito)
     ad = re.findall(r"⟲ \*\*Adendo ([^*(]*?)\s*(?:\(|:?\*\*)", corpo)
     c["atualizado"] = ad[-1].strip(" ,") if ad else None
-    # apelidos para a aba antiga ainda aberta num navegador (plano §4.2; saem na limpeza seguinte)
-    for o in c["opcoes"]:
-        o["texto"] = o["rotulo"]
-    c["contexto"] = c["em_jogo"]
+    # 03/12/2026 (T-2026-11-12-011, plano §4.2): os apelidos opcoes[].texto e contexto saíram; a tela lê rotulo e em_jogo
+    # (projetos-nucleo.js só cai neles quando o campo novo falta, o que este leitor não produz mais)
     return c
 
 

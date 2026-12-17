@@ -24,6 +24,7 @@ Uso:
   python3 -X utf8 .../avisar-prazos.py --enviar --canal arquivo --saida X --estado Y  # ensaio de ponta a ponta, sem envio real
   --teste-prazo "texto"   acrescenta um prazo fictício vencendo hoje (nada é escrito no repo)
 
+Cartão aberto com prazo válido recebe um aviso de nascimento pelo ID, mesmo fora da janela dos prazos.
 Não repete no mesmo dia: a chave é tipo|conta|o_que|prazo, gravada em tarefas/log/AVISOS-PRAZOS.json só DEPOIS do
 envio dar certo. Simulação nunca marca, para não silenciar o aviso real. Prazo adiado é chave nova; prazo vencido
 volta a avisar no dia seguinte, de propósito.
@@ -48,6 +49,7 @@ _spec.loader.exec_module(painel)
 
 ESTADO = os.path.join(painel.TAREFAS, "log", "AVISOS-PRAZOS.json")
 DIAS_DE_HISTORICO = 7
+NASCIMENTOS_DECISAO = "nascimentos_decisao"
 ROTULO = {"marco": "marco", "task": "task", "decisao": "decisão", "receber": "a receber", "teste": "TESTE", "gatilho": "gatilho de plano"}
 
 
@@ -72,7 +74,7 @@ def coletar(payload):
     for t in painel.tasks():
         out.append(item("task", t["conta"], t["titulo"] or t["id"], t["prazo"], "", t["duro"]))
     for d in payload["decisoes"]:
-        out.append(item("decisao", d["conta"], d["titulo"] or d["id"], d["prazo"], OPERADOR))
+        out.append(dict(item("decisao", d["conta"], d["titulo"] or d["id"], d["prazo"], OPERADOR), id=d["id"]))
     for r in painel.financeiro()["a_receber"]:
         cp = r.get("contraparte") or "?"
         conta = next((n for n in nomes_ativas if painel.casa(n, cp)), cp)
@@ -113,10 +115,12 @@ def ler_estado(caminho):
         return {}
 
 
-def gravar_estado(caminho, estado, dia, chaves):
+def gravar_estado(caminho, estado, dia, chaves, nascimentos=()):
     estado[dia] = sorted(set(estado.get(dia, [])) | set(chaves))
     limite = (painel.hoje() - painel.dt.timedelta(days=DIAS_DE_HISTORICO)).isoformat()
-    estado = {k: v for k, v in estado.items() if k >= limite}
+    estado = {k: v for k, v in estado.items() if re.fullmatch(r"\d{4}-\d{2}-\d{2}", k) and k >= limite or k == NASCIMENTOS_DECISAO}
+    if nascimentos:
+        estado[NASCIMENTOS_DECISAO] = sorted(set(estado.get(NASCIMENTOS_DECISAO, [])) | set(nascimentos))
     os.makedirs(os.path.dirname(os.path.abspath(caminho)), exist_ok=True)
     io.open(caminho, "w", encoding="utf-8", newline="\n").write(json.dumps(estado, ensure_ascii=False, indent=1) + "\n")
 
@@ -134,6 +138,19 @@ def linha(i):
     extra = " · DURO" if i["duro"] else ""
     extra += f" · {i['dono']}" if i["dono"] and i["dono"] != OPERADOR else ""
     return f"- [{quando(i)}] {i['conta']} · {ROTULO[i['tipo']]}: {i['o_que']}{extra}"
+
+
+def nascimento(cartao):
+    prazo = cartao.get("prazo_texto") or cartao["prazo"]
+    linhas = [f'{cartao["id"]} · {cartao["conta"]} · prazo {prazo}', cartao["titulo"] or cartao["id"]]
+    if cartao.get("em_jogo"):
+        linhas.append(cartao["em_jogo"])
+    opcoes = cartao.get("opcoes") or []
+    linhas.extend(f'{opcao["letra"]}) {opcao["rotulo"]}' for opcao in opcoes)
+    recomendada = next((opcao for opcao in opcoes if opcao["letra"] == cartao.get("recomendado")), None)
+    if recomendada:
+        linhas.append(f'Recomendo {recomendada["letra"]}: {recomendada["rotulo"]}')
+    return "\n".join(linhas)
 
 
 def mensagem(novos, ruins, janela, dia):
@@ -216,12 +233,21 @@ def main():
     ja = set(estado.get(dia, []))
     todos = selecionar(itens, a.janela)
     novos = [i for i in todos if chave(i) not in ja]
-    ruins = ilegiveis(payload)
+    avisados = set(estado.get(NASCIMENTOS_DECISAO, []))
+    nascimentos = {
+        d["id"]: d for d in payload["decisoes"]
+        if d["id"] not in avisados and painel.iso(d.get("prazo"))
+    }
+    ruins = list(dict.fromkeys(r for r in ilegiveis(payload) if f"ilegível|{r}" not in ja))
     print(f"{len(todos)} prazo(s) na janela · {len(todos) - len(novos)} já avisado(s) hoje · {len(novos)} novo(s)")
-    if not novos:
+    if not (novos or ruins or nascimentos):
         print("nada novo a avisar")
         return 0
-    texto = mensagem(novos, ruins, a.janela, dia)
+    prazos = [i for i in novos if i.get("id") not in nascimentos]
+    blocos = [mensagem(prazos, ruins, a.janela, dia)] if prazos or ruins else []
+    if nascimentos:
+        blocos.append("CARTÕES NOVOS COM PRAZO\n\n" + "\n\n".join(nascimento(d) for d in nascimentos.values()))
+    texto = "\n\n".join(blocos)
 
     if not a.enviar:
         print("── SIMULAÇÃO: nada enviado, nada marcado ──")
@@ -235,8 +261,8 @@ def main():
     except Exception as e:  # noqa: BLE001  — falha de canal não marca nada, e a próxima rodada tenta de novo
         print(f"🔴 envio falhou por '{a.canal}': {e}. Nada marcado como avisado.", file=sys.stderr)
         return 1
-    gravar_estado(caminho, estado, dia, [chave(i) for i in novos])
-    print(f"✅ {len(novos)} prazo(s) avisado(s) por '{a.canal}'" + (" (ensaio: não chegou a ninguém)" if ensaio else ""))
+    gravar_estado(caminho, estado, dia, [chave(i) for i in novos] + [f"ilegível|{r}" for r in ruins], nascimentos)
+    print(f"✅ {len(prazos) + len(ruins)} prazo(s) e {len(nascimentos)} cartão(ões) novo(s) por '{a.canal}'" + (" (ensaio: não chegou a ninguém)" if ensaio else ""))
     return 0
 
 

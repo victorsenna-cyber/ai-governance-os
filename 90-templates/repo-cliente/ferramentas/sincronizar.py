@@ -34,7 +34,7 @@ for fluxo in (sys.stdout, sys.stderr):
 sys.dont_write_bytecode = True   # o import do verificar não deixa __pycache__ para trás (subiu ao GitHub em 30/10/2026)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 AMBIENTE = dict(os.environ, GIT_TERMINAL_PROMPT="0")   # hook nunca fica parado esperando senha
-IGNORAR = ["__pycache__/", "*.pyc"]                    # nunca vai ao GitHub, diga o .gitignore o que disser
+IGNORAR = ["__pycache__/", "*.pyc", "/.em-andamento"]
 
 
 def _raiz():
@@ -197,6 +197,18 @@ def main():
         # instalação): a raiz do git é a da casa, e sincronizar daqui publicaria a Governança inteira. Não faz nada.
         print("⏸ sincronizar: esta pasta ainda mora dentro da Governança Continuum, sem git próprio; "
               "quem a publica é o sincronizar da Governança. Nada feito.")
+        return
+    try:
+        os.lstat(os.path.join(RAIZ, ".em-andamento"))
+    except FileNotFoundError:
+        pass
+    except OSError as e:
+        falhar(f"sincronizar: não consegui verificar .em-andamento ({e}); repo pulado")
+        return
+    else:
+        print("sincronizar: repo pulado por .em-andamento")
+        if not hook:
+            sys.exit(1)
         return
     if os.name == "nt":
         git("config", "core.fileMode", "false", ok=True)

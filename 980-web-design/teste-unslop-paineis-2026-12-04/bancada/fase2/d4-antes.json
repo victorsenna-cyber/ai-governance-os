@@ -1,0 +1,134 @@
+{
+ "gaveta": {
+  "n": 5,
+  "lst": [
+   {
+    "html": "<button type=\"button\" class=\"grupo\" data-sis-grupo-btn=\"\" aria-expanded=\"true\" aria-controls=\"sis-g-visa-o\" aria-label=\"Visão\"><span>Visão</span><b class=\"sis-g",
+    "w": 255,
+    "h": 23.2,
+    "display": "flex",
+    "minH": "0px",
+    "height": "23.1875px",
+    "pad": "4px 12px 6px",
+    "pai": "DIV.sis-g"
+   },
+   {
+    "html": "<button type=\"button\" class=\"grupo\" data-sis-grupo-btn=\"\" aria-expanded=\"true\" aria-controls=\"sis-g-agir\" aria-label=\"Agir\"><span>Agir</span><b class=\"sis-g-n s",
+    "w": 255,
+    "h": 33.2,
+    "display": "flex",
+    "minH": "0px",
+    "height": "33.1875px",
+    "pad": "14px 12px 6px",
+    "pai": "DIV.sis-g"
+   },
+   {
+    "html": "<button type=\"button\" class=\"grupo\" data-sis-grupo-btn=\"\" aria-expanded=\"true\" aria-controls=\"sis-g-clientes-e-vendas\" aria-label=\"Clientes e vendas\"><span>Clie",
+    "w": 255,
+    "h": 33.2,
+    "display": "flex",
+    "minH": "0px",
+    "height": "33.1875px",
+    "pad": "14px 12px 6px",
+    "pai": "DIV.sis-g"
+   }
+  ],
+  "regras": []
+ },
+ "classificar": {
+  "n": 1,
+  "lst": [
+   {
+    "html": "<a class=\"cx-link\" href=\"#lancamentos\" data-busca=\"conciliar\" data-mes=\"tudo\">Classificar</a>",
+    "w": 66.4,
+    "h": 18,
+    "display": "inline",
+    "minH": "0px",
+    "height": "auto",
+    "pad": "0px",
+    "pai": "SPAN."
+   }
+  ],
+  "regras": [
+   "inline | .cx-link { border: 0px; background: none; padding: 0px; font: inherit; color: var(--fg); text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }"
+  ]
+ },
+ "marcos": {
+  "n": 12,
+  "lst": [
+   {
+    "html": "<li class=\"feito\" data-onb-etapa=\"Padaria Trigo Fino|kickoff\" role=\"button\" tabindex=\"0\" aria-expanded=\"false\" aria-label=\"Kickoff: feito. Abrir o porquê\"><i></",
+    "w": 324,
+    "h": 26,
+    "display": "grid",
+    "minH": "26px",
+    "height": "26px",
+    "pad": "0px",
+    "pai": "OL.sis-passos-v"
+   },
+   {
+    "html": "<li class=\"feito\" data-onb-etapa=\"Padaria Trigo Fino|passagem_interna\" role=\"button\" tabindex=\"0\" aria-expanded=\"false\" aria-label=\"Passagem interna: feito. Abr",
+    "w": 324,
+    "h": 26,
+    "display": "grid",
+    "minH": "26px",
+    "height": "26px",
+    "pad": "0px",
+    "pai": "OL.sis-passos-v"
+   },
+   {
+    "html": "<li class=\"feito\" data-onb-etapa=\"Padaria Trigo Fino|plano\" role=\"button\" tabindex=\"0\" aria-expanded=\"false\" aria-label=\"Plano de 30 dias: feito. Abrir o porquê",
+    "w": 324,
+    "h": 26,
+    "display": "grid",
+    "minH": "26px",
+    "height": "26px",
+    "pad": "0px",
+    "pai": "OL.sis-passos-v"
+   }
+  ],
+  "regras": []
+ },
+ "ent-sel": {
+  "n": 2,
+  "lst": [
+   {
+    "html": "<input type=\"checkbox\" class=\"ent-sel\" data-ent-sel=\"E-002\" aria-label=\"Selecionar Plano de 30 dias\">",
+    "w": 22,
+    "h": 22,
+    "display": "block",
+    "minH": "auto",
+    "height": "22px",
+    "pad": "0px",
+    "pai": "LI.ent-l"
+   },
+   {
+    "html": "<input type=\"checkbox\" class=\"ent-sel\" data-ent-sel=\"E-001\" aria-label=\"Selecionar Relatório mensal de novembro\">",
+    "w": 22,
+    "h": 22,
+    "display": "block",
+    "minH": "auto",
+    "height": "22px",
+    "pad": "0px",
+    "pai": "LI.ent-l"
+   }
+  ],
+  "regras": []
+ },
+ "sem-d0": {
+  "n": 1,
+  "lst": [
+   {
+    "html": "<a href=\"#onboarding\" data-onb-ir=\"Oficina Pé na Estrada\">início: sem D0</a>",
+    "w": 71.2,
+    "h": 14,
+    "display": "inline",
+    "minH": "0px",
+    "height": "auto",
+    "pad": "0px",
+    "pai": "P.pj-meta"
+   }
+  ],
+  "regras": []
+ }
+}

@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta, timezone
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -9,6 +10,7 @@ from unittest.mock import patch
 from leitores_entregas_locais import (MEDICAO, N0, PRODUCAO, desfecho, medicao_entregue,
                                        medicao_esperada, n0_devidos)
 from leitores_fila_local import TAREFAS
+from coletar_controles import conciliar
 
 ID = "T-2026-11-26-100"
 JANELA = datetime(2026, 11, 26, 9, tzinfo=timezone.utc)
@@ -69,10 +71,18 @@ class EntregasLocais(unittest.TestCase):
                     "| **total** | 1 | 10 | 20 | 30 | 40 | **100** |\n"
                     "**total: 345 caracteres (~98 tokens)**\n")
         task = self.repo / TAREFAS / "entregue" / (MEDICAO.upper() + ".md")
-        self.gravar(task, self.resultado("entregue"))
+        self.gravar(task, self.resultado("entregue", verificado="sem"))
         self.assertIsNone(medicao_entregue(self.repo, JANELA, AGORA, CHAVE))
-        self.gravar(task, self.resultado("entregue") + "- 2026-11-26 06:01 · verificação: ✅ nada a propagar\n")
-        self.assertEqual(medicao_entregue(self.repo, JANELA, AGORA, CHAVE)[0], esperado)
+        self.gravar(task, self.resultado("entregue"))
+        valores, _, provas = medicao_entregue(self.repo, JANELA, AGORA, CHAVE)
+        self.assertEqual(valores, esperado)
+        self.assertEqual(set(provas), {"medicao_de_contexto", "teto_confirmado"})
+        perfil = Path(__file__).with_name("perfis-coleta-lote-4.json")
+        alternativas = [set(p) for p in json.loads(perfil.read_text("utf-8"))[MEDICAO]]
+        self.assertFalse(conciliar({"id":"v"}, {"id":("v",provas)}, alternativas, "sim"))
+        self.assertTrue(conciliar({"id":"v"}, {"id":("v",{})}, alternativas, "sim"))
+        self.gravar(task, self.resultado("entregue").replace("06:01","03:00"))
+        self.assertIsNone(medicao_entregue(self.repo, JANELA, AGORA, CHAVE))
 
 
 if __name__ == "__main__":

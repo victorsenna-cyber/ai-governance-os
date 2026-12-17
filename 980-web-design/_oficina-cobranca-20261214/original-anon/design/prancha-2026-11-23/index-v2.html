@@ -1,0 +1,64 @@
+﻿<!doctype html>
+<html lang="pt-BR" data-tema="marinho" data-modo="claro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Revisão da interface · Qxfaby</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="v2/prancha.css">
+  <script defer src="v2/prancha.js"></script>
+</head>
+<body>
+  <header class="cabecalho">
+    <img src="../logo-qxfabe.png" alt="Qxfaby">
+    <nav aria-label="Documentos da revisão"><a href="index-v1.html">Abrir v1</a><a href="LEIA.md">Fatias de implementação</a></nav>
+  </header>
+  <main>
+    <header class="abertura">
+      <div><p class="rotulo">Sistema Qxfaby · 23 nov 2026</p>
+        <h1>Revisão da interface</h1>
+        <p>O Astryx, da Meta, orienta o uso de espaço, cantos e níveis de informação. As medidas vêm dos tokens da Qxfaby.</p>
+        <a class="referencia" href="https://github.com/meta/astryx" target="_blank" rel="noopener">Referência do plano · Astryx ↗</a>
+      </div>
+      <section class="regua" aria-label="O que mudou da v1 para a v2">
+        <h2>Da v1 para a v2</h2>
+        <dl>
+          <div><dt>Botão</dt><dd><s>12</s><span>4 px</span></dd></div>
+          <div><dt>Cartão</dt><dd><s>16</s><span>8 px</span></dd></div>
+          <div><dt>Destaque</dt><dd><s>20</s><span>12 px</span></dd></div>
+        </dl>
+        <p>As linhas passam de 16 para 12 px de respiro vertical. Lemos o “X” como fechar o detalhe. Ele devolve o foco à linha de origem.</p>
+      </section>
+    </header>
+    <details class="principios" open><summary>Oito princípios do redesenho</summary>
+      <ol>
+        <li>O destaque da tela reúne a tarefa e seu número de referência.</li>
+        <li>Botões têm raio de 4 px, cartões de 8 px e destaques de 12 px.</li>
+        <li>Linhas usam 12 px de respiro vertical. Entre grupos, a distância chega a 24 px.</li>
+        <li>Cliente, produto e quantidade se alinham para leitura rápida da fila.</li>
+        <li>O formulário abre sobre a carga escolhida e preserva a posição na lista.</li>
+        <li>O X e a tecla Esc fecham o detalhe e devolvem o foco ao acionador.</li>
+        <li>A tela atual fica marcada no menu. O alvo de toque mede pelo menos 44 px.</li>
+        <li>Fonte, horário, vazio, carregamento e falha aparecem junto ao dado correspondente.</li>
+      </ol>
+    </details>
+    <section class="comparacao" aria-labelledby="titulo-comparacao">
+      <div class="cab-comparacao"><h2 id="titulo-comparacao">Antes × depois</h2><span class="amostra">Mesmo recorte · Dados fictícios</span></div>
+      <div class="ferramentas">
+        <div class="telas" role="group" aria-label="Escolher tela"><button type="button" data-tela="hoje">Hoje</button><button type="button" data-tela="entregas" aria-pressed="true">Entregas</button><button type="button" data-tela="ligar">Ligar</button><button type="button" data-tela="mais">Mais</button></div>
+        <div class="opcoes">
+          <label>Largura<select id="largura"><option value="390">390 px</option><option value="1440">1.440 px</option></select></label>
+          <label>Modo<select id="modo"><option value="claro">Claro</option><option value="escuro">Escuro</option></select></label>
+          <label id="rotulo-estado" hidden>Estado da lista<select id="estado"><option value="dados">Com dados</option><option value="vazio">Vazio</option><option value="carregando">Carregando</option><option value="erro">Erro</option></select></label>
+        </div>
+      </div>
+      <p id="nota" aria-live="polite"></p>
+      <div class="par">
+        <article><header><div><span>Antes</span><h3>Sistema atual</h3></div><a target="_blank" rel="noopener">Ampliar ↗</a></header><div class="visor"><iframe title="Antes"></iframe></div></article>
+        <article><header><div><span>Depois · v2</span><h3>Redesenho proposto</h3></div><a target="_blank" rel="noopener">Ampliar ↗</a></header><div class="visor"><iframe title="Depois"></iframe></div></article>
+      </div>
+      <p class="rodape">Role dentro de cada quadro. No celular, deslize para alternar os lados. Ampliar abre a tela na largura da janela. Chamadas, anexos e envios são ilustrativos.</p>
+    </section>
+  </main>
+</body></html>
+

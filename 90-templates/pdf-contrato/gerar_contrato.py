@@ -74,7 +74,7 @@ NOTA_MINUTA = re.compile(r"(?m)^>\s*\*\*Nota da minuta.*\n?")
 LINHA_ASSINATURA = re.compile(r"_{5,}")
 MARCA_ASSIN = "@@ASSINATURAS%d@@"
 DOCUMENTO = re.compile(r"\d{3}\.\d{3}\.\d{3}-\d{2}|\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}")   # CPF e CNPJ não se partem na linha
-NUMERO = re.compile(r"^((?:\d+(?:\.\d+)*(?:-[a-z]+)?\.)|(?:[a-z]\)))\s+")
+NUMERO = re.compile(r"^((?:\d+(?:-[A-Z])?(?:\.\d+)*(?:-[a-z]+)?\.)|(?:[a-z]\)))\s+")   # 16/12/2026: aceita "2-A.1." (cláusula inserida sem renumerar)
 PARTE = re.compile(r"^<strong>[A-ZÀ-Ý][A-ZÀ-Ý /]+:</strong>")
 
 

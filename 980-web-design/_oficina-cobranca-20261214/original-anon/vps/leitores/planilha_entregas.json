@@ -1,0 +1,23 @@
+{
+  "_leia": "Mapa da aba de entregas para o banco. Os nomes das colunas são A CONFIRMAR na planilha real (24/10/2026). Ajuste aqui, nunca no código.",
+  "aba": "entregas",
+  "linha_cabecalho": 1,
+  "colunas": {
+    "cliente": "Cliente",
+    "produto": "Produto",
+    "quantidade": "Quantidade",
+    "data_prevista": "Data",
+    "data_saida": "Saída",
+    "status": "Status",
+    "contato": "Contato",
+    "localizacao": "Localização"
+  },
+  "status": {
+    "": "a_entregar",
+    "entregue": "entregue",
+    "ok": "entregue",
+    "saiu": "saiu",
+    "retirar": "retirada_pendente",
+    "cancelado": "cancelada"
+  }
+}

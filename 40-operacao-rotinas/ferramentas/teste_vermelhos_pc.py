@@ -48,8 +48,7 @@ class RotinasLocais(unittest.TestCase):
         caminho.write_text("\n".join(secoes), encoding="utf-8")
         self.assertIn("Calendar", v.conferir_brief(self.pasta, self.agora))
 
-    def test_cartoes_reais_estao_aptos_e_preservam_proxima_recorrencia(self):
-        origem = Path(__file__).resolve().parents[1] / "tarefas" / "fila"
+    def test_cartoes_de_seguranca_e_brief_preservam_proxima_recorrencia(self):
         tar = self.pasta / "tarefas"
         pastas = {nome: str(tar / nome) for nome in d.PASTAS}
         for p in pastas.values():
@@ -57,7 +56,10 @@ class RotinasLocais(unittest.TestCase):
         with patch.multiple(d, PASTAS=pastas, agora=lambda: self.agora, cumpridas=lambda: {"T-2026-10-28-016"}):
             for id_, nivel in (("T-2026-11-16-038", "N0"), ("T-2026-10-27-002", "N3")):
                 arq = Path(pastas["fila"]) / f"{id_}.md"
-                t = d.Task(origem / arq.name)
+                arq.write_text(f"---\nid: {id_}\nnivel_minimo: {nivel}\nrecorrencia: diaria\n"
+                               "estado: pronta\nverificacao: python3 verificar_rotina_local.py\n---\n"
+                               "## Pronto quando\nProva local.\n", encoding="utf-8")
+                t = d.Task(arq)
                 self.assertTrue(t.pronto_quando)
                 self.assertIn("verificar_rotina_local.py", t.get("verificacao"))
                 self.assertEqual(t.get("nivel_minimo"), nivel)
@@ -65,11 +67,12 @@ class RotinasLocais(unittest.TestCase):
                 t.set("agendada_para", self.agora.isoformat(timespec="minutes"))
                 t.salvar()
                 self.assertTrue(d.deve_recorrer(t, "falhou"))
-                self.assertEqual(d.deve_recorrer(t, "revisao"), nivel == "N3")
+                self.assertTrue(d.deve_recorrer(t, "revisao"))
+                t.mover("revisao")
                 d.recorrer(t)
                 self.assertEqual(d.Task(arq).get("agendada_para"), "2026-11-27T05:00")
             self.assertFalse(d.deve_recorrer({}, "falhou"))
-            self.assertTrue(d.deve_recorrer({}, "entregue"))
+            self.assertFalse(d.deve_recorrer({}, "entregue"))
 
 
 if __name__ == "__main__":

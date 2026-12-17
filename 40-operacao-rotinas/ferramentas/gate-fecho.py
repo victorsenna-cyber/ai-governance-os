@@ -37,6 +37,10 @@ LOG = os.path.join(RAIZ, "40-operacao-rotinas", "tokens", "GATE-FECHO.jsonl")
 OFERTA = re.compile(
     r"(fa[çc]o (agora|isso|j[áa]|eu)\b[^.\n]{0,40}\?|quer que eu\b|querem que eu\b|deseja que eu\b|posso (fazer|corrigir|seguir|aplicar|criar|mover|rodar|ajustar|levar|incluir|atualizar|consertar)\b[^.\n]{0,80}\?"
     r"|prossigo\?|sigo\?|sigo com\b[^.\n]{0,60}\?|aplico\?|corrijo\?|fa[çc]o\?|manda(r)? ver\?|bora\?|topa\?|se quiser,? (eu )?(fa[çc]o|corrijo|sigo|aplico|levo|crio)"
+    # destilação de decisões: o pedido de licença para ligar ou conectar algo reversível («Posso ligar o terminal X ao Y?»,
+    # «Preciso da sua aprovação para ligar») passava pelo gate; o autonomia.py classifica esses atos como reversíveis (R).
+    r"|posso (ligar|conectar|religar|desligar|ativar|reiniciar|instalar|abrir|fechar|trocar)\b[^.\n]{0,80}\?"
+    r"|preciso da (sua )?(aprova[çc][ãa]o|autoriza[çc][ãa]o|palavra|ok) para (ligar|conectar|religar|desligar|ativar|reiniciar|instalar)\b"
     r"|me (avisa|diz|fala) se (quer|quiser|devo)|(uma |a |essa )?decis[ãa]o [ée] (sua|tua|do operador)\b|devo (seguir|fazer|aplicar|corrigir)\b[^.\n]{0,60}\?|quer[^.\n]{0,30}que (eu )?(fa[çc]a|corrija|siga|aplique)|fa[çc]o agora\b)",
     re.I)
 LISTA = re.compile(

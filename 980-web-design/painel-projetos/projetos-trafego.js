@@ -286,6 +286,7 @@ function montarTrafego(host, { sb, hoje, faltaNoBanco, naoLigado }) {
     const margem = 50, topo = 18, base = 172, altura = 199;
     let largura, passo, x, yResultado, indice = -1;
     const mostrar = (i) => {
+      if (!x || !Number.isFinite(i)) return;   // toque ou tecla antes do primeiro desenho
       indice = i;
       const p = pontos[i];
       const cursor = svg.querySelector('.trafego-ponto-ativo');
@@ -300,7 +301,11 @@ function montarTrafego(host, { sb, hoje, faltaNoBanco, naoLigado }) {
       dica.textContent = '';
     };
     function desenharGrafico() {
-      largura = Math.max(1, Math.round(quadro.clientWidth));
+      // quadro ainda sem largura (montado antes do layout): não desenha; o ResizeObserver faz o primeiro desenho.
+      // 06/12/2026: a guarda cobre também a largura menor que as duas margens (fim − margem < 0 ainda dava barra negativa)
+      const medida = Math.round(quadro.clientWidth);
+      if (medida <= 2 * margem) return;
+      largura = medida;
       const fim = largura - margem;
       passo = (fim - margem) / pontos.length;
       x = (i) => margem + passo * (i + .5);

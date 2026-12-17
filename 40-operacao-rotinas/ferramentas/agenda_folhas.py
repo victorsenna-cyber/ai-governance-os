@@ -6,12 +6,13 @@ agenda_folhas.py — call na agenda do operador sem a folha dele em PDF vira tas
 Por quê: a regra "toda call ganha a folha do operador em PDF (modelo 11), sem ele pedir" (`CLAUDE.md` §6) é só
 texto enquanto ninguém abre a tarefa. "Call na agenda sem folha é tarefa aberta" precisa de quem a abra: este script.
 
-O que faz: lê a agenda pelo `agenda.py` (Edge Function `agenda`), pega as calls das próximas N horas (link de call no
-evento, ou "call", "reunião", "meet" no título; dia todo fica fora) que não têm PDF na descrição e, com --abrir-task,
-abre uma task N4 na fila por evento (sem duplicar: mesmo título em triagem/fila/executando/revisao/decisao não reabre).
-Se a folha já existe em `clientes|parceiros/<Conta>/00 - roteiros calls/<dia>*/` de uma conta cujo nome aparece no
-título, a task pede só o caminho na descrição (é o que acende o botão PDF da tela Agenda). Não convida nem avisa
-ninguém (item 3 da lista fechada).
+O que faz: lê a agenda pelo `agenda.py` (Edge Function `agenda`), pega as reuniões das próximas N horas (link de
+videochamada no evento, ou "call", "reunião", "semanal" no título; prazo, entrega e dia todo ficam fora) que não têm PDF
+na descrição e, com --abrir-task, abre uma task N4 na fila por evento (sem duplicar: mesmo título em
+triagem/fila/executando/revisao/decisao não reabre). Se a folha já existe em `clientes|parceiros/<Conta>/00 - roteiros
+calls/<dia>*/` de uma conta cujo nome aparece no título, ou fora da pasta padrão como PDF "folha…" com a data do evento e
+um nome próprio do título, a task pede só o caminho na descrição (é o que acende o botão PDF da tela Agenda). Não
+convida nem avisa ninguém (item 3 da lista fechada).
 
 Feito para rodar uma vez por dia, de madrugada, por uma task recorrente N0 (ex.: `Abrir a folha das calls sem PDF (diária)`).
 
@@ -20,16 +21,22 @@ Feito para rodar uma vez por dia, de madrugada, por uma task recorrente N0 (ex.:
 """
 import argparse, datetime, glob, io, json, os, re, sys, tempfile, unicodedata
 from pathlib import Path
+from urllib.parse import urlsplit
 
 RAIZ = Path(__file__).resolve().parents[2]
 TAREFAS = RAIZ / "40-operacao-rotinas" / "tarefas"
 PASTA_CALLS = "00 - roteiros calls"
-EH_CALL = re.compile(r"\bcall\b|\breuni[aã]o\b|\bmeet\b", re.I)
+EH_CALL = re.compile(r"\b(?:call|reuni[aã]o|semanal)\b", re.I)
+MARCO = re.compile(r"\b(?:pront[oa]s?|prazos?|entregar|vence)\b", re.I)
+VIDEO = ("meet.google.com", "zoom.us", "teams.microsoft.com", "teams.live.com", "webex.com", "meet.jit.si")
 BSB = datetime.timezone(datetime.timedelta(hours=-3))
 
 
 def _normal(s):
     return "".join(c for c in unicodedata.normalize("NFD", (s or "").lower()) if unicodedata.category(c) != "Mn")
+
+
+GENERICAS = {"call", "reuniao", "semanal", "comercial", "folha", "com", "app"}
 
 
 def folha_no_repo(ev, raiz=RAIZ):
@@ -43,6 +50,23 @@ def folha_no_repo(ev, raiz=RAIZ):
                 pdfs = sorted(glob.glob(os.path.join(pasta, "*.pdf")))
                 if pdfs:
                     return Path(pdfs[0]).relative_to(raiz).as_posix()
+    return _folha_por_nome(ev, titulo, raiz)
+
+
+def _folha_por_nome(ev, titulo, raiz):
+    """Folha fora da pasta padrão (entregáveis, prospect): PDF "folha…" com a data do evento e um nome próprio do título."""
+    dia = ev.get("dia") or ""
+    if len(dia) != 10:
+        return None
+    datas = (dia, f"{dia[8:]}-{dia[5:7]}")
+    nomes = {_normal(p) for p in re.findall(r"[A-ZÀ-Ý][a-zà-ÿ]{2,}", ev.get("titulo") or "")} - GENERICAS
+    for base in ("clientes", "parceiros", "networking", "30-comercial/assessoria-prospects"):
+        for nivel in ("*", "*/*", "*/*/*"):
+            for pdf in sorted(glob.glob(str(Path(raiz) / base / nivel / "[Ff]olha*.pdf"))):
+                arquivo = _normal(Path(pdf).stem)
+                palavras = set(re.split(r"[^a-z0-9]+", arquivo))
+                if nomes & palavras and (any(d in arquivo for d in datas) or Path(pdf).parent.name.startswith(dia)):
+                    return Path(pdf).relative_to(raiz).as_posix()
     return None
 
 
@@ -50,9 +74,13 @@ def calls_sem_folha(eventos, raiz=RAIZ):
     """[(evento, folha_no_repo ou None)] das calls sem PDF na descrição."""
     faltam = []
     for ev in eventos:
-        if ev.get("dia_todo") or not (ev.get("link_call") or EH_CALL.search(ev.get("titulo") or "")):
+        titulo = ev.get("titulo") or ""
+        if ev.get("dia_todo") or MARCO.search(titulo):
             continue
-        if ev.get("pdfs"):
+        link = urlsplit(ev.get("link_call") or "")
+        host = (link.hostname or "").rstrip(".")
+        video = link.scheme in ("http","https") and any(host == d or host.endswith("."+d) for d in VIDEO)
+        if ev.get("pdfs") or not (video or EH_CALL.search(titulo)):
             continue
         faltam.append((ev, folha_no_repo(ev, raiz)))
     return faltam
@@ -173,6 +201,13 @@ def teste():
         confere("dia todo fica fora", "f" not in ids)
         existente = dict((e["id"], x) for e, x in faltam).get("b")
         confere("folha no repo achada pelo nome da conta no título", bool(existente) and existente.endswith("Folha-call-Teste.pdf"))
+        solta = raiz / "30-comercial" / "assessoria-prospects" / "ana-prospect"
+        solta.mkdir(parents=True)
+        (solta / "Folha-call-Ana-01-12.pdf").write_bytes(b"%PDF-1.4")
+        ana = {"titulo": "Call com Ana Souza", "dia": "2026-12-01"}
+        confere("folha fora da pasta padrão achada por nome e data", bool(folha_no_repo(ana, raiz)))
+        confere("folha de outro dia não serve", folha_no_repo({**ana, "dia": "2026-12-02"}, raiz) is None)
+        confere("folha de outra pessoa não serve", folha_no_repo({**ana, "titulo": "Call com Bia Souza"}, raiz) is None)
         confere("sem folha no repo, nenhum caminho", dict((e["id"], x) for e, x in faltam).get("a") is None)
         r1 = abrir_task(evs[0], None, tarefas, tid="T-2026-12-01-001")
         r2 = abrir_task(evs[0], None, tarefas, tid="T-2026-12-01-002")

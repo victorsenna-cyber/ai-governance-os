@@ -138,17 +138,15 @@ def medicao_entregue(repo, janela, agora, chave, inicio=None):
         registro = task.read_text("utf-8-sig").rpartition("\n## Log")[2]
         for m in FIM.finditer(registro):
             em = datetime.strptime(m[1], "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
-            if em_janela(em, janela, agora, inicio) and m[2] == "N0" and m[3] == "True":
-                prefixo = f"- {m[1]} · verificação:"
-                prova = next((l for l in registro[m.end():].splitlines()
-                              if l.startswith(prefixo) and "nada a propagar" in l), None)
-                if prova:
-                    medida = (tuple(int(x.replace(".", "")) for x in total.groups()),
-                              int(contexto[1].replace(".", "")))
-                    return medida, max(em, mtime(arq)), {
-                        "medicao_de_contexto": digest_arq(arq),
-                        "propagacao_confirmada": digest(prova, chave=chave),
-                    }
+            if (em_janela(em, janela, agora, inicio) and m[2] == "N0"
+                    and m[3] == "True" and m[4] == pasta):
+                # O cartão verifica o teto. A propagação tem outro produtor e outra janela.
+                medida = (tuple(int(x.replace(".", "")) for x in total.groups()),
+                          int(contexto[1].replace(".", "")))
+                return medida, max(em, mtime(arq)), {
+                    "medicao_de_contexto": digest_arq(arq),
+                    "teto_confirmado": digest(m[0], chave=chave),
+                }
     return None
 
 

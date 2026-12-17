@@ -64,11 +64,15 @@ def cartoes(texto):
         frente = re.split(r"^\*\*Lastro:\*\*", corpo, maxsplit=1, flags=re.M)[0]
         rec = re.search(r"\*\*Recomendação:\*\*\s*([A-C])", frente)
         ma = re.search(r"aberta\s*:\s*(\d{4}-\d{2}-\d{2} \d{2}:\d{2})", cab)
-        resp = re.search(r"^- \*\*(\d{4}-\d{2}-\d{2} \d{2}:\d{2})\*\* · (escolha literal: \*\*([A-C]|veto|adiar)\*\*|resposta livre)", corpo, re.M)
+        # 03/12/2026 (T-2026-11-12-011): aceita a hora aproximada da sessão ("2026-11-12 ~21:50")
+        resp = re.search(r"^- \*\*(\d{4}-\d{2}-\d{2}) ~?(\d{2}:\d{2})\*\* · (escolha literal: \*\*([A-C]|veto|adiar)\*\*|resposta livre)", corpo, re.M)
+        mp = re.search(r"prazo\s*:\s*(\d{4}-\d{2}-\d{2})", cab)
         out.append(dict(id=did, formato="novo" if re.search(r"^\*\*Em jogo:\*\*", frente, re.M) else "antigo",
                         aberta=_hora(ma.group(1)) if ma else None, recomendado=rec.group(1) if rec else None,
-                        respondido=_hora(resp.group(1)) if resp else None,
-                        escolha=(resp.group(3) or "LIVRE") if resp else None, face=frente.strip()))
+                        respondido=_hora(resp.group(1) + " " + resp.group(2)) if resp else None,
+                        escolha=(resp.group(4) or "LIVRE") if resp else None, face=frente.strip(),
+                        # fechado sem linha legível (✅ no cabeçalho: respondido na sessão sem hora, resolvido pelo fato) não é "aberto"
+                        fechado=bool(resp) or "✅" in m.group(0).partition("\n")[0], com_data=bool(mp)))
     return out
 
 
@@ -139,8 +143,9 @@ def medir(agora=None):
         c["seguiu"] = c["escolha"] == c["recomendado"]
         linhas.append(c)
     n = len(linhas)
-    abertos_72 = [c for c in novos if not c["respondido"] and (agora - c["aberta"]).total_seconds() > 72 * 3600]
-    r = dict(n=n, novos=len(novos), pendentes=len(novos) - len(resp), agora=agora, fim_janela=fim_janela,
+    # 03/12/2026: "nenhum com data acima de 72 h" (plano §5.2) — só cartão com prazo em data e ainda aberto de fato
+    abertos_72 = [c for c in novos if not c["fechado"] and c["com_data"] and (agora - c["aberta"]).total_seconds() > 72 * 3600]
+    r = dict(n=n, novos=len(novos), pendentes=sum(not c["fechado"] for c in novos), agora=agora, fim_janela=fim_janela,
              fechou=(n >= JANELA_N or agora >= fim_janela),
              e1=sum(c["e1"] for c in linhas), e2=sum(c["horas"] <= 24 for c in linhas), e2_72=sum(c["horas"] > 72 for c in linhas) + len(abertos_72),
              e3=sum(c["e3"] for c in linhas), e4=sum(c["e4"] for c in linhas), seguiu=sum(c["seguiu"] for c in linhas),

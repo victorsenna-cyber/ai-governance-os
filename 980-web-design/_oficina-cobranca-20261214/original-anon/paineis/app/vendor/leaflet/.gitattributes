@@ -1,0 +1,2 @@
+# Leaflet vai byte a byte como veio do npm (leaflet.css e LICENSE têm CRLF): sem conversão de fim de linha, o SHA512SUMS confere na VPS.
+* -text

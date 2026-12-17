@@ -16,7 +16,7 @@ Conflitos:
   qualquer outro      → a mescla é desfeita, nada se perde, e o conflito é reportado
 
   5. repositórios vivos de cliente: para cada um listado em
-     clientes/<Conta>/[<pasta>/]repositorios.json → clona se faltar, acerta o remoto,
+     clientes/<Conta>/[<pasta>/]repositorios.json → respeita .em-andamento, clona se faltar, acerta o remoto,
      copia as ferramentas de 90-templates/repo-cliente/ferramentas/ e roda o sincronizar.py dele
      (vetos de dado sensível, commit, mescla, publicação). Falha num deles não para a Governança.
 
@@ -25,9 +25,12 @@ Rodado pelos hooks do .claude/settings.json (SessionStart e Stop) e à mão:
   --hook   modo hook: lê o JSON do Claude Code no stdin; em conflito no Stop,
            sai com código 2 para o Claude resolver (uma vez — sem laço)
   --sem-push   commita e mescla, mas não publica
+  --forcar-repo NOME   modo exclusivo: publica só o repositório indicado, depois de retirado o .em-andamento
 """
 import io, json, os, subprocess, sys, time, socket
+from datetime import datetime
 from pathlib import Path
+from stat import S_ISREG
 
 # console do Windows em cp1252 quebrava no "✅" do print final, depois do push feito (mesmo conserto do verificar-propagacao.py)
 if hasattr(sys.stdout, "reconfigure"):
@@ -198,14 +201,59 @@ def repos_de_cliente():
     return achados
 
 
-def sincronizar_repos_cliente(carimbo, onde, sem_push=False):
+def aviso_em_andamento(pasta):
+    """Marcador .em-andamento na raiz do repo vivo: alguém está trabalhando nele; a sincronia pula esse repo."""
+    marcador = Path(pasta) / ".em-andamento"
+    try:
+        estado = marcador.lstat()
+    except FileNotFoundError:
+        return None
+    except OSError:
+        return ".em-andamento não pôde ser verificado; dono e idade desconhecidos"
+
+    agora = time.time()
+    dono = "desconhecido"
+    desde = estado.st_mtime
+    detalhe = ""
+    try:
+        if not S_ISREG(estado.st_mode):
+            raise ValueError("esperado um arquivo regular")
+        dados = json.loads(marcador.read_text(encoding="utf-8"))
+        dono = " ".join(dados["quem"].split()) or dono
+        inicio = datetime.fromisoformat(dados["desde"].replace("Z", "+00:00"))
+        if inicio.utcoffset() is None:
+            raise ValueError("desde exige fuso horário")
+        desde = inicio.timestamp()
+    except (AttributeError, KeyError, OSError, OverflowError, TypeError, ValueError):
+        detalhe = " (marcador inválido ou ilegível; idade pela data do arquivo)"
+    idade = max(0, agora - desde)
+    horas, minutos = divmod(int(idade // 60), 60)
+    velho = " — marcador velho (>12 h)" if idade > 12 * 3600 else ""
+    return f".em-andamento de {dono}, idade {horas} h {minutos:02d} min{velho}{detalhe}"
+
+
+def sincronizar_repos_cliente(carimbo, onde, sem_push=False, somente_repo=None):
     linhas = []
-    for base, r in repos_de_cliente():
+    repos = repos_de_cliente()
+    if somente_repo is not None:
+        repos = [(base, r) for base, r in repos
+                 if base is not None and (r.get("nome") or r.get("pasta")) == somente_repo]
+        if not repos:
+            raise RuntimeError(f"repositório não encontrado: {somente_repo}")
+        if len(repos) > 1:
+            raise RuntimeError(f"nome de repositório ambíguo: {somente_repo}")
+    for base, r in repos:
         nome = r.get("nome") or r.get("pasta", "?")
         try:
             if base is None:
                 raise RuntimeError(f"registro ilegível: {r.get('erro')}")
             pasta = os.path.join(base, r["pasta"])
+            aviso = aviso_em_andamento(pasta)
+            if aviso is not None:
+                if somente_repo is not None:
+                    raise RuntimeError(f"{aviso}; o dono deve retirar o marcador ao encerrar a tarefa")
+                linhas.append(f"   ↳ {nome}: pulado — {aviso}")
+                continue
             rel = os.path.relpath(pasta, RAIZ).replace("\\", "/")
             if git("check-ignore", "-q", rel + "/", ok=True).returncode != 0:
                 raise RuntimeError(f"{rel}/ não está no .gitignore da Governança: pulado, para não virar gitlink")
@@ -251,13 +299,30 @@ def sincronizar_repos_cliente(carimbo, onde, sem_push=False):
             p = subprocess.run(cmd, cwd=pasta, capture_output=True, text=True, encoding="utf-8",
                                errors="replace", env=dict(SEM_PROMPT, PYTHONUTF8="1"), timeout=150)
             saida = [l for l in ((p.stdout or "") + (p.stderr or "")).strip().splitlines() if l.strip()]
+            if somente_repo is not None and p.returncode:
+                raise RuntimeError(" ".join(saida[-6:]) or f"sincronizador saiu com código {p.returncode}")
             linhas.append(f"   ↳ {nome}: " + (" ".join(saida[-6:]) if p.returncode else (saida[-1] if saida else "sem saída")))
         except Exception as e:
+            if somente_repo is not None:
+                raise RuntimeError(f"{nome}: {e}") from e
             linhas.append(f"   ↳ ⚠️ {nome}: {e}")
     return linhas
 
 
 def main():
+    if sys.argv[1:2] == ["--forcar-repo"]:
+        # modo exclusivo: publica só o repo indicado, sem tocar a Governança
+        if len(sys.argv) != 3 or not sys.argv[2].strip() or sys.argv[2].startswith("-"):
+            sys.exit("sincronizar.py: use --forcar-repo NOME sem outras opções")
+        if os.environ.get("SINCRONIZAR_SEM_CLIENTES"):
+            sys.exit("repositórios de cliente pulados nesta máquina (SINCRONIZAR_SEM_CLIENTES)")
+        carimbo = time.strftime("%d/%m/%Y %H:%M")
+        try:
+            for linha in sincronizar_repos_cliente(carimbo, socket.gethostname(), somente_repo=sys.argv[2]):
+                print(linha)
+        except RuntimeError as exc:
+            sys.exit(f"sincronizar: {exc}")
+        return
     hook = "--hook" in sys.argv
     # worker do despachante com --sem-sync: quem sincroniza é quem o chamou. O hook publicava a trava e a task no meio da execução.
     if hook and os.environ.get("SINCRONIZAR_PULAR"):

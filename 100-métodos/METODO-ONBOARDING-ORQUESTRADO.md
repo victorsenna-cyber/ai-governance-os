@@ -50,6 +50,31 @@ Silêncio conta como interação negativa (p.43). Sem resultado em 90 dias, a ch
 | **5 · Revisão** | valor confirmado; ser ouvido | ~90 dias do kickoff, com o decisor; plano v1 lado a lado com o resultado (relatório da operação ou painel de resultado); uma pergunta direta sobre renovar; uma sobre o próprio onboarding; **zero venda na pauta** (p.143); próxima revisão marcada antes de sair | ações com dono e data; plano v2 salvo | kickoff + 90 |
 | **6 · Expansão** | valor contínuo; adesão | atendente novo no cliente = onboarding de usuário em 7 dias; mudança de canal ou de estratégia comunicada com o porquê em 48 h (a régua "captura propaga"); upgrade de produto ou unidade nova **volta à passagem** (p.159); escada de maturidade na língua do dono | — | contínua |
 
+## 3-bis. O onboarding do time do cliente
+
+Nos casos de sistema, app ou CRM, quem usa no dia a dia é o time do cliente, não o decisor. A conta faz onboarding uma vez. **Cada pessoa do time faz o dela** (onboarding de usuários, p.155–157), e sem adoção do time o primeiro valor não chega (p.129).
+
+| Momento | O que fazemos [casa] | Livro |
+|---|---|---|
+| **Antes** | **O dono anuncia primeiro**, em voz dele (áudio ou texto ao time): por que muda e o que se espera. A nossa mensagem vem logo depois e nunca no lugar da dele | p.136, p.137 |
+| **Boas-vindas, no grupo de suporte** | Uma mensagem só, com seis partes. **1** boas-vindas e o porquê, ligado ao que o dono disse. **2** a primeira coisa a fazer, uma só, começando pelo que o time já faz. **3** o canal oficial, que é este grupo, e quem responde nele. **4** o que o agente do sistema faz (dúvida, ajuste, correção de problema) e o que ele não faz. **5** a cadência: quando voltamos a falar. **6** um convite a perguntar | p.119, p.136–138 |
+| **Primeira semana** | Treinar por tarefa real do trabalho de cada um, não por tour da tela (p.157). Um hábito por vez. O agente responde no grupo, e defeito que aparece vira correção com dono e data | p.133–137 |
+| **Reforço** | Reconhecer em público, no grupo, quem usou certo (p.136). O que mudar no sistema se avisa com o porquê em 48 h, só com a diferença (conteúdo delta, p.157–158) | p.136, p.157 |
+| **Gente nova no time** | Quem chega recebe a mesma mensagem de boas-vindas, reduzida, em até 7 dias (§3, etapa 6) | p.155 |
+
+**O agente no grupo de suporte:**
+- Ele é o canal de primeira resposta do time: tira dúvida de uso, recebe pedido de ajuste e registra defeito.
+- Correção e ajuste ele executa pelo trilho da casa: task, executor, teste e o deploy autorizado.
+- **Quem decide o que muda na estrutura do sistema somos nós** (Regra Nº 0). O pedido do time é insumo.
+- Dinheiro, contrato e dado pessoal não se tratam no grupo; vão ao {{OPERADOR}}.
+- Alerta interno nunca vai ao grupo (§7).
+
+**Veto:**
+- mensagem nossa ao time antes do anúncio do dono;
+- boas-vindas sem canal oficial ou sem dizer o que o agente faz;
+- treinamento por tour da tela;
+- "me chama se precisar" no lugar da primeira tarefa (§10).
+
 ## 4. Primeiro valor e vitórias rápidas
 
 - **Primeiro valor é fala do cliente, com data e fonte.** "Chegou cliente novo pelo anúncio e virou venda" é candidato; "a campanha está no ar" não é. Descobre-se perguntando (p.184–185): como você sabe que teve resultado com a gente? qual foi o momento? quanto tempo levou? o que impediu? do que precisa para chegar mais rápido?

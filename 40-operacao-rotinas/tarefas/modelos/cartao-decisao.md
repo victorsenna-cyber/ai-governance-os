@@ -41,7 +41,7 @@
 | **Supondo** | 140 | a premissa que, se for falsa, troca a recomendação ou a pergunta, com o "se não for". É o *"leio X; se for Y, muda Z"* do kernel, posto onde o operador vê |
 | **Lastro** | sem teto | tudo o mais. Adendo (`⟲ **Adendo <data, hora>…**`) entra aqui **e**, se muda o peso de uma letra, a face é corrigida no mesmo ato |
 
-**As sete regras da face:**
+**As oito regras da face:**
 
 1. **Língua comum.** Não entra crase, asterisco, nome de arquivo, caminho, id (de cartão, task, ordem, decisão de conta, ponto de destilação), sinal de seção, "item N da lista" ou "do anexo", hash, opção de linha de comando, `n=0`, nem sigla de nível (A1, N4). Tudo isso mora no lastro. **Nem apelido interno de peça** ("folha", "régua", "trilho"): diz-se o que a coisa é ("a página-resumo que o assistente consulta", "a conferência"). O apelido não diz a quem decide o que a coisa é.
 2. **Data escrita.** "Ontem" e "amanhã" não entram: o cartão vive dias. A tela é quem fala "vence amanhã".
@@ -50,6 +50,7 @@
 5. **`aberta:` no cabeçalho**, em hora local. É a linha de base da medição (`medir-decisoes.py`).
 6. **A face tem de bastar.** Lendo só a face, o operador decide sem abrir o lastro.
 7. **Teto somado da face: 1.200 caracteres.**
+8. **"Supondo" é só o que o operador ou um terceiro sabem.** Premissa que o repositório, a conta ou uma leitura de minutos confirmam (saldo, quantas contas ou grupos, se a integração está ligada, se a chave existe, se a ferramenta já rodou) **confere-se antes de abrir o cartão** e entra como fato no "Em jogo" ou nos "Números"; número não medido leva "(estimado)". Premissa conferível que não se conferiu é o que faz a face ser reescrita com o cartão já aberto.
 
 **O que não muda:** a linha de opção (`- **A)**`) e a de recomendação (`**Recomendação:** A`) casam com o regex do `propagar-decisoes.py`; ele acha o cartão, a letra, o tipo e a conta sem mexer no script. Opção e recomendação **só valem antes do `**Lastro:**`**: no lastro, cite opção antiga como `(A) …`, nunca como `- **A)**`.
 

@@ -61,7 +61,7 @@
 
 ### 9. Disposições finais
 
-9.1. Cessão pela Continuum a pessoa jurídica de sua titularidade (CNPJ, quando constituído) é permitida, mantidas as condições.
+9.1. Cessão pela Continuum a pessoa jurídica de sua titularidade ({{EMPRESA}}, CNPJ [número]) é permitida, mantidas as condições.
 9.2. Este contrato não cria vínculo empregatício, societário ou de representação entre as partes.
 9.3. **Foro: Comarca de Cidade Modelo/UF.**
 

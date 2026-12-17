@@ -1,0 +1,78 @@
+﻿teste_cobranca.py e teste_comercial.py (Python -B -X utf8)
+Cobrança: acesso, conciliação, fonte, decisões, revisão e registro OK
+  ok · as retiradas da tela são as do leitor
+  ok · as 10 etapas ativas, na ordem do quadro do Twenty
+  ok · abertas na tela fina = abertas na tela grossa (Novo contato a Negociação)
+  ok · sem a 0017, os 7 estágios do banco
+  ok · fino: as 10 etapas, na ordem
+  ok · Montando orçamento conta em Entender o pedido
+  ok · Fatura e pagamento conta em Pedido fechado
+  ok · valor somado; oportunidade sem valor conta e é dita (sem_valor), não vira zero calado
+  ok · em aberto: Novo contato a Negociação
+  ok · ganhos: Entrega programada, Entregue e Pós-venda
+  ok · Perdido à parte
+  ok · criadas hoje e em 7 dias, no fuso de Cuiabá (23h30 de domingo é domingo)
+  ok · enviados hoje, em 7 dias e em Orçamento enviado agora
+  ok · fechados no mês: dezembro, sem Perdido e sem o de novembro
+  ok · parados: abertos sem mexer há mais de 2 dias úteis, o mais antigo primeiro (sexta e sábado ainda não)
+  ok · parado: cliente, etapa e dias
+  ok · parado na retirada aparece com o nome da etapa de destino
+  ok · 2 dias úteis a partir de sexta vencem na terça (sábado e domingo não contam)
+  ok · até 15 parados, total dito
+  ok · grosso: Novo contato e Entender juntos; Entrega, Entregue e Pós-venda juntos
+  ok · grosso: o que não se sabe é nulo (a tela diz), não zero; em Orçamento enviado agora sim
+  ok · grosso: em aberto e parados iguais aos do fino
+  ok · um cartão sem etapa gravada (a 0017 ainda não leu): a tela inteira cai para o grosso, não some cartão
+  ok · sem login: 401
+  ok · financeiro não abre a Comercial (não lê oportunidade na RLS)
+  ok · dono, gestão e vendas abrem
+  ok · a tela passa pelo mesmo crivo (forward_auth do Caddy)
+  ok · /api/eu diz ao menu quem vê Comercial
+  ok · CRM nunca lido: aviso claro em vez de zero
+  ok · COMERCIAL_ETAPAS=0: não pede coluna da 0017 e diz o que falta
+  ok · lido: a fonte vai junto
+  ok · COMERCIAL_ETAPAS=1: pede as colunas da 0017
+  ok · colunas ainda vazias: cai para o grosso, com o aviso
+  ok · carteira exige acesso ao Comercial
+  ok · 20 por valor somado em todas as páginas, sem nulos, desempate por id e homônimos separados
+  ok · valor em centavos, documentos distintos do mesmo dia e última compra no recorte
+  ok · Vendas vê as mesmas contas sem os valores
+  ok · sem telefone mantém a ficha do CRM
+  ok · só dono e gestão marcam; Vendas vê
+  ok · sem marca: ninguém definido, sem ordem
+  ok · a Qxvend não muda quem liga
+  ok · Qxdonó marca a conta 1: ele liga, 1º
+  ok · a marca aparece para a Qxvend
+  ok · conta 22: Qxvend, 2º
+  ok · ordem única: quem já era 1º troca de lugar
+  ok · conta fora das 20 maiores: recusa
+  ok · recusa quem fora de Qxdonó e Qxvend, ordem fora de 1 a 20 e conta que não é número
+  ok · limpar quem e ordem tira a marca
+  ok · gravado no arquivo do portal, com quem marcou
+  ok · registro com o id da conta, sem nome; conta como ação de uso
+  ok · não inventa contas sem vendas
+  ok · cadastro indisponível não vira lista parcial
+
+52 conferências passaram
+
+node teste_cobranca_ui.cjs
+Cópia sem sistema.caddy. CSP e permissões aplicadas pelos literais do teste.
+browserType.launch: spawn EPERM
+Call log:
+[2m  - <launching> C:\Users\zioni\AppData\Local\ms-playwright\chromium-1208\chrome-win64\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\zioni\Organizacional\01 - Continuum\00 - Local\01 - Governança\980-web-design\_oficina-cobranca-20261214\sistema\paineis\app\playwright_chromiumdev_profile-H7s8Ns --remote-debugging-pipe --no-startup-window[22m
+
+    at testar (C:\Users\zioni\Organizacional\01 - Continuum\00 - Local\01 - Governança\980-web-design\_oficina-cobranca-20261214\sistema\paineis\app\teste_cobranca_ui.cjs:39:30) {
+  name: 'Error'
+}
+
+
+node teste_comercial_ui.cjs
+Cópia sem sistema.caddy. CSP e permissões aplicadas pelos literais do teste.
+browserType.launch: spawn EPERM
+Call log:
+[2m  - <launching> C:\Users\zioni\AppData\Local\ms-playwright\chromium-1208\chrome-win64\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,Translate,AutoDeElevate,RenderDocument,OptimizationHints --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --enable-automation --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\zioni\Organizacional\01 - Continuum\00 - Local\01 - Governança\980-web-design\_oficina-cobranca-20261214\sistema\paineis\app\playwright_chromiumdev_profile-JCLUCK --remote-debugging-pipe --no-startup-window[22m
+
+    at testar (C:\Users\zioni\Organizacional\01 - Continuum\00 - Local\01 - Governança\980-web-design\_oficina-cobranca-20261214\sistema\paineis\app\teste_comercial_ui.cjs:56:34) {
+  name: 'Error'
+}
+

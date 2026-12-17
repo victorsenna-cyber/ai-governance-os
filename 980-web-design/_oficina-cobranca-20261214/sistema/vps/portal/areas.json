@@ -1,0 +1,345 @@
+{
+  "executivo": {
+    "grupo": "Financeiro",
+    "nome": "Painel executivo",
+    "regra": "dono",
+    "fonte": "ERP e extratos OFX",
+    "liberar": "Receber os relatórios de vendas e títulos, identificar as contas PJ e conferir os saldos com Qxfinz.",
+    "colunas": [
+      "Faturamento",
+      "Saldo das contas",
+      "A receber",
+      "A pagar"
+    ]
+  },
+  "dre": {
+    "grupo": "Financeiro",
+    "nome": "DRE gerencial",
+    "regra": "financeiro",
+    "fonte": "extrato OFX e categorias",
+    "liberar": "Vincular conta e entidade, classificar lançamentos operacionais PJ e confirmar com Qxfinz a data de corte.",
+    "colunas": [
+      "Mês",
+      "Grupo da DRE",
+      "Valor realizado"
+    ]
+  },
+  "fluxo": {
+    "grupo": "Financeiro",
+    "nome": "Fluxo de caixa",
+    "regra": "financeiro",
+    "fonte": "extrato OFX e títulos do ERP",
+    "liberar": "Conferir o saldo inicial e o corte. Ler pagar e receber por vencimento para projetar 13 semanas.",
+    "colunas": [
+      "Semana",
+      "Saldo inicial",
+      "Entradas previstas",
+      "Saídas previstas",
+      "Saldo projetado"
+    ]
+  },
+  "contas": {
+    "grupo": "Financeiro",
+    "nome": "Contas e saldos",
+    "regra": "financeiro",
+    "fonte": "cadastro de contas e extratos OFX",
+    "liberar": "Qxdonó confirma a entidade titular. Qxfinz confere a data-base e o saldo de cada conta PJ.",
+    "colunas": [
+      "Conta",
+      "Entidade",
+      "Último movimento",
+      "Saldo"
+    ]
+  },
+  "entradas": {
+    "grupo": "Financeiro",
+    "nome": "Entradas",
+    "regra": "financeiro",
+    "fonte": "extrato OFX",
+    "liberar": "Qxfinz envia o OFX da conta vinculada. Identificar os créditos e separar transferências de recebimentos.",
+    "colunas": [
+      "Data",
+      "Conta",
+      "Natureza",
+      "Crédito"
+    ]
+  },
+  "saidas": {
+    "grupo": "Financeiro",
+    "nome": "Saídas",
+    "regra": "financeiro",
+    "fonte": "extrato OFX",
+    "liberar": "Qxfinz envia o OFX. Confirmar a entidade e a natureza de cada débito.",
+    "colunas": [
+      "Data",
+      "Conta",
+      "Natureza",
+      "Débito"
+    ]
+  },
+  "pagar": {
+    "grupo": "Financeiro",
+    "nome": "Contas a pagar",
+    "regra": "financeiro",
+    "fonte": "relatório a pagar do ERP",
+    "liberar": "Max ou Qxfinz exporta títulos e baixas. Validar o primeiro arquivo e conferir vencimentos e saldos em aberto.",
+    "colunas": [
+      "Vencimento",
+      "Fornecedor",
+      "Em aberto",
+      "Situação"
+    ]
+  },
+  "receber": {
+    "grupo": "Financeiro",
+    "nome": "Contas a receber",
+    "regra": "financeiro",
+    "fonte": "relatório a receber do ERP",
+    "liberar": "Max ou Qxfinz envia a exportação. Conferir baixas parciais e faixas de atraso.",
+    "colunas": [
+      "Vencimento",
+      "Cliente",
+      "Saldo a receber",
+      "Atraso"
+    ]
+  },
+  "faturado": {
+    "grupo": "Financeiro",
+    "nome": "Faturamento",
+    "regra": "fiscal",
+    "fonte": "notas emitidas no ERP",
+    "liberar": "Enviar o relatório de vendas com documento, data e valor. Conferir notas canceladas e vinculadas antes de totalizar.",
+    "colunas": [
+      "Emissão",
+      "Documento",
+      "Cliente",
+      "Valor faturado"
+    ]
+  },
+  "conciliacao": {
+    "grupo": "Financeiro",
+    "nome": "Conciliação",
+    "regra": "financeiro",
+    "fonte": "extrato OFX e baixas do ERP",
+    "liberar": "Qxfinz compara extrato e baixas, identifica Pix e antecipações e confere o corte. Remessa e retorno apoiam a conferência.",
+    "colunas": [
+      "Movimento no banco",
+      "Baixa no ERP",
+      "Diferença",
+      "Situação"
+    ]
+  },
+  "custos": {
+    "grupo": "Financeiro",
+    "nome": "Margem e estoque em reais",
+    "regra": "financeiro",
+    "fonte": "ERP, folha e contagem de peças",
+    "liberar": "Conferir custos por produto, frete absorvido e saldo físico. Separar o custo unitário de cada peça.",
+    "colunas": [
+      "Produto",
+      "Custo unitário",
+      "Margem",
+      "Valor em estoque"
+    ]
+  },
+  "dividas": {
+    "grupo": "Financeiro",
+    "nome": "Dívidas e crédito",
+    "regra": "financeiro",
+    "fonte": "contratos e extratos PJ",
+    "liberar": "Identificar a entidade de cada compromisso e conferir saldo, parcelas e vencimentos com Qxdonó.",
+    "colunas": [
+      "Credor",
+      "Saldo",
+      "Parcela",
+      "Vencimento"
+    ]
+  },
+  "parceiros": {
+    "grupo": "Financeiro",
+    "nome": "Acertos com parceiros",
+    "regra": "financeiro",
+    "fonte": "tickets, notas e comprovantes",
+    "liberar": "Conferir cada entrada de material, viagem, abastecimento e abatimento antes de apurar saldo PJ.",
+    "colunas": [
+      "Data",
+      "Movimento",
+      "Documento",
+      "Saldo"
+    ]
+  },
+  "prioridade": {
+    "grupo": "Pátio / Produção",
+    "nome": "Prioridade do dia",
+    "regra": "producao",
+    "fonte": "programação aprovada por Qxdonó",
+    "liberar": "Qxdonó define as peças do dia. Max confere a capacidade por fôrma.",
+    "colunas": [
+      "Quantidade",
+      "Peça"
+    ]
+  },
+  "sabado": {
+    "grupo": "Pátio / Produção",
+    "nome": "Produção da semana",
+    "regra": "producao",
+    "fonte": "tabela de sábado do pátio",
+    "liberar": "Max prepara a tabela. Reginaldo manda a foto com a contagem.",
+    "colunas": [
+      "Quantidade",
+      "Peça"
+    ]
+  },
+  "estoque": {
+    "grupo": "Pátio / Produção",
+    "nome": "Estoque de peças",
+    "regra": "producao",
+    "fonte": "contagem física e estoque do ERP",
+    "liberar": "Conferir a contagem com a planilha. Registrar as diferenças por peça.",
+    "colunas": [
+      "Peça",
+      "Contado",
+      "Registrado"
+    ]
+  },
+  "saida-cargas": {
+    "grupo": "Pátio / Produção",
+    "nome": "Saída de cargas",
+    "regra": "carga",
+    "fonte": "programação de entregas",
+    "liberar": "Conferir a peça e a quantidade com a nota da carga.",
+    "colunas": [
+      "Quantidade",
+      "Peça",
+      "Veículo"
+    ]
+  },
+  "pedidos": {
+    "grupo": "Áreas",
+    "nome": "Pedidos",
+    "regra": "comercial",
+    "fonte": "Twenty e pedido final do ERP",
+    "liberar": "Relacionar o orçamento à versão final do pedido e à forma de faturar. Conferir os cartões da leitura do Twenty.",
+    "colunas": [
+      "Pedido",
+      "Etapa",
+      "Forma de faturar",
+      "Entrega"
+    ]
+  },
+  "clientes": {
+    "grupo": "Áreas",
+    "nome": "Clientes",
+    "regra": "clientes",
+    "fonte": "cadastro do Twenty, com a posição pelo município ou pelo ponto marcado na ficha",
+    "liberar": "Mapa por cidade, lista e ficha com o endereço. O endereço editado aqui volta ao Twenty pela fila do CRM.",
+    "colunas": [
+      "Cliente",
+      "Cidade",
+      "Origem",
+      "Última compra"
+    ]
+  },
+  "catalogo": {
+    "grupo": "Áreas",
+    "nome": "Catálogo",
+    "regra": "comercial",
+    "fonte": "relatório de produtos do ERP",
+    "liberar": "Receber o cadastro com código, linha, peso e medida. Conferir com o cadastro comercial.",
+    "colunas": [
+      "Código",
+      "Produto",
+      "Linha",
+      "Medida"
+    ]
+  },
+  "relatorios": {
+    "grupo": "Áreas",
+    "nome": "Relatórios do dono",
+    "regra": "dono",
+    "fonte": "relatórios conferidos do ERP e do banco",
+    "liberar": "Consolidar períodos com fonte e data de leitura. O painel do dono tem cinco visões previstas na DEC-JD-40.",
+    "colunas": [
+      "Período",
+      "Relatório",
+      "Fonte",
+      "Leitura"
+    ]
+  },
+  "compras": {
+    "grupo": "Áreas",
+    "nome": "Compras e manutenção",
+    "regra": "compras",
+    "fonte": "pedido de compra e comprovante",
+    "liberar": "Max identifica material e finalidade. Qxfinz confere o comprovante e vincula ao lançamento do ERP.",
+    "colunas": [
+      "Pedido",
+      "Finalidade",
+      "Comprovante",
+      "Lançamento"
+    ]
+  },
+  "frota": {
+    "grupo": "Áreas",
+    "nome": "Custo por caminhão",
+    "regra": "logistica",
+    "fonte": "viagens, diesel, oficina e ERP",
+    "liberar": "Conferir veículo, quilometragem e despesas PJ por mês. O modelo por caminhão ainda depende de medição.",
+    "colunas": [
+      "Veículo",
+      "Viagem",
+      "Despesa",
+      "Período"
+    ]
+  },
+  "abastecimento": {
+    "grupo": "Áreas",
+    "nome": "Abastecimentos",
+    "regra": "logistica",
+    "fonte": "foto do abastecimento e confirmação",
+    "liberar": "Identificar veículo, tipo e quantidade. Quem enviou a foto confirma o resumo. A automação depende do aceite de escopo.",
+    "colunas": [
+      "Veículo",
+      "Tipo",
+      "Quantidade",
+      "Conferência"
+    ]
+  },
+  "ponto": {
+    "grupo": "Áreas",
+    "nome": "Ponto e EPI",
+    "regra": "pessoas",
+    "fonte": "exportação do ponto e fichas de EPI",
+    "liberar": "Qxfinz testa o formato de ponto. Registrar entrega, CA e prova de EPI conforme o processo validado.",
+    "colunas": [
+      "Data",
+      "Registro",
+      "Conferência"
+    ]
+  },
+  "juridico": {
+    "grupo": "Áreas",
+    "nome": "Jurídico e Conformidades",
+    "regra": "dono-gestao",
+    "fonte": "calendário de obrigações e documentos",
+    "liberar": "Conferir responsável, vencimento e prova no arquivo da empresa.",
+    "colunas": [
+      "Obrigação",
+      "Vencimento",
+      "Responsável",
+      "Prova"
+    ]
+  },
+  "tarefas": {
+    "grupo": "Áreas",
+    "nome": "Tarefas do dia",
+    "regra": "todos",
+    "fonte": "lançamentos de tarefas da rotina R3",
+    "liberar": "Confirmar a geração da rotina e a atribuição a quem executa. Cada pessoa consulta o que lhe foi atribuído.",
+    "colunas": [
+      "Tarefa",
+      "Prazo",
+      "Situação"
+    ]
+  }
+}

@@ -346,7 +346,8 @@
   // ── formatos ────────────────────────────────────────────
   const F0 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
   const F2 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const brl = (v, casas) => (v == null || !isFinite(v) ? '—' : (casas ? F2 : F0).format(v));
+  // unslop D1 (adendo A1): negativo com o sinal de menos tipográfico (U+2212) antes do R$, nunca o hífen do Intl
+  const brl = (v, casas) => (v == null || !isFinite(v) ? '—' : (casas ? F2 : F0).format(v).replace(/^-/, '−'));
   const SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   const dt = (iso) => new Date(iso + 'T00:00:00Z');
   const iso = (d) => d.toISOString().slice(0, 10);
@@ -473,4 +474,626 @@
 
   window.sis = { aplicarTema: aplicar, marcarAtual, contador, contadoresProjetos, contadorCaixa, aviso, spark, barras, calor, brl, dm, diaCurto, soma, esc, MAPA,
     buscaFonte, abrirBusca, semAcento };
+
+  // ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+  // I33 · peças comuns (16/11/2026, PLANO-ITERACAO-SISTEMA.md I33): um conjunto só de peças para as duas páginas.
+  // Só acrescenta ao sis; nada acima muda de nome nem de comportamento. O Caixa já usa todas; o Projetos troca as cópias
+  // dele (esc, brl, dataBR, chip, kpi, st, a porta de entrada, o arrasto da Agenda) pelas daqui no lote em que for mexido.
+  //   sis.icones({ k: '<path…>' }) · sis.ic(k, extra)          ícone da página, no mesmo invólucro .sis-ic
+  //   sis.chip(txt, tom) · sis.cab(rot, dir) · sis.stat(v, rot, tom, sub) · sis.kpi(o) · sis.dataBR(iso, vazio = '')
+  //   sis.seg(el, aoEscolher) · sis.segMarcar(el, (botão) → bool)   segmentado único: role=radiogroup + aria-checked
+  //   sis.tabela(host, rows, cols, o)                            tabela que ordena (I31) e vira lista no celular
+  //   sis.csv(nome, cabecalho, linhas) · sis.baixar(nome, texto, tipo) · sis.decimal(v)
+  //   sis.arrastar({ item, alvo, aoSoltar, rolar })              o motor de arrasto (ponteiro; toque longo no celular)
+  //   sis.erroEntrada(error, generico) · sis.entrada(sb, { aoEntrar, aoSair, chave })   a porta inteira (I43)
+  // ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+  const ICONES = { ...I };
+  const icones = (mapa) => { Object.assign(ICONES, mapa || {}); return ICONES; };
+  const ic = (k, extra = '') => `<span class="sis-ic"${extra}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONES[k] || ''}</svg></span>`;
+  // unslop D10 (DECISAO-UI D4): algarismo em chip e na linha de apoio do indicador sai em --font-num tabular, aqui na peça
+  // comum. Cada sequência de algarismos vira <span class="n"> (sistema.css:94); tag e entidade HTML passam intactas; texto que já traz .n fica como veio.
+  const numerar = (h) => (h == null || /class="n"/.test(h) ? h : String(h).replace(/(<[^>]*>|&[#\w]+;)|(\d(?:[\d.,:/]*\d)?)/g, (m, tag, num) => (tag || `<span class="n">${num}</span>`)));
+  // o chip é inline-flex com gap: o texto numerado entra num span só, senão cada algarismo vira item de flex e ganha 5 px de cada lado
+  const chip = (txt, tom = '') => { const t = numerar(txt); return `<span class="sis-chip ${tom}">${t !== txt ? `<span class="sis-chip-t">${t}</span>` : t}</span>`; };
+  const cab = (rot, dir = '') => `<header class="sis-card-h"><h2>${rot}</h2>${dir}</header>`;
+  const stat = (v, rot, tom, sub) => `<div><b>${v == null ? '—' : v}</b>${tom ? chip(rot, tom + ' ponto') : `<span>${rot}</span>`}${sub ? `<span class="ga-sub sis-stat-sub">${sub}</span>` : ''}</div>`;
+  const dataBR = (iso, vazio = '') => (iso ? dm(String(iso)) : vazio);
+  const kebab = (s) => String(s).replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
+  // cartão de número (3.3): o número é sempre --fg; o estado mora no chip. o: { href, ic | icone (html), rot, valor, neg, chip, sub,
+  //   spark, extra, estado, cls, k: false (sem a coluna .k), dados: { filtroPagar: '30' } → data-filtro-pagar="30" }
+  function kpi(o) {
+    const tag = o.href ? 'a' : 'article';
+    const dados = Object.entries(o.dados || {}).map(([k, v]) => ` data-${kebab(k)}="${esc(v)}"`).join('');
+    const cls = ['sis-card', 'sis-kpi', o.k === false ? '' : 'k', o.cls || '', o.estado || ''].filter(Boolean).join(' ');
+    return `<${tag} class="${cls}"${o.href ? ` href="${o.href}"` : ''}${dados}>
+      <div class="sis-kpi-t">${o.icone || (o.ic ? ic(o.ic) : '')}<span>${o.rot}</span></div>
+      <b class="n${o.neg ? ' neg' : ''}">${o.valor}</b>
+      <div class="sis-kpi-p">${o.chip || ''}${o.sub ? `<small>${numerar(o.sub)}</small>` : ''}</div>${o.spark || ''}${o.extra || ''}</${tag}>`;
+  }
+
+  // ── segmentado: um grupo de opções exclusivas; ← → ↑ ↓ Home End andam e escolhem (a seleção segue o foco) ──
+  const segBotoes = (el) => [...el.querySelectorAll('button')].filter((b) => !b.disabled);
+  function segMarcar(el, pred) {
+    if (!el) return;
+    el.setAttribute('role', 'radiogroup');
+    const bs = segBotoes(el);
+    let algum = false;
+    bs.forEach((b) => { const sim = !!pred(b); algum = algum || sim; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(sim)); b.removeAttribute('aria-pressed'); b.tabIndex = sim ? 0 : -1; });
+    if (!algum && bs[0]) bs[0].tabIndex = 0;
+  }
+  function seg(el, aoEscolher) {
+    if (!el || el.dataset.sisSeg) return;
+    el.dataset.sisSeg = '1';
+    if (!el.querySelector('[aria-checked="true"]')) segMarcar(el, (b) => b.getAttribute('aria-pressed') === 'true' || b === segBotoes(el)[0]);
+    else segMarcar(el, (b) => b.getAttribute('aria-checked') === 'true');
+    const escolher = (b, focar) => { segMarcar(el, (x) => x === b); if (focar) b.focus(); if (aoEscolher) aoEscolher(b); };
+    el.addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b && el.contains(b) && !b.disabled) escolher(b); });
+    el.addEventListener('keydown', (ev) => {
+      const bs = segBotoes(el), i = bs.indexOf(document.activeElement);
+      if (i < 0) return;
+      const j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: bs.length - 1 }[ev.key];
+      if (j == null) return;
+      ev.preventDefault();
+      escolher(bs[(j + bs.length) % bs.length], true);
+    });
+  }
+
+  // ── tabela (3.11) que ordena (I31) e vira lista no celular ──
+  // cols: [rótulo, (linha) → html, classe | (linha) → classe, valor(linha) → número | texto | null]; com valor, a coluna ordena.
+  // o: { grupo: { de(linha), rotulo(chave, linhas) → [texto, subtotal] }, lista(linha) → { t, s, v, q, ic, cls, vcls, x }, vazio,
+  //      (x: HTML de ação que vai numa faixa embaixo do item, na largura toda; 16/11/2026, I44)
+  //      chave: nome da ordem (guardada enquanto a página vive), estreito: bool, aoOrdenar(ordem) }
+  // Ordem manual: clique no cabeçalho (crescente → decrescente → a ordem da página); com ela, os grupos por mês somem.
+  const ORDENS = {};
+  const estreitoPadrao = () => matchMedia('(max-width: 760px)').matches;
+  const comparar = (a, b) => {
+    const va = a == null || a === '' ? null : a, vb = b == null || b === '' ? null : b;
+    if (va === null || vb === null) return va === vb ? 0 : va === null ? 1 : -1;   // vazio sempre por último
+    if (typeof va === 'number' && typeof vb === 'number') return va - vb;
+    return semAcento(va).localeCompare(semAcento(vb), 'pt-BR', { numeric: true });
+  };
+  function ordenarLinhas(rows, cols, ordem) {
+    if (!ordem || !cols[ordem.col] || !cols[ordem.col][3]) return rows;
+    const val = cols[ordem.col][3], sinal = ordem.dir === 'desc' ? -1 : 1;
+    return rows.map((r, i) => ({ r, i, v: val(r) })).sort((a, b) => {
+      const vazio = (x) => x == null || x === '';
+      if (vazio(a.v) || vazio(b.v)) return comparar(a.v, b.v) || a.i - b.i;   // vazio por último nas duas direções
+      return sinal * comparar(a.v, b.v) || a.i - b.i;
+    }).map((x) => x.r);
+  }
+  function tabela(host, rows, cols, o = {}) {
+    const chave = o.chave || null;
+    const ordem = chave ? ORDENS[chave] || null : null;
+    if (!rows.length) { host.innerHTML = `<p class="vazio">${o.vazio || 'nada aqui'}</p>`; return; }
+    const grupo = ordem ? null : o.grupo;
+    const linhas = ordenarLinhas(rows, cols, ordem);
+    const redesenhar = () => { tabela(host, rows, cols, o); if (o.aoOrdenar) o.aoOrdenar(chave ? ORDENS[chave] || null : null); };
+    const ordenaveis = chave ? cols.map((c, i) => (c[3] ? i : -1)).filter((i) => i >= 0) : [];
+    const est = o.estreito != null ? o.estreito : estreitoPadrao();
+    if (est && o.lista) {
+      let at; const out = [];
+      linhas.forEach((r) => {
+        if (grupo && grupo.de(r) !== at) { at = grupo.de(r); const [t, s] = grupo.rotulo(at, linhas.filter((x) => grupo.de(x) === at)); out.push(`<li class="grupo"><span>${t}</span><b>${s || ''}</b></li>`); }
+        const it = o.lista(r);
+        out.push(`<li class="sis-item ${it.cls || ''}${it.ic ? '' : ' sem-ic'}">${it.ic || ''}<div class="sis-item-t"><div>${it.t}</div><small>${it.s || ''}</small></div><div class="sis-item-v"><b class="${it.vcls || ''}">${it.v}</b><small>${it.q || ''}</small></div>${it.x ? `<div class="sis-item-x">${it.x}</div>` : ''}</li>`);
+      });
+      // no celular não há cabeçalho para clicar: a ordem vem num seletor em cima da lista
+      const sel = ordenaveis.length ? `<label class="sis-tabela-ordem"><span>Ordenar</span><select class="sis-pill" aria-label="Ordenar a lista"><option value="">ordem da página</option>${ordenaveis.map((i) => {
+        const rot = String(cols[i][0]).replace(/<[^>]+>/g, '');
+        return ['asc', 'desc'].map((d) => `<option value="${i}|${d}"${ordem && ordem.col === i && ordem.dir === d ? ' selected' : ''}>${esc(rot)} ${d === 'asc' ? '↑' : '↓'}</option>`).join('');
+      }).join('')}</select></label>` : '';
+      host.innerHTML = `${sel}<ul class="sis-lista sis-lista-t">${out.join('')}</ul>`;
+      const s = host.querySelector('.sis-tabela-ordem select');
+      if (s) s.addEventListener('change', () => { if (!s.value) delete ORDENS[chave]; else { const [c, d] = s.value.split('|'); ORDENS[chave] = { col: +c, dir: d }; } redesenhar(); host.querySelector('.sis-tabela-ordem select')?.focus(); });
+      return;
+    }
+    let at; const tr = [];
+    linhas.forEach((r) => {
+      if (grupo && grupo.de(r) !== at) { at = grupo.de(r); const [t, s] = grupo.rotulo(at, linhas.filter((x) => grupo.de(x) === at)); tr.push(`<tr class="grupo"><td colspan="${cols.length}">${t}${s ? `<span class="n">${s}</span>` : ''}</td></tr>`); }
+      tr.push(`<tr${r.__marca ? ' class="marcada"' : ''}>${cols.map(([, f, c]) => `<td${c ? ` class="${typeof c === 'function' ? c(r) : c}"` : ''}>${f(r)}</td>`).join('')}</tr>`);
+    });
+    const th = cols.map(([t, , c, val], i) => {
+      const num = c && /\bn\b/.test(typeof c === 'function' ? 'n' : c);
+      if (!chave || !val) return `<th${num ? ' class="n"' : ''}>${t}</th>`;
+      const sort = ordem && ordem.col === i ? (ordem.dir === 'asc' ? 'ascending' : 'descending') : 'none';
+      const prox = sort === 'none' ? 'crescente' : sort === 'ascending' ? 'decrescente' : 'a ordem da página';
+      return `<th class="sis-th-ord${num ? ' n' : ''}" aria-sort="${sort}"><button type="button" data-sis-ordenar="${i}" aria-label="${esc(String(t).replace(/<[^>]+>/g, ''))}: ordenar, ${prox}">${t}<i aria-hidden="true"></i></button></th>`;
+    }).join('');
+    host.innerHTML = `<div class="sis-table-w"><table class="sis-table${chave ? ' ordenavel' : ''}"><thead><tr>${th}</tr></thead><tbody>${tr.join('')}</tbody></table></div>`;
+    host.querySelectorAll('[data-sis-ordenar]').forEach((b) => b.addEventListener('click', () => {
+      const i = +b.dataset.sisOrdenar, a = ORDENS[chave];
+      const ini = linhas.some((r) => typeof cols[i][3](r) === 'number') ? 'desc' : 'asc';   // número começa do maior; texto, de A a Z
+      if (!a || a.col !== i) ORDENS[chave] = { col: i, dir: ini };
+      else if (a.dir === ini) ORDENS[chave] = { col: i, dir: ini === 'asc' ? 'desc' : 'asc' };
+      else delete ORDENS[chave];
+      redesenhar();
+      host.querySelector(`[data-sis-ordenar="${i}"]`)?.focus();
+    }));
+  }
+  tabela.ordem = (chave) => ORDENS[chave] || null;
+  tabela.ordenar = (chave, rows, cols) => ordenarLinhas(rows, cols, ORDENS[chave] || null);   // a mesma ordem, para exportar
+
+  // ── CSV para o Excel em português: separador ";", vírgula decimal, BOM para o acento ──
+  const decimal = (v, casas = 2) => (v == null || v === '' || !isFinite(v) ? '' : Number(v).toFixed(casas).replace('.', ','));
+  const celulaCsv = (v) => { const s = v == null ? '' : String(v); return /[;"\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  function csv(nome, cabecalho, linhas) {
+    const texto = '\uFEFF' + [cabecalho, ...linhas].map((l) => l.map(celulaCsv).join(';')).join('\r\n') + '\r\n';
+    baixar(nome, texto, 'text/csv;charset=utf-8');
+    return texto;
+  }
+  function baixar(nome, texto, tipo = 'text/plain;charset=utf-8') {
+    const url = URL.createObjectURL(new Blob([texto], { type: tipo }));
+    const a = document.createElement('a');
+    a.href = url; a.download = nome; a.hidden = true;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  // ── arrastar: o motor que era da Agenda (PP, 11/11), para qualquer lista de cartões e alvos ──
+  // o: { item: seletor do que se pega, alvo: seletor de onde se solta, aoSoltar(itemEl, alvoEl, origemEl), rolar: seletor que rola
+  //      perto da borda, ignorar: seletor dentro do item que não começa arrasto (padrão 'a, button, input, select, textarea') }
+  // Ponteiro: anda 6 px e pega. Toque: segurar 380 ms e pega (a página não rola enquanto o dedo leva o cartão).
+  // Volta { soltouHa() → ms desde o último soltar, para o clique que vem junto não abrir o cartão; desligar() }.
+  function arrastar(o) {
+    let a = null, ultimo = 0;
+    const ignorar = o.ignorar || 'a, button, input, select, textarea, label';
+    const limpar = () => document.querySelectorAll(o.alvo).forEach((c) => c.classList.remove('alvo'));
+    function comecar(x, y) {
+      a.iniciou = true;
+      const f = a.el.cloneNode(true);
+      f.classList.add('sis-fantasma'); f.setAttribute('aria-hidden', 'true'); f.removeAttribute('id');
+      f.style.width = Math.min(a.el.offsetWidth || 180, 260) + 'px';
+      document.body.appendChild(f); a.f = f; a.el.classList.add('arrastando');
+      if (a.tipo === 'touch' && navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+      mover(x, y);
+    }
+    function mover(x, y) {
+      if (!a || !a.f) return;
+      a.f.style.left = (x - 90) + 'px'; a.f.style.top = (y - 18) + 'px';
+      const col = document.elementFromPoint(x, y)?.closest(o.alvo) || null;
+      document.querySelectorAll(o.alvo).forEach((c) => { if (c !== col) c.classList.remove('alvo'); });
+      if (col) col.classList.add('alvo');
+      a.alvo = col;
+      const k = o.rolar && document.querySelector(o.rolar);
+      if (k) { const r = k.getBoundingClientRect(); if (x > r.right - 36) k.scrollLeft += 14; else if (x < r.left + 36) k.scrollLeft -= 14; }
+    }
+    function soltar() {
+      const s = a; a = null;
+      if (!s) return;
+      clearTimeout(s.timer);
+      if (!s.iniciou) return;
+      ultimo = Date.now();
+      s.f && s.f.remove(); s.el.classList.remove('arrastando');
+      limpar();
+      if (s.alvo && s.alvo !== s.origem && o.aoSoltar) o.aoSoltar(s.el, s.alvo, s.origem);
+    }
+    const down = (ev) => {
+      const el = ev.target.closest && ev.target.closest(o.item);
+      if (!el || ev.button !== 0 || ev.target.closest(ignorar)) return;
+      a = { el, origem: el.closest(o.alvo), x0: ev.clientX, y0: ev.clientY, iniciou: false, tipo: ev.pointerType };
+      if (ev.pointerType === 'touch') { const x = ev.clientX, y = ev.clientY; a.timer = setTimeout(() => { if (a && !a.iniciou) comecar(x, y); }, 380); }
+    };
+    const move = (ev) => {
+      if (!a) return;
+      if (!a.iniciou) {
+        const d = Math.hypot(ev.clientX - a.x0, ev.clientY - a.y0);
+        if (a.tipo === 'touch') { if (d > 10) { clearTimeout(a.timer); a = null; } return; }
+        if (d < 6) return;
+        comecar(ev.clientX, ev.clientY);
+      }
+      ev.preventDefault(); mover(ev.clientX, ev.clientY);
+    };
+    const cancel = () => { if (a && !a.iniciou) { clearTimeout(a.timer); a = null; } };
+    const tmove = (ev) => { if (a && a.iniciou) { ev.preventDefault(); const t = ev.touches[0]; if (t) mover(t.clientX, t.clientY); } };
+    const tend = (ev) => { if (a && a.iniciou) { const t = ev.changedTouches[0]; if (t) mover(t.clientX, t.clientY); soltar(); } };
+    const nativo = (ev) => { if (ev.target.closest && ev.target.closest(o.item)) ev.preventDefault(); };
+    const esc_ = (ev) => { if (ev.key === 'Escape' && a && a.iniciou) { a.alvo = null; soltar(); } };
+    const ouvir = [['pointerdown', down], ['pointermove', move], ['pointerup', soltar], ['pointercancel', cancel], ['touchmove', tmove, { passive: false }],
+      ['touchend', tend], ['dragstart', nativo], ['keydown', esc_]];
+    ouvir.forEach(([t, f, op]) => document.addEventListener(t, f, op));
+    return { soltouHa: () => Date.now() - ultimo, desligar: () => ouvir.forEach(([t, f, op]) => document.removeEventListener(t, f, op)) };
+  }
+
+  // ── a porta de entrada (I43): mensagens do Supabase em português, rótulo visível, mostrar a senha ──
+  const ERROS_ENTRADA = [
+    [/invalid login credentials/i, 'E-mail ou senha não conferem. Primeiro acesso? Peça o link abaixo.'],
+    [/rate limit|too many requests|security purposes/i, 'Muitos pedidos seguidos. Espere alguns minutos e tente de novo.'],
+    [/user not found|signups not allowed/i, 'Este e-mail não tem acesso ao sistema. Confira o endereço.'],
+    [/email not confirmed/i, 'Este e-mail ainda não foi confirmado. Peça o link abaixo.'],
+    [/should be different from the old/i, 'A senha nova precisa ser diferente da atual.'],
+    [/password should be at least|weak password/i, 'A senha precisa de 8 caracteres ou mais.'],
+    [/failed to fetch|network|load failed/i, 'Sem conexão com o servidor. Confira a internet e tente de novo.'],
+    [/token has expired|otp.?expired|invalid.*(token|otp)|(token|otp).*invalid/i, 'Código errado ou vencido. Peça outro e use o do e-mail mais novo.'],
+  ];
+  // app instalado (16/11/2026): aberto pelo ícone da tela de início, em janela própria. No iPhone ele guarda a sessão separado do
+  // Safari, então o link do e-mail (que abre no Safari) não entra aqui: dentro do app o e-mail serve pelo código, nunca pelo link.
+  const instalado = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+  function erroEntrada(error, generico = 'Não entrou. Tente de novo em instantes.') {
+    const m = String((error && (error.message || error.msg || error.error_description)) || error || '');
+    const achado = ERROS_ENTRADA.find(([re]) => re.test(m));
+    const texto = achado ? achado[1] : generico;
+    return { texto: instalado() ? texto.replace('Peça o link abaixo', 'Peça o código abaixo') : texto, original: m };
+  }
+  // põe um <label> visível acima de cada campo que só tem placeholder/aria-label, e o botão de mostrar a senha
+  function enfeitarPorta(form) {
+    if (!form || form.dataset.sisPorta) return;
+    form.dataset.sisPorta = '1';
+    form.querySelectorAll('input').forEach((inp) => {
+      if (!inp.id || form.querySelector(`label[for="${inp.id}"]`) || inp.closest('label')) return;
+      const l = document.createElement('label');
+      l.htmlFor = inp.id; l.className = 'sis-porta-rot';
+      l.textContent = inp.getAttribute('aria-label') || inp.placeholder || inp.name;
+      inp.before(l);
+    });
+    form.querySelectorAll('input[type="password"]').forEach((inp) => {
+      if (inp.parentElement.classList.contains('sis-senha')) return;
+      const w = document.createElement('div'); w.className = 'sis-senha';
+      inp.replaceWith(w); w.append(inp);
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'sis-senha-ver'; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-controls', inp.id);
+      b.setAttribute('aria-label', 'Mostrar a senha'); b.title = 'Mostrar a senha';
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+      b.addEventListener('click', () => {
+        const ver = inp.type === 'password';
+        inp.type = ver ? 'text' : 'password';
+        b.setAttribute('aria-pressed', String(ver));
+        b.setAttribute('aria-label', ver ? 'Esconder a senha' : 'Mostrar a senha'); b.title = b.getAttribute('aria-label');
+        inp.focus();
+      });
+      w.append(b);
+    });
+  }
+  // sis.entrada(sb, o): as três telas (porta, definir, painel) que as duas páginas têm, com os mesmos ids
+  //   (#porta #f-entrar #email #senha #pedir-link #porta-msg · #definir #f-senha #senha-nova #senha-conf #definir-msg ·
+  //   #painel #trocar-senha #sair). o: { aoEntrar(sessão), aoSair(), chave: onde o e-mail fica lembrado ('caixa.email', o mesmo nas duas) }
+  // Liga tudo no DOMContentLoaded (ou na hora, se já passou) e pergunta a sessão. Volta { porta(msg), definir(msg), entrar(sessão) }.
+  function entrada(sb, o = {}) {
+    const $ = (s) => document.querySelector(s);
+    const chave = o.chave || 'caixa.email';
+    const tela = (qual) => ['porta', 'definir', 'painel'].forEach((id) => { const el = $('#' + id); if (el) el.hidden = id !== qual; });
+    const msg = (id, texto, original) => { const p = $(id); if (!p) return; p.textContent = texto || ''; if (original) p.title = original; else p.removeAttribute('title'); };
+    const lembrar = (email) => guardar(chave, email);
+    const ocupado = (form, sim) => form.querySelectorAll('button, input').forEach((el) => { el.disabled = sim; });
+    let sessao = null;
+    function entrar(sess) { tela('painel'); if (o.aoEntrar) o.aoEntrar(sess || sessao); }
+    function porta(m) {
+      tela('porta'); msg('#porta-msg', m || '');
+      const e = ler(chave);
+      if (e && $('#email')) { $('#email').value = e; $('#senha')?.focus(); } else $('#email')?.focus();
+    }
+    function definir(m) {
+      tela('definir'); msg('#definir-msg', m || '');
+      if ($('#senha-nova')) { $('#senha-nova').value = ''; $('#senha-conf').value = ''; $('#senha-nova').type = 'password'; $('#senha-conf').type = 'password'; $('#senha-nova').focus(); }
+    }
+    // quem entrou pelo link e ainda não criou senha cria agora; quem já tem senha vai direto ao painel
+    function comSessao(sess) {
+      sessao = sess;
+      const em = (sess.user && sess.user.email) || '';
+      document.querySelectorAll('[data-sis-conta]').forEach((b) => { b.textContent = (em[0] || '·').toUpperCase(); b.title = em; b.setAttribute('aria-label', em ? `Conta de ${em}` : 'Conta'); });
+      return sess.user && sess.user.user_metadata && sess.user.user_metadata.senha_definida ? entrar(sess) : definir();
+    }
+    function ligar() {
+      const fe = $('#f-entrar'), fs = $('#f-senha');
+      enfeitarPorta(fe); enfeitarPorta(fs);
+      // app instalado: o botão do e-mail pede o código e o campo dele aparece depois do envio (signInWithOtp manda os dois no
+      // mesmo e-mail; aqui só o código serve). verifyOtp devolve a sessão, que fica guardada neste app.
+      let cod = null;
+      if (instalado() && fe && $('#pedir-link')) {
+        $('#pedir-link').textContent = 'Primeiro acesso ou esqueceu a senha? Receber código por e-mail';
+        cod = document.createElement('div'); cod.className = 'sis-porta-cod'; cod.hidden = true;
+        cod.innerHTML = '<label class="sis-porta-rot" for="codigo">Código do e-mail</label>'
+          + '<input id="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" placeholder="000000">'
+          + '<button type="button" id="entrar-codigo">Entrar com o código</button>';
+        $('#pedir-link').after(cod);
+        const entrarCod = async () => {
+          const email = $('#email').value.trim(), token = cod.querySelector('input').value.replace(/\D/g, '');
+          if (!email) { msg('#porta-msg', 'Digite o e-mail.'); $('#email').focus(); return; }
+          if (token.length < 6) { msg('#porta-msg', 'Digite os números do código que chegou no e-mail.'); cod.querySelector('input').focus(); return; }
+          ocupado(fe, true); msg('#porta-msg', 'entrando…');
+          let r;
+          try { r = await sb.auth.verifyOtp({ email, token, type: 'email' }); } catch (e) { r = { error: e }; }
+          ocupado(fe, false);
+          if (r.error || !r.data || !r.data.session) { const t = erroEntrada(r.error || 'sem sessão', 'O código não entrou. Peça outro e tente de novo.'); msg('#porta-msg', t.texto, t.original); cod.querySelector('input').select(); return; }
+          cod.querySelector('input').value = ''; cod.hidden = true;
+          comSessao(r.data.session);
+        };
+        cod.querySelector('button').addEventListener('click', entrarCod);
+        cod.querySelector('input').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); entrarCod(); } });
+      }
+      fe && fe.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const email = $('#email').value.trim(), password = $('#senha').value;
+        if (!email) { msg('#porta-msg', 'Digite o e-mail.'); $('#email').focus(); return; }
+        if (!password) { msg('#porta-msg', cod ? 'Digite a senha, ou peça o código abaixo.' : 'Digite a senha, ou peça o link abaixo.'); $('#senha').focus(); return; }
+        lembrar(email); ocupado(fe, true); msg('#porta-msg', 'entrando…');
+        let r;
+        try { r = await sb.auth.signInWithPassword({ email, password }); } catch (e) { r = { error: e }; }
+        ocupado(fe, false);
+        if (r.error) { const t = erroEntrada(r.error); msg('#porta-msg', t.texto, t.original); $('#senha').select(); return; }
+        if ($('#senha')) { $('#senha').value = ''; $('#senha').type = 'password'; }
+        comSessao(r.data.session);
+      });
+      $('#pedir-link') && $('#pedir-link').addEventListener('click', async () => {
+        const email = $('#email').value.trim();
+        if (!email) { msg('#porta-msg', 'Digite o e-mail primeiro.'); $('#email').focus(); return; }
+        lembrar(email); ocupado(fe, true); msg('#porta-msg', 'enviando…');
+        let r;
+        try { r = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } }); } catch (e) { r = { error: e }; }
+        ocupado(fe, false);
+        if (r.error) { const t = erroEntrada(r.error, cod ? 'O código não saiu. Tente de novo em instantes.' : 'O link não saiu. Tente de novo em instantes.'); msg('#porta-msg', t.texto, t.original); return; }
+        if (cod) {
+          cod.hidden = false; const c = cod.querySelector('input'); c.value = ''; c.focus();
+          msg('#porta-msg', 'Código enviado. Digite aqui os números do e-mail; o link do e-mail abre fora do app.');
+          return;
+        }
+        msg('#porta-msg', 'Link enviado. Abra o e-mail neste aparelho: ao entrar, você cria a senha.');
+      });
+      fs && fs.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const a = $('#senha-nova').value, b = $('#senha-conf').value;
+        if (a.length < 8) { msg('#definir-msg', 'A senha precisa de 8 caracteres ou mais.'); return; }
+        if (a !== b) { msg('#definir-msg', 'As duas senhas não são iguais.'); return; }
+        ocupado(fs, true); msg('#definir-msg', 'salvando…');
+        let r;
+        try { r = await sb.auth.updateUser({ password: a, data: { senha_definida: true } }); } catch (e) { r = { error: e }; }
+        ocupado(fs, false);
+        if (r.error) { const t = erroEntrada(r.error, 'A senha não foi salva. Tente de novo em instantes.'); msg('#definir-msg', t.texto, t.original); return; }
+        entrar(sessao);
+      });
+      $('#trocar-senha') && $('#trocar-senha').addEventListener('click', () => definir());
+      $('#sair') && $('#sair').addEventListener('click', async () => {
+        try { await sb.auth.signOut(); } catch (e) {}
+        sessao = null;
+        document.querySelectorAll('[data-sis-conta]').forEach((b) => { b.textContent = '·'; b.title = ''; b.setAttribute('aria-label', 'Conta'); });
+        if (o.aoSair) o.aoSair();
+        porta('Você saiu.');
+      });
+      sb.auth.onAuthStateChange((ev, sess) => { if (ev === 'SIGNED_IN' && sess && !$('#porta')?.hidden) comSessao(sess); });
+      sb.auth.getSession().then(({ data }) => (data && data.session ? comSessao(data.session) : porta()), () => porta('Não consegui ler a sessão. Entre de novo.'));
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ligar); else ligar();
+    return { porta, definir, entrar };
+  }
+
+  Object.assign(window.sis, { icones, ic, chip, cab, stat, kpi, dataBR, seg, segMarcar, tabela, csv, baixar, decimal, arrastar, erroEntrada, entrada });
+})();
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// I07 · aviso com desfazer (16/11/2026, PLANO-ITERACAO-SISTEMA.md I07): o aviso que aparece no rodapé depois de uma ação.
+//   sis.toast(msg, { acao: 'Desfazer', aoClicar, ms })   um por vez, fixo embaixo no centro, role="status"; com aoClicar fica 8 s,
+//                                                         sem ele 4 s; o mouse em cima segura. Com um <dialog> aberto, nasce dentro dele.
+//   Tecla Z (fora de campo de texto, sem Ctrl/Alt/⌘) aciona o botão do aviso que está na tela.
+//   sis.toastDesfazer() aciona o botão · sis.toastFechar() fecha.
+// Só acrescenta ao sis; nada acima muda.
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+(() => {
+  if (!window.sis) return;
+  let el = null, timer = 0, atual = null, resta = 0, desde = 0;
+  const campo = (x) => x && (x.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName));
+  function fechar() {
+    clearTimeout(timer); atual = null;
+    if (el) { el.hidden = true; el.textContent = ''; }
+  }
+  function contar(ms) { clearTimeout(timer); resta = ms; desde = Date.now(); timer = setTimeout(fechar, ms); }
+  function acionar() {
+    const a = atual; fechar();
+    if (!a) return false;
+    try { a(); } catch (e) { console.error(e); }
+    return true;
+  }
+  function toast(msg, o = {}) {
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'sis-toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); el.hidden = true;
+      el.addEventListener('mouseenter', () => { if (!el.hidden) { clearTimeout(timer); resta = Math.max(1500, resta - (Date.now() - desde)); } });
+      el.addEventListener('mouseleave', () => { if (!el.hidden) contar(resta); });
+    }
+    const host = document.querySelector('dialog[open]') || document.body;
+    if (el.parentNode !== host) host.appendChild(el);
+    atual = typeof o.aoClicar === 'function' ? o.aoClicar : null;
+    el.textContent = '';
+    const m = document.createElement('span');
+    m.className = 'sis-toast-m'; m.textContent = String(msg == null ? '' : msg);
+    el.append(m);
+    if (atual) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'sis-toast-b'; b.textContent = o.acao || 'Desfazer'; b.title = (o.acao || 'Desfazer') + ' (tecla Z)';
+      b.addEventListener('click', acionar);
+      el.append(b);
+    }
+    const x = document.createElement('button');
+    x.type = 'button'; x.className = 'sis-toast-x'; x.setAttribute('aria-label', 'Fechar o aviso'); x.textContent = '×';
+    x.addEventListener('click', fechar);
+    el.append(x);
+    el.hidden = false;
+    el.classList.remove('entra'); void el.offsetWidth; el.classList.add('entra');
+    contar(o.ms || (atual ? 8000 : 4000));
+    return { fechar };
+  }
+  document.addEventListener('keydown', (ev) => {
+    if ((ev.key !== 'z' && ev.key !== 'Z') || ev.ctrlKey || ev.metaKey || ev.altKey || campo(ev.target) || !atual || !el || el.hidden) return;
+    ev.preventDefault(); acionar();
+  });
+  Object.assign(window.sis, { toast, toastDesfazer: acionar, toastFechar: fechar });
+})();
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// I34 · atalhos de teclado e a folha "?" (16/11/2026, PLANO-ITERACAO-SISTEMA.md I34). Fora de campo de texto, sem janela aberta:
+//   g e uma letra navega (c Com você · d Decisões · m Mensagens · p Prazos · a Agenda · j Projetos · e Entregáveis · o Operação ·
+//   x Caixa); ? abre a folha com todas as teclas. A página registra as teclas dela: sis.atalho(tecla, rótulo, fn) (R, F…) e as
+//   seções da folha: sis.atalhosSecao(título, [[teclas, o que faz], …]). As teclas próprias rodam no window, depois das da
+//   página: a página que usa a tecla (a letra de uma opção em Decisões) chama preventDefault e ela não dispara aqui.
+//   Convive com: Ctrl+K e / (busca), Z (o aviso com desfazer), as teclas da sequência e da Agenda (moram na página).
+// Só acrescenta ao sis; nada acima muda.
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+(() => {
+  if (!window.sis) return;
+  const campo = (x) => x && (x.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName));
+  const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
+  const IR = [['c', 'comvoce', 'projetos', 'Com você'], ['d', 'decisoes', 'projetos', 'Decisões'], ['m', 'mensagens', 'projetos', 'Mensagens'],
+    ['p', 'prazos', 'projetos', 'Prazos'], ['a', 'agenda', 'projetos', 'Agenda'], ['j', 'projetos', 'projetos', 'Projetos'],
+    ['e', 'entregaveis', 'projetos', 'Entregáveis'], ['o', 'operacao', 'projetos', 'Operação'], ['x', 'visao', 'caixa', 'Caixa']];
+  const BASE = { projetos: '/projetos/', caixa: '/index.html' };
+  const proprias = {};      // tecla (minúscula) → { rotulo, fn }
+  const secoes = [];        // [{ titulo, itens }]
+  let gAte = 0, gT = 0, dica = null, dlg = null, quemAbriu = null;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pagina = () => { const a = document.querySelector('aside.sis[data-sis-nav]'); return a ? a.dataset.sisPagina : null; };
+  const painelFechado = () => { const p = document.getElementById('painel'); return !!(p && p.hidden); };
+  const livre = (ev) => !ev.ctrlKey && !ev.metaKey && !ev.altKey && !campo(ev.target) && !document.querySelector('dialog[open]') && !painelFechado();
+
+  function ir(id, pg) {
+    if (pg === pagina()) {
+      if (location.hash === '#' + id) window.dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = id;
+      return;
+    }
+    // o link da barra lateral leva à outra página (e, na bancada, passa pela troca de caminho do stub)
+    const a = document.querySelector(`.sis[data-sis-nav] a[data-sis-item="${id}"][data-sis-pg="${pg}"]`);
+    if (a) a.click(); else location.href = BASE[pg] + '#' + id;
+  }
+  function mostrarDica(on) {
+    if (!on) { if (dica) dica.hidden = true; return; }
+    if (!dica) {
+      dica = document.createElement('div');
+      dica.className = 'sis-g-dica'; dica.setAttribute('role', 'status'); dica.setAttribute('aria-live', 'polite');
+      document.body.append(dica);
+    }
+    dica.innerHTML = `<span class="sis-kbd"><kbd>g</kbd></span> ir para: ${IR.map(([k, , , r]) => `<b>${k}</b> ${esc(r)}`).join(' · ')}`;
+    dica.hidden = false;
+  }
+  const kbds = (txt) => String(txt).split(' ').map((t) => (t === '·' ? '<span class="ou">ou</span>' : `<kbd>${esc(t)}</kbd>`)).join('');
+  function folha() {
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.className = 'sis-modal sis-teclas'; dlg.setAttribute('aria-labelledby', 'sis-teclas-t');
+      document.body.append(dlg);
+      dlg.addEventListener('click', (ev) => {
+        if (ev.target.closest('[data-sis-teclas-fechar]')) { dlg.close(); return; }
+        if (ev.target === dlg) { const r = dlg.getBoundingClientRect(); if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) dlg.close(); }
+      });
+      dlg.addEventListener('keydown', (ev) => { if (ev.key === '?') { ev.preventDefault(); ev.stopPropagation(); dlg.close(); } });
+      dlg.addEventListener('close', () => { if (quemAbriu && document.contains(quemAbriu)) quemAbriu.focus(); quemAbriu = null; });
+    }
+    const linha = ([t, o]) => `<div><dt>${kbds(t)}</dt><dd>${esc(o)}</dd></div>`;
+    const geral = [[`${MAC ? '⌘' : 'Ctrl'} K · /`, 'buscar conta, decisão, lançamento ou tela'], ['?', 'abre e fecha esta folha']]
+      .concat(Object.entries(proprias).map(([k, v]) => [k.toUpperCase(), v.rotulo]))
+      .concat([['Z', 'aciona o Desfazer do aviso que está na tela'], ['Esc', 'fecha a janela ou o menu aberto']]);
+    const sec = (tit, itens) => `<section><h4>${esc(tit)}</h4><dl>${itens.map(linha).join('')}</dl></section>`;
+    dlg.innerHTML = `<div class="sis-modal-corpo"><h3 id="sis-teclas-t">Atalhos de teclado</h3>
+      <p class="sis-modal-sub">Valem fora de campo de texto. Dentro de um campo, as letras escrevem.</p>
+      <div class="sis-teclas-g">${sec('Em qualquer tela', geral)}${sec('Ir para (g e a letra)', IR.map(([k, , , r]) => ['g ' + k, r]))}${secoes.map((s) => sec(s.titulo, s.itens)).join('')}</div>
+      <div class="sis-modal-acoes"><button type="button" class="sis-btn primario" data-sis-teclas-fechar>Fechar</button></div></div>`;
+    if (dlg.open) return;
+    quemAbriu = document.activeElement;
+    dlg.showModal();
+    dlg.querySelector('[data-sis-teclas-fechar]').focus();
+  }
+
+  // g e a letra: na captura, para a segunda tecla não chegar à página (a letra de uma opção em Decisões, por exemplo)
+  document.addEventListener('keydown', (ev) => {
+    if (gAte && Date.now() < gAte) {
+      gAte = 0; clearTimeout(gT); mostrarDica(false);
+      if (ev.key.length !== 1 || ev.ctrlKey || ev.metaKey || ev.altKey) return;   // Esc, Tab, setas: cancela e segue
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      const alvo = IR.find(([k]) => k === ev.key.toLowerCase());
+      if (alvo) ir(alvo[1], alvo[2]);
+      return;
+    }
+    if ((ev.key === 'g' || ev.key === 'G') && !ev.shiftKey && livre(ev)) {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      gAte = Date.now() + 1500; mostrarDica(true);
+      clearTimeout(gT); gT = setTimeout(() => { gAte = 0; mostrarDica(false); }, 1500);
+    }
+  }, true);
+  // ? e as teclas da página: no window, depois de a página ter tido a chance de usar a tecla
+  window.addEventListener('keydown', (ev) => {
+    if (ev.defaultPrevented) return;
+    if (ev.key === '?' && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !campo(ev.target) && !painelFechado()) {
+      if (document.querySelector('dialog[open]') && !(dlg && dlg.open)) return;
+      ev.preventDefault(); if (dlg && dlg.open) dlg.close(); else folha(); return;
+    }
+    if (ev.key.length !== 1 || ev.shiftKey || !livre(ev)) return;
+    const p = proprias[ev.key.toLowerCase()];
+    if (p) { ev.preventDefault(); p.fn(ev); }
+  });
+
+  function atalho(tecla, rotulo, fn) { proprias[String(tecla).toLowerCase()] = { rotulo, fn }; }
+  function atalhosSecao(titulo, itens) { const i = secoes.findIndex((s) => s.titulo === titulo); if (i >= 0) secoes[i] = { titulo, itens }; else secoes.push({ titulo, itens }); }
+  Object.assign(window.sis, { atalho, atalhosSecao, folhaAtalhos: folha });
+})();
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// I37 · I38 · celular e acesso (16/11/2026, PLANO-ITERACAO-SISTEMA.md lote 9)
+//   sis.etapas(raiz)   no celular, o kanban marcado com data-etapas="<chave>" vira um seletor de etapa (pílulas roláveis
+//                      com a contagem) e a lista da etapa escolhida; no computador nada muda. A página chama depois de
+//                      desenhar; a etapa escolhida fica enquanto a página vive (por chave). ← → Home End andam nas pílulas.
+//   Texto de linha (.sis-item-t > div) quebra em até duas linhas; o toque na linha abre o texto inteiro (e fecha), e a linha
+//   com o foco dentro mostra o texto inteiro (quem anda por Tab lê tudo).
+//   sis.celular()      true na largura de celular (até 760 px).
+//   sis.rotularDetalhes(raiz)  o details com h2 no summary ganha aria-label com o título e a contagem (I38.5).
+// Só acrescenta ao sis.
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+(() => {
+  if (!window.sis) return;
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const celular = () => matchMedia('(max-width: 760px)').matches;
+  const escolhida = {};   // chave do kanban → id da etapa
+  let seq = 0;
+  function marcar(bar, i, focar) {
+    const k = bar.nextElementSibling;
+    if (!k) return;
+    const cols = [...k.children].filter((c) => c.classList.contains('sis-col'));
+    bar.querySelectorAll('[data-sis-etapa]').forEach((b, j) => { b.setAttribute('aria-selected', String(j === i)); b.tabIndex = j === i ? 0 : -1; });
+    cols.forEach((c, j) => c.classList.toggle('atual', j === i));
+    escolhida[k.dataset.etapas] = (cols[i] && cols[i].dataset.sisEtapaId) || String(i);
+    const b = bar.querySelectorAll('[data-sis-etapa]')[i];
+    if (b) { if (focar) b.focus(); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  }
+  function etapas(raiz = document) {
+    raiz.querySelectorAll('.sis-kanban[data-etapas]').forEach((k) => {
+      const cols = [...k.children].filter((c) => c.classList.contains('sis-col'));
+      if (!cols.length) return;
+      const info = cols.map((c, i) => {
+        if (!c.id) c.id = 'sis-etapa-' + (++seq);
+        const id = c.dataset.comEtapa || c.dataset.leadEtapa || c.dataset.etapa || String(i);
+        c.dataset.sisEtapaId = id;
+        const h = c.querySelector('.sis-col-h > span');
+        return { id, nome: h ? h.textContent.trim() : `etapa ${i + 1}`, n: +((c.querySelector('.sis-col-h .n') || {}).textContent || 0), col: c.id };
+      });
+      let at = info.findIndex((x) => x.id === escolhida[k.dataset.etapas]);
+      if (at < 0) at = Math.max(0, info.findIndex((x) => x.n > 0));
+      let bar = k.previousElementSibling;
+      if (!bar || !bar.classList.contains('sis-etapas')) {
+        bar = document.createElement('div'); bar.className = 'sis-etapas'; bar.setAttribute('role', 'tablist');
+        bar.setAttribute('aria-label', k.getAttribute('aria-label') || 'Etapas'); k.before(bar);
+      }
+      bar.innerHTML = info.map((x, i) => `<button type="button" role="tab" class="sis-pill" id="${x.col}-t" aria-controls="${x.col}" data-sis-etapa="${i}">${esc(x.nome)} <span class="n">${x.n}</span></button>`).join('');
+      marcar(bar, at, false);
+    });
+  }
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-sis-etapa]');
+    if (b) { marcar(b.closest('.sis-etapas'), +b.dataset.sisEtapa, false); return; }
+    // texto de linha cortado: o toque abre e fecha; link, botão e campo dentro da linha seguem o caminho deles
+    const d = ev.target.closest('.sis-item-t > div:first-child');
+    if (!d || ev.target.closest('a, button, input, select, textarea, label, summary, [role="button"]')) return;
+    if (d.classList.contains('inteiro') || d.scrollHeight > d.clientHeight + 1) d.classList.toggle('inteiro');
+  });
+  document.addEventListener('keydown', (ev) => {
+    const b = ev.target.closest && ev.target.closest('[data-sis-etapa]');
+    if (!b || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(ev.key)) return;
+    const bar = b.closest('.sis-etapas'), n = bar.querySelectorAll('[data-sis-etapa]').length, i = +b.dataset.sisEtapa;
+    const j = ev.key === 'Home' ? 0 : ev.key === 'End' ? n - 1 : (i + (ev.key === 'ArrowRight' ? 1 : -1) + n) % n;
+    ev.preventDefault(); marcar(bar, j, true);
+  });
+  // I38.5: o details cujo summary tem um h2 ganha aria-label com o título e a contagem do chip ("Por provedor, 2")
+  function rotularDetalhes(raiz = document) {
+    raiz.querySelectorAll('details').forEach((d) => {
+      const h = d.querySelector(':scope > summary h2, :scope > summary h3');
+      if (!h || d.hasAttribute('data-rotulo-proprio')) return;
+      const n = d.querySelector(':scope > summary .sis-chip .n');
+      d.setAttribute('aria-label', h.textContent.trim() + (n ? ', ' + n.textContent.trim() : ''));
+    });
+  }
+  Object.assign(window.sis, { etapas, celular, rotularDetalhes });
 })();
