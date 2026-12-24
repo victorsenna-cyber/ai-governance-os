@@ -1,0 +1,15 @@
+[Unit]
+Description=Publicar os painéis do vigia a partir do estado externo
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ordens
+Group=ordens
+StateDirectory=vigia-paineis
+StateDirectoryMode=0750
+UMask=0077
+ReadOnlyPaths=/srv/governanca
+ExecStart=/usr/bin/python3 -B -X utf8 /srv/governanca/40-operacao-rotinas/ferramentas/vigia-rotinas/publicar_paineis.py --caixa /srv/ordens/vigia-entregas/paineis-publicar --repositorio /var/lib/vigia-paineis/git
+TimeoutStartSec=300

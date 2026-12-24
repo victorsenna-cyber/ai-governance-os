@@ -1,0 +1,141 @@
+{
+ "caixa-visao": {
+  "cortes": [],
+  "filas": {
+   "v-kpis@392": 152,
+   "v-kpis@560": 172
+  }
+ },
+ "caixa-dre": {
+  "cortes": [],
+  "filas": {}
+ },
+ "caixa-fluxo": {
+  "cortes": [],
+  "filas": {}
+ },
+ "caixa-pagar": {
+  "cortes": [],
+  "filas": {
+   "a-kpis@171": 114,
+   "a-kpis@301": 114,
+   "a-kpis@431": 114
+  }
+ },
+ "caixa-receber": {
+  "cortes": [],
+  "filas": {
+   "r-kpis@171": 114,
+   "r-kpis@301": 114
+  }
+ },
+ "caixa-lancamentos": {
+  "cortes": [],
+  "filas": {}
+ },
+ "proj-operacao": {
+  "cortes": [
+   {
+    "texto": "valor pesado pela chance de fechar · 7 no funil · 1 sem valor",
+    "larg": 145
+   },
+   {
+    "texto": "meta: 70 ou mais · base: 4 contas",
+    "larg": 128
+   },
+   {
+    "texto": "meta: menos de 30 dias · base: 2 contas",
+    "larg": 128
+   },
+   {
+    "texto": "de 3 contas com mais de 30 dias · base: 3 contas",
+    "larg": 128
+   }
+  ],
+  "filas": {
+   "pj-grid@610": 152,
+   "pj-grid@778": 134,
+   "pj-grid@1001": 154,
+   "pj-grid@1171": 117,
+   "sis-fontes@1321": 133
+  }
+ },
+ "proj-comvoce": {
+  "cortes": [],
+  "filas": {}
+ },
+ "proj-decisoes": {
+  "cortes": [],
+  "filas": {}
+ },
+ "proj-mensagens": {
+  "cortes": [],
+  "filas": {}
+ },
+ "proj-prazos": {
+  "cortes": [],
+  "filas": {}
+ },
+ "proj-agenda": {
+  "cortes": [],
+  "filas": {}
+ },
+ "proj-whatsapp": {
+  "cortes": [],
+  "filas": {}
+ },
+ "proj-projetos": {
+  "cortes": [],
+  "filas": {}
+ },
+ "proj-onboarding": {
+  "cortes": [],
+  "filas": {}
+ },
+ "proj-entregaveis": {
+  "cortes": [],
+  "filas": {}
+ },
+ "proj-comercial": {
+  "cortes": [],
+  "filas": {
+   "pj-grid@260": 117,
+   "pj-grid@393": 114
+  }
+ },
+ "proj-leads": {
+  "cortes": [],
+  "filas": {}
+ },
+ "proj-trafego": {
+  "cortes": [],
+  "filas": {
+   "trafego-kpis@507": 104,
+   "trafego-kpis@627": 114,
+   "trafego-kpis@756": 104,
+   "trafego-kpis@876": 104,
+   "trafego-kpis@996": 104,
+   "trafego-kpis@1116": 104
+  }
+ },
+ "proj-despachante": {
+  "cortes": [],
+  "filas": {}
+ },
+ "proj-gasto": {
+  "cortes": [],
+  "filas": {}
+ },
+ "proj-seguranca": {
+  "cortes": [],
+  "filas": {}
+ },
+ "porta-caixa": {
+  "cortes": [],
+  "filas": {}
+ },
+ "porta-projetos": {
+  "cortes": [],
+  "filas": {}
+ }
+}

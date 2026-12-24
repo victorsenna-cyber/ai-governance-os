@@ -1,0 +1,6 @@
+# Leaflet 1.9.4, copiado sem alteração de registry.npmjs.org/leaflet/-/leaflet-1.9.4.tgz (28/11/2026).
+# integrity do tarball (npm, conferido): sha512-nxS1ynzJOmOlHp+iL3FyWqK89GtNL8U8rvlMOsQdTTssxZwCXh8N2NB3GDQOL+YR3XnWyZAxwQixURb+FA74PA==
+# conferir: sha512sum -c SHA512SUMS
+0701dfaebe1cf6499190bc3a89715dcdc75657f3c69158222322162cb953497cd6433c6e4a0e03890502a5abb3fc45a3824e53610a97fe4be7f691b536961faa *leaflet.js
+65c9fa6e347ff1165b2c4a4b21e3b036dcd11010099d42844b171eb3ad0ca688feda8928a5201c4942143ac79d7439b47319c6433c4847bbc982c2d96dd2c4df *leaflet.css
+1b737f98e83e6cf25c534095beb001650f759cff13b89b761f6acc0b6e44934cad42cb39d2a1d9444dd1c5efb469c663ec7e105c23d1b5ea5c63077d70df0f0d *LICENSE

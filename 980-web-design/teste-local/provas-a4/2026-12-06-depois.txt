@@ -1,0 +1,12 @@
+== A4 · depois · 564 medidas (761 a 900 de 1 em 1, mais 390 e 1.440; dois temas; ponteiro fino e toque)
+dark · fino · passa da borda: nenhuma
+dark · toque · passa da borda: nenhuma
+light · fino · passa da borda: nenhuma
+light · toque · passa da borda: nenhuma
+  390 toque: cartão 16,374 · motivo [55,151,150,40] · confirmar [55,107,159,40] · adiar [277,151,51,40] · menu [168,195,160,130]
+  768 fino: cartão 84,748 · motivo [55,79,586,28] · confirmar [189,47,159,28] · adiar [123,111,51,28] · menu [123,143,160,109]
+  768 toque: cartão 252,748 · motivo [55,91,418,40] · confirmar [189,47,159,40] · adiar [123,135,51,40] · menu [123,179,160,130]
+  900 fino: cartão 84,880 · motivo [55,79,718,28] · confirmar [189,47,159,28] · adiar [123,111,51,28] · menu [123,143,160,109]
+  900 toque: cartão 252,880 · motivo [55,91,550,40] · confirmar [189,47,159,40] · adiar [123,135,51,40] · menu [123,179,160,130]
+  1440 fino: cartão 88,1416 · motivo [1032,11,150,28] · confirmar [869,11,159,28] · adiar [1254,11,51,28] · menu [1145,43,160,109]
+rede barrada (não saiu): nada

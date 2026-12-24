@@ -1,0 +1,4 @@
+== A5 · antes
+1440 px · grade role=img · célula span 14x14 · 0 dias como botão, 0 parada(s) de Tab no mapa · o foco NUNCA chega ao mapa em 250 Tabs
+390 px · grade role=img · célula span 20x20 · 0 dias como botão, 0 parada(s) de Tab no mapa · o foco NUNCA chega ao mapa em 250 Tabs
+rede barrada (não saiu): nada

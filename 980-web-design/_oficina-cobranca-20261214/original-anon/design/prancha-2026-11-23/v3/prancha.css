@@ -1,0 +1,13 @@
+﻿.vistas {display:flex;flex-wrap:wrap;gap:var(--e-2);margin:var(--e-4) 0 var(--e-5)}
+.vistas button {font-size:var(--txt-corpo-p);font-weight:var(--peso-numero)}
+.vistas [aria-pressed=true] {color:var(--txt-sobre-acento);background:var(--grad-acao)}
+#workspace .opcoes {align-items:end}
+#ajustes {border-bottom:1px solid var(--borda-sutil)}
+#ajustes summary,#ajustes label {display:inline-flex;align-items:center;gap:var(--e-2);min-height:var(--alvo-min);cursor:pointer;font-size:var(--txt-corpo-p)}
+#ajustes summary {display:list-item;align-content:center;width:fit-content}
+#setores-v3 {display:flex;gap:0 var(--e-4);align-items:center;flex-wrap:wrap}
+#ajustes p,#papel-atual {font-size:var(--txt-corpo-p);color:var(--txt-medio);padding:var(--e-2) 0}
+.palco {padding:var(--e-2);border:1px solid var(--borda-forte);border-radius:var(--raio-p);background:var(--sup-afundada)}
+#visor-v3 {max-width:100%;overflow:hidden;margin:auto;background:var(--sup-base)}
+#workspace [aria-live] {font-weight:var(--peso-numero)}
+

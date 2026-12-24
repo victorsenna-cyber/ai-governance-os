@@ -1,0 +1,7 @@
+== A7 · depois · 113 leituras a cada 150 ms
+1 · sem a VPS aplicar ·   126 ms · linha: "" · aviso: ""
+1 · sem a VPS aplicar ·  3030 ms · linha: "nota · salvando (até 2 min)" · aviso: ""
+2 · depois de aplicada · 15249 ms · linha: "✓ nota · salvo" · aviso: "" · anúncio: "Nota registrada · salvando (até 2 min)"
+2 · depois de aplicada · 15421 ms · linha: "✓ nota · salvo" · aviso: "Nota salva×" · anúncio: "Nota registrada · salvando (até 2 min)"
+contradições (aviso "salva" com a linha "salvando"): 0 leituras
+rede barrada (não saiu): https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family

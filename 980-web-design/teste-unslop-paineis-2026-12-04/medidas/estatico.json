@@ -1,0 +1,4314 @@
+{
+ "tamanhos": [
+  [
+   "var(--t-body)",
+   "painel-financeiro/sistema.css:91",
+   "html, body"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:106",
+   ".sis-card-h > span, .sis-card-h h2, .sis-card-h h3"
+  ],
+  [
+   "var(--t-value)",
+   "painel-financeiro/sistema.css:109",
+   ".sis-card-v"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:110",
+   ".sis-card-v small"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:111",
+   ".sis-card-sub"
+  ],
+  [
+   "13px",
+   "painel-financeiro/sistema.css:114",
+   "a.sis-card::before"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:116",
+   ".vazio"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:117",
+   ".sis-falha"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:122",
+   ".sis-hero-r"
+  ],
+  [
+   "var(--t-hero)",
+   "painel-financeiro/sistema.css:124",
+   ".sis-hero b"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:126",
+   ".sis-hero-comp"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:133",
+   ".sis-src"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:144",
+   ".sis-kpi-t"
+  ],
+  [
+   "var(--t-kpi)",
+   "painel-financeiro/sistema.css:149",
+   ".sis-kpi b"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:152",
+   ".sis-kpi-p small"
+  ],
+  [
+   "var(--t-stat)",
+   "painel-financeiro/sistema.css:157",
+   ".sis-stats b"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:158",
+   ".sis-stats span"
+  ],
+  [
+   "12px",
+   "painel-financeiro/sistema.css:163",
+   ".sis-fonte .sis-ic"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:164",
+   ".sis-fonte-nome"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:174",
+   "button.sis-add"
+  ],
+  [
+   "16px",
+   "painel-financeiro/sistema.css:177",
+   ".sis-add .mais"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:178",
+   ".sis-vazio-col"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:181",
+   ".sis-chip"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:191",
+   ".sis-pill"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:206",
+   ".sis-btn"
+  ],
+  [
+   "13px",
+   "painel-financeiro/sistema.css:228",
+   ".sis-item .sis-ic"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:230",
+   ".sis-item-t div"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:231",
+   ".sis-item-t small"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:235",
+   ".sis-item-v b"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:237",
+   ".sis-item-v small"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:244",
+   ".sis-table"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:245",
+   ".sis-table th"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:253",
+   ".sis-table tr.grupo td"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:257",
+   ".sis-lista-t .grupo"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:267",
+   ".sis-balao"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:268",
+   ".sis-balao .d"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:274",
+   ".sis-day"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:280",
+   ".sis-legenda"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:287",
+   ".sis-barra .val"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:293",
+   ".sis-barra .rot"
+  ],
+  [
+   "16px",
+   "painel-financeiro/sistema.css:311",
+   ".sis-barras.etapas .num"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:318",
+   ".sis-fluxo .no text"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:332",
+   ".sis-fluxo details"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:333",
+   ".sis-fluxo summary"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:334",
+   ".sis-catbar"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:350",
+   ".sis-calor-leg"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:354",
+   ".sis-calor-leitura"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:361",
+   ".sis-estado"
+  ],
+  [
+   "var(--t-body)",
+   "painel-financeiro/sistema.css:366",
+   ".sis-aviso-m"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:367",
+   ".sis-aviso-a"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:369",
+   ".sis-aviso.mini .sis-aviso-m"
+  ],
+  [
+   "var(--t-body)",
+   "painel-financeiro/sistema.css:379",
+   ".sis-alerta"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:384",
+   ".sis-alerta small"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:390",
+   ".sis-col-h"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:395",
+   ".sis-kcard b"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:397",
+   ".sis-kcard small"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:407",
+   ".sis-passos li"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:418",
+   ".sis-passos-v li"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:426",
+   ".sis-passos-v li small"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:439",
+   ".sis-campo"
+  ],
+  [
+   "var(--t-body)",
+   "painel-financeiro/sistema.css:441",
+   ".sis-campo input, .sis-campo select, .sis-campo textarea, .sis-input"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:443",
+   "textarea.sis-input.baixo"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:447",
+   ".sis-campo .sis-campo-erro"
+  ],
+  [
+   "16px",
+   "painel-financeiro/sistema.css:456",
+   ".sis-modal h3"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:457",
+   ".sis-modal-sub"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:458",
+   ".sis-modal-nota"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:459",
+   ".sis-modal-msg"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:469",
+   ".sis"
+  ],
+  [
+   "15px",
+   "painel-financeiro/sistema.css:470",
+   ".sis .marca"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:475",
+   ".sis .grupo"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:479",
+   ".sis a, .sis button"
+  ],
+  [
+   "11px",
+   "painel-financeiro/sistema.css:487",
+   ".sis .sis-chip"
+  ],
+  [
+   "0",
+   "painel-financeiro/sistema.css:494",
+   "#painel.recolhida .sis .grupo"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:508",
+   ".sis-trilha"
+  ],
+  [
+   "13px",
+   "painel-financeiro/sistema.css:515",
+   ".sis-ico"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:522",
+   ".sis-menu-conta button"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:530",
+   ".sis-busca-pill"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:538",
+   ".sis-kbd kbd"
+  ],
+  [
+   "15px",
+   "painel-financeiro/sistema.css:544",
+   ".sis-busca-campo input"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:547",
+   ".sis-busca-lista .g"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:549",
+   ".sis-busca-lista [role=\"option\"]"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:551",
+   ".sis-busca-lista [role=\"option\"] small"
+  ],
+  [
+   "12px",
+   "painel-financeiro/sistema.css:553",
+   ".sis-busca-lista [role=\"option\"] .sis-ic"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:554",
+   ".sis-busca-vazio"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:555",
+   ".sis-busca-pe"
+  ],
+  [
+   "18px",
+   "painel-financeiro/sistema.css:562",
+   ".porta h1"
+  ],
+  [
+   "var(--t-body)",
+   "painel-financeiro/sistema.css:564",
+   ".porta input"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:566",
+   ".porta button[type=\"submit\"]"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:569",
+   ".porta p"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:570",
+   ".porta button.link"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:571",
+   ".porta p.lead"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:642",
+   ".sis-tabela-ordem"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/sistema.css:650",
+   ".porta .sis-porta-rot"
+  ],
+  [
+   "16px",
+   "painel-financeiro/sistema.css:661",
+   "@media (pointer: coarse)"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:670",
+   ".sis-toast"
+  ],
+  [
+   "18px",
+   "painel-financeiro/sistema.css:676",
+   ".sis-toast-x"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:686",
+   ".sis-teclas section h4"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:690",
+   ".sis-teclas dd"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:693",
+   ".sis-teclas .ou"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:695",
+   ".sis-g-dica"
+  ],
+  [
+   "var(--t-body)",
+   "painel-financeiro/sistema.css:704",
+   ".sis-busca-pedir label"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:705",
+   ".sis-busca-pedir small"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:707",
+   ".sis-busca-pedir-m"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:715",
+   ".sis .sis-g .grupo"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:733",
+   ".sis-pular"
+  ],
+  [
+   "16px",
+   "painel-financeiro/sistema.css:756",
+   "@media (pointer: coarse)"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/sistema.css:763",
+   ".sis-baixo a, .sis-baixo button"
+  ],
+  [
+   "10px",
+   "painel-financeiro/sistema.css:768",
+   ".sis-baixo .sis-chip"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/sistema.css:836",
+   ".porta .sis-porta-cod button"
+  ],
+  [
+   "var(--t-body)",
+   "painel-financeiro/runtime.css:6",
+   "#dash-root"
+  ],
+  [
+   "15px",
+   "painel-projetos/projetos.css:16",
+   ".pj-h"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:17",
+   ".pj-h small"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:18",
+   ".pj-erro"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:21",
+   ".sis-card-h .sis-pill"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:27",
+   ".trafego-filtros label, .trafego-ordem"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:36",
+   ".trafego-legenda"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:48",
+   ".trafego-grafico output"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:56",
+   ".trafego-identidade small, .trafego-parte"
+  ],
+  [
+   "15px",
+   "painel-projetos/projetos.css:82",
+   ".pj-cab h3"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:83",
+   ".pj-meta"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:87",
+   ".pj-cartao h4"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:88",
+   ".pj-marco"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:92",
+   ".pj-ul li"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:95",
+   ".q"
+  ],
+  [
+   "15px",
+   "painel-projetos/projetos.css:99",
+   ".pj-din b"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:100",
+   ".pj-din span"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:101",
+   ".pj-toques"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:102",
+   ".pj-cartao details summary, .pj-sec summary"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:104",
+   ".arquivos code"
+  ],
+  [
+   "var(--t-body)",
+   "painel-projetos/projetos.css:105",
+   ".pj-texto"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:107",
+   ".sis-item .pj-tags .sis-btn, .pj-ul .sis-btn.resolver, .pj-meta .sis-b"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:112",
+   ".sis-item-v b.q"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:116",
+   ".acao-estado"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:123",
+   ".acao-botoes .sis-input"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:126",
+   ".acao-msg"
+  ],
+  [
+   "15px",
+   "painel-projetos/projetos.css:141",
+   ".sis-hero b small, .sis-fonte b small"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:142",
+   ".sis-fonte b small"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:160",
+   ".pj-sec > details > summary h2"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:165",
+   ".pj-cks"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:169",
+   ".pj-v small"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:176",
+   ".pj-stats .sis-chip"
+  ],
+  [
+   "21px",
+   "painel-projetos/projetos.css:184",
+   ".cv-topo h2"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:186",
+   ".cv-faixa"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:195",
+   ".cv-acoes .sis-btn"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:198",
+   ".cv-trecho"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:199",
+   ".cv-mais > summary"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:207",
+   ".cv-call-t"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:210",
+   ".cv-call-a .sis-btn"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:212",
+   ".ag-sem"
+  ],
+  [
+   "var(--t-body)",
+   "painel-projetos/projetos.css:213",
+   ".cv-vazio"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:215",
+   ".cv-seq .cv-seq-n"
+  ],
+  [
+   "18px",
+   "painel-projetos/projetos.css:216",
+   ".cv-seq h3"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:218",
+   ".cv-seq .cv-seq-dica"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:231",
+   ".sis-btn.acao-b"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:237",
+   ".sis-item-v button.pj-data"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:238",
+   "input.pj-data-in"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:243",
+   "button.sis-chip.pj-fase"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:248",
+   ".pj-fase-menu button"
+  ],
+  [
+   "24px",
+   "painel-projetos/projetos.css:261",
+   ".dec-abre h2"
+  ],
+  [
+   "var(--t-body)",
+   "painel-projetos/projetos.css:262",
+   ".dec-abre p"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:263",
+   ".dec-abre small"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:264",
+   ".dec-faixa"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:268",
+   ".dec-conta"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:269",
+   ".dec-idade"
+  ],
+  [
+   "18px",
+   "painel-projetos/projetos.css:270",
+   ".pj-dec h3.dec-q"
+  ],
+  [
+   "var(--t-body)",
+   "painel-projetos/projetos.css:271",
+   ".dec-jogo"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:274",
+   ".dec-nums span"
+  ],
+  [
+   "16px",
+   "painel-projetos/projetos.css:275",
+   ".sis-stats.dec-nums b"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:276",
+   ".dec-nums em"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:283",
+   ".op .letra"
+  ],
+  [
+   "var(--t-body)",
+   "painel-projetos/projetos.css:285",
+   ".op .rot"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:286",
+   ".op .ef"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:289",
+   ".op .pq"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:291",
+   ".op .pq em"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:298",
+   ".dec-ajuda"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:299",
+   ".dec-lastro"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:300",
+   ".dec-lastro h4"
+  ],
+  [
+   ".95em",
+   "painel-projetos/projetos.css:303",
+   ".dec-lastro .n"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:304",
+   ".dec-lastro .dec-reg"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:305",
+   ".dec-feita"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:308",
+   ".dec-aviso"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:314",
+   ".dec-salvando"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:315",
+   ".dec-erro"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:316",
+   ".dec-aviso-l"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:317",
+   ".dec-teclas"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:321",
+   ".pj-tec"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:331",
+   ".pj-velho"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:341",
+   ".pj-num"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:342",
+   ".pj-num select.sis-input"
+  ],
+  [
+   "16px",
+   "painel-projetos/projetos.css:348",
+   ".pj-dia-h b"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:349",
+   ".pj-dia-h span"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:354",
+   ".pj-legenda"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:359",
+   ".pj-fala"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:361",
+   ".pj-crit span"
+  ],
+  [
+   "19px",
+   "painel-projetos/projetos.css:366",
+   ".ent-resumo h2"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:369",
+   ".ent-nota-p"
+  ],
+  [
+   "var(--t-body)",
+   "painel-projetos/projetos.css:372",
+   ".ent-g-h h3"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:374",
+   ".ent-g-h .ent-todos"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:382",
+   ".ent-l-t .ent-tit"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:383",
+   ".ent-l-t small"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:388",
+   ".ent-l-a .sis-btn, .ent-adiar > summary"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:389",
+   ".ent-l-a .acao-estado"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:390",
+   ".ent-l-a input.ent-porque"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:396",
+   ".ent-adiar-m button"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:402",
+   ".ent-lote b"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:403",
+   ".ent-lote .sis-btn"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:404",
+   ".ent-lote .ent-lote-msg"
+  ],
+  [
+   "15px",
+   "painel-projetos/projetos.css:407",
+   ".ent-sec > details > summary h2"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:408",
+   ".ent-sec > details > summary small"
+  ],
+  [
+   "15px",
+   "painel-projetos/projetos.css:412",
+   ".ent-refazer-h h2"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:413",
+   ".ent-refazer-h small"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:414",
+   ".ent-refazer-p"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:417",
+   ".ent-refazer-p .acao-estado"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:428",
+   ".pj-caminho"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:435",
+   ".pj-versao pre"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:436",
+   ".ent-rotulo"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:437",
+   ".ent-vnota"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:438",
+   ".ent-nota summary"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:439",
+   ".ent-nota pre"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:440",
+   ".ent-envio"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:443",
+   ".pj-rasc .r"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:453",
+   ".ga-tabw td small.ga-t"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:456",
+   ".ga-tabw .ga-teto"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:460",
+   ".ga-usd"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:467",
+   ".pj-stats .ga-sub"
+  ],
+  [
+   "var(--t-stat)",
+   "painel-projetos/projetos.css:477",
+   ".dp-num b"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:478",
+   ".dp-num span"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:479",
+   ".dp-comp"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:485",
+   ".dp-rod-h"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:487",
+   ".dp-rod-h small"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:488",
+   ".dp-rod-i"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:500",
+   ".dp-acoes .sis-btn"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:501",
+   ".dp-acoes .acao-estado"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:503",
+   ".dp-lote"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:504",
+   ".dp-lote .sis-btn"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:516",
+   ".sg-tit"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:517",
+   ".sg-pq, .sg-ato"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:519",
+   ".sg-meta"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:524",
+   ".sg-sup-h"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:526",
+   ".sg-sup-h small"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:529",
+   ".sg-sup > li > small"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:532",
+   ".sg-sin > li div"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:534",
+   ".sg-sin > li div span"
+  ],
+  [
+   "16px",
+   "painel-projetos/projetos.css:547",
+   ".ag-barra h2"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:548",
+   ".ag-barra h2 small"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:559",
+   ".ag-ev .ag-h"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:560",
+   ".ag-ev .ag-t"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:563",
+   ".ag-ev .ag-acoes a, .ag-ev .ag-acoes button"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:571",
+   ".ag-add"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:573",
+   ".ag-msg"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:576",
+   ".ag-conectar ol"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:577",
+   ".ag-conectar code"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:580",
+   ".ag-marcas"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:584",
+   ".ag-links a, .ag-links button"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:586",
+   ".ag-confirma"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:589",
+   ".ag-conectar .ag-passos"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:593",
+   ".ag-conectar .ag-outros summary"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:595",
+   ".ag-conectar .ag-outro h3"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:597",
+   ".ag-conectar textarea"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:603",
+   ".ag-rapido .sis-input"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:605",
+   ".ag-rap-acoes .sis-btn"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:617",
+   ".pj-ftexto-n"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:624",
+   ".pj-conta .pj-proj .pj-2l"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:625",
+   ".pj-conta .pj-motivos .pj-2l"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:639",
+   ".pj-conta .pj-lin .sis-btn.acao-b"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:640",
+   ".pj-conta .pj-lin .pj-data"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:641",
+   ".pj-din1"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:645",
+   ".pj-conta .pj-toques .pj-link"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:653",
+   ".pj-tab-host td small"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:663",
+   ".pj-entrou-leg"
+  ],
+  [
+   "15px",
+   "painel-projetos/projetos.css:669",
+   ".pj-saude-e > summary h2"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:676",
+   ".pj-tipos button.sis-chip"
+  ],
+  [
+   "15px",
+   "painel-projetos/projetos.css:680",
+   ".pj-atras > summary h3"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:681",
+   ".pj-atras > summary span"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:684",
+   ".pj-atras-g .pj-dia-h b"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:688",
+   ".sis-passos-v li .pj-etapa-d"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:691",
+   ".pj-onb-mais > summary"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:695",
+   ".pj-np .np-duro"
+  ],
+  [
+   "17px",
+   "painel-projetos/projetos.css:725",
+   ".pj-dec"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:749",
+   ".com-prox-dica"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:759",
+   ".lead-col-b"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:761",
+   ".lead-temp"
+  ],
+  [
+   "var(--t-body)",
+   "painel-projetos/projetos.css:776",
+   ".lead-nome"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:781",
+   ".lead-notas"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:789",
+   ".pj-rel"
+  ],
+  [
+   "13px",
+   "painel-projetos/projetos.css:805",
+   ".pj-din b"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:822",
+   ".cad-t"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:823",
+   ".cad-sw"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-projetos/projetos.css:835",
+   ".cad-aviso"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:836",
+   ".cad-modo"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:838",
+   ".cad-linha"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:850",
+   ".cad-falta"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:860",
+   ".cad-proc, .cad-hist"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:862",
+   ".cad-proc table"
+  ],
+  [
+   "16px",
+   "painel-projetos/projetos.css:869",
+   ".cad-menu-b"
+  ],
+  [
+   "var(--t-label)",
+   "painel-projetos/projetos.css:874",
+   ".cad-secao .cad-sub h3"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:875",
+   ".cad-secao .cad-2l"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:877",
+   ".cad-secao .cad-prox .sis-item-t div"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:879",
+   ".cad-ck"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:889",
+   ".cad-rot-d"
+  ],
+  [
+   "var(--t-stat)",
+   "painel-projetos/projetos.css:898",
+   ".wp-barra h2"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:899",
+   ".wp-barra h2 small"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:900",
+   ".wp-seg"
+  ],
+  [
+   "var(--t-body)",
+   "painel-projetos/projetos.css:904",
+   ".wp-quando"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:905",
+   ".wp-queda"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:907",
+   ".wp-nota"
+  ],
+  [
+   "34px",
+   "painel-projetos/projetos.css:913",
+   ".wp-cod"
+  ],
+  [
+   "16px",
+   "painel-projetos/projetos.css:916",
+   ".wp-num input"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:918",
+   ".wp-ok span"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:919",
+   ".wp-msg"
+  ],
+  [
+   "var(--t-small)",
+   "painel-projetos/projetos.css:922",
+   ".wp-hist li"
+  ],
+  [
+   "30px",
+   "painel-projetos/projetos.css:929",
+   ".wp-cod"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/artefato/index.html:16",
+   ".cx-v small"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/artefato/index.html:34",
+   ".cx-csv"
+  ],
+  [
+   "var(--t-label)",
+   "painel-financeiro/artefato/index.html:41",
+   ".cx-acao"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/artefato/index.html:42",
+   ".cx-sub-n"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/artefato/index.html:43",
+   ".cx-reg"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/artefato/index.html:47",
+   ".cx-tec"
+  ],
+  [
+   "var(--t-micro)",
+   "painel-financeiro/artefato/index.html:49",
+   ".cx-modal-dica"
+  ],
+  [
+   "var(--t-small)",
+   "painel-financeiro/artefato/index.html:50",
+   ".cx-modal-marca"
+  ]
+ ],
+ "tabular": [
+  "painel-financeiro/sistema.css:92 · .n, [data-num], td.n, .sis-kpi b, .sis-hero b · tabular-nums slashed-zero",
+  "painel-financeiro/sistema.css:108 · .sis-card-v · tabular-nums slashed-zero",
+  "painel-financeiro/sistema.css:127 · .sis-hero-comp strong · tabular-nums slashed-zero",
+  "painel-financeiro/sistema.css:133 · .sis-src · tabular-nums",
+  "painel-financeiro/sistema.css:157 · .sis-stats b · tabular-nums slashed-zero",
+  "painel-financeiro/sistema.css:183 · .sis-chip .n, .sis-chip b · tabular-nums",
+  "painel-financeiro/sistema.css:235 · .sis-item-v b · tabular-nums slashed-zero",
+  "painel-financeiro/sistema.css:250 · .sis-table .n · tabular-nums slashed-zero",
+  "painel-financeiro/sistema.css:263 · .sis-linha svg text · tabular-nums",
+  "painel-financeiro/sistema.css:270 · .sis-balao b · tabular-nums",
+  "painel-financeiro/sistema.css:274 · .sis-day · tabular-nums",
+  "painel-financeiro/sistema.css:287 · .sis-barra .val · tabular-nums",
+  "painel-financeiro/sistema.css:311 · .sis-barras.etapas .num · tabular-nums",
+  "painel-financeiro/sistema.css:319 · .sis-fluxo .no text.v · tabular-nums",
+  "painel-financeiro/sistema.css:339 · .sis-catbar .v · tabular-nums",
+  "painel-projetos/projetos.css:95 · .q · tabular-nums",
+  "painel-projetos/projetos.css:99 · .pj-din b · tabular-nums slashed-zero",
+  "painel-projetos/projetos.css:208 · .cv-call-t span · tabular-nums",
+  "painel-projetos/projetos.css:237 · .sis-item-v button.pj-data · tabular-nums",
+  "painel-projetos/projetos.css:348 · .pj-dia-h b · tabular-nums",
+  "painel-projetos/projetos.css:477 · .dp-num b · tabular-nums",
+  "painel-projetos/projetos.css:481 · .dp-comp li b · tabular-nums",
+  "painel-projetos/projetos.css:486 · .dp-rod-h b · tabular-nums",
+  "painel-projetos/projetos.css:559 · .ag-ev .ag-h · tabular-nums",
+  "painel-projetos/projetos.css:642 · .pj-din1 b · tabular-nums",
+  "painel-projetos/projetos.css:666 · .pj-entrou-leg strong · tabular-nums",
+  "painel-projetos/projetos.css:904 · .wp-quando · tabular-nums",
+  "painel-projetos/projetos.css:923 · .wp-hist li b · tabular-nums"
+ ],
+ "espaco-letra": [
+  "painel-financeiro/sistema.css:92 · .n, [data-num], td.n, .sis-kpi b, .sis-hero b · -.01em",
+  "painel-financeiro/sistema.css:109 · .sis-card-v · -.015em",
+  "painel-financeiro/sistema.css:110 · .sis-card-v small · 0",
+  "painel-financeiro/sistema.css:124 · .sis-hero b · -.02em",
+  "painel-financeiro/sistema.css:246 · .sis-table th · .06em",
+  "painel-financeiro/sistema.css:361 · .sis-estado · .06em",
+  "painel-financeiro/sistema.css:470 · .sis .marca · -.01em",
+  "painel-financeiro/sistema.css:475 · .sis .grupo · .08em",
+  "painel-financeiro/sistema.css:547 · .sis-busca-lista .g · .08em",
+  "painel-financeiro/sistema.css:562 · .porta h1 · -.01em",
+  "painel-financeiro/sistema.css:633 · .sis-th-ord button · inherit",
+  "painel-financeiro/sistema.css:686 · .sis-teclas section h4 · .06em",
+  "painel-financeiro/sistema.css:715 · .sis .sis-g .grupo · .08em",
+  "painel-financeiro/sistema.css:723 · .sis .sis-g .grupo .sis-chip · 0",
+  "painel-financeiro/sistema.css:835 · .porta .sis-porta-cod input · .3em",
+  "painel-projetos/projetos.css:82 · .pj-cab h3 · -.005em",
+  "painel-projetos/projetos.css:87 · .pj-cartao h4 · .06em",
+  "painel-projetos/projetos.css:141 · .sis-hero b small, .sis-fonte b small · 0",
+  "painel-projetos/projetos.css:184 · .cv-topo h2 · -.01em",
+  "painel-projetos/projetos.css:186 · .cv-faixa · .08em",
+  "painel-projetos/projetos.css:233 · .sis-btn.acao-b.mais · .06em",
+  "painel-projetos/projetos.css:261 · .dec-abre h2 · -.01em",
+  "painel-projetos/projetos.css:264 · .dec-faixa · .08em",
+  "painel-projetos/projetos.css:270 · .pj-dec h3.dec-q · -.01em",
+  "painel-projetos/projetos.css:291 · .op .pq em · .04em",
+  "painel-projetos/projetos.css:300 · .dec-lastro h4 · .06em",
+  "painel-projetos/projetos.css:366 · .ent-resumo h2 · -.01em",
+  "painel-projetos/projetos.css:436 · .ent-rotulo · .06em",
+  "painel-projetos/projetos.css:547 · .ag-barra h2 · -.005em",
+  "painel-projetos/projetos.css:874 · .cad-secao .cad-sub h3 · .06em",
+  "painel-projetos/projetos.css:913 · .wp-cod · .12em"
+ ],
+ "grade-desenho": [
+  "painel-financeiro/sistema.css:94 · :focus-visible · outline-offset: 2px",
+  "painel-financeiro/sistema.css:114 · a.sis-card::before · right: 14px",
+  "painel-financeiro/sistema.css:118 · .sis-falha::before · width: 6px",
+  "painel-financeiro/sistema.css:118 · .sis-falha::before · height: 6px",
+  "painel-financeiro/sistema.css:134 · .sis-src i · width: 6px",
+  "painel-financeiro/sistema.css:134 · .sis-src i · height: 6px",
+  "painel-financeiro/sistema.css:147 · .sis-ic svg · width: 14px",
+  "painel-financeiro/sistema.css:147 · .sis-ic svg · height: 14px",
+  "painel-financeiro/sistema.css:148 · .is-bad .sis-ic::after · width: 7px",
+  "painel-financeiro/sistema.css:148 · .is-bad .sis-ic::after · height: 7px",
+  "painel-financeiro/sistema.css:153 · .sis-kpi .sis-spark · right: 14px",
+  "painel-financeiro/sistema.css:153 · .sis-kpi .sis-spark · bottom: 14px",
+  "painel-financeiro/sistema.css:165 · .sis-prog · height: 3px",
+  "painel-financeiro/sistema.css:187 · .sis-chip.ponto::before · width: 6px",
+  "painel-financeiro/sistema.css:187 · .sis-chip.ponto::before · height: 6px",
+  "painel-financeiro/sistema.css:190 · .sis-pill · height: 30px",
+  "painel-financeiro/sistema.css:200 · .sis-seg .sis-pill · height: 26px",
+  "painel-financeiro/sistema.css:205 · .sis-btn · height: 34px",
+  "painel-financeiro/sistema.css:208 · .sis-btn svg · width: 14px",
+  "painel-financeiro/sistema.css:208 · .sis-btn svg · height: 14px",
+  "painel-financeiro/sistema.css:272 · .sis-regua · height: 26px",
+  "painel-financeiro/sistema.css:281 · .sis-legenda i · width: 14px",
+  "painel-financeiro/sistema.css:281 · .sis-legenda i · border-top: 2px solid var(--chart-1)",
+  "painel-financeiro/sistema.css:282 · .sis-legenda i.s2 · border-top: 2px dashed var(--chart-2)",
+  "painel-financeiro/sistema.css:291 · .sis-barra .trilho i.zero · height: 2px !important",
+  "painel-financeiro/sistema.css:299 · .sis-barras.par .col · width: 10px",
+  "painel-financeiro/sistema.css:334 · .sis-catbar · grid-template-columns: minmax(70px, 34%) 1fr auto",
+  "painel-financeiro/sistema.css:342 · .sis-calor · grid-template-rows: repeat(7, 14px)",
+  "painel-financeiro/sistema.css:343 · .sis-calor > * · width: 14px",
+  "painel-financeiro/sistema.css:343 · .sis-calor > * · height: 14px",
+  "painel-financeiro/sistema.css:351 · .sis-calor-leg i · width: 10px",
+  "painel-financeiro/sistema.css:351 · .sis-calor-leg i · height: 10px",
+  "painel-financeiro/sistema.css:408 · .sis-passos li::before · height: 2px",
+  "painel-financeiro/sistema.css:410 · .sis-passos li i · width: 10px",
+  "painel-financeiro/sistema.css:410 · .sis-passos li i · height: 10px",
+  "painel-financeiro/sistema.css:418 · .sis-passos-v li · grid-template-columns: 14px minmax(0, 1fr) auto",
+  "painel-financeiro/sistema.css:418 · .sis-passos-v li · min-height: 26px",
+  "painel-financeiro/sistema.css:419 · .sis-passos-v li:not(:last-child)::after · left: 6px",
+  "painel-financeiro/sistema.css:419 · .sis-passos-v li:not(:last-child)::after · top: calc(50% + 6px)",
+  "painel-financeiro/sistema.css:419 · .sis-passos-v li:not(:last-child)::after · width: 2px",
+  "painel-financeiro/sistema.css:420 · .sis-passos-v li i · width: 10px",
+  "painel-financeiro/sistema.css:420 · .sis-passos-v li i · height: 10px",
+  "painel-financeiro/sistema.css:432 · .sis-medidor · height: 6px",
+  "painel-financeiro/sistema.css:435 · .sis-medidor i.zero · width: 6px !important",
+  "painel-financeiro/sistema.css:436 · .sis-medidor u · top: -3px",
+  "painel-financeiro/sistema.css:436 · .sis-medidor u · bottom: -3px",
+  "painel-financeiro/sistema.css:436 · .sis-medidor u · width: 2px",
+  "painel-financeiro/sistema.css:440 · .sis-campo input, .sis-campo select, .sis-campo textarea, .sis-input · min-height: 38px",
+  "painel-financeiro/sistema.css:443 · textarea.sis-input.baixo · min-height: 38px",
+  "painel-financeiro/sistema.css:471 · .sis .marca img · width: 22px",
+  "painel-financeiro/sistema.css:471 · .sis .marca img · height: 22px",
+  "painel-financeiro/sistema.css:478 · .sis a, .sis button · min-height: 34px",
+  "painel-financeiro/sistema.css:485 · .sis a:focus-visible, .sis button:focus-visible · outline-offset: -2px",
+  "painel-financeiro/sistema.css:487 · .sis .sis-chip · height: 18px",
+  "painel-financeiro/sistema.css:497 · #painel.recolhida .sis a[data-n]::after · top: 6px",
+  "painel-financeiro/sistema.css:497 · #painel.recolhida .sis a[data-n]::after · width: 6px",
+  "painel-financeiro/sistema.css:497 · #painel.recolhida .sis a[data-n]::after · height: 6px",
+  "painel-financeiro/sistema.css:514 · .sis-ico · width: 34px",
+  "painel-financeiro/sistema.css:514 · .sis-ico · height: 34px",
+  "painel-financeiro/sistema.css:520 · .sis-menu-conta · top: 42px",
+  "painel-financeiro/sistema.css:524 · .sis-menu-conta svg · width: 15px",
+  "painel-financeiro/sistema.css:524 · .sis-menu-conta svg · height: 15px",
+  "painel-financeiro/sistema.css:529 · .sis-busca-pill · height: 34px",
+  "painel-financeiro/sistema.css:533 · .sis-busca-pill svg · width: 15px",
+  "painel-financeiro/sistema.css:533 · .sis-busca-pill svg · height: 15px",
+  "painel-financeiro/sistema.css:564 · .porta input · height: 38px",
+  "painel-financeiro/sistema.css:566 · .porta button[type=\"submit\"] · height: 38px",
+  "painel-financeiro/sistema.css:586 · @keyframes sis-sobe · transform: translateY(6px)",
+  "painel-financeiro/sistema.css:589 · @media (min-width: 761px) and (max-width: 1023px) · min-width: 761px) and (max-width: 1023px)",
+  "painel-financeiro/sistema.css:592 · @media (min-width: 761px) and (max-width: 1279px) · min-width: 761px) and (max-width: 1279px)",
+  "painel-financeiro/sistema.css:616 · .sis-busca-pill · width: 34px",
+  "painel-financeiro/sistema.css:636 · .sis-th-ord button:focus-visible · outline-offset: -2px",
+  "painel-financeiro/sistema.css:653 · .porta .sis-senha-ver · right: 3px",
+  "painel-financeiro/sistema.css:653 · .porta .sis-senha-ver · width: 34px",
+  "painel-financeiro/sistema.css:657 · .porta .sis-senha-ver svg · width: 18px",
+  "painel-financeiro/sistema.css:657 · .porta .sis-senha-ver svg · height: 18px",
+  "painel-financeiro/sistema.css:659 · .porta .sis-senha-ver[aria-pressed=\"true\"]::after · height: 1.8px",
+  "painel-financeiro/sistema.css:667 · .sis-toast · bottom: calc(18px + env(safe-area-inset-bottom, 0px))",
+  "painel-financeiro/sistema.css:673 · .sis-toast-b · height: 30px",
+  "painel-financeiro/sistema.css:676 · .sis-toast-x · width: 30px",
+  "painel-financeiro/sistema.css:676 · .sis-toast-x · height: 30px",
+  "painel-financeiro/sistema.css:678 · .sis-toast button:focus-visible · outline-offset: 2px",
+  "painel-financeiro/sistema.css:697 · .sis-g-dica kbd · min-width: 18px",
+  "painel-financeiro/sistema.css:697 · .sis-g-dica kbd · height: 18px",
+  "painel-financeiro/sistema.css:720 · .sis .sis-g .grupo i · width: 6px",
+  "painel-financeiro/sistema.css:720 · .sis .sis-g .grupo i · height: 6px",
+  "painel-financeiro/sistema.css:720 · .sis .sis-g .grupo i · border-right: 1.5px solid currentColor",
+  "painel-financeiro/sistema.css:720 · .sis .sis-g .grupo i · border-bottom: 1.5px solid currentColor",
+  "painel-financeiro/sistema.css:734 · .sis-pular:focus · outline-offset: 2px",
+  "painel-financeiro/sistema.css:762 · .sis-baixo a, .sis-baixo button · min-height: 50px",
+  "painel-financeiro/sistema.css:768 · .sis-baixo .sis-chip · top: 3px",
+  "painel-financeiro/sistema.css:768 · .sis-baixo .sis-chip · left: calc(50% + 6px)",
+  "painel-financeiro/sistema.css:770 · .sis-toast · bottom: calc(74px + env(safe-area-inset-bottom, 0px))",
+  "painel-financeiro/sistema.css:836 · .porta .sis-porta-cod button · height: 38px",
+  "painel-projetos/projetos.css:21 · .sis-card-h .sis-pill · height: 26px",
+  "painel-projetos/projetos.css:31 · .trafego-kpis · grid-template-columns: repeat(auto-fit, minmax(min(146px, 100%), 1fr))",
+  "painel-projetos/projetos.css:39 · .trafego-legenda span + span::before · height: 2px",
+  "painel-projetos/projetos.css:41 · .trafego-grafico svg · height: 199px",
+  "painel-projetos/projetos.css:47 · .trafego-grafico .trafego-ultimo · stroke-width: 3px",
+  "painel-projetos/projetos.css:60 · @container (max-width: 790px) · max-width: 790px)",
+  "painel-projetos/projetos.css:88 · .pj-marco · border-left: 2px solid var(--line-strong)",
+  "painel-projetos/projetos.css:123 · .acao-botoes .sis-input · min-height: 34px",
+  "painel-projetos/projetos.css:123 · .acao-botoes .sis-input · height: 34px",
+  "painel-projetos/projetos.css:149 · .pj-prazos > div:first-child · flex: 1 1 90px",
+  "painel-projetos/projetos.css:172 · .pj-prev .sis-barra .trilho · min-height: 110px",
+  "painel-projetos/projetos.css:178 · .letras .sis-btn · height: 30px",
+  "painel-projetos/projetos.css:178 · .letras .sis-btn · min-height: 30px",
+  "painel-projetos/projetos.css:210 · .cv-call-a .sis-btn · height: 30px",
+  "painel-projetos/projetos.css:210 · .cv-call-a .sis-btn · min-height: 30px",
+  "painel-projetos/projetos.css:211 · .ag-sem · height: 22px",
+  "painel-projetos/projetos.css:227 · .pj-2l[data-txt]:focus-visible · outline-offset: 2px",
+  "painel-projetos/projetos.css:236 · button.pj-data:focus-visible · outline-offset: 2px",
+  "painel-projetos/projetos.css:245 · button.sis-chip.pj-fase:focus-visible · outline-offset: 2px",
+  "painel-projetos/projetos.css:246 · .pj-fase-menu · min-width: 150px",
+  "painel-projetos/projetos.css:278 · .op · grid-template-columns: 30px minmax(0, 1fr) auto",
+  "painel-projetos/projetos.css:283 · .op .letra · width: 30px",
+  "painel-projetos/projetos.css:283 · .op .letra · height: 30px",
+  "painel-projetos/projetos.css:318 · .dec-teclas kbd, .sis-menu-conta kbd · min-width: 18px",
+  "painel-projetos/projetos.css:318 · .dec-teclas kbd, .sis-menu-conta kbd · height: 18px",
+  "painel-projetos/projetos.css:329 · .pj-esq .sis-esq.t · height: 18px",
+  "painel-projetos/projetos.css:330 · .pj-esq.topo .sis-esq.t · height: 26px",
+  "painel-projetos/projetos.css:342 · .pj-num select.sis-input · height: 22px",
+  "painel-projetos/projetos.css:342 · .pj-num select.sis-input · min-height: 22px",
+  "painel-projetos/projetos.css:374 · .ent-g-h .ent-todos · height: 26px",
+  "painel-projetos/projetos.css:374 · .ent-g-h .ent-todos · min-height: 26px",
+  "painel-projetos/projetos.css:376 · .ent-l · grid-template-columns: 22px minmax(0, 1fr) auto",
+  "painel-projetos/projetos.css:381 · .ent-l-t:focus-visible · outline-offset: 2px",
+  "painel-projetos/projetos.css:390 · .ent-l-a input.ent-porque · width: 150px",
+  "painel-projetos/projetos.css:395 · .ent-adiar-m · min-width: 150px",
+  "painel-projetos/projetos.css:403 · .ent-lote .sis-btn · height: 30px",
+  "painel-projetos/projetos.css:403 · .ent-lote .sis-btn · min-height: 30px",
+  "painel-projetos/projetos.css:414 · .ent-refazer-p · border-left: 3px solid var(--warn)",
+  "painel-projetos/projetos.css:420 · .ent-l · grid-template-columns: 22px minmax(0, 1fr)",
+  "painel-projetos/projetos.css:431 · .pj-caminho:focus-visible · outline-offset: 2px",
+  "painel-projetos/projetos.css:451 · #ent-modal-texto · min-height: 150px",
+  "painel-projetos/projetos.css:455 · .ga-tabw td:first-child · min-width: 130px",
+  "painel-projetos/projetos.css:457 · .ga-tabw .ga-teto .sis-prog · height: 6px",
+  "painel-projetos/projetos.css:463 · .ga-topo .sis-prog · height: 6px",
+  "painel-projetos/projetos.css:472 · .dp-orc .sis-prog · height: 6px",
+  "painel-projetos/projetos.css:495 · .dp-item.dp-sel · grid-template-columns: 22px 32px minmax(0, 1fr) auto",
+  "painel-projetos/projetos.css:500 · .dp-acoes .sis-btn · height: 26px",
+  "painel-projetos/projetos.css:500 · .dp-acoes .sis-btn · min-height: 26px",
+  "painel-projetos/projetos.css:509 · .sg-prog · height: 6px",
+  "painel-projetos/projetos.css:562 · .ag-ev .ag-acoes a, .ag-ev .ag-acoes button · height: 22px",
+  "painel-projetos/projetos.css:571 · .ag-add · min-height: 30px",
+  "painel-projetos/projetos.css:601 · .ag-desfazer · height: 26px",
+  "painel-projetos/projetos.css:605 · .ag-rap-acoes .sis-btn · height: 26px",
+  "painel-projetos/projetos.css:608 · .ag-cel-nav · bottom: 10px",
+  "painel-projetos/projetos.css:616 · .sis-filtros input.pj-ftexto · width: 170px",
+  "painel-projetos/projetos.css:639 · .pj-conta .pj-lin .sis-btn.acao-b · height: 22px",
+  "painel-projetos/projetos.css:639 · .pj-conta .pj-lin .sis-btn.acao-b · min-height: 22px",
+  "painel-projetos/projetos.css:687 · .sis-passos-v li[data-onb-etapa]:focus-visible · outline-offset: 2px",
+  "painel-projetos/projetos.css:694 · .pj-np-l · grid-template-columns: 170px minmax(0, 1fr)",
+  "painel-projetos/projetos.css:701 · @media (max-width: 1023px) · max-width: 1023px)",
+  "painel-projetos/projetos.css:706 · .sis-filtros input.pj-ftexto · width: 150px",
+  "painel-projetos/projetos.css:726 · .op · grid-template-columns: 30px minmax(0, 1fr)",
+  "painel-projetos/projetos.css:751 · .com-prox-f · grid-template-columns: minmax(0, 1fr) 150px",
+  "painel-projetos/projetos.css:760 · .lead-k · max-height: 210px",
+  "painel-projetos/projetos.css:767 · .lead-form-l · grid-template-columns: repeat(auto-fit, minmax(150px, 1fr))",
+  "painel-projetos/projetos.css:775 · .lead-contato .sis-btn · height: 30px",
+  "painel-projetos/projetos.css:783 · .lead-ver · height: 22px",
+  "painel-projetos/projetos.css:783 · .lead-ver · min-height: 22px",
+  "painel-projetos/projetos.css:798 · #conteudo input[type=\"checkbox\"], dialog input[type=\"checkbox\"] · width: 22px",
+  "painel-projetos/projetos.css:798 · #conteudo input[type=\"checkbox\"], dialog input[type=\"checkbox\"] · height: 22px",
+  "painel-projetos/projetos.css:824 · .cad-sw i · width: 38px",
+  "painel-projetos/projetos.css:824 · .cad-sw i · height: 22px",
+  "painel-projetos/projetos.css:825 · .cad-sw i::after · top: 3px",
+  "painel-projetos/projetos.css:825 · .cad-sw i::after · left: 3px",
+  "painel-projetos/projetos.css:831 · .cad-sw:focus-visible · outline-offset: 2px",
+  "painel-projetos/projetos.css:835 · .cad-aviso · border-left: 2px solid var(--accent-mark)",
+  "painel-projetos/projetos.css:871 · .cad-menu-b:focus-visible · outline-offset: 2px",
+  "painel-projetos/projetos.css:872 · .cad-menu · min-width: 210px",
+  "painel-financeiro/artefato/index.html:18 · .cx-agenda · max-height: 330px",
+  "painel-financeiro/artefato/index.html:34 · .cx-csv · height: 30px",
+  "painel-financeiro/artefato/index.html:53 · @media (max-width: 1023px) · max-width: 1023px)"
+ ],
+ "animacao": [
+  "painel-financeiro/sistema.css:98 · *, *::before, *::after · none !important",
+  "painel-financeiro/sistema.css:462 · dialog.sis-modal[open], dialog.sis-busca[open] · sis-sobe 200ms var(--ease)",
+  "painel-financeiro/sistema.css:575 · .sis-esq::after · sis-brilho 1.4s var(--ease) infinite",
+  "painel-financeiro/sistema.css:581 · .sis-entra > * · sis-sobe 240ms var(--ease) both",
+  "painel-financeiro/sistema.css:679 · @media (prefers-reduced-motion: no-preference) · sis-toast-entra var(--dur) var(--ease)",
+  "painel-projetos/projetos.css:352 · @media (prefers-reduced-motion: no-preference) · pj-marca 1.6s var(--ease)"
+ ],
+ "transicao": [
+  "painel-financeiro/sistema.css:98 · *, *::before, *::after · none !important",
+  "painel-financeiro/sistema.css:112 · a.sis-card · background var(--dur) var(--ease), border-color var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:114 · a.sis-card::before · opacity var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:192 · .sis-pill · background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:207 · .sis-btn · background var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), filter var(--dur) var(--ease), transform var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:265 · .sis-linha .marcador · transform var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:267 · .sis-balao · left var(--dur) var(--ease), top var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:275 · .sis-day · background var(--dur) var(--ease), color var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:290 · .sis-barra .trilho i · height var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:316 · .sis-fluxo .fita · opacity var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:392 · .sis-kcard · background var(--dur) var(--ease), border-color var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:441 · .sis-campo input, .sis-campo select, .sis-campo textarea, .sis-input · border-color var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:466 · #painel · grid-template-columns 200ms var(--ease)",
+  "painel-financeiro/sistema.css:481 · .sis a, .sis button · background var(--dur) var(--ease), color var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:506 · .sis-top · background var(--dur) var(--ease), border-color var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:515 · .sis-ico · background var(--dur) var(--ease), color var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:531 · .sis-busca-pill · background var(--dur) var(--ease), border-color var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:600 · .sis[data-sis-nav] · transform 200ms var(--ease)",
+  "painel-financeiro/sistema.css:729 · @media (prefers-reduced-motion: no-preference) · transform var(--dur) var(--ease)",
+  "painel-projetos/projetos.css:158 · .pj-sec > details > summary::before · transform var(--dur) var(--ease)",
+  "painel-projetos/projetos.css:280 · .op · background var(--dur) var(--ease), border-color var(--dur) var(--ease)",
+  "painel-projetos/projetos.css:552 · .ag-semana .sis-col · border-color var(--dur) var(--ease), background var(--dur) var(--ease)",
+  "painel-projetos/projetos.css:824 · .cad-sw i · background var(--dur) var(--ease)",
+  "painel-projetos/projetos.css:825 · .cad-sw i::after · transform var(--dur) var(--ease), background var(--dur) var(--ease)"
+ ],
+ "pesos": [
+  [
+   "500",
+   "painel-financeiro/sistema.css:106",
+   ".sis-card-h > span, .sis-card-h h2, .sis-card-h h3"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:109",
+   ".sis-card-v"
+  ],
+  [
+   "400",
+   "painel-financeiro/sistema.css:110",
+   ".sis-card-v small"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:124",
+   ".sis-hero b"
+  ],
+  [
+   "500",
+   "painel-financeiro/sistema.css:127",
+   ".sis-hero-comp strong"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:149",
+   ".sis-kpi b"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:157",
+   ".sis-stats b"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:163",
+   ".sis-fonte .sis-ic"
+  ],
+  [
+   "500",
+   "painel-financeiro/sistema.css:176",
+   "button.sis-add b"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:181",
+   ".sis-chip"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:183",
+   ".sis-chip .n, .sis-chip b"
+  ],
+  [
+   "500",
+   "painel-financeiro/sistema.css:194",
+   ".sis-pill[aria-pressed=\"true\"], .sis-pill[aria-selected=\"true\"], .sis-"
+  ],
+  [
+   "500",
+   "painel-financeiro/sistema.css:206",
+   ".sis-btn"
+  ],
+  [
+   "500",
+   "painel-financeiro/sistema.css:235",
+   ".sis-item-v b"
+  ],
+  [
+   "500",
+   "painel-financeiro/sistema.css:245",
+   ".sis-table th"
+  ],
+  [
+   "500",
+   "painel-financeiro/sistema.css:258",
+   ".sis-lista-t .grupo b"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:270",
+   ".sis-balao b"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:278",
+   ".sis-day[aria-checked=\"true\"]"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:311",
+   ".sis-barras.etapas .num"
+  ],
+  [
+   "500",
+   "painel-financeiro/sistema.css:319",
+   ".sis-fluxo .no text.v"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:361",
+   ".sis-estado"
+  ],
+  [
+   "500",
+   "painel-financeiro/sistema.css:383",
+   ".sis-alerta .n"
+  ],
+  [
+   "500",
+   "painel-financeiro/sistema.css:395",
+   ".sis-kcard b"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:413",
+   ".sis-passos li.atual"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:456",
+   ".sis-modal h3"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:470",
+   ".sis .marca"
+  ],
+  [
+   "500",
+   "painel-financeiro/sistema.css:484",
+   ".sis a[aria-current=\"page\"]"
+  ],
+  [
+   "500",
+   "painel-financeiro/sistema.css:509",
+   ".sis-trilha b"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:515",
+   ".sis-ico"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:553",
+   ".sis-busca-lista [role=\"option\"] .sis-ic"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:562",
+   ".porta h1"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:566",
+   ".porta button[type=\"submit\"]"
+  ],
+  [
+   "500",
+   "painel-financeiro/sistema.css:650",
+   ".porta .sis-porta-rot"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:674",
+   ".sis-toast-b"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:686",
+   ".sis-teclas section h4"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:704",
+   ".sis-busca-pedir label"
+  ],
+  [
+   "400",
+   "painel-financeiro/sistema.css:705",
+   ".sis-busca-pedir small"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:733",
+   ".sis-pular"
+  ],
+  [
+   "600",
+   "painel-financeiro/sistema.css:836",
+   ".porta .sis-porta-cod button"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:16",
+   ".pj-h"
+  ],
+  [
+   "400",
+   "painel-projetos/projetos.css:17",
+   ".pj-h small"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:58",
+   ".trafego-conjuntos summary"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:82",
+   ".pj-cab h3"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:84",
+   ".pj-meta b"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:87",
+   ".pj-cartao h4"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:89",
+   ".pj-marco b"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:99",
+   ".pj-din b"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:132",
+   ".pj-al strong"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:140",
+   ".pj-aviso .sis-aviso-m strong"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:141",
+   ".sis-hero b small, .sis-fonte b small"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:160",
+   ".pj-sec > details > summary h2"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:178",
+   ".letras .sis-btn"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:184",
+   ".cv-topo h2"
+  ],
+  [
+   "400",
+   "painel-projetos/projetos.css:185",
+   ".cv-topo h2 .r"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:212",
+   ".ag-sem"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:228",
+   ".pj-marco .pj-2l"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:237",
+   ".sis-item-v button.pj-data"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:243",
+   "button.sis-chip.pj-fase"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:250",
+   ".pj-fase-menu button[aria-checked=\"true\"]"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:252",
+   ".pj-com"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:261",
+   ".dec-abre h2"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:270",
+   ".pj-dec h3.dec-q"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:283",
+   ".op .letra"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:285",
+   ".op .rot"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:291",
+   ".op .pq em"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:300",
+   ".dec-lastro h4"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:306",
+   ".dec-feita .ok"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:306",
+   ".dec-feita .ok"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:342",
+   ".pj-num select.sis-input"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:348",
+   ".pj-dia-h b"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:366",
+   ".ent-resumo h2"
+  ],
+  [
+   "400",
+   "painel-projetos/projetos.css:367",
+   ".ent-resumo h2 .r"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:372",
+   ".ent-g-h h3"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:382",
+   ".ent-l-t .ent-tit"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:384",
+   ".ent-l-t small .ent-atraso"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:407",
+   ".ent-sec > details > summary h2"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:412",
+   ".ent-refazer-h h2"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:415",
+   ".ent-refazer-p b"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:436",
+   ".ent-rotulo"
+  ],
+  [
+   "400",
+   "painel-projetos/projetos.css:460",
+   ".ga-usd"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:477",
+   ".dp-num b"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:481",
+   ".dp-comp li b"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:486",
+   ".dp-rod-h b"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:516",
+   ".sg-tit"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:518",
+   ".sg-ato span"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:525",
+   ".sg-sup-h b"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:533",
+   ".sg-sin > li div b"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:547",
+   ".ag-barra h2"
+  ],
+  [
+   "400",
+   "painel-projetos/projetos.css:548",
+   ".ag-barra h2 small"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:556",
+   ".ag-semana .sis-col-h b"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:560",
+   ".ag-ev .ag-t"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:563",
+   ".ag-ev .ag-acoes a, .ag-ev .ag-acoes button"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:593",
+   ".ag-conectar .ag-outros summary"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:595",
+   ".ag-conectar .ag-outro h3"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:642",
+   ".pj-din1 b"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:648",
+   ".pj-cartao h4 .n"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:656",
+   ".pj-tab-host .pj-t-conta"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:666",
+   ".pj-entrou-leg strong"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:669",
+   ".pj-saude-e > summary h2"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:677",
+   ".pj-tipos button.sis-chip[aria-pressed=\"true\"]"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:680",
+   ".pj-atras > summary h3"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:747",
+   ".com-prox-b b"
+  ],
+  [
+   "400",
+   "painel-projetos/projetos.css:748",
+   ".com-prox-b .com-sem"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:761",
+   ".lead-temp"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:766",
+   ".lead-k small.lead-cq.voce"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:822",
+   ".cad-t"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:843",
+   ".cad-linha b"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:852",
+   ".cad-falta b"
+  ],
+  [
+   "500",
+   "painel-projetos/projetos.css:864",
+   ".cad-proc th"
+  ],
+  [
+   "600",
+   "painel-projetos/projetos.css:874",
+   ".cad-secao .cad-sub h3"
+  ],
+  [
+   "400",
+   "painel-projetos/projetos.css:899",
+   ".wp-barra h2 small"
+  ],
+  [
+   "700",
+   "painel-projetos/projetos.css:913",
+   ".wp-cod"
+  ],
+  [
+   "500",
+   "painel-financeiro/artefato/index.html:17",
+   ".cx-v small b"
+  ]
+ ],
+ "grade-espaco": [
+  "painel-financeiro/sistema.css:110 · .sis-card-v small · margin-left: 6px",
+  "painel-financeiro/sistema.css:122 · .sis-hero-r · margin-bottom: 6px",
+  "painel-financeiro/sistema.css:126 · .sis-hero-comp · gap: 4px 6px",
+  "painel-financeiro/sistema.css:126 · .sis-hero-comp · margin: 10px 0 0",
+  "painel-financeiro/sistema.css:129 · .sis-hero-acoes · padding-bottom: 2px",
+  "painel-financeiro/sistema.css:133 · .sis-src · gap: 6px",
+  "painel-financeiro/sistema.css:140 · .sis-kpi · padding: 14px 16px",
+  "painel-financeiro/sistema.css:151 · .sis-kpi-p · padding-right: 78px",
+  "painel-financeiro/sistema.css:173 · button.sis-add · gap: 10px",
+  "painel-financeiro/sistema.css:181 · .sis-chip · gap: 5px",
+  "painel-financeiro/sistema.css:190 · .sis-pill · gap: 6px",
+  "painel-financeiro/sistema.css:199 · .sis-seg · gap: 2px",
+  "painel-financeiro/sistema.css:199 · .sis-seg · padding: 2px",
+  "painel-financeiro/sistema.css:202 · .sis-pills · gap: 6px",
+  "painel-financeiro/sistema.css:205 · .sis-btn · gap: 6px",
+  "painel-financeiro/sistema.css:224 · .sis-item · gap: 10px",
+  "painel-financeiro/sistema.css:224 · .sis-item · padding: 9px 6px",
+  "painel-financeiro/sistema.css:233 · .sis-item-x · gap: 6px",
+  "painel-financeiro/sistema.css:234 · .sis-item:not(.sem-ic) > .sis-item-x · padding-left: 42px",
+  "painel-financeiro/sistema.css:247 · .sis-table td · padding: 6px 8px",
+  "painel-financeiro/sistema.css:257 · .sis-lista-t .grupo · padding: 8px 6px",
+  "painel-financeiro/sistema.css:257 · .sis-lista-t .grupo · margin-top: 6px",
+  "painel-financeiro/sistema.css:266 · .sis-balao · padding: 8px 10px",
+  "painel-financeiro/sistema.css:268 · .sis-balao .d · margin-bottom: 3px",
+  "painel-financeiro/sistema.css:269 · .sis-balao div · gap: 6px",
+  "painel-financeiro/sistema.css:270 · .sis-balao b · padding-left: 10px",
+  "painel-financeiro/sistema.css:280 · .sis-legenda · gap: 4px 14px",
+  "painel-financeiro/sistema.css:281 · .sis-legenda i · margin-right: 6px",
+  "painel-financeiro/sistema.css:286 · .sis-barra · gap: 6px",
+  "painel-financeiro/sistema.css:298 · .sis-barras.par .trilho · gap: 3px",
+  "painel-financeiro/sistema.css:332 · .sis-fluxo details · margin-top: 10px",
+  "painel-financeiro/sistema.css:334 · .sis-catbar · gap: 10px",
+  "painel-financeiro/sistema.css:342 · .sis-calor · gap: 3px",
+  "painel-financeiro/sistema.css:350 · .sis-calor-leg · gap: 3px",
+  "painel-financeiro/sistema.css:354 · .sis-calor-leitura · margin: 6px 0 0",
+  "painel-financeiro/sistema.css:357 · .sis-aviso · padding: 14px 16px",
+  "painel-financeiro/sistema.css:367 · .sis-aviso-a · margin-top: 2px",
+  "painel-financeiro/sistema.css:368 · .sis-aviso.mini · gap: 6px",
+  "painel-financeiro/sistema.css:372 · .sis .sis-aviso.mini · gap: 6px",
+  "painel-financeiro/sistema.css:379 · .sis-alerta · padding: 10px 4px",
+  "painel-financeiro/sistema.css:390 · .sis-col-h · padding: 4px 4px 2px",
+  "painel-financeiro/sistema.css:391 · .sis-kcard · gap: 3px",
+  "painel-financeiro/sistema.css:391 · .sis-kcard · padding: 10px 12px",
+  "painel-financeiro/sistema.css:395 · .sis-kcard b · gap: 7px",
+  "painel-financeiro/sistema.css:407 · .sis-passos li · gap: 6px",
+  "painel-financeiro/sistema.css:420 · .sis-passos-v li i · margin-left: 2px",
+  "painel-financeiro/sistema.css:439 · .sis-campo · gap: 6px",
+  "painel-financeiro/sistema.css:442 · .sis-campo textarea, textarea.sis-input · padding: 10px 12px",
+  "painel-financeiro/sistema.css:444 · .sis-campo select, select.sis-input · padding-right: 30px",
+  "painel-financeiro/sistema.css:457 · .sis-modal-sub · margin: -6px 0 0",
+  "painel-financeiro/sistema.css:468 · .sis · gap: 2px",
+  "painel-financeiro/sistema.css:468 · .sis · padding: 14px 12px 14px",
+  "painel-financeiro/sistema.css:470 · .sis .marca · gap: 9px",
+  "painel-financeiro/sistema.css:470 · .sis .marca · padding: 4px 6px 14px",
+  "painel-financeiro/sistema.css:475 · .sis .grupo · padding: 14px 12px 6px",
+  "painel-financeiro/sistema.css:478 · .sis a, .sis button · gap: 10px",
+  "painel-financeiro/sistema.css:478 · .sis a, .sis button · padding: 0 10px",
+  "painel-financeiro/sistema.css:487 · .sis .sis-chip · padding: 0 6px",
+  "painel-financeiro/sistema.css:488 · .sis-pe · padding-top: 10px",
+  "painel-financeiro/sistema.css:492 · #painel.recolhida .sis .marca · gap: 10px",
+  "painel-financeiro/sistema.css:494 · #painel.recolhida .sis .grupo · margin: 10px 8px",
+  "painel-financeiro/sistema.css:500 · #painel.recolhida .sis-aviso.mini · padding: 10px 0",
+  "painel-financeiro/sistema.css:506 · .sis-top · padding: 10px var(--pad)",
+  "painel-financeiro/sistema.css:508 · .sis-trilha · gap: 6px",
+  "painel-financeiro/sistema.css:520 · .sis-menu-conta · padding: 6px",
+  "painel-financeiro/sistema.css:522 · .sis-menu-conta button · gap: 10px",
+  "painel-financeiro/sistema.css:522 · .sis-menu-conta button · padding: 0 10px",
+  "painel-financeiro/sistema.css:529 · .sis-busca-pill · padding: 0 6px 0 12px",
+  "painel-financeiro/sistema.css:536 · .sis-kbd · gap: 3px",
+  "painel-financeiro/sistema.css:537 · .sis-kbd kbd · padding: 0 5px",
+  "painel-financeiro/sistema.css:542 · .sis-busca-campo · gap: 10px",
+  "painel-financeiro/sistema.css:546 · .sis-busca-lista · padding: 6px",
+  "painel-financeiro/sistema.css:547 · .sis-busca-lista .g · padding: 10px 10px 4px",
+  "painel-financeiro/sistema.css:548 · .sis-busca-lista [role=\"option\"] · gap: 10px",
+  "painel-financeiro/sistema.css:548 · .sis-busca-lista [role=\"option\"] · padding: 0 10px",
+  "painel-financeiro/sistema.css:554 · .sis-busca-vazio · padding: 18px 16px",
+  "painel-financeiro/sistema.css:555 · .sis-busca-pe · gap: 6px 14px",
+  "painel-financeiro/sistema.css:555 · .sis-busca-pe · padding: 8px 14px",
+  "painel-financeiro/sistema.css:562 · .porta h1 · gap: 10px",
+  "painel-financeiro/sistema.css:562 · .porta h1 · margin: 0 0 6px",
+  "painel-financeiro/sistema.css:604 · .sis-pe .sis-gaveta-itens · gap: 2px",
+  "painel-financeiro/sistema.css:610 · .sis-filtros · padding-bottom: 2px",
+  "painel-financeiro/sistema.css:612 · .sis-fita · gap: 6px",
+  "painel-financeiro/sistema.css:612 · .sis-fita · padding-bottom: 2px",
+  "painel-financeiro/sistema.css:650 · .porta .sis-porta-rot · margin: 2px 0 -6px",
+  "painel-financeiro/sistema.css:668 · .sis-toast · gap: 10px",
+  "painel-financeiro/sistema.css:685 · .sis-teclas-g · gap: 14px 22px",
+  "painel-financeiro/sistema.css:686 · .sis-teclas section h4 · margin: 0 0 6px",
+  "painel-financeiro/sistema.css:687 · .sis-teclas dl · gap: 5px",
+  "painel-financeiro/sistema.css:688 · .sis-teclas dl > div · gap: 10px",
+  "painel-financeiro/sistema.css:689 · .sis-teclas dt · gap: 3px",
+  "painel-financeiro/sistema.css:691 · .sis-teclas kbd · padding: 0 5px",
+  "painel-financeiro/sistema.css:693 · .sis-teclas .ou · margin: 0 2px",
+  "painel-financeiro/sistema.css:701 · .sis-busca-pedir · gap: 10px",
+  "painel-financeiro/sistema.css:704 · .sis-busca-pedir label · gap: 6px",
+  "painel-financeiro/sistema.css:714 · .sis .sis-g .grupo · gap: 6px",
+  "painel-financeiro/sistema.css:714 · .sis .sis-g .grupo · padding: 14px 12px 6px",
+  "painel-financeiro/sistema.css:720 · .sis .sis-g .grupo i · margin: 0 4px 3px 0",
+  "painel-financeiro/sistema.css:732 · .sis-pular · padding: 10px 14px",
+  "painel-financeiro/sistema.css:750 · #dash-root summary · padding-block: 10px",
+  "painel-financeiro/sistema.css:760 · .sis-baixo · padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px))",
+  "painel-financeiro/sistema.css:762 · .sis-baixo a, .sis-baixo button · gap: 2px",
+  "painel-financeiro/sistema.css:768 · .sis-baixo .sis-chip · padding: 0 5px",
+  "painel-financeiro/sistema.css:769 · .sis-main · padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px))",
+  "painel-financeiro/sistema.css:775 · .sis-etapas · gap: 6px",
+  "painel-financeiro/sistema.css:775 · .sis-etapas · margin: 0 0 10px",
+  "painel-financeiro/sistema.css:775 · .sis-etapas · padding: 2px 0",
+  "painel-financeiro/sistema.css:815 · .sis · padding-top: calc(14px + env(safe-area-inset-top, 0px))",
+  "painel-financeiro/sistema.css:815 · .sis · padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px))",
+  "painel-financeiro/sistema.css:816 · .sis-top · padding-top: calc(10px + env(safe-area-inset-top, 0px))",
+  "painel-financeiro/sistema.css:826 · .sis-main · padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px))",
+  "painel-projetos/projetos.css:16 · .pj-h · gap: 6px 10px",
+  "painel-projetos/projetos.css:20 · .pj-foot i · margin-right: 6px",
+  "painel-projetos/projetos.css:26 · .trafego-filtros · gap: 10px",
+  "painel-projetos/projetos.css:27 · .trafego-filtros label, .trafego-ordem · gap: 5px",
+  "painel-projetos/projetos.css:29 · .trafego-aviso · padding: 8px 10px",
+  "painel-projetos/projetos.css:36 · .trafego-legenda · gap: 6px 14px",
+  "painel-projetos/projetos.css:37 · .trafego-legenda span · gap: 6px",
+  "painel-projetos/projetos.css:40 · .trafego-grafico · margin-top: 6px",
+  "painel-projetos/projetos.css:51 · .trafego-tabela th button · padding: 2px 0",
+  "painel-projetos/projetos.css:59 · .trafego-conjuntos[open] summary · margin-bottom: 10px",
+  "painel-projetos/projetos.css:61 · .trafego-ordem · margin-bottom: 10px",
+  "painel-projetos/projetos.css:67 · .trafego-tabela td:first-child · padding-bottom: 6px",
+  "painel-projetos/projetos.css:78 · .pj-cartao · gap: 10px",
+  "painel-projetos/projetos.css:80 · .pj-cartao .pj-tags .sis-chip · padding-block: 3px",
+  "painel-projetos/projetos.css:81 · .pj-cab · gap: 6px 8px",
+  "painel-projetos/projetos.css:86 · .pj-tags · gap: 4px 6px",
+  "painel-projetos/projetos.css:87 · .pj-cartao h4 · margin: 2px 0 -2px",
+  "painel-projetos/projetos.css:88 · .pj-marco · padding: 2px 0 2px 10px",
+  "painel-projetos/projetos.css:91 · .pj-ul · gap: 5px",
+  "painel-projetos/projetos.css:97 · .pj-din · gap: 6px",
+  "painel-projetos/projetos.css:98 · .pj-din div · padding: 8px 10px",
+  "painel-projetos/projetos.css:103 · .arquivos · margin-top: 6px",
+  "painel-projetos/projetos.css:103 · .arquivos · gap: 3px",
+  "painel-projetos/projetos.css:105 · .pj-texto · padding: 10px 12px",
+  "painel-projetos/projetos.css:106 · .sis-item .sis-item-t .pj-tags · margin-top: 5px",
+  "painel-projetos/projetos.css:107 · .sis-item .pj-tags .sis-btn, .pj-ul .sis-btn.resolver, .pj-meta .sis-b · padding: 0 9px",
+  "painel-projetos/projetos.css:108 · .pj-ul .sis-btn.resolver, .pj-meta .sis-btn.resolver · margin-left: 2px",
+  "painel-projetos/projetos.css:109 · .pj-rolar · margin-right: -6px",
+  "painel-projetos/projetos.css:109 · .pj-rolar · padding-right: 6px",
+  "painel-projetos/projetos.css:111 · li.pj-form-li · padding: 2px 0 8px",
+  "painel-projetos/projetos.css:113 · .sis-item-v .sis-chip + small · margin-top: 3px",
+  "painel-projetos/projetos.css:116 · .acao-estado · gap: 6px",
+  "painel-projetos/projetos.css:119 · .acao-form · padding: 10px",
+  "painel-projetos/projetos.css:121 · .acao-botoes · gap: 6px",
+  "painel-projetos/projetos.css:133 · .pj-al small · margin-top: 2px",
+  "painel-projetos/projetos.css:146 · .sis-fonte .sis-prog · margin-top: 2px",
+  "painel-projetos/projetos.css:147 · .pj-med · margin-top: 6px",
+  "painel-projetos/projetos.css:148 · .pj-prazos · gap: 10px 12px",
+  "painel-projetos/projetos.css:151 · .pj-kcaixa .sis-spark · margin-top: 2px",
+  "painel-projetos/projetos.css:155 · .pj-funil .sis-barras · margin-top: 2px",
+  "painel-projetos/projetos.css:161 · .pj-sec > details > .sis-alertas · margin-top: 10px",
+  "painel-projetos/projetos.css:168 · .pj-v · gap: 4px 10px",
+  "painel-projetos/projetos.css:168 · .pj-v · margin: -2px 0 4px",
+  "painel-projetos/projetos.css:178 · .letras .sis-btn · padding: 0 10px",
+  "painel-projetos/projetos.css:183 · .cv-topo · gap: 10px 16px",
+  "painel-projetos/projetos.css:186 · .cv-faixa · margin: 18px 0 2px",
+  "painel-projetos/projetos.css:186 · .cv-faixa · gap: 10px",
+  "painel-projetos/projetos.css:191 · .cv-linha .sis-item-t > small · margin-top: 2px",
+  "painel-projetos/projetos.css:192 · .cv-linha .sis-item-v · padding-top: 2px",
+  "painel-projetos/projetos.css:194 · .cv-acoes · gap: 6px",
+  "painel-projetos/projetos.css:194 · .cv-acoes · margin-top: 7px",
+  "painel-projetos/projetos.css:196 · .cv-extra · padding: 4px 0 2px 42px",
+  "painel-projetos/projetos.css:197 · .cv-extra .pj-dec · margin: 6px 0 0",
+  "painel-projetos/projetos.css:199 · .cv-mais > summary · padding: 10px 6px 4px",
+  "painel-projetos/projetos.css:200 · .cv-mais[open] > summary · padding-bottom: 2px",
+  "painel-projetos/projetos.css:203 · .cv-agenda .sis-card-h · margin-bottom: 10px",
+  "painel-projetos/projetos.css:205 · .cv-call · gap: 10px",
+  "painel-projetos/projetos.css:209 · .cv-call-a · gap: 6px",
+  "painel-projetos/projetos.css:210 · .cv-call-a .sis-btn · padding: 0 14px",
+  "painel-projetos/projetos.css:217 · .cv-seq .cv-acoes · margin-top: 14px",
+  "painel-projetos/projetos.css:218 · .cv-seq .cv-seq-dica · margin: 14px 0 0",
+  "painel-projetos/projetos.css:219 · .cv-seq .pj-texto · margin-top: 10px",
+  "painel-projetos/projetos.css:220 · .cv-seq .dec-ops · margin-top: 10px",
+  "painel-projetos/projetos.css:231 · .sis-btn.acao-b · padding: 0 9px",
+  "painel-projetos/projetos.css:232 · .cv-acoes .sis-btn.acao-b · padding: 0 11px",
+  "painel-projetos/projetos.css:238 · input.pj-data-in · padding: 0 6px",
+  "painel-projetos/projetos.css:248 · .pj-fase-menu button · padding: 7px 10px",
+  "painel-projetos/projetos.css:263 · .dec-abre small · margin-top: 6px",
+  "painel-projetos/projetos.css:264 · .dec-faixa · margin: 26px 0 10px",
+  "painel-projetos/projetos.css:264 · .dec-faixa · gap: 10px",
+  "painel-projetos/projetos.css:266 · .pj-dec · padding: 18px",
+  "painel-projetos/projetos.css:268 · .dec-conta · margin-right: 2px",
+  "painel-projetos/projetos.css:271 · .dec-jogo · margin: 6px 0 0",
+  "painel-projetos/projetos.css:272 · .sis-stats.dec-nums · margin: 14px 0 0",
+  "painel-projetos/projetos.css:273 · .dec-nums > div · padding: 9px 12px",
+  "painel-projetos/projetos.css:273 · .dec-nums > div · gap: 2px",
+  "painel-projetos/projetos.css:277 · .dec-ops · margin: 14px 0 0",
+  "painel-projetos/projetos.css:278 · .op · padding: 12px 14px",
+  "painel-projetos/projetos.css:286 · .op .ef · margin-top: 2px",
+  "painel-projetos/projetos.css:289 · .op .pq · margin-top: 9px",
+  "painel-projetos/projetos.css:289 · .op .pq · padding-top: 9px",
+  "painel-projetos/projetos.css:290 · .op .pq + .pq · margin-top: 5px",
+  "painel-projetos/projetos.css:291 · .op .pq em · margin-right: 6px",
+  "painel-projetos/projetos.css:294 · .dec-pe · margin-top: 10px",
+  "painel-projetos/projetos.css:298 · .dec-ajuda · margin: 6px 0 0",
+  "painel-projetos/projetos.css:299 · .dec-lastro · padding: 14px 16px",
+  "painel-projetos/projetos.css:301 · .dec-lastro p · margin: 0 0 10px",
+  "painel-projetos/projetos.css:308 · .dec-aviso · margin: 10px 0 0",
+  "painel-projetos/projetos.css:315 · .dec-erro · margin-top: 10px",
+  "painel-projetos/projetos.css:315 · .dec-erro · padding: 10px 12px",
+  "painel-projetos/projetos.css:316 · .dec-aviso-l · margin-top: 6px",
+  "painel-projetos/projetos.css:321 · .pj-tec · margin-top: 6px",
+  "painel-projetos/projetos.css:327 · .pj-esq · gap: 10px",
+  "painel-projetos/projetos.css:331 · .pj-velho · padding: 10px 14px",
+  "painel-projetos/projetos.css:333 · .pj-velho i · margin-top: 6px",
+  "painel-projetos/projetos.css:341 · .pj-num · gap: 6px",
+  "painel-projetos/projetos.css:342 · .pj-num select.sis-input · padding: 0 24px 0 9px",
+  "painel-projetos/projetos.css:347 · .pj-dia-h · gap: 4px 10px",
+  "painel-projetos/projetos.css:347 · .pj-dia-h · padding: 10px 6px 4px",
+  "painel-projetos/projetos.css:351 · .pj-dia .sis-lista · padding-bottom: 6px",
+  "painel-projetos/projetos.css:354 · .pj-legenda · gap: 6px",
+  "painel-projetos/projetos.css:359 · .pj-fala · padding: 8px 10px",
+  "painel-projetos/projetos.css:360 · .pj-crits · gap: 8px 14px",
+  "painel-projetos/projetos.css:365 · .ent-resumo · gap: 10px 16px",
+  "painel-projetos/projetos.css:368 · .ent-filtros · gap: 6px",
+  "painel-projetos/projetos.css:369 · .ent-nota-p · margin: 10px 0 0",
+  "painel-projetos/projetos.css:370 · .ent-g · padding-bottom: 6px",
+  "painel-projetos/projetos.css:371 · .ent-g-h · gap: 4px 10px",
+  "painel-projetos/projetos.css:374 · .ent-g-h .ent-todos · padding: 0 10px",
+  "painel-projetos/projetos.css:376 · .ent-l · gap: 4px 10px",
+  "painel-projetos/projetos.css:376 · .ent-l · padding: 7px 6px",
+  "painel-projetos/projetos.css:383 · .ent-l-t small · margin-top: 1px",
+  "painel-projetos/projetos.css:385 · .ent-l-t small .sis-chip · padding: 0 6px",
+  "painel-projetos/projetos.css:388 · .ent-l-a .sis-btn, .ent-adiar > summary · padding: 0 10px",
+  "painel-projetos/projetos.css:396 · .ent-adiar-m button · padding: 7px 10px",
+  "painel-projetos/projetos.css:399 · .ent-l-extra · padding: 4px 0 6px 32px",
+  "painel-projetos/projetos.css:401 · .ent-lote · padding: 10px 12px",
+  "painel-projetos/projetos.css:406 · .ent-sec > details > summary · gap: 6px 10px",
+  "painel-projetos/projetos.css:411 · .ent-refazer-h · gap: 6px 10px",
+  "painel-projetos/projetos.css:414 · .ent-refazer-p · padding: 8px 10px",
+  "painel-projetos/projetos.css:415 · .ent-refazer-p b · margin-bottom: 2px",
+  "painel-projetos/projetos.css:421 · .ent-l > input.ent-sel · margin-top: 2px",
+  "painel-projetos/projetos.css:427 · .pj-ent-prog · gap: 6px",
+  "painel-projetos/projetos.css:428 · .pj-caminho · padding: 6px 8px",
+  "painel-projetos/projetos.css:432 · .pj-ent .sis-passos · margin: 2px 0",
+  "painel-projetos/projetos.css:434 · .pj-versao · padding: 10px 12px",
+  "painel-projetos/projetos.css:439 · .ent-nota pre · margin: 6px 0 0",
+  "painel-projetos/projetos.css:442 · .pj-rasc · gap: 6px",
+  "painel-projetos/projetos.css:443 · .pj-rasc .r · margin: 6px 0 0",
+  "painel-projetos/projetos.css:443 · .pj-rasc .r · padding: 8px 10px",
+  "painel-projetos/projetos.css:444 · .pj-rasc .r small · margin-bottom: 3px",
+  "painel-projetos/projetos.css:453 · .ga-tabw td small.ga-t · margin-top: 2px",
+  "painel-projetos/projetos.css:455 · .ga-tabw td:first-child · padding-left: 6px",
+  "painel-projetos/projetos.css:455 · .ga-tabw td:first-child · padding-right: 6px",
+  "painel-projetos/projetos.css:460 · .ga-usd · margin-top: 1px",
+  "painel-projetos/projetos.css:463 · .ga-topo .sis-prog · margin: 8px 0 6px",
+  "painel-projetos/projetos.css:466 · .ga-sec .ga-sec-c · margin-top: 10px",
+  "painel-projetos/projetos.css:472 · .dp-orc .sis-prog · margin: 10px 0 12px",
+  "painel-projetos/projetos.css:479 · .dp-comp · gap: 6px",
+  "painel-projetos/projetos.css:483 · .dp-rod > li · padding: 10px 6px",
+  "painel-projetos/projetos.css:488 · .dp-rod-i · margin: 6px 0 0",
+  "painel-projetos/projetos.css:489 · .dp-rod-i li · gap: 10px",
+  "painel-projetos/projetos.css:492 · .pj-sec > details > .sis-lista · margin-top: 10px",
+  "painel-projetos/projetos.css:498 · .dp-item .sis-item-v · padding-top: 2px",
+  "painel-projetos/projetos.css:499 · .dp-acoes · margin-top: 6px",
+  "painel-projetos/projetos.css:500 · .dp-acoes .sis-btn · padding: 0 10px",
+  "painel-projetos/projetos.css:503 · .dp-lote · gap: 6px 10px",
+  "painel-projetos/projetos.css:503 · .dp-lote · margin: 10px 0 4px",
+  "painel-projetos/projetos.css:504 · .dp-lote .sis-btn · padding: 0 11px",
+  "painel-projetos/projetos.css:511 · .sg-topo .sg-prog · margin: 8px 0 6px",
+  "painel-projetos/projetos.css:513 · .sis-item.sg-item · padding: 10px 6px",
+  "painel-projetos/projetos.css:519 · .sg-meta · margin-top: 6px",
+  "painel-projetos/projetos.css:520 · .sg-ok .sg-meta · margin-top: 2px",
+  "painel-projetos/projetos.css:524 · .sg-sup-h · gap: 10px",
+  "painel-projetos/projetos.css:528 · .sg-sup .sg-prog · margin: 6px 0 4px",
+  "painel-projetos/projetos.css:530 · .sg-ex .pj-meta · margin-top: 3px",
+  "painel-projetos/projetos.css:531 · .sg-sin > li · gap: 10px",
+  "painel-projetos/projetos.css:532 · .sg-sin > li div · gap: 1px",
+  "painel-projetos/projetos.css:535 · .sg-ponto · margin-top: 6px",
+  "painel-projetos/projetos.css:546 · .ag-barra · gap: 8px 10px",
+  "painel-projetos/projetos.css:548 · .ag-barra h2 small · margin-top: 2px",
+  "painel-projetos/projetos.css:549 · .ag-nav · gap: 6px",
+  "painel-projetos/projetos.css:558 · .ag-ev · padding: 9px 10px",
+  "painel-projetos/projetos.css:561 · .ag-ev .ag-acoes · margin-top: 2px",
+  "painel-projetos/projetos.css:576 · .ag-conectar ol · margin: 6px 0 12px",
+  "painel-projetos/projetos.css:578 · .ag-conectar .ag-campos · gap: 10px",
+  "painel-projetos/projetos.css:578 · .ag-conectar .ag-campos · margin-bottom: 10px",
+  "painel-projetos/projetos.css:579 · .ag-linha · gap: 10px",
+  "painel-projetos/projetos.css:581 · .ag-marcas label · gap: 6px",
+  "painel-projetos/projetos.css:583 · .ag-links · gap: 6px",
+  "painel-projetos/projetos.css:586 · .ag-confirma · padding: 10px 12px",
+  "painel-projetos/projetos.css:589 · .ag-conectar .ag-passos · padding-left: 22px",
+  "painel-projetos/projetos.css:590 · .ag-conectar .ag-passos li + li · margin-top: 2px",
+  "painel-projetos/projetos.css:592 · .ag-conectar .ag-outros · padding-top: 10px",
+  "painel-projetos/projetos.css:598 · .ag-dica · margin: -4px 0 10px",
+  "painel-projetos/projetos.css:601 · .ag-desfazer · padding: 0 10px",
+  "painel-projetos/projetos.css:601 · .ag-desfazer · margin-left: 6px",
+  "painel-projetos/projetos.css:602 · .ag-rapido · gap: 6px",
+  "painel-projetos/projetos.css:608 · .ag-cel-nav · margin-top: 10px",
+  "painel-projetos/projetos.css:620 · .pj-vista · margin-bottom: 2px",
+  "painel-projetos/projetos.css:621 · .pj-conta.pj-cartao · gap: 6px",
+  "painel-projetos/projetos.css:629 · .pj-conta .pj-ul · gap: 2px",
+  "painel-projetos/projetos.css:630 · .pj-conta .pj-ul li.pj-lin · gap: 2px 8px",
+  "painel-projetos/projetos.css:638 · .pj-conta .pj-lin .acao-linha · gap: 2px",
+  "painel-projetos/projetos.css:639 · .pj-conta .pj-lin .sis-btn.acao-b · padding: 0 7px",
+  "painel-projetos/projetos.css:641 · .pj-din1 · gap: 2px 14px",
+  "painel-projetos/projetos.css:646 · .pj-cartao .pj-mais > summary · margin-top: 2px",
+  "painel-projetos/projetos.css:647 · .pj-cartao .pj-mais > .pj-ul · margin-top: 6px",
+  "painel-projetos/projetos.css:650 · .pj-tab-host td · padding-top: 9px",
+  "painel-projetos/projetos.css:650 · .pj-tab-host td · padding-bottom: 9px",
+  "painel-projetos/projetos.css:660 · .pj-entrou · margin-top: 14px",
+  "painel-projetos/projetos.css:663 · .pj-entrou-leg · gap: 4px 14px",
+  "painel-projetos/projetos.css:664 · .pj-entrou-leg span::before · margin-right: 6px",
+  "painel-projetos/projetos.css:675 · .pj-tipos · gap: 6px",
+  "painel-projetos/projetos.css:679 · .pj-atras > summary · gap: 6px 10px",
+  "painel-projetos/projetos.css:679 · .pj-atras > summary · padding: 12px 6px 6px",
+  "painel-projetos/projetos.css:688 · .sis-passos-v li .pj-etapa-d · margin: 2px 0 8px",
+  "painel-projetos/projetos.css:689 · .sis-passos-v li .pj-etapa-d small · margin-top: 2px",
+  "painel-projetos/projetos.css:690 · .sis-passos-v li .pj-etapa-d .pj-etapa-acao · margin-top: 6px",
+  "painel-projetos/projetos.css:691 · .pj-onb-mais > summary · padding: 2px 0",
+  "painel-projetos/projetos.css:693 · .pj-np · margin-top: 2px",
+  "painel-projetos/projetos.css:694 · .pj-np-l · gap: 10px",
+  "painel-projetos/projetos.css:695 · .pj-np .np-duro · gap: 6px",
+  "painel-projetos/projetos.css:718 · .sis-kpi .sis-spark · margin-top: 2px",
+  "painel-projetos/projetos.css:721 · .sis-hero-comp · gap: 2px",
+  "painel-projetos/projetos.css:725 · .pj-dec · padding: 14px",
+  "painel-projetos/projetos.css:745 · .com-prox-b · gap: 2px",
+  "painel-projetos/projetos.css:745 · .com-prox-b · padding: 4px 6px",
+  "painel-projetos/projetos.css:745 · .com-prox-b · margin: -4px -6px",
+  "painel-projetos/projetos.css:751 · .com-prox-f · gap: 6px",
+  "painel-projetos/projetos.css:752 · .com-prox-f .com-prox-a · gap: 6px",
+  "painel-projetos/projetos.css:754 · .com-toque · gap: 6px 10px",
+  "painel-projetos/projetos.css:756 · .lead-kanban .sis-col · padding: 6px",
+  "painel-projetos/projetos.css:760 · .lead-k · gap: 2px",
+  "painel-projetos/projetos.css:760 · .lead-k · padding: 8px 9px",
+  "painel-projetos/projetos.css:768 · .lead-conversa · gap: 2px",
+  "painel-projetos/projetos.css:768 · .lead-conversa · padding: 8px 10px",
+  "painel-projetos/projetos.css:770 · .lead-k b .sis-ponto · margin-top: 5px",
+  "painel-projetos/projetos.css:773 · .lead-card · gap: 6px",
+  "painel-projetos/projetos.css:778 · .lead-form · margin-top: 6px",
+  "painel-projetos/projetos.css:780 · .lead-salvar · gap: 10px",
+  "painel-projetos/projetos.css:783 · .lead-ver · padding: 0 6px",
+  "painel-projetos/projetos.css:821 · .cad-cab · gap: 6px 10px",
+  "painel-projetos/projetos.css:823 · .cad-sw · padding: 2px 0",
+  "painel-projetos/projetos.css:836 · .cad-modo · gap: 6px 16px",
+  "painel-projetos/projetos.css:837 · .cad-modo label · gap: 6px",
+  "painel-projetos/projetos.css:840 · .cad-conv · gap: 6px",
+  "painel-projetos/projetos.css:840 · .cad-conv · padding: 10px 12px",
+  "painel-projetos/projetos.css:846 · .cad-acoes · gap: 6px",
+  "painel-projetos/projetos.css:850 · .cad-falta · gap: 6px",
+  "painel-projetos/projetos.css:851 · .cad-falta ul · padding-left: 18px",
+  "painel-projetos/projetos.css:857 · .cad-adiar-m · gap: 6px",
+  "painel-projetos/projetos.css:862 · .cad-proc table · margin-top: 6px",
+  "painel-projetos/projetos.css:863 · .cad-proc th, .cad-proc td · padding: 4px 6px",
+  "painel-projetos/projetos.css:865 · .cad-hist ul · margin: 6px 0 0",
+  "painel-projetos/projetos.css:865 · .cad-hist ul · padding-left: 18px",
+  "painel-projetos/projetos.css:873 · .cad-secao .cad-sub · gap: 6px 12px",
+  "painel-projetos/projetos.css:873 · .cad-secao .cad-sub · margin: 12px 0 2px",
+  "painel-projetos/projetos.css:879 · .cad-ck · margin: 4px 0 10px",
+  "painel-projetos/projetos.css:879 · .cad-ck · gap: 6px",
+  "painel-projetos/projetos.css:883 · .cad · padding: 10px",
+  "painel-projetos/projetos.css:887 · .cad-adiar-m · margin-top: 6px",
+  "painel-projetos/projetos.css:891 · .cad-rot-l · gap: 10px",
+  "painel-projetos/projetos.css:899 · .wp-barra h2 small · margin-top: 2px",
+  "painel-projetos/projetos.css:900 · .wp-seg · margin: 10px 0 0",
+  "painel-projetos/projetos.css:904 · .wp-quando · margin: 10px 0 0",
+  "painel-projetos/projetos.css:905 · .wp-queda · margin: 6px 0 0",
+  "painel-projetos/projetos.css:913 · .wp-cod · margin: 14px 0 0",
+  "painel-projetos/projetos.css:919 · .wp-msg · margin: 10px 0 0",
+  "painel-projetos/projetos.css:921 · .wp-hist ul · gap: 6px",
+  "painel-projetos/projetos.css:922 · .wp-hist li · gap: 4px 10px",
+  "painel-financeiro/artefato/index.html:13 · .cx-v · gap: 4px 10px",
+  "painel-financeiro/artefato/index.html:13 · .cx-v · margin: -2px 0 12px",
+  "painel-financeiro/artefato/index.html:18 · .cx-agenda · margin: 0 -6px",
+  "painel-financeiro/artefato/index.html:18 · .cx-agenda · padding: 0 6px",
+  "painel-financeiro/artefato/index.html:24 · .cx-foot i · margin-right: 6px",
+  "painel-financeiro/artefato/index.html:26 · .cx-foot · gap: 4px 14px",
+  "painel-financeiro/artefato/index.html:30 · .cx-sub · margin: -6px 0 10px",
+  "painel-financeiro/artefato/index.html:31 · .cx-leg + .cx-leg · margin-top: 2px",
+  "painel-financeiro/artefato/index.html:32 · .cx-barra · gap: 6px 12px",
+  "painel-financeiro/artefato/index.html:32 · .cx-barra · margin: -4px 0 10px",
+  "painel-financeiro/artefato/index.html:43 · .cx-reg · gap: 2px 6px",
+  "painel-financeiro/artefato/index.html:49 · .cx-modal-dica · margin: -6px 0 0",
+  "painel-financeiro/artefato/index.html:51 · .cx-modal-marca input · margin-top: 3px",
+  "painel-financeiro/artefato/index.html:64 · .sis-kpi .sis-spark · margin-top: 2px",
+  "painel-financeiro/artefato/index.html:67 · .sis-hero-comp · gap: 2px"
+ ],
+ "curvas": [
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:112"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:112"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:114"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:192"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:192"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:192"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:207"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:207"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:207"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:207"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:207"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:265"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:267"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:267"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:275"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:275"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:290"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:316"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:392"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:392"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:441"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:462"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:466"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:481"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:481"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:506"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:506"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:515"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:515"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:531"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:531"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:575"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:581"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:600"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:679"
+  ],
+  [
+   "var(--ease)",
+   "painel-financeiro/sistema.css:729"
+  ],
+  [
+   "var(--ease)",
+   "painel-projetos/projetos.css:158"
+  ],
+  [
+   "var(--ease)",
+   "painel-projetos/projetos.css:280"
+  ],
+  [
+   "var(--ease)",
+   "painel-projetos/projetos.css:280"
+  ],
+  [
+   "var(--ease)",
+   "painel-projetos/projetos.css:352"
+  ],
+  [
+   "var(--ease)",
+   "painel-projetos/projetos.css:552"
+  ],
+  [
+   "var(--ease)",
+   "painel-projetos/projetos.css:552"
+  ],
+  [
+   "var(--ease)",
+   "painel-projetos/projetos.css:824"
+  ],
+  [
+   "var(--ease)",
+   "painel-projetos/projetos.css:825"
+  ],
+  [
+   "var(--ease)",
+   "painel-projetos/projetos.css:825"
+  ]
+ ],
+ "duracoes-token": [
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:112"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:112"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:114"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:192"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:192"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:192"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:207"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:207"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:207"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:207"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:207"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:265"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:267"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:267"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:275"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:275"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:290"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:316"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:392"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:392"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:441"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:481"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:481"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:506"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:506"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:515"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:515"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:531"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:531"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:679"
+  ],
+  [
+   "var(--dur)",
+   "painel-financeiro/sistema.css:729"
+  ],
+  [
+   "var(--dur)",
+   "painel-projetos/projetos.css:158"
+  ],
+  [
+   "var(--dur)",
+   "painel-projetos/projetos.css:280"
+  ],
+  [
+   "var(--dur)",
+   "painel-projetos/projetos.css:280"
+  ],
+  [
+   "var(--dur)",
+   "painel-projetos/projetos.css:552"
+  ],
+  [
+   "var(--dur)",
+   "painel-projetos/projetos.css:552"
+  ],
+  [
+   "var(--dur)",
+   "painel-projetos/projetos.css:824"
+  ],
+  [
+   "var(--dur)",
+   "painel-projetos/projetos.css:825"
+  ],
+  [
+   "var(--dur)",
+   "painel-projetos/projetos.css:825"
+  ]
+ ],
+ "espaco-a-mao": [
+  "painel-financeiro/sistema.css:122 · .sis-hero-r · margin-bottom: 6px",
+  "painel-financeiro/sistema.css:123 · .sis-hero-l · gap: 8px 12px",
+  "painel-financeiro/sistema.css:126 · .sis-hero-comp · gap: 4px 6px",
+  "painel-financeiro/sistema.css:126 · .sis-hero-comp · margin: 10px 0 0",
+  "painel-financeiro/sistema.css:129 · .sis-hero-acoes · gap: 8px",
+  "painel-financeiro/sistema.css:129 · .sis-hero-acoes · padding-bottom: 2px",
+  "painel-financeiro/sistema.css:133 · .sis-src · gap: 6px",
+  "painel-financeiro/sistema.css:133 · .sis-src · margin: 8px 0 0",
+  "painel-financeiro/sistema.css:140 · .sis-kpi · gap: 8px",
+  "painel-financeiro/sistema.css:140 · .sis-kpi · padding: 14px 16px",
+  "painel-financeiro/sistema.css:144 · .sis-kpi-t · gap: 8px",
+  "painel-financeiro/sistema.css:151 · .sis-kpi-p · gap: 4px 8px",
+  "painel-financeiro/sistema.css:151 · .sis-kpi-p · padding-right: 78px",
+  "painel-financeiro/sistema.css:155 · .sis-stats > div · padding: 12px 16px",
+  "painel-financeiro/sistema.css:155 · .sis-stats > div · gap: 4px",
+  "painel-financeiro/sistema.css:173 · button.sis-add · gap: 10px",
+  "painel-financeiro/sistema.css:181 · .sis-chip · gap: 5px",
+  "painel-financeiro/sistema.css:181 · .sis-chip · padding: 0 8px",
+  "painel-financeiro/sistema.css:190 · .sis-pill · gap: 6px",
+  "painel-financeiro/sistema.css:190 · .sis-pill · padding: 0 12px",
+  "painel-financeiro/sistema.css:195 · select.sis-pill · padding-right: 28px",
+  "painel-financeiro/sistema.css:199 · .sis-seg · gap: 2px",
+  "painel-financeiro/sistema.css:199 · .sis-seg · padding: 2px",
+  "painel-financeiro/sistema.css:202 · .sis-pills · gap: 6px",
+  "painel-financeiro/sistema.css:205 · .sis-btn · gap: 6px",
+  "painel-financeiro/sistema.css:205 · .sis-btn · padding: 0 16px",
+  "painel-financeiro/sistema.css:224 · .sis-item · gap: 10px",
+  "painel-financeiro/sistema.css:224 · .sis-item · padding: 9px 6px",
+  "painel-financeiro/sistema.css:233 · .sis-item-x · gap: 6px",
+  "painel-financeiro/sistema.css:234 · .sis-item:not(.sem-ic) > .sis-item-x · padding-left: 42px",
+  "painel-financeiro/sistema.css:246 · .sis-table th · padding: 8px",
+  "painel-financeiro/sistema.css:247 · .sis-table td · padding: 6px 8px",
+  "painel-financeiro/sistema.css:257 · .sis-lista-t .grupo · gap: 8px",
+  "painel-financeiro/sistema.css:257 · .sis-lista-t .grupo · padding: 8px 6px",
+  "painel-financeiro/sistema.css:257 · .sis-lista-t .grupo · margin-top: 6px",
+  "painel-financeiro/sistema.css:266 · .sis-balao · padding: 8px 10px",
+  "painel-financeiro/sistema.css:268 · .sis-balao .d · margin-bottom: 3px",
+  "painel-financeiro/sistema.css:269 · .sis-balao div · gap: 6px",
+  "painel-financeiro/sistema.css:270 · .sis-balao b · padding-left: 10px",
+  "painel-financeiro/sistema.css:272 · .sis-regua · margin-top: 8px",
+  "painel-financeiro/sistema.css:280 · .sis-legenda · gap: 4px 14px",
+  "painel-financeiro/sistema.css:280 · .sis-legenda · margin-top: 8px",
+  "painel-financeiro/sistema.css:281 · .sis-legenda i · margin-right: 6px",
+  "painel-financeiro/sistema.css:286 · .sis-barra · gap: 6px",
+  "painel-financeiro/sistema.css:298 · .sis-barras.par .trilho · gap: 3px",
+  "painel-financeiro/sistema.css:332 · .sis-fluxo details · margin-top: 10px",
+  "painel-financeiro/sistema.css:334 · .sis-catbar · gap: 10px",
+  "painel-financeiro/sistema.css:334 · .sis-catbar · padding: 4px 0",
+  "painel-financeiro/sistema.css:342 · .sis-calor · gap: 3px",
+  "painel-financeiro/sistema.css:350 · .sis-calor-leg · gap: 3px",
+  "painel-financeiro/sistema.css:350 · .sis-calor-leg · margin-top: 8px",
+  "painel-financeiro/sistema.css:353 · .sis-calor-leg span · margin: 0 4px",
+  "painel-financeiro/sistema.css:354 · .sis-calor-leitura · margin: 6px 0 0",
+  "painel-financeiro/sistema.css:357 · .sis-aviso · gap: 8px 16px",
+  "painel-financeiro/sistema.css:357 · .sis-aviso · padding: 14px 16px",
+  "painel-financeiro/sistema.css:361 · .sis-estado · gap: 8px",
+  "painel-financeiro/sistema.css:367 · .sis-aviso-a · margin-top: 2px",
+  "painel-financeiro/sistema.css:368 · .sis-aviso.mini · gap: 6px",
+  "painel-financeiro/sistema.css:368 · .sis-aviso.mini · padding: 12px",
+  "painel-financeiro/sistema.css:372 · .sis .sis-aviso.mini · gap: 6px",
+  "painel-financeiro/sistema.css:372 · .sis .sis-aviso.mini · padding: 12px",
+  "painel-financeiro/sistema.css:379 · .sis-alerta · gap: 12px",
+  "painel-financeiro/sistema.css:379 · .sis-alerta · padding: 10px 4px",
+  "painel-financeiro/sistema.css:387 · .sis-kanban · gap: 12px",
+  "painel-financeiro/sistema.css:387 · .sis-kanban · padding-bottom: 4px",
+  "painel-financeiro/sistema.css:389 · .sis-col · gap: 8px",
+  "painel-financeiro/sistema.css:389 · .sis-col · padding: 8px",
+  "painel-financeiro/sistema.css:390 · .sis-col-h · gap: 8px",
+  "painel-financeiro/sistema.css:390 · .sis-col-h · padding: 4px 4px 2px",
+  "painel-financeiro/sistema.css:391 · .sis-kcard · gap: 3px",
+  "painel-financeiro/sistema.css:391 · .sis-kcard · padding: 10px 12px",
+  "painel-financeiro/sistema.css:395 · .sis-kcard b · gap: 7px",
+  "painel-financeiro/sistema.css:407 · .sis-passos li · gap: 6px",
+  "painel-financeiro/sistema.css:418 · .sis-passos-v li · gap: 8px",
+  "painel-financeiro/sistema.css:420 · .sis-passos-v li i · margin-left: 2px",
+  "painel-financeiro/sistema.css:439 · .sis-campo · gap: 6px",
+  "painel-financeiro/sistema.css:440 · .sis-campo input, .sis-campo select, .sis-campo textarea, .sis-input · padding: 0 12px",
+  "painel-financeiro/sistema.css:442 · .sis-campo textarea, textarea.sis-input · padding: 10px 12px",
+  "painel-financeiro/sistema.css:443 · textarea.sis-input.baixo · padding: 8px 12px",
+  "painel-financeiro/sistema.css:444 · .sis-campo select, select.sis-input · padding-right: 30px",
+  "painel-financeiro/sistema.css:452 · dialog.sis-modal · padding: 20px",
+  "painel-financeiro/sistema.css:455 · .sis-modal-corpo · gap: 12px",
+  "painel-financeiro/sistema.css:457 · .sis-modal-sub · margin: -6px 0 0",
+  "painel-financeiro/sistema.css:460 · .sis-modal-acoes · gap: 8px",
+  "painel-financeiro/sistema.css:460 · .sis-modal-acoes · margin-top: 4px",
+  "painel-financeiro/sistema.css:468 · .sis · gap: 2px",
+  "painel-financeiro/sistema.css:468 · .sis · padding: 14px 12px 14px",
+  "painel-financeiro/sistema.css:470 · .sis .marca · gap: 9px",
+  "painel-financeiro/sistema.css:470 · .sis .marca · padding: 4px 6px 14px",
+  "painel-financeiro/sistema.css:474 · .sis-miolo · margin: 0 -4px",
+  "painel-financeiro/sistema.css:474 · .sis-miolo · padding: 0 4px",
+  "painel-financeiro/sistema.css:475 · .sis .grupo · padding: 14px 12px 6px",
+  "painel-financeiro/sistema.css:476 · .sis .grupo:first-child · padding-top: 4px",
+  "painel-financeiro/sistema.css:477 · .sis-div · margin: 8px 12px",
+  "painel-financeiro/sistema.css:478 · .sis a, .sis button · gap: 10px",
+  "painel-financeiro/sistema.css:478 · .sis a, .sis button · padding: 0 10px",
+  "painel-financeiro/sistema.css:487 · .sis .sis-chip · padding: 0 6px",
+  "painel-financeiro/sistema.css:488 · .sis-pe · padding-top: 10px",
+  "painel-financeiro/sistema.css:491 · #painel.recolhida .sis · padding-inline: 8px",
+  "painel-financeiro/sistema.css:492 · #painel.recolhida .sis .marca · gap: 10px",
+  "painel-financeiro/sistema.css:494 · #painel.recolhida .sis .grupo · margin: 10px 8px",
+  "painel-financeiro/sistema.css:500 · #painel.recolhida .sis-aviso.mini · padding: 10px 0",
+  "painel-financeiro/sistema.css:505 · .sis-top · gap: 8px 12px",
+  "painel-financeiro/sistema.css:506 · .sis-top · padding: 10px var(--pad)",
+  "painel-financeiro/sistema.css:508 · .sis-trilha · gap: 6px",
+  "painel-financeiro/sistema.css:510 · .sis-top-dir · gap: 8px",
+  "painel-financeiro/sistema.css:511 · .sis-filtros · gap: 8px",
+  "painel-financeiro/sistema.css:520 · .sis-menu-conta · padding: 6px",
+  "painel-financeiro/sistema.css:522 · .sis-menu-conta button · gap: 10px",
+  "painel-financeiro/sistema.css:522 · .sis-menu-conta button · padding: 0 10px",
+  "painel-financeiro/sistema.css:529 · .sis-busca-pill · gap: 8px",
+  "painel-financeiro/sistema.css:529 · .sis-busca-pill · padding: 0 6px 0 12px",
+  "painel-financeiro/sistema.css:536 · .sis-kbd · gap: 3px",
+  "painel-financeiro/sistema.css:537 · .sis-kbd kbd · padding: 0 5px",
+  "painel-financeiro/sistema.css:542 · .sis-busca-campo · gap: 10px",
+  "painel-financeiro/sistema.css:542 · .sis-busca-campo · padding: 0 16px",
+  "painel-financeiro/sistema.css:546 · .sis-busca-lista · padding: 6px",
+  "painel-financeiro/sistema.css:547 · .sis-busca-lista .g · padding: 10px 10px 4px",
+  "painel-financeiro/sistema.css:548 · .sis-busca-lista [role=\"option\"] · gap: 10px",
+  "painel-financeiro/sistema.css:548 · .sis-busca-lista [role=\"option\"] · padding: 0 10px",
+  "painel-financeiro/sistema.css:554 · .sis-busca-vazio · padding: 18px 16px",
+  "painel-financeiro/sistema.css:555 · .sis-busca-pe · gap: 6px 14px",
+  "painel-financeiro/sistema.css:555 · .sis-busca-pe · padding: 8px 14px",
+  "painel-financeiro/sistema.css:556 · .sis-busca-pe .sis-kbd · margin-right: 4px",
+  "painel-financeiro/sistema.css:559 · .porta · padding: 16px",
+  "painel-financeiro/sistema.css:560 · .porta form · gap: 12px",
+  "painel-financeiro/sistema.css:560 · .porta form · padding: 24px",
+  "painel-financeiro/sistema.css:562 · .porta h1 · gap: 10px",
+  "painel-financeiro/sistema.css:562 · .porta h1 · margin: 0 0 6px",
+  "painel-financeiro/sistema.css:564 · .porta input · padding: 0 12px",
+  "painel-financeiro/sistema.css:570 · .porta button.link · padding: 4px 0",
+  "painel-financeiro/sistema.css:604 · .sis-pe .sis-gaveta-itens · gap: 2px",
+  "painel-financeiro/sistema.css:604 · .sis-pe .sis-gaveta-itens · margin-top: 8px",
+  "painel-financeiro/sistema.css:604 · .sis-pe .sis-gaveta-itens · padding-top: 8px",
+  "painel-financeiro/sistema.css:606 · .sis-top · padding: 8px var(--pad)",
+  "painel-financeiro/sistema.css:606 · .sis-top · gap: 8px",
+  "painel-financeiro/sistema.css:610 · .sis-filtros · padding-bottom: 2px",
+  "painel-financeiro/sistema.css:612 · .sis-fita · gap: 6px",
+  "painel-financeiro/sistema.css:612 · .sis-fita · padding-bottom: 2px",
+  "painel-financeiro/sistema.css:632 · .sis-th-ord button · gap: 4px",
+  "painel-financeiro/sistema.css:632 · .sis-th-ord button · padding: 8px",
+  "painel-financeiro/sistema.css:642 · .sis-tabela-ordem · gap: 8px",
+  "painel-financeiro/sistema.css:642 · .sis-tabela-ordem · margin: 0 0 8px",
+  "painel-financeiro/sistema.css:650 · .porta .sis-porta-rot · margin: 2px 0 -6px",
+  "painel-financeiro/sistema.css:652 · .porta .sis-senha input · padding-right: 44px",
+  "painel-financeiro/sistema.css:668 · .sis-toast · gap: 10px",
+  "painel-financeiro/sistema.css:669 · .sis-toast · padding: 8px 8px 8px 16px",
+  "painel-financeiro/sistema.css:673 · .sis-toast-b · padding: 0 12px",
+  "painel-financeiro/sistema.css:685 · .sis-teclas-g · gap: 14px 22px",
+  "painel-financeiro/sistema.css:686 · .sis-teclas section h4 · margin: 0 0 6px",
+  "painel-financeiro/sistema.css:687 · .sis-teclas dl · gap: 5px",
+  "painel-financeiro/sistema.css:688 · .sis-teclas dl > div · gap: 10px",
+  "painel-financeiro/sistema.css:689 · .sis-teclas dt · gap: 3px",
+  "painel-financeiro/sistema.css:691 · .sis-teclas kbd · padding: 0 5px",
+  "painel-financeiro/sistema.css:693 · .sis-teclas .ou · margin: 0 2px",
+  "painel-financeiro/sistema.css:694 · .sis-g-dica · padding: 8px 12px",
+  "painel-financeiro/sistema.css:697 · .sis-g-dica kbd · padding: 0 4px",
+  "painel-financeiro/sistema.css:701 · .sis-busca-pedir · gap: 10px",
+  "painel-financeiro/sistema.css:701 · .sis-busca-pedir · padding: 16px",
+  "painel-financeiro/sistema.css:704 · .sis-busca-pedir label · gap: 6px",
+  "painel-financeiro/sistema.css:708 · .sis-busca-pedir-a · gap: 8px",
+  "painel-financeiro/sistema.css:714 · .sis .sis-g .grupo · gap: 6px",
+  "painel-financeiro/sistema.css:714 · .sis .sis-g .grupo · padding: 14px 12px 6px",
+  "painel-financeiro/sistema.css:717 · .sis .sis-g:first-child .grupo · padding-top: 4px",
+  "painel-financeiro/sistema.css:720 · .sis .sis-g .grupo i · margin: 0 4px 3px 0",
+  "painel-financeiro/sistema.css:732 · .sis-pular · padding: 10px 14px",
+  "painel-financeiro/sistema.css:750 · #dash-root summary · padding-block: 10px",
+  "painel-financeiro/sistema.css:760 · .sis-baixo · padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px))",
+  "painel-financeiro/sistema.css:762 · .sis-baixo a, .sis-baixo button · gap: 2px",
+  "painel-financeiro/sistema.css:763 · .sis-baixo a, .sis-baixo button · padding: 0 4px",
+  "painel-financeiro/sistema.css:768 · .sis-baixo .sis-chip · padding: 0 5px",
+  "painel-financeiro/sistema.css:769 · .sis-main · padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px))",
+  "painel-financeiro/sistema.css:775 · .sis-etapas · gap: 6px",
+  "painel-financeiro/sistema.css:775 · .sis-etapas · margin: 0 0 10px",
+  "painel-financeiro/sistema.css:775 · .sis-etapas · padding: 2px 0",
+  "painel-financeiro/sistema.css:814 · #painel · padding-left: env(safe-area-inset-left, 0px)",
+  "painel-financeiro/sistema.css:814 · #painel · padding-right: env(safe-area-inset-right, 0px)",
+  "painel-financeiro/sistema.css:815 · .sis · padding-top: calc(14px + env(safe-area-inset-top, 0px))",
+  "painel-financeiro/sistema.css:815 · .sis · padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px))",
+  "painel-financeiro/sistema.css:816 · .sis-top · padding-top: calc(10px + env(safe-area-inset-top, 0px))",
+  "painel-financeiro/sistema.css:817 · .sis-main · padding-bottom: env(safe-area-inset-bottom, 0px)",
+  "painel-financeiro/sistema.css:820 · .porta · padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px))",
+  "painel-financeiro/sistema.css:825 · .sis-top · padding-top: calc(8px + env(safe-area-inset-top, 0px))",
+  "painel-financeiro/sistema.css:826 · .sis-main · padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px))",
+  "painel-financeiro/sistema.css:829 · dialog.sis-modal · padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px))",
+  "painel-financeiro/sistema.css:830 · dialog.sis-busca · padding-bottom: env(safe-area-inset-bottom, 0px)",
+  "painel-financeiro/sistema.css:834 · .porta .sis-porta-cod · gap: 12px",
+  "painel-projetos/projetos.css:16 · .pj-h · gap: 6px 10px",
+  "painel-projetos/projetos.css:18 · .pj-erro · padding: 12px 16px",
+  "painel-projetos/projetos.css:20 · .pj-foot i · margin-right: 6px",
+  "painel-projetos/projetos.css:26 · .trafego-filtros · gap: 10px",
+  "painel-projetos/projetos.css:27 · .trafego-filtros label, .trafego-ordem · gap: 5px",
+  "painel-projetos/projetos.css:29 · .trafego-aviso · padding: 8px 10px",
+  "painel-projetos/projetos.css:32 · .trafego-kpis .sis-kpi · gap: 8px",
+  "painel-projetos/projetos.css:36 · .trafego-legenda · gap: 6px 14px",
+  "painel-projetos/projetos.css:37 · .trafego-legenda span · gap: 6px",
+  "painel-projetos/projetos.css:40 · .trafego-grafico · margin-top: 6px",
+  "painel-projetos/projetos.css:51 · .trafego-tabela th button · padding: 2px 0",
+  "painel-projetos/projetos.css:54 · .trafego-identidade · gap: 8px",
+  "painel-projetos/projetos.css:59 · .trafego-conjuntos[open] summary · margin-bottom: 10px",
+  "painel-projetos/projetos.css:61 · .trafego-ordem · margin-bottom: 10px",
+  "painel-projetos/projetos.css:64 · .trafego-tabela tbody · gap: 8px",
+  "painel-projetos/projetos.css:65 · .trafego-tabela tr · gap: 4px",
+  "painel-projetos/projetos.css:65 · .trafego-tabela tr · padding: 8px",
+  "painel-projetos/projetos.css:66 · .trafego-tabela td · gap: 8px",
+  "painel-projetos/projetos.css:67 · .trafego-tabela td:first-child · padding-bottom: 6px",
+  "painel-projetos/projetos.css:78 · .pj-cartao · gap: 10px",
+  "painel-projetos/projetos.css:80 · .pj-cartao .pj-tags .sis-chip · padding-block: 3px",
+  "painel-projetos/projetos.css:81 · .pj-cab · gap: 6px 8px",
+  "painel-projetos/projetos.css:86 · .pj-tags · gap: 4px 6px",
+  "painel-projetos/projetos.css:87 · .pj-cartao h4 · margin: 2px 0 -2px",
+  "painel-projetos/projetos.css:88 · .pj-marco · padding: 2px 0 2px 10px",
+  "painel-projetos/projetos.css:91 · .pj-ul · gap: 5px",
+  "painel-projetos/projetos.css:92 · .pj-ul li · gap: 8px",
+  "painel-projetos/projetos.css:97 · .pj-din · gap: 6px",
+  "painel-projetos/projetos.css:98 · .pj-din div · padding: 8px 10px",
+  "painel-projetos/projetos.css:101 · .pj-toques · gap: 4px 12px",
+  "painel-projetos/projetos.css:103 · .arquivos · margin-top: 6px",
+  "painel-projetos/projetos.css:103 · .arquivos · gap: 3px",
+  "painel-projetos/projetos.css:105 · .pj-texto · padding: 10px 12px",
+  "painel-projetos/projetos.css:106 · .sis-item .sis-item-t .pj-tags · margin-top: 5px",
+  "painel-projetos/projetos.css:107 · .sis-item .pj-tags .sis-btn, .pj-ul .sis-btn.resolver, .pj-meta .sis-b · padding: 0 9px",
+  "painel-projetos/projetos.css:108 · .pj-ul .sis-btn.resolver, .pj-meta .sis-btn.resolver · margin-left: 2px",
+  "painel-projetos/projetos.css:109 · .pj-rolar · margin-right: -6px",
+  "painel-projetos/projetos.css:109 · .pj-rolar · padding-right: 6px",
+  "painel-projetos/projetos.css:111 · li.pj-form-li · padding: 2px 0 8px",
+  "painel-projetos/projetos.css:113 · .sis-item-v .sis-chip + small · margin-top: 3px",
+  "painel-projetos/projetos.css:116 · .acao-estado · gap: 6px",
+  "painel-projetos/projetos.css:119 · .acao-form · gap: 8px",
+  "painel-projetos/projetos.css:119 · .acao-form · padding: 10px",
+  "painel-projetos/projetos.css:121 · .acao-botoes · gap: 6px",
+  "painel-projetos/projetos.css:133 · .pj-al small · margin-top: 2px",
+  "painel-projetos/projetos.css:141 · .sis-hero b small, .sis-fonte b small · margin-left: 4px",
+  "painel-projetos/projetos.css:146 · .sis-fonte .sis-prog · margin-top: 2px",
+  "painel-projetos/projetos.css:147 · .pj-med · margin-top: 6px",
+  "painel-projetos/projetos.css:148 · .pj-prazos · gap: 10px 12px",
+  "painel-projetos/projetos.css:151 · .pj-kcaixa .sis-spark · margin-top: 2px",
+  "painel-projetos/projetos.css:155 · .pj-funil .sis-barras · margin-top: 2px",
+  "painel-projetos/projetos.css:156 · .pj-sec > details > summary · gap: 8px",
+  "painel-projetos/projetos.css:161 · .pj-sec > details > .sis-alertas · margin-top: 10px",
+  "painel-projetos/projetos.css:165 · .pj-cks · gap: 4px 12px",
+  "painel-projetos/projetos.css:168 · .pj-v · gap: 4px 10px",
+  "painel-projetos/projetos.css:168 · .pj-v · margin: -2px 0 4px",
+  "painel-projetos/projetos.css:170 · .pj-prev .sis-barras · margin-top: 8px",
+  "painel-projetos/projetos.css:177 · .letras · gap: 4px",
+  "painel-projetos/projetos.css:178 · .letras .sis-btn · padding: 0 10px",
+  "painel-projetos/projetos.css:183 · .cv-topo · gap: 10px 16px",
+  "painel-projetos/projetos.css:186 · .cv-faixa · margin: 18px 0 2px",
+  "painel-projetos/projetos.css:186 · .cv-faixa · gap: 10px",
+  "painel-projetos/projetos.css:191 · .cv-linha .sis-item-t > small · margin-top: 2px",
+  "painel-projetos/projetos.css:192 · .cv-linha .sis-item-v · padding-top: 2px",
+  "painel-projetos/projetos.css:194 · .cv-acoes · gap: 6px",
+  "painel-projetos/projetos.css:194 · .cv-acoes · margin-top: 7px",
+  "painel-projetos/projetos.css:195 · .cv-acoes .sis-btn · padding: 0 12px",
+  "painel-projetos/projetos.css:196 · .cv-extra · padding: 4px 0 2px 42px",
+  "painel-projetos/projetos.css:197 · .cv-extra .pj-dec · margin: 6px 0 0",
+  "painel-projetos/projetos.css:198 · .cv-trecho · margin: 4px 0 0",
+  "painel-projetos/projetos.css:199 · .cv-mais > summary · padding: 10px 6px 4px",
+  "painel-projetos/projetos.css:200 · .cv-mais[open] > summary · padding-bottom: 2px",
+  "painel-projetos/projetos.css:201 · .cv-agenda .cv-ag-lista · gap: 8px",
+  "painel-projetos/projetos.css:203 · .cv-agenda .sis-card-h · margin-bottom: 10px",
+  "painel-projetos/projetos.css:205 · .cv-call · gap: 10px",
+  "painel-projetos/projetos.css:206 · .cv-call-l · gap: 8px 16px",
+  "painel-projetos/projetos.css:209 · .cv-call-a · gap: 6px",
+  "painel-projetos/projetos.css:210 · .cv-call-a .sis-btn · padding: 0 14px",
+  "painel-projetos/projetos.css:211 · .ag-sem · padding: 0 8px",
+  "painel-projetos/projetos.css:216 · .cv-seq h3 · margin: 8px 0 4px",
+  "painel-projetos/projetos.css:217 · .cv-seq .cv-acoes · margin-top: 14px",
+  "painel-projetos/projetos.css:218 · .cv-seq .cv-seq-dica · margin: 14px 0 0",
+  "painel-projetos/projetos.css:219 · .cv-seq .pj-texto · margin-top: 10px",
+  "painel-projetos/projetos.css:220 · .cv-seq .dec-ops · margin-top: 10px",
+  "painel-projetos/projetos.css:230 · .acao-linha · gap: 4px",
+  "painel-projetos/projetos.css:231 · .sis-btn.acao-b · padding: 0 9px",
+  "painel-projetos/projetos.css:232 · .cv-acoes .sis-btn.acao-b · padding: 0 11px",
+  "painel-projetos/projetos.css:233 · .sis-btn.acao-b.mais · padding: 0 8px",
+  "painel-projetos/projetos.css:238 · input.pj-data-in · padding: 0 6px",
+  "painel-projetos/projetos.css:246 · .pj-fase-menu · padding: 4px",
+  "painel-projetos/projetos.css:248 · .pj-fase-menu button · padding: 7px 10px",
+  "painel-projetos/projetos.css:262 · .dec-abre p · margin: 4px 0 0",
+  "painel-projetos/projetos.css:263 · .dec-abre small · margin-top: 6px",
+  "painel-projetos/projetos.css:264 · .dec-faixa · margin: 26px 0 10px",
+  "painel-projetos/projetos.css:264 · .dec-faixa · gap: 10px",
+  "painel-projetos/projetos.css:266 · .pj-dec · padding: 18px",
+  "painel-projetos/projetos.css:267 · .dec-topo · gap: 8px",
+  "painel-projetos/projetos.css:268 · .dec-conta · margin-right: 2px",
+  "painel-projetos/projetos.css:270 · .pj-dec h3.dec-q · margin: 12px 0 0",
+  "painel-projetos/projetos.css:271 · .dec-jogo · margin: 6px 0 0",
+  "painel-projetos/projetos.css:272 · .sis-stats.dec-nums · margin: 14px 0 0",
+  "painel-projetos/projetos.css:273 · .dec-nums > div · padding: 9px 12px",
+  "painel-projetos/projetos.css:273 · .dec-nums > div · gap: 2px",
+  "painel-projetos/projetos.css:277 · .dec-ops · margin: 14px 0 0",
+  "painel-projetos/projetos.css:277 · .dec-ops · gap: 8px",
+  "painel-projetos/projetos.css:278 · .op · gap: 12px",
+  "painel-projetos/projetos.css:278 · .op · padding: 12px 14px",
+  "painel-projetos/projetos.css:286 · .op .ef · margin-top: 2px",
+  "painel-projetos/projetos.css:289 · .op .pq · margin-top: 9px",
+  "painel-projetos/projetos.css:289 · .op .pq · padding-top: 9px",
+  "painel-projetos/projetos.css:290 · .op .pq + .pq · margin-top: 5px",
+  "painel-projetos/projetos.css:291 · .op .pq em · margin-right: 6px",
+  "painel-projetos/projetos.css:294 · .dec-pe · gap: 4px",
+  "painel-projetos/projetos.css:294 · .dec-pe · margin-top: 10px",
+  "painel-projetos/projetos.css:296 · .dec-outra · gap: 8px",
+  "painel-projetos/projetos.css:296 · .dec-outra · margin-top: 8px",
+  "painel-projetos/projetos.css:298 · .dec-ajuda · margin: 6px 0 0",
+  "painel-projetos/projetos.css:299 · .dec-lastro · margin-top: 8px",
+  "painel-projetos/projetos.css:299 · .dec-lastro · padding: 14px 16px",
+  "painel-projetos/projetos.css:300 · .dec-lastro h4 · margin: 0 0 4px",
+  "painel-projetos/projetos.css:301 · .dec-lastro p · margin: 0 0 10px",
+  "painel-projetos/projetos.css:305 · .dec-feita · gap: 8px",
+  "painel-projetos/projetos.css:305 · .dec-feita · padding: 12px 16px",
+  "painel-projetos/projetos.css:308 · .dec-aviso · margin: 10px 0 0",
+  "painel-projetos/projetos.css:314 · .dec-salvando · margin: 8px 0 0",
+  "painel-projetos/projetos.css:315 · .dec-erro · margin-top: 10px",
+  "painel-projetos/projetos.css:315 · .dec-erro · padding: 10px 12px",
+  "painel-projetos/projetos.css:316 · .dec-aviso-l · margin-top: 6px",
+  "painel-projetos/projetos.css:317 · .dec-teclas · margin: 8px 0 0",
+  "painel-projetos/projetos.css:318 · .dec-teclas kbd, .sis-menu-conta kbd · padding: 0 4px",
+  "painel-projetos/projetos.css:321 · .pj-tec · margin-top: 6px",
+  "painel-projetos/projetos.css:324 · .pj-erro .pj-tec · margin-top: 8px",
+  "painel-projetos/projetos.css:327 · .pj-esq · gap: 10px",
+  "painel-projetos/projetos.css:329 · .pj-esq .sis-esq.t · margin-bottom: 4px",
+  "painel-projetos/projetos.css:331 · .pj-velho · gap: 8px",
+  "painel-projetos/projetos.css:331 · .pj-velho · padding: 10px 14px",
+  "painel-projetos/projetos.css:333 · .pj-velho i · margin-top: 6px",
+  "painel-projetos/projetos.css:335 · .pj-h-l · gap: 8px 12px",
+  "painel-projetos/projetos.css:341 · .pj-num · gap: 6px",
+  "painel-projetos/projetos.css:342 · .pj-num select.sis-input · padding: 0 24px 0 9px",
+  "painel-projetos/projetos.css:347 · .pj-dia-h · gap: 4px 10px",
+  "painel-projetos/projetos.css:347 · .pj-dia-h · padding: 10px 6px 4px",
+  "painel-projetos/projetos.css:351 · .pj-dia .sis-lista · padding-bottom: 6px",
+  "painel-projetos/projetos.css:354 · .pj-legenda · gap: 6px",
+  "painel-projetos/projetos.css:355 · .pj-calor-l · gap: 16px 32px",
+  "painel-projetos/projetos.css:359 · .pj-fala · padding: 8px 10px",
+  "painel-projetos/projetos.css:360 · .pj-crits · gap: 8px 14px",
+  "painel-projetos/projetos.css:361 · .pj-crit span · margin-bottom: 4px",
+  "painel-projetos/projetos.css:365 · .ent-resumo · gap: 10px 16px",
+  "painel-projetos/projetos.css:368 · .ent-filtros · gap: 6px",
+  "painel-projetos/projetos.css:369 · .ent-nota-p · margin: 10px 0 0",
+  "painel-projetos/projetos.css:370 · .ent-g · padding-top: 12px",
+  "painel-projetos/projetos.css:370 · .ent-g · padding-bottom: 6px",
+  "painel-projetos/projetos.css:371 · .ent-g-h · gap: 4px 10px",
+  "painel-projetos/projetos.css:371 · .ent-g-h · margin-bottom: 4px",
+  "painel-projetos/projetos.css:374 · .ent-g-h .ent-todos · padding: 0 10px",
+  "painel-projetos/projetos.css:376 · .ent-l · gap: 4px 10px",
+  "painel-projetos/projetos.css:376 · .ent-l · padding: 7px 6px",
+  "painel-projetos/projetos.css:383 · .ent-l-t small · margin-top: 1px",
+  "painel-projetos/projetos.css:385 · .ent-l-t small .sis-chip · padding: 0 6px",
+  "painel-projetos/projetos.css:387 · .ent-l-a · gap: 4px",
+  "painel-projetos/projetos.css:388 · .ent-l-a .sis-btn, .ent-adiar > summary · padding: 0 10px",
+  "painel-projetos/projetos.css:390 · .ent-l-a input.ent-porque · padding: 0 8px",
+  "painel-projetos/projetos.css:395 · .ent-adiar-m · padding: 4px",
+  "painel-projetos/projetos.css:396 · .ent-adiar-m button · padding: 7px 10px",
+  "painel-projetos/projetos.css:398 · .ent-adiar-m input.pj-data-in · margin: 4px",
+  "painel-projetos/projetos.css:399 · .ent-l-extra · padding: 4px 0 6px 32px",
+  "painel-projetos/projetos.css:401 · .ent-lote · gap: 8px",
+  "painel-projetos/projetos.css:401 · .ent-lote · padding: 10px 12px",
+  "painel-projetos/projetos.css:402 · .ent-lote b · margin-right: 4px",
+  "painel-projetos/projetos.css:403 · .ent-lote .sis-btn · padding: 0 12px",
+  "painel-projetos/projetos.css:406 · .ent-sec > details > summary · gap: 6px 10px",
+  "painel-projetos/projetos.css:409 · .ent-sec > details > .pj-cartoes · margin-top: 12px",
+  "painel-projetos/projetos.css:411 · .ent-refazer-h · gap: 6px 10px",
+  "painel-projetos/projetos.css:411 · .ent-refazer-h · margin-bottom: 12px",
+  "painel-projetos/projetos.css:414 · .ent-refazer-p · padding: 8px 10px",
+  "painel-projetos/projetos.css:415 · .ent-refazer-p b · margin-bottom: 2px",
+  "painel-projetos/projetos.css:416 · .ent-refazer-p p · margin: 0 0 4px",
+  "painel-projetos/projetos.css:421 · .ent-l > input.ent-sel · margin-top: 2px",
+  "painel-projetos/projetos.css:427 · .pj-ent-prog · gap: 6px",
+  "painel-projetos/projetos.css:428 · .pj-caminho · padding: 6px 8px",
+  "painel-projetos/projetos.css:432 · .pj-ent .sis-passos · margin: 2px 0",
+  "painel-projetos/projetos.css:433 · .pj-msgpronta · gap: 8px",
+  "painel-projetos/projetos.css:434 · .pj-versao · gap: 8px",
+  "painel-projetos/projetos.css:434 · .pj-versao · padding: 10px 12px",
+  "painel-projetos/projetos.css:439 · .ent-nota pre · margin: 6px 0 0",
+  "painel-projetos/projetos.css:442 · .pj-rasc · padding-top: 8px",
+  "painel-projetos/projetos.css:442 · .pj-rasc · gap: 6px",
+  "painel-projetos/projetos.css:443 · .pj-rasc .r · margin: 6px 0 0",
+  "painel-projetos/projetos.css:443 · .pj-rasc .r · padding: 8px 10px",
+  "painel-projetos/projetos.css:444 · .pj-rasc .r small · margin-bottom: 3px",
+  "painel-projetos/projetos.css:446 · .pj-rasc textarea · margin-top: 8px",
+  "painel-projetos/projetos.css:447 · .pj-rasc .acao-botoes · margin-top: 8px",
+  "painel-projetos/projetos.css:448 · .pj-novo · gap: 12px",
+  "painel-projetos/projetos.css:449 · .pj-novo-l · gap: 12px",
+  "painel-projetos/projetos.css:453 · .ga-tabw td small.ga-t · margin-top: 2px",
+  "painel-projetos/projetos.css:455 · .ga-tabw td:first-child · padding-left: 6px",
+  "painel-projetos/projetos.css:455 · .ga-tabw td:first-child · padding-right: 6px",
+  "painel-projetos/projetos.css:457 · .ga-tabw .ga-teto .sis-prog · margin-top: 4px",
+  "painel-projetos/projetos.css:460 · .ga-usd · margin-top: 1px",
+  "painel-projetos/projetos.css:463 · .ga-topo .sis-prog · margin: 8px 0 6px",
+  "painel-projetos/projetos.css:465 · .ga-decidir · gap: 8px",
+  "painel-projetos/projetos.css:466 · .ga-sec .ga-sec-c · margin-top: 10px",
+  "painel-projetos/projetos.css:469 · .dp-reg · margin: 4px 0 0",
+  "painel-projetos/projetos.css:470 · .dp-mot · margin: 4px 0 0",
+  "painel-projetos/projetos.css:472 · .dp-orc .sis-prog · margin: 10px 0 12px",
+  "painel-projetos/projetos.css:476 · .dp-num · gap: 8px",
+  "painel-projetos/projetos.css:479 · .dp-comp · gap: 6px",
+  "painel-projetos/projetos.css:480 · .dp-comp li · gap: 12px",
+  "painel-projetos/projetos.css:483 · .dp-rod > li · padding: 10px 6px",
+  "painel-projetos/projetos.css:485 · .dp-rod-h · gap: 12px",
+  "painel-projetos/projetos.css:488 · .dp-rod-i · margin: 6px 0 0",
+  "painel-projetos/projetos.css:488 · .dp-rod-i · gap: 4px",
+  "painel-projetos/projetos.css:489 · .dp-rod-i li · gap: 10px",
+  "painel-projetos/projetos.css:492 · .pj-sec > details > .sis-lista · margin-top: 10px",
+  "painel-projetos/projetos.css:496 · .dp-item > input.ent-sel · margin: 8px 0 0",
+  "painel-projetos/projetos.css:498 · .dp-item .sis-item-v · padding-top: 2px",
+  "painel-projetos/projetos.css:499 · .dp-acoes · gap: 4px",
+  "painel-projetos/projetos.css:499 · .dp-acoes · margin-top: 6px",
+  "painel-projetos/projetos.css:500 · .dp-acoes .sis-btn · padding: 0 10px",
+  "painel-projetos/projetos.css:503 · .dp-lote · gap: 6px 10px",
+  "painel-projetos/projetos.css:503 · .dp-lote · margin: 10px 0 4px",
+  "painel-projetos/projetos.css:504 · .dp-lote .sis-btn · padding: 0 11px",
+  "painel-projetos/projetos.css:511 · .sg-topo .sg-prog · margin: 8px 0 6px",
+  "painel-projetos/projetos.css:513 · .sis-item.sg-item · padding: 10px 6px",
+  "painel-projetos/projetos.css:514 · .sg-l1 · gap: 4px 8px",
+  "painel-projetos/projetos.css:517 · .sg-pq, .sg-ato · margin: 4px 0 0",
+  "painel-projetos/projetos.css:519 · .sg-meta · gap: 4px 8px",
+  "painel-projetos/projetos.css:519 · .sg-meta · margin-top: 6px",
+  "painel-projetos/projetos.css:520 · .sg-ok .sg-meta · margin-top: 2px",
+  "painel-projetos/projetos.css:522 · .sg-sup > li, .sg-sin > li, .sg-ex > li · padding: 8px 0",
+  "painel-projetos/projetos.css:524 · .sg-sup-h · gap: 10px",
+  "painel-projetos/projetos.css:528 · .sg-sup .sg-prog · margin: 6px 0 4px",
+  "painel-projetos/projetos.css:530 · .sg-ex .pj-meta · margin-top: 3px",
+  "painel-projetos/projetos.css:531 · .sg-sin > li · gap: 10px",
+  "painel-projetos/projetos.css:532 · .sg-sin > li div · gap: 1px",
+  "painel-projetos/projetos.css:535 · .sg-ponto · margin-top: 6px",
+  "painel-projetos/projetos.css:546 · .ag-barra · gap: 8px 10px",
+  "painel-projetos/projetos.css:548 · .ag-barra h2 small · margin-top: 2px",
+  "painel-projetos/projetos.css:549 · .ag-nav · gap: 6px",
+  "painel-projetos/projetos.css:550 · .ag-nav .sis-btn · padding: 0 12px",
+  "painel-projetos/projetos.css:551 · .ag-semana · gap: 8px",
+  "painel-projetos/projetos.css:558 · .ag-ev · gap: 4px",
+  "painel-projetos/projetos.css:558 · .ag-ev · padding: 9px 10px",
+  "painel-projetos/projetos.css:561 · .ag-ev .ag-acoes · gap: 4px",
+  "painel-projetos/projetos.css:561 · .ag-ev .ag-acoes · margin-top: 2px",
+  "painel-projetos/projetos.css:562 · .ag-ev .ag-acoes a, .ag-ev .ag-acoes button · gap: 4px",
+  "painel-projetos/projetos.css:562 · .ag-ev .ag-acoes a, .ag-ev .ag-acoes button · padding: 0 8px",
+  "painel-projetos/projetos.css:576 · .ag-conectar ol · margin: 6px 0 12px",
+  "painel-projetos/projetos.css:576 · .ag-conectar ol · padding-left: 20px",
+  "painel-projetos/projetos.css:578 · .ag-conectar .ag-campos · gap: 10px",
+  "painel-projetos/projetos.css:578 · .ag-conectar .ag-campos · margin-bottom: 10px",
+  "painel-projetos/projetos.css:579 · .ag-linha · gap: 10px",
+  "painel-projetos/projetos.css:580 · .ag-marcas · gap: 8px 16px",
+  "painel-projetos/projetos.css:581 · .ag-marcas label · gap: 6px",
+  "painel-projetos/projetos.css:583 · .ag-links · gap: 6px",
+  "painel-projetos/projetos.css:586 · .ag-confirma · gap: 8px",
+  "painel-projetos/projetos.css:586 · .ag-confirma · padding: 10px 12px",
+  "painel-projetos/projetos.css:589 · .ag-conectar .ag-passos · margin: 8px 0 12px",
+  "painel-projetos/projetos.css:589 · .ag-conectar .ag-passos · padding-left: 22px",
+  "painel-projetos/projetos.css:590 · .ag-conectar .ag-passos li + li · margin-top: 2px",
+  "painel-projetos/projetos.css:591 · .ag-conectar .ag-con-botoes · gap: 8px",
+  "painel-projetos/projetos.css:591 · .ag-conectar .ag-con-botoes · margin-bottom: 12px",
+  "painel-projetos/projetos.css:592 · .ag-conectar .ag-outros · margin-top: 16px",
+  "painel-projetos/projetos.css:592 · .ag-conectar .ag-outros · padding-top: 10px",
+  "painel-projetos/projetos.css:594 · .ag-conectar .ag-outro · margin-top: 12px",
+  "painel-projetos/projetos.css:594 · .ag-conectar .ag-outro · gap: 8px",
+  "painel-projetos/projetos.css:598 · .ag-dica · margin: -4px 0 10px",
+  "painel-projetos/projetos.css:601 · .ag-desfazer · padding: 0 10px",
+  "painel-projetos/projetos.css:601 · .ag-desfazer · margin-left: 6px",
+  "painel-projetos/projetos.css:602 · .ag-rapido · gap: 6px",
+  "painel-projetos/projetos.css:604 · .ag-rap-acoes · gap: 4px",
+  "painel-projetos/projetos.css:605 · .ag-rap-acoes .sis-btn · padding: 0 8px",
+  "painel-projetos/projetos.css:608 · .ag-cel-nav · gap: 8px",
+  "painel-projetos/projetos.css:608 · .ag-cel-nav · margin-top: 10px",
+  "painel-projetos/projetos.css:620 · .pj-vista · margin-bottom: 2px",
+  "painel-projetos/projetos.css:621 · .pj-conta.pj-cartao · gap: 6px",
+  "painel-projetos/projetos.css:629 · .pj-conta .pj-ul · gap: 2px",
+  "painel-projetos/projetos.css:630 · .pj-conta .pj-ul li.pj-lin · gap: 2px 8px",
+  "painel-projetos/projetos.css:638 · .pj-conta .pj-lin .acao-linha · gap: 2px",
+  "painel-projetos/projetos.css:639 · .pj-conta .pj-lin .sis-btn.acao-b · padding: 0 7px",
+  "painel-projetos/projetos.css:641 · .pj-din1 · gap: 2px 14px",
+  "painel-projetos/projetos.css:646 · .pj-cartao .pj-mais > summary · margin-top: 2px",
+  "painel-projetos/projetos.css:647 · .pj-cartao .pj-mais > .pj-ul · margin-top: 6px",
+  "painel-projetos/projetos.css:648 · .pj-cartao h4 .n · margin-left: 4px",
+  "painel-projetos/projetos.css:650 · .pj-tab-host td · padding-top: 9px",
+  "painel-projetos/projetos.css:650 · .pj-tab-host td · padding-bottom: 9px",
+  "painel-projetos/projetos.css:658 · .pj-tab-aberto · gap: 8px",
+  "painel-projetos/projetos.css:660 · .pj-entrou · margin-top: 14px",
+  "painel-projetos/projetos.css:663 · .pj-entrou-leg · gap: 4px 14px",
+  "painel-projetos/projetos.css:663 · .pj-entrou-leg · margin: 8px 0 0",
+  "painel-projetos/projetos.css:664 · .pj-entrou-leg span::before · margin-right: 6px",
+  "painel-projetos/projetos.css:667 · .pj-saude-e > summary · gap: 8px",
+  "painel-projetos/projetos.css:672 · .pj-saude-e .pj-grid · margin-top: 12px",
+  "painel-projetos/projetos.css:675 · .pj-tipos · gap: 6px",
+  "painel-projetos/projetos.css:678 · .pj-tipos button.sis-chip .n · margin-left: 4px",
+  "painel-projetos/projetos.css:679 · .pj-atras > summary · gap: 6px 10px",
+  "painel-projetos/projetos.css:679 · .pj-atras > summary · padding: 12px 6px 6px",
+  "painel-projetos/projetos.css:682 · .pj-atras · margin-bottom: 4px",
+  "painel-projetos/projetos.css:688 · .sis-passos-v li .pj-etapa-d · margin: 2px 0 8px",
+  "painel-projetos/projetos.css:689 · .sis-passos-v li .pj-etapa-d small · margin-top: 2px",
+  "painel-projetos/projetos.css:690 · .sis-passos-v li .pj-etapa-d .pj-etapa-acao · margin-top: 6px",
+  "painel-projetos/projetos.css:691 · .pj-onb-mais > summary · padding: 2px 0",
+  "painel-projetos/projetos.css:692 · .pj-onb-mais .pj-stats · margin-top: 8px",
+  "painel-projetos/projetos.css:693 · .pj-np · margin-top: 2px",
+  "painel-projetos/projetos.css:694 · .pj-np-l · gap: 10px",
+  "painel-projetos/projetos.css:695 · .pj-np .np-duro · gap: 6px",
+  "painel-projetos/projetos.css:716 · .sis-kpi · padding: 12px",
+  "painel-projetos/projetos.css:718 · .sis-kpi .sis-spark · margin-top: 2px",
+  "painel-projetos/projetos.css:721 · .sis-hero-comp · gap: 2px",
+  "painel-projetos/projetos.css:725 · .pj-dec · padding: 14px",
+  "painel-projetos/projetos.css:742 · .pj-ficha.no-modal · gap: 8px",
+  "painel-projetos/projetos.css:744 · .com-prox · gap: 4px",
+  "painel-projetos/projetos.css:745 · .com-prox-b · gap: 2px",
+  "painel-projetos/projetos.css:745 · .com-prox-b · padding: 4px 6px",
+  "painel-projetos/projetos.css:745 · .com-prox-b · margin: -4px -6px",
+  "painel-projetos/projetos.css:751 · .com-prox-f · gap: 6px",
+  "painel-projetos/projetos.css:752 · .com-prox-f .com-prox-a · gap: 6px",
+  "painel-projetos/projetos.css:754 · .com-toque · gap: 6px 10px",
+  "painel-projetos/projetos.css:755 · .lead-kanban · gap: 8px",
+  "painel-projetos/projetos.css:756 · .lead-kanban .sis-col · padding: 6px",
+  "painel-projetos/projetos.css:757 · .lead-kanban .sis-col-h · gap: 4px",
+  "painel-projetos/projetos.css:760 · .lead-k · gap: 2px",
+  "painel-projetos/projetos.css:760 · .lead-k · padding: 8px 9px",
+  "painel-projetos/projetos.css:767 · .lead-form-l · gap: 8px",
+  "painel-projetos/projetos.css:768 · .lead-conversa · gap: 2px",
+  "painel-projetos/projetos.css:768 · .lead-conversa · padding: 8px 10px",
+  "painel-projetos/projetos.css:770 · .lead-k b .sis-ponto · margin-top: 5px",
+  "painel-projetos/projetos.css:773 · .lead-card · gap: 6px",
+  "painel-projetos/projetos.css:775 · .lead-contato .sis-btn · padding: 0 12px",
+  "painel-projetos/projetos.css:777 · .lead-contato · gap: 8px",
+  "painel-projetos/projetos.css:777 · .lead-contato · margin: 4px 0",
+  "painel-projetos/projetos.css:778 · .lead-form · gap: 8px",
+  "painel-projetos/projetos.css:778 · .lead-form · margin-top: 6px",
+  "painel-projetos/projetos.css:780 · .lead-salvar · gap: 10px",
+  "painel-projetos/projetos.css:781 · .lead-notas · margin: 8px 0 0",
+  "painel-projetos/projetos.css:781 · .lead-notas · gap: 4px",
+  "painel-projetos/projetos.css:783 · .lead-ver · padding: 0 6px",
+  "painel-projetos/projetos.css:789 · .pj-rel · margin-left: 4px",
+  "painel-projetos/projetos.css:820 · .cad · gap: 8px",
+  "painel-projetos/projetos.css:820 · .cad · padding: 12px",
+  "painel-projetos/projetos.css:821 · .cad-cab · gap: 6px 10px",
+  "painel-projetos/projetos.css:823 · .cad-sw · gap: 8px",
+  "painel-projetos/projetos.css:823 · .cad-sw · padding: 2px 0",
+  "painel-projetos/projetos.css:832 · .cad-par · gap: 8px 12px",
+  "painel-projetos/projetos.css:835 · .cad-aviso · padding-left: 8px",
+  "painel-projetos/projetos.css:836 · .cad-modo · gap: 6px 16px",
+  "painel-projetos/projetos.css:837 · .cad-modo label · gap: 6px",
+  "painel-projetos/projetos.css:840 · .cad-conv · gap: 6px",
+  "painel-projetos/projetos.css:840 · .cad-conv · padding: 10px 12px",
+  "painel-projetos/projetos.css:846 · .cad-acoes · gap: 6px",
+  "painel-projetos/projetos.css:850 · .cad-falta · gap: 6px",
+  "painel-projetos/projetos.css:851 · .cad-falta ul · padding-left: 18px",
+  "painel-projetos/projetos.css:857 · .cad-adiar-m · gap: 6px",
+  "painel-projetos/projetos.css:858 · .cad-adiar-m · padding: 8px",
+  "painel-projetos/projetos.css:862 · .cad-proc table · margin-top: 6px",
+  "painel-projetos/projetos.css:863 · .cad-proc th, .cad-proc td · padding: 4px 6px",
+  "painel-projetos/projetos.css:865 · .cad-hist ul · margin: 6px 0 0",
+  "painel-projetos/projetos.css:865 · .cad-hist ul · padding-left: 18px",
+  "painel-projetos/projetos.css:866 · .cad-chip · margin-top: 4px",
+  "painel-projetos/projetos.css:873 · .cad-secao .cad-sub · gap: 6px 12px",
+  "painel-projetos/projetos.css:873 · .cad-secao .cad-sub · margin: 12px 0 2px",
+  "painel-projetos/projetos.css:875 · .cad-secao .cad-2l · margin: 4px 0 0",
+  "painel-projetos/projetos.css:879 · .cad-ck · margin: 4px 0 10px",
+  "painel-projetos/projetos.css:879 · .cad-ck · gap: 6px",
+  "painel-projetos/projetos.css:883 · .cad · padding: 10px",
+  "painel-projetos/projetos.css:887 · .cad-adiar-m · margin-top: 6px",
+  "painel-projetos/projetos.css:889 · .cad-rot-d · margin-top: 8px",
+  "painel-projetos/projetos.css:891 · .cad-rot-l · margin: 8px 0",
+  "painel-projetos/projetos.css:891 · .cad-rot-l · gap: 10px",
+  "painel-projetos/projetos.css:893 · .cad-rot-c · margin-bottom: 4px",
+  "painel-projetos/projetos.css:897 · .wp-barra · gap: 12px",
+  "painel-projetos/projetos.css:899 · .wp-barra h2 small · margin-top: 2px",
+  "painel-projetos/projetos.css:900 · .wp-seg · margin: 10px 0 0",
+  "painel-projetos/projetos.css:903 · .wp-sub · margin: 4px 0 0",
+  "painel-projetos/projetos.css:904 · .wp-quando · margin: 10px 0 0",
+  "painel-projetos/projetos.css:905 · .wp-queda · margin: 6px 0 0",
+  "painel-projetos/projetos.css:907 · .wp-nota · margin: 8px 0 0",
+  "painel-projetos/projetos.css:908 · .wp-acoes · gap: 8px",
+  "painel-projetos/projetos.css:908 · .wp-acoes · margin-top: 12px",
+  "painel-projetos/projetos.css:910 · .wp-qrbox · margin-top: 12px",
+  "painel-projetos/projetos.css:911 · .wp-qr · padding: 12px",
+  "painel-projetos/projetos.css:913 · .wp-cod · margin: 14px 0 0",
+  "painel-projetos/projetos.css:915 · .wp-num · gap: 8px",
+  "painel-projetos/projetos.css:915 · .wp-num · margin-top: 12px",
+  "painel-projetos/projetos.css:916 · .wp-num input · padding: 0 12px",
+  "painel-projetos/projetos.css:917 · .wp-ok · gap: 8px 12px",
+  "painel-projetos/projetos.css:917 · .wp-ok · margin-top: 12px",
+  "painel-projetos/projetos.css:917 · .wp-ok · padding: 12px",
+  "painel-projetos/projetos.css:919 · .wp-msg · margin: 10px 0 0",
+  "painel-projetos/projetos.css:921 · .wp-hist ul · margin: 8px 0 0",
+  "painel-projetos/projetos.css:921 · .wp-hist ul · gap: 6px",
+  "painel-projetos/projetos.css:922 · .wp-hist li · gap: 4px 10px",
+  "painel-projetos/projetos.css:922 · .wp-hist li · padding: 8px 0",
+  "painel-financeiro/artefato/index.html:12 · .cx-filtros · gap: 8px",
+  "painel-financeiro/artefato/index.html:13 · .cx-v · gap: 4px 10px",
+  "painel-financeiro/artefato/index.html:13 · .cx-v · margin: -2px 0 12px",
+  "painel-financeiro/artefato/index.html:18 · .cx-agenda · margin: 0 -6px",
+  "painel-financeiro/artefato/index.html:18 · .cx-agenda · padding: 0 6px",
+  "painel-financeiro/artefato/index.html:19 · .cx-filtro-dia · margin-bottom: 8px",
+  "painel-financeiro/artefato/index.html:20 · .cx-res .sis-card-v · margin-bottom: 4px",
+  "painel-financeiro/artefato/index.html:24 · .cx-foot i · margin-right: 6px",
+  "painel-financeiro/artefato/index.html:26 · .cx-foot · gap: 4px 14px",
+  "painel-financeiro/artefato/index.html:28 · .cx-origem[open] summary · margin-bottom: 4px",
+  "painel-financeiro/artefato/index.html:30 · .cx-sub · margin: -6px 0 10px",
+  "painel-financeiro/artefato/index.html:31 · .cx-leg + .cx-leg · margin-top: 2px",
+  "painel-financeiro/artefato/index.html:32 · .cx-barra · gap: 6px 12px",
+  "painel-financeiro/artefato/index.html:32 · .cx-barra · margin: -4px 0 10px",
+  "painel-financeiro/artefato/index.html:34 · .cx-csv · padding: 0 12px",
+  "painel-financeiro/artefato/index.html:37 · .cx-vence .sis-barras · margin-top: 4px",
+  "painel-financeiro/artefato/index.html:41 · .cx-acao · padding: 0 12px",
+  "painel-financeiro/artefato/index.html:43 · .cx-reg · gap: 2px 6px",
+  "painel-financeiro/artefato/index.html:46 · .cx-celula-acao · gap: 4px 8px",
+  "painel-financeiro/artefato/index.html:49 · .cx-modal-dica · margin: -6px 0 0",
+  "painel-financeiro/artefato/index.html:50 · .cx-modal-marca · gap: 8px",
+  "painel-financeiro/artefato/index.html:51 · .cx-modal-marca input · margin-top: 3px",
+  "painel-financeiro/artefato/index.html:62 · .sis-kpi · padding: 12px",
+  "painel-financeiro/artefato/index.html:64 · .sis-kpi .sis-spark · margin-top: 2px",
+  "painel-financeiro/artefato/index.html:67 · .sis-hero-comp · gap: 2px"
+ ],
+ "peso-a-mao": [
+  "painel-financeiro/sistema.css:124 · .sis-hero b · font-weight: 600",
+  "painel-financeiro/sistema.css:127 · .sis-hero-comp strong · font-weight: 500",
+  "painel-financeiro/sistema.css:149 · .sis-kpi b · font-weight: 600",
+  "painel-financeiro/sistema.css:157 · .sis-stats b · font-weight: 600",
+  "painel-financeiro/sistema.css:163 · .sis-fonte .sis-ic · font-weight: 600",
+  "painel-financeiro/sistema.css:176 · button.sis-add b · font-weight: 500",
+  "painel-financeiro/sistema.css:181 · .sis-chip · font-weight: 600",
+  "painel-financeiro/sistema.css:183 · .sis-chip .n, .sis-chip b · font-weight: 600",
+  "painel-financeiro/sistema.css:194 · .sis-pill[aria-pressed=\"true\"], .sis-pill[aria-selected=\"true\"], .sis- · font-weight: 500",
+  "painel-financeiro/sistema.css:206 · .sis-btn · font-weight: 500",
+  "painel-financeiro/sistema.css:235 · .sis-item-v b · font-weight: 500",
+  "painel-financeiro/sistema.css:245 · .sis-table th · font-weight: 500",
+  "painel-financeiro/sistema.css:258 · .sis-lista-t .grupo b · font-weight: 500",
+  "painel-financeiro/sistema.css:270 · .sis-balao b · font-weight: 600",
+  "painel-financeiro/sistema.css:278 · .sis-day[aria-checked=\"true\"] · font-weight: 600",
+  "painel-financeiro/sistema.css:311 · .sis-barras.etapas .num · font-weight: 600",
+  "painel-financeiro/sistema.css:319 · .sis-fluxo .no text.v · font-weight: 500",
+  "painel-financeiro/sistema.css:361 · .sis-estado · font-weight: 600",
+  "painel-financeiro/sistema.css:383 · .sis-alerta .n · font-weight: 500",
+  "painel-financeiro/sistema.css:395 · .sis-kcard b · font-weight: 500",
+  "painel-financeiro/sistema.css:413 · .sis-passos li.atual · font-weight: 600",
+  "painel-financeiro/sistema.css:456 · .sis-modal h3 · font-weight: 600",
+  "painel-financeiro/sistema.css:470 · .sis .marca · font-weight: 600",
+  "painel-financeiro/sistema.css:484 · .sis a[aria-current=\"page\"] · font-weight: 500",
+  "painel-financeiro/sistema.css:509 · .sis-trilha b · font-weight: 500",
+  "painel-financeiro/sistema.css:515 · .sis-ico · font-weight: 600",
+  "painel-financeiro/sistema.css:553 · .sis-busca-lista [role=\"option\"] .sis-ic · font-weight: 600",
+  "painel-financeiro/sistema.css:562 · .porta h1 · font-weight: 600",
+  "painel-financeiro/sistema.css:566 · .porta button[type=\"submit\"] · font-weight: 600",
+  "painel-financeiro/sistema.css:650 · .porta .sis-porta-rot · font-weight: 500",
+  "painel-financeiro/sistema.css:674 · .sis-toast-b · font-weight: 600",
+  "painel-financeiro/sistema.css:686 · .sis-teclas section h4 · font-weight: 600",
+  "painel-financeiro/sistema.css:704 · .sis-busca-pedir label · font-weight: 600",
+  "painel-financeiro/sistema.css:705 · .sis-busca-pedir small · font-weight: 400",
+  "painel-financeiro/sistema.css:733 · .sis-pular · font-weight: 600",
+  "painel-financeiro/sistema.css:836 · .porta .sis-porta-cod button · font-weight: 600",
+  "painel-projetos/projetos.css:16 · .pj-h · font-weight: 600",
+  "painel-projetos/projetos.css:17 · .pj-h small · font-weight: 400",
+  "painel-projetos/projetos.css:58 · .trafego-conjuntos summary · font-weight: 600",
+  "painel-projetos/projetos.css:82 · .pj-cab h3 · font-weight: 600",
+  "painel-projetos/projetos.css:84 · .pj-meta b · font-weight: 600",
+  "painel-projetos/projetos.css:87 · .pj-cartao h4 · font-weight: 500",
+  "painel-projetos/projetos.css:89 · .pj-marco b · font-weight: 500",
+  "painel-projetos/projetos.css:99 · .pj-din b · font-weight: 600",
+  "painel-projetos/projetos.css:132 · .pj-al strong · font-weight: 600",
+  "painel-projetos/projetos.css:140 · .pj-aviso .sis-aviso-m strong · font-weight: 600",
+  "painel-projetos/projetos.css:141 · .sis-hero b small, .sis-fonte b small · font-weight: 500",
+  "painel-projetos/projetos.css:160 · .pj-sec > details > summary h2 · font-weight: 500",
+  "painel-projetos/projetos.css:178 · .letras .sis-btn · font-weight: 600",
+  "painel-projetos/projetos.css:184 · .cv-topo h2 · font-weight: 600",
+  "painel-projetos/projetos.css:185 · .cv-topo h2 .r · font-weight: 400",
+  "painel-projetos/projetos.css:212 · .ag-sem · font-weight: 600",
+  "painel-projetos/projetos.css:228 · .pj-marco .pj-2l · font-weight: 500",
+  "painel-projetos/projetos.css:237 · .sis-item-v button.pj-data · font-weight: 500",
+  "painel-projetos/projetos.css:243 · button.sis-chip.pj-fase · font-weight: 600",
+  "painel-projetos/projetos.css:250 · .pj-fase-menu button[aria-checked=\"true\"] · font-weight: 600",
+  "painel-projetos/projetos.css:252 · .pj-com · font-weight: 600",
+  "painel-projetos/projetos.css:261 · .dec-abre h2 · font-weight: 600",
+  "painel-projetos/projetos.css:270 · .pj-dec h3.dec-q · font-weight: 600",
+  "painel-projetos/projetos.css:283 · .op .letra · font-weight: 600",
+  "painel-projetos/projetos.css:285 · .op .rot · font-weight: 600",
+  "painel-projetos/projetos.css:291 · .op .pq em · font-weight: 600",
+  "painel-projetos/projetos.css:300 · .dec-lastro h4 · font-weight: 600",
+  "painel-projetos/projetos.css:306 · .dec-feita .ok · font-weight: 600",
+  "painel-projetos/projetos.css:306 · .dec-feita .ok · font-weight: 600",
+  "painel-projetos/projetos.css:342 · .pj-num select.sis-input · font-weight: 600",
+  "painel-projetos/projetos.css:348 · .pj-dia-h b · font-weight: 600",
+  "painel-projetos/projetos.css:366 · .ent-resumo h2 · font-weight: 600",
+  "painel-projetos/projetos.css:367 · .ent-resumo h2 .r · font-weight: 400",
+  "painel-projetos/projetos.css:372 · .ent-g-h h3 · font-weight: 600",
+  "painel-projetos/projetos.css:382 · .ent-l-t .ent-tit · font-weight: 500",
+  "painel-projetos/projetos.css:384 · .ent-l-t small .ent-atraso · font-weight: 600",
+  "painel-projetos/projetos.css:407 · .ent-sec > details > summary h2 · font-weight: 600",
+  "painel-projetos/projetos.css:412 · .ent-refazer-h h2 · font-weight: 600",
+  "painel-projetos/projetos.css:415 · .ent-refazer-p b · font-weight: 600",
+  "painel-projetos/projetos.css:436 · .ent-rotulo · font-weight: 600",
+  "painel-projetos/projetos.css:460 · .ga-usd · font-weight: 400",
+  "painel-projetos/projetos.css:477 · .dp-num b · font-weight: 600",
+  "painel-projetos/projetos.css:481 · .dp-comp li b · font-weight: 500",
+  "painel-projetos/projetos.css:486 · .dp-rod-h b · font-weight: 500",
+  "painel-projetos/projetos.css:516 · .sg-tit · font-weight: 600",
+  "painel-projetos/projetos.css:518 · .sg-ato span · font-weight: 500",
+  "painel-projetos/projetos.css:525 · .sg-sup-h b · font-weight: 500",
+  "painel-projetos/projetos.css:533 · .sg-sin > li div b · font-weight: 500",
+  "painel-projetos/projetos.css:547 · .ag-barra h2 · font-weight: 600",
+  "painel-projetos/projetos.css:548 · .ag-barra h2 small · font-weight: 400",
+  "painel-projetos/projetos.css:556 · .ag-semana .sis-col-h b · font-weight: 600",
+  "painel-projetos/projetos.css:560 · .ag-ev .ag-t · font-weight: 500",
+  "painel-projetos/projetos.css:563 · .ag-ev .ag-acoes a, .ag-ev .ag-acoes button · font-weight: 500",
+  "painel-projetos/projetos.css:593 · .ag-conectar .ag-outros summary · font-weight: 500",
+  "painel-projetos/projetos.css:595 · .ag-conectar .ag-outro h3 · font-weight: 600",
+  "painel-projetos/projetos.css:642 · .pj-din1 b · font-weight: 600",
+  "painel-projetos/projetos.css:648 · .pj-cartao h4 .n · font-weight: 600",
+  "painel-projetos/projetos.css:656 · .pj-tab-host .pj-t-conta · font-weight: 500",
+  "painel-projetos/projetos.css:666 · .pj-entrou-leg strong · font-weight: 500",
+  "painel-projetos/projetos.css:669 · .pj-saude-e > summary h2 · font-weight: 600",
+  "painel-projetos/projetos.css:677 · .pj-tipos button.sis-chip[aria-pressed=\"true\"] · font-weight: 500",
+  "painel-projetos/projetos.css:680 · .pj-atras > summary h3 · font-weight: 600",
+  "painel-projetos/projetos.css:747 · .com-prox-b b · font-weight: 500",
+  "painel-projetos/projetos.css:748 · .com-prox-b .com-sem · font-weight: 400",
+  "painel-projetos/projetos.css:761 · .lead-temp · font-weight: 500",
+  "painel-projetos/projetos.css:766 · .lead-k small.lead-cq.voce · font-weight: 500",
+  "painel-projetos/projetos.css:822 · .cad-t · font-weight: 600",
+  "painel-projetos/projetos.css:843 · .cad-linha b · font-weight: 600",
+  "painel-projetos/projetos.css:852 · .cad-falta b · font-weight: 600",
+  "painel-projetos/projetos.css:864 · .cad-proc th · font-weight: 500",
+  "painel-projetos/projetos.css:874 · .cad-secao .cad-sub h3 · font-weight: 600",
+  "painel-projetos/projetos.css:899 · .wp-barra h2 small · font-weight: 400",
+  "painel-projetos/projetos.css:913 · .wp-cod · font-weight: 700",
+  "painel-financeiro/artefato/index.html:17 · .cx-v small b · font-weight: 500"
+ ],
+ "cor-a-mao": [
+  "painel-financeiro/sistema.css:143 · .sis-kpi::after · -webkit-mask-image: radial-gradient(120% 120% at 100% 0, #000, transparent 70%)",
+  "painel-financeiro/sistema.css:143 · .sis-kpi::after · mask-image: radial-gradient(120% 120% at 100% 0, #000, transparent 70%)",
+  "painel-financeiro/sistema.css:218 · .sis-btn.perigo · color: #FFFFFF",
+  "painel-financeiro/sistema.css:695 · .sis-g-dica · box-shadow: 0 8px 24px rgba(0, 0, 0, .35)",
+  "painel-financeiro/sistema.css:823 · :root[data-theme=\"light\"] body::after · background: #0A0A0A",
+  "painel-projetos/projetos.css:815 · :root[data-theme=\"light\"] dialog.sis-modal.pj-modal-ficha, :root[data- · border-top-color: #0A0A0A",
+  "painel-projetos/projetos.css:911 · .wp-qr · background: #fff"
+ ],
+ "degrade": [
+  "painel-financeiro/sistema.css:143 · .sis-kpi::after · -webkit-mask-image: radial-gradient(120% 120% at 100% 0, #000, transparent 70%)",
+  "painel-financeiro/sistema.css:143 · .sis-kpi::after · mask-image: radial-gradient(120% 120% at 100% 0, #000, transparent 70%)",
+  "painel-financeiro/sistema.css:292 · .sis-barra[aria-pressed=\"true\"] .trilho i:not(.zero) · background: linear-gradient(180deg, var(--accent-mark), color-mix(in srgb, var(--accent-mark) 55%, transparent))",
+  "painel-financeiro/sistema.css:304 · .sis-barras.par .col i.prev · background: repeating-linear-gradient(135deg, var(--fg-2) 0 2px, transparent 2px 5px)",
+  "painel-financeiro/sistema.css:305 · .sis-barras.par .col.s i.prev · background: repeating-linear-gradient(135deg, var(--chart-muted) 0 2px, transparent 2px 5px)",
+  "painel-financeiro/sistema.css:306 · .sis-barras.par .sis-barra[aria-pressed=\"true\"] .col.s i.real · background: linear-gradient(180deg, var(--accent-mark), color-mix(in srgb, var(--accent-mark) 55%, transparent))",
+  "painel-financeiro/sistema.css:307 · .sis-barras.par .sis-barra[aria-pressed=\"true\"] .col.s i.prev · background: repeating-linear-gradient(135deg, var(--accent-mark) 0 2px, transparent 2px 5px)",
+  "painel-financeiro/sistema.css:359 · .sis-aviso.critica · background: linear-gradient(90deg, var(--bad-soft), transparent 60%), var(--panel)",
+  "painel-financeiro/sistema.css:360 · .sis-aviso.atencao · background: linear-gradient(90deg, var(--warn-soft), transparent 60%), var(--panel)",
+  "painel-financeiro/sistema.css:374 · .sis .sis-aviso.mini.critica · background: linear-gradient(90deg, var(--bad-soft), transparent 60%), var(--panel)",
+  "painel-financeiro/sistema.css:375 · .sis .sis-aviso.mini.atencao · background: linear-gradient(90deg, var(--warn-soft), transparent 60%), var(--panel)",
+  "painel-financeiro/sistema.css:575 · .sis-esq::after · background: linear-gradient(90deg, transparent, var(--panel-3), transparent)",
+  "painel-projetos/projetos.css:18 · .pj-erro · background: linear-gradient(90deg, var(--warn-soft), transparent 70%), var(--panel)"
+ ],
+ "letra-a-mao": [
+  "painel-financeiro/sistema.css:163 · .sis-fonte .sis-ic · font-size: 12px",
+  "painel-financeiro/sistema.css:177 · .sis-add .mais · font-size: 16px",
+  "painel-financeiro/sistema.css:228 · .sis-item .sis-ic · font-size: 13px",
+  "painel-financeiro/sistema.css:311 · .sis-barras.etapas .num · font-size: 16px",
+  "painel-financeiro/sistema.css:456 · .sis-modal h3 · font-size: 16px",
+  "painel-financeiro/sistema.css:470 · .sis .marca · font-size: 15px",
+  "painel-financeiro/sistema.css:487 · .sis .sis-chip · font-size: 11px",
+  "painel-financeiro/sistema.css:494 · #painel.recolhida .sis .grupo · font-size: 0",
+  "painel-financeiro/sistema.css:515 · .sis-ico · font-size: 13px",
+  "painel-financeiro/sistema.css:544 · .sis-busca-campo input · font-size: 15px",
+  "painel-financeiro/sistema.css:553 · .sis-busca-lista [role=\"option\"] .sis-ic · font-size: 12px",
+  "painel-financeiro/sistema.css:562 · .porta h1 · font-size: 18px",
+  "painel-financeiro/sistema.css:661 · @media (pointer: coarse) · font-size: 16px",
+  "painel-financeiro/sistema.css:676 · .sis-toast-x · font-size: 18px",
+  "painel-financeiro/sistema.css:756 · @media (pointer: coarse) · font-size: 16px",
+  "painel-financeiro/sistema.css:768 · .sis-baixo .sis-chip · font-size: 10px",
+  "painel-projetos/projetos.css:16 · .pj-h · font-size: 15px",
+  "painel-projetos/projetos.css:82 · .pj-cab h3 · font-size: 15px",
+  "painel-projetos/projetos.css:99 · .pj-din b · font-size: 15px",
+  "painel-projetos/projetos.css:141 · .sis-hero b small, .sis-fonte b small · font-size: 15px",
+  "painel-projetos/projetos.css:184 · .cv-topo h2 · font-size: 21px",
+  "painel-projetos/projetos.css:216 · .cv-seq h3 · font-size: 18px",
+  "painel-projetos/projetos.css:261 · .dec-abre h2 · font-size: 24px",
+  "painel-projetos/projetos.css:270 · .pj-dec h3.dec-q · font-size: 18px",
+  "painel-projetos/projetos.css:275 · .sis-stats.dec-nums b · font-size: 16px",
+  "painel-projetos/projetos.css:303 · .dec-lastro .n · font-size: .95em",
+  "painel-projetos/projetos.css:348 · .pj-dia-h b · font-size: 16px",
+  "painel-projetos/projetos.css:366 · .ent-resumo h2 · font-size: 19px",
+  "painel-projetos/projetos.css:407 · .ent-sec > details > summary h2 · font-size: 15px",
+  "painel-projetos/projetos.css:412 · .ent-refazer-h h2 · font-size: 15px",
+  "painel-projetos/projetos.css:547 · .ag-barra h2 · font-size: 16px",
+  "painel-projetos/projetos.css:669 · .pj-saude-e > summary h2 · font-size: 15px",
+  "painel-projetos/projetos.css:680 · .pj-atras > summary h3 · font-size: 15px",
+  "painel-projetos/projetos.css:725 · .pj-dec · font-size: 17px",
+  "painel-projetos/projetos.css:805 · .pj-din b · font-size: 13px",
+  "painel-projetos/projetos.css:869 · .cad-menu-b · font-size: 16px",
+  "painel-projetos/projetos.css:913 · .wp-cod · font-size: 34px",
+  "painel-projetos/projetos.css:916 · .wp-num input · font-size: 16px",
+  "painel-projetos/projetos.css:929 · .wp-cod · font-size: 30px"
+ ],
+ "grade-raio": [
+  "painel-financeiro/sistema.css:165 · .sis-prog · border-radius: 3px",
+  "painel-financeiro/sistema.css:166 · .sis-prog i · border-radius: 3px",
+  "painel-financeiro/sistema.css:271 · .sis-balao i · border-radius: 2px",
+  "painel-financeiro/sistema.css:286 · .sis-barra · border-radius: 10px",
+  "painel-financeiro/sistema.css:299 · .sis-barras.par .col · border-radius: 5px",
+  "painel-financeiro/sistema.css:301 · .sis-barras.par .col i.real · border-radius: 0 0 5px 5px",
+  "painel-financeiro/sistema.css:304 · .sis-barras.par .col i.prev · border-radius: 5px 5px 0 0",
+  "painel-financeiro/sistema.css:351 · .sis-calor-leg i · border-radius: 3px",
+  "painel-financeiro/sistema.css:368 · .sis-aviso.mini · border-radius: 14px",
+  "painel-financeiro/sistema.css:373 · .sis .sis-aviso.mini · border-radius: 14px",
+  "painel-financeiro/sistema.css:432 · .sis-medidor · border-radius: 6px",
+  "painel-financeiro/sistema.css:433 · .sis-medidor i · border-radius: 6px",
+  "painel-financeiro/sistema.css:537 · .sis-kbd kbd · border-radius: 6px",
+  "painel-financeiro/sistema.css:572 · .sis-esq · border-radius: 6px",
+  "painel-financeiro/sistema.css:621 · dialog.sis-modal, dialog.sis-busca · border-radius: 18px 18px 0 0",
+  "painel-financeiro/sistema.css:633 · .sis-th-ord button · border-radius: 6px",
+  "painel-financeiro/sistema.css:654 · .porta .sis-senha-ver · border-radius: 10px",
+  "painel-financeiro/sistema.css:659 · .porta .sis-senha-ver[aria-pressed=\"true\"]::after · border-radius: 2px",
+  "painel-financeiro/sistema.css:691 · .sis-teclas kbd · border-radius: 6px",
+  "painel-financeiro/sistema.css:695 · .sis-g-dica · border-radius: 10px",
+  "painel-financeiro/sistema.css:697 · .sis-g-dica kbd · border-radius: 5px",
+  "painel-financeiro/sistema.css:714 · .sis .sis-g .grupo · border-radius: 6px",
+  "painel-projetos/projetos.css:38 · .trafego-legenda span::before · border-radius: 2px",
+  "painel-projetos/projetos.css:318 · .dec-teclas kbd, .sis-menu-conta kbd · border-radius: 5px",
+  "painel-projetos/projetos.css:380 · .ent-l-t · border-radius: 6px",
+  "painel-projetos/projetos.css:395 · .ent-adiar-m · border-radius: 10px",
+  "painel-projetos/projetos.css:396 · .ent-adiar-m button · border-radius: 6px",
+  "painel-projetos/projetos.css:414 · .ent-refazer-p · border-radius: 6px",
+  "painel-projetos/projetos.css:443 · .pj-rasc .r · border-radius: 10px",
+  "painel-projetos/projetos.css:660 · .pj-entrou · border-radius: 99px",
+  "painel-projetos/projetos.css:664 · .pj-entrou-leg span::before · border-radius: 2px",
+  "painel-projetos/projetos.css:685 · .sis-passos-v li[data-onb-etapa] · border-radius: 6px"
+ ],
+ "raio-a-mao": [
+  "painel-financeiro/sistema.css:165 · .sis-prog · border-radius: 3px",
+  "painel-financeiro/sistema.css:166 · .sis-prog i · border-radius: 3px",
+  "painel-financeiro/sistema.css:224 · .sis-item · border-radius: 8px",
+  "painel-financeiro/sistema.css:257 · .sis-lista-t .grupo · border-radius: 8px",
+  "painel-financeiro/sistema.css:266 · .sis-balao · border-radius: 12px",
+  "painel-financeiro/sistema.css:271 · .sis-balao i · border-radius: 2px",
+  "painel-financeiro/sistema.css:286 · .sis-barra · border-radius: 10px",
+  "painel-financeiro/sistema.css:289 · .sis-barra .trilho · border-radius: 8px",
+  "painel-financeiro/sistema.css:290 · .sis-barra .trilho i · border-radius: 8px",
+  "painel-financeiro/sistema.css:291 · .sis-barra .trilho i.zero · border-radius: 1px",
+  "painel-financeiro/sistema.css:299 · .sis-barras.par .col · border-radius: 5px",
+  "painel-financeiro/sistema.css:301 · .sis-barras.par .col i.real · border-radius: 0 0 5px 5px",
+  "painel-financeiro/sistema.css:304 · .sis-barras.par .col i.prev · border-radius: 5px 5px 0 0",
+  "painel-financeiro/sistema.css:335 · .sis-catbar .tr · border-radius: 8px",
+  "painel-financeiro/sistema.css:336 · .sis-catbar .tr i · border-radius: 8px",
+  "painel-financeiro/sistema.css:351 · .sis-calor-leg i · border-radius: 3px",
+  "painel-financeiro/sistema.css:368 · .sis-aviso.mini · border-radius: 14px",
+  "painel-financeiro/sistema.css:373 · .sis .sis-aviso.mini · border-radius: 14px",
+  "painel-financeiro/sistema.css:432 · .sis-medidor · border-radius: 6px",
+  "painel-financeiro/sistema.css:433 · .sis-medidor i · border-radius: 6px",
+  "painel-financeiro/sistema.css:436 · .sis-medidor u · border-radius: 1px",
+  "painel-financeiro/sistema.css:473 · .sis .marca .sis-recolher · border-radius: 8px",
+  "painel-financeiro/sistema.css:521 · .sis-menu-conta · border-radius: 12px",
+  "painel-financeiro/sistema.css:522 · .sis-menu-conta button · border-radius: 8px",
+  "painel-financeiro/sistema.css:537 · .sis-kbd kbd · border-radius: 6px",
+  "painel-financeiro/sistema.css:564 · .porta input · border-radius: 12px",
+  "painel-financeiro/sistema.css:572 · .sis-esq · border-radius: 6px",
+  "painel-financeiro/sistema.css:621 · dialog.sis-modal, dialog.sis-busca · border-radius: 18px 18px 0 0",
+  "painel-financeiro/sistema.css:633 · .sis-th-ord button · border-radius: 6px",
+  "painel-financeiro/sistema.css:654 · .porta .sis-senha-ver · border-radius: 10px",
+  "painel-financeiro/sistema.css:659 · .porta .sis-senha-ver[aria-pressed=\"true\"]::after · border-radius: 2px",
+  "painel-financeiro/sistema.css:691 · .sis-teclas kbd · border-radius: 6px",
+  "painel-financeiro/sistema.css:695 · .sis-g-dica · border-radius: 10px",
+  "painel-financeiro/sistema.css:697 · .sis-g-dica kbd · border-radius: 5px",
+  "painel-financeiro/sistema.css:714 · .sis .sis-g .grupo · border-radius: 6px",
+  "painel-projetos/projetos.css:38 · .trafego-legenda span::before · border-radius: 2px",
+  "painel-projetos/projetos.css:227 · .pj-2l[data-txt]:focus-visible · border-radius: 4px",
+  "painel-projetos/projetos.css:234 · button.pj-data · border-radius: 4px",
+  "painel-projetos/projetos.css:248 · .pj-fase-menu button · border-radius: 8px",
+  "painel-projetos/projetos.css:318 · .dec-teclas kbd, .sis-menu-conta kbd · border-radius: 5px",
+  "painel-projetos/projetos.css:376 · .ent-l · border-radius: 8px",
+  "painel-projetos/projetos.css:380 · .ent-l-t · border-radius: 6px",
+  "painel-projetos/projetos.css:395 · .ent-adiar-m · border-radius: 10px",
+  "painel-projetos/projetos.css:396 · .ent-adiar-m button · border-radius: 6px",
+  "painel-projetos/projetos.css:414 · .ent-refazer-p · border-radius: 6px",
+  "painel-projetos/projetos.css:428 · .pj-caminho · border-radius: 8px",
+  "painel-projetos/projetos.css:443 · .pj-rasc .r · border-radius: 10px",
+  "painel-projetos/projetos.css:660 · .pj-entrou · border-radius: 99px",
+  "painel-projetos/projetos.css:664 · .pj-entrou-leg span::before · border-radius: 2px",
+  "painel-projetos/projetos.css:685 · .sis-passos-v li[data-onb-etapa] · border-radius: 6px",
+  "painel-projetos/projetos.css:745 · .com-prox-b · border-radius: 8px",
+  "painel-projetos/projetos.css:831 · .cad-sw:focus-visible · border-radius: 8px",
+  "painel-projetos/projetos.css:869 · .cad-menu-b · border-radius: 8px"
+ ],
+ "caixa-alta": [
+  "painel-financeiro/sistema.css:245 · .sis-table th",
+  "painel-financeiro/sistema.css:361 · .sis-estado",
+  "painel-financeiro/sistema.css:475 · .sis .grupo",
+  "painel-financeiro/sistema.css:547 · .sis-busca-lista .g",
+  "painel-financeiro/sistema.css:686 · .sis-teclas section h4",
+  "painel-financeiro/sistema.css:715 · .sis .sis-g .grupo",
+  "painel-projetos/projetos.css:87 · .pj-cartao h4",
+  "painel-projetos/projetos.css:186 · .cv-faixa",
+  "painel-projetos/projetos.css:264 · .dec-faixa",
+  "painel-projetos/projetos.css:291 · .op .pq em",
+  "painel-projetos/projetos.css:300 · .dec-lastro h4",
+  "painel-projetos/projetos.css:436 · .ent-rotulo",
+  "painel-projetos/projetos.css:874 · .cad-secao .cad-sub h3"
+ ],
+ "transicao-layout": [
+  "painel-financeiro/sistema.css:267 · .sis-balao · left var(--dur) var(--ease), top var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:290 · .sis-barra .trilho i · height var(--dur) var(--ease)",
+  "painel-financeiro/sistema.css:466 · #painel · grid-template-columns 200ms var(--ease)"
+ ],
+ "sombra-a-mao": [
+  "painel-financeiro/sistema.css:362 · .sis-estado::before · box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 22%, transparent)",
+  "painel-financeiro/sistema.css:695 · .sis-g-dica · box-shadow: 0 8px 24px rgba(0, 0, 0, .35)"
+ ],
+ "duracoes": [
+  [
+   200,
+   "painel-financeiro/sistema.css:462"
+  ],
+  [
+   200,
+   "painel-financeiro/sistema.css:466"
+  ],
+  [
+   1400,
+   "painel-financeiro/sistema.css:575"
+  ],
+  [
+   240,
+   "painel-financeiro/sistema.css:581"
+  ],
+  [
+   200,
+   "painel-financeiro/sistema.css:600"
+  ],
+  [
+   1600,
+   "painel-projetos/projetos.css:352"
+  ]
+ ],
+ "tempo-a-mao": [
+  "painel-financeiro/sistema.css:462 · dialog.sis-modal[open], dialog.sis-busca[open] · animation: sis-sobe 200ms var(--ease)",
+  "painel-financeiro/sistema.css:466 · #painel · transition: grid-template-columns 200ms var(--ease)",
+  "painel-financeiro/sistema.css:575 · .sis-esq::after · animation: sis-brilho 1.4s var(--ease) infinite",
+  "painel-financeiro/sistema.css:581 · .sis-entra > * · animation: sis-sobe 240ms var(--ease) both",
+  "painel-financeiro/sistema.css:600 · .sis[data-sis-nav] · transition: transform 200ms var(--ease)",
+  "painel-projetos/projetos.css:352 · @media (prefers-reduced-motion: no-preference) · animation: pj-marca 1.6s var(--ease)"
+ ],
+ "keyframes": [
+  "painel-financeiro/sistema.css:577 · sis-brilho",
+  "painel-financeiro/sistema.css:586 · sis-sobe",
+  "painel-financeiro/sistema.css:680 · sis-toast-entra",
+  "painel-projetos/projetos.css:353 · pj-marca"
+ ],
+ "cor-no-js": [
+  "painel-financeiro/sistema.js:24 · #E8E8E6 · if (meta) meta.content = tema === 'light' ? '#E8E8E6' : '#0A0A0A';",
+  "painel-financeiro/sistema.js:24 · #0A0A0A · if (meta) meta.content = tema === 'light' ? '#E8E8E6' : '#0A0A0A';"
+ ],
+ "px-no-js": [
+  "painel-financeiro/sistema.js:329 · const celular = () => matchMedia('(max-width: 760px)').matches;",
+  "painel-financeiro/sistema.js:705 · const estreitoPadrao = () => matchMedia('(max-width: 760px)').matches;",
+  "painel-financeiro/sistema.js:1196 · const celular = () => matchMedia('(max-width: 760px)').matches;",
+  "painel-financeiro/artefato/index.html:158 · const estreito = () => matchMedia('(max-width: 760px)').matches;",
+  "painel-financeiro/artefato/index.html:159 · const minimo = () => matchMedia('(max-width: 560px)').matches;",
+  "painel-financeiro/artefato/index.html:489 · + (mn ? '<span><i style=\"border-top:2px dashed var(--bad)\"></i>caixa mínimo: 1 mês de saídas</span>' : '') + '</p>'",
+  "painel-financeiro/artefato/index.html:490 · + '<p class=\"sis-legenda cx-leg\"><span><i style=\"border-top:6px solid var(--fg-2);width:8px\"></i>entrou</span><span><i s",
+  "painel-financeiro/artefato/index.html:841 · const leg = document.createElement('p'); leg.className = 'sis-legenda'; leg.innerHTML = '<span><i style=\"border-top:6px ",
+  "painel-financeiro/artefato/index.html:892 · leg.innerHTML = '<span><i style=\"border-top:6px solid var(--fg-2);width:8px\"></i>entrou</span><span><i style=\"border-top",
+  "painel-projetos/projetos-nucleo.js:1501 · try { matchMedia('(max-width: 760px)').addEventListener('change', () => { if (dados) desenhar(); }); } catch (e) {}",
+  "painel-projetos/projetos-telas.js:1445 · ...pend.filter((r) => !r.erro).map((r) => `<div class=\"r\"><small>${dataHoraRasc(r.criado_em)} · salvando (até 2 min) <bu",
+  "painel-projetos/projetos-telas.js:2247 · const recolhida = (tit, ts, tom, n, nota, o, topo = '') => ts.length ? `<section class=\"sis-card pj-sec\"><details data-k",
+  "painel-projetos/projetos-telas.js:2252 · ${bloco('Na fila · prontas para rodar', prontas.length, `<p class=\"pj-meta\" style=\"margin-bottom:6px\">na ordem do despac",
+  "painel-projetos/projetos-telas.js:2254 · ${falhou.length ? bloco('Falhou', falhou.length, (reabrirOk ? '' : '<p class=\"pj-meta\" style=\"margin-bottom:6px\">Tentar ",
+  "painel-projetos/projetos-telas.js:2255 · ${bloco('Na fila · paradas', paradas.length, `<p class=\"pj-meta\" style=\"margin-bottom:6px\">o motivo é o mesmo que o desp",
+  "painel-projetos/projetos-telas.js:2273 · <p class=\"pj-meta\" style=\"margin-top:10px\">A conta é a do despachante: tokens novos (entrada, cache novo e saída), sem o",
+  "painel-projetos/projetos-telas.js:2277 · ${r.itens.length ? `<ul class=\"dp-rod-i\">${r.itens.map((i) => { const dest = i.destino_falado || destRot(i.destino), tom",
+  "painel-projetos/projetos-telas.js:2281 · const nuv = nuvem.length ? `<section class=\"sis-card pj-sec\"><details data-k=\"despachante|nuvem\"><summary><h2>Da rotina ",
+  "painel-projetos/projetos-telas.js:2379 · + '<p class=\"pj-meta\" style=\"margin-top:8px\">Anthropic: custo devolvido pela própria API. Google: custo calculado pela t",
+  "painel-projetos/projetos-telas.js:2403 · const porTipo = tipos.length ? `<p class=\"pj-meta\" style=\"margin:10px 0 4px\">Por tipo de peça (rodadas · aprovadas · not",
+  "painel-projetos/projetos-telas.js:2408 · + `<p class=\"pj-meta\" style=\"margin-top:8px\">${explicaCm} Notas de 0 a 10; \"enviaria\" é a parcela de votos em que o juiz",
+  "painel-projetos/projetos-telas.js:2424 · + (nCv > cvs.length ? `<p class=\"pj-meta\" style=\"margin-top:8px\">As ${cvs.length} de maior gasto no mês, de ${nCv}.</p>`",
+  "painel-projetos/projetos-telas.js:2433 · <div data-montar=\"ga-serie\"></div><p class=\"pj-meta\" id=\"ga-dia\" role=\"status\" style=\"margin-top:8px\">${detalheDia(serie",
+  "painel-projetos/projetos-telas.js:2443 · <p class=\"pj-meta\" style=\"margin-top:10px\">O teto só avisa: cortar, desligar um agente ou pôr limite no Console é decisã",
+  "painel-projetos/projetos-telas.js:2449 · <p class=\"pj-meta\" style=\"margin-top:10px\">Max: contexto do WhatsApp, ordens, despachante e rotina na nuvem. Tokens novo",
+  "painel-projetos/projetos-telas.js:2452 · ${O.fonte ? `<p class=\"pj-meta\" style=\"margin-top:6px\">${esc(semCodigo(O.fonte))}</p>` : ''}",
+  "painel-projetos/projetos-telas.js:2453 · ${H.ao_vivo_desde ? `<p class=\"pj-meta\" style=\"margin-top:6px\">Ao vivo desde ${esc(quandoBR(String(H.ao_vivo_desde).slic",
+  "painel-projetos/projetos-telas.js:2454 · ${H.reconstruidas ? `<p class=\"pj-meta\" style=\"margin-top:6px\">Antes disso: ${H.reconstruidas} trocas reconstruídas dos ",
+  "painel-projetos/projetos-telas.js:2455 · ${cb ? `<p class=\"pj-meta\" style=\"margin-top:6px\">Real a R$ ${String(cb).replace('.', ',')} por dólar${g.cambio.hipotese",
+  "painel-projetos/projetos-telas.js:2508 · const secao = (tit, cs, nota2) => `<section class=\"sis-card sg-sec\">${cabCard(tit, chip(`<span class=\"n\">${cs.length}</s",
+  "painel-projetos/projetos-telas.js:2537 · const secInc = `<section class=\"sis-card\">${cabCard('Incidentes registrados', chip(`<span class=\"n\">${inc.length}</span>",
+  "painel-projetos/projetos-agenda.js:86 · <p id=\"ag-msg\" class=\"ag-msg ${ag.tom}\" role=\"status\" style=\"margin-top:10px\"${ag.msg ? '' : ' hidden'}>${agMsgHTML()}</",
+  "painel-projetos/projetos-agenda.js:122 · ${ag.erroCon ? `<p class=\"ag-msg erro\" role=\"alert\" style=\"margin-bottom:10px\">${esc(ag.erroCon)}</p>` : ''}"
+ ],
+ "formato-numero-data": [
+  "painel-financeiro/sistema.js:509 · const F0 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });",
+  "painel-financeiro/sistema.js:510 · const F2 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });",
+  "painel-financeiro/sistema.js:528 · return `<rect x=\"${(i * (8 + gap)).toFixed(1)}\" y=\"${(H - h).toFixed(1)}\" width=\"8\" height=\"${h.toFixed(1)}\" rx=\"2\" style=\"fill:var(${i ? '-",
+  "painel-financeiro/sistema.js:534 · return `<svg class=\"sis-spark\" viewBox=\"0 0 ${W} ${H}\" aria-hidden=\"true\"><path d=\"M${pts.map((q) => q.map((n) => n.toFixed(1)).join(' ')).j",
+  "painel-financeiro/sistema.js:535 · + `<circle cx=\"${ux.toFixed(1)}\" cy=\"${uy.toFixed(1)}\" r=\"2.5\" style=\"${o.incompleto ? 'fill:var(--panel);stroke:var(--fg);stroke-width:1.5'",
+  "painel-financeiro/sistema.js:554 · const pct = (v) => `${Math.max(0, (v / max) * 100).toFixed(2)}%`;",
+  "painel-financeiro/sistema.js:774 · const decimal = (v, casas = 2) => (v == null || v === '' || !isFinite(v) ? '' : Number(v).toFixed(casas).replace('.', ','));",
+  "painel-financeiro/artefato/index.html:146 · const PCT = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 0 });",
+  "painel-financeiro/artefato/index.html:147 · const UM = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });",
+  "painel-financeiro/artefato/index.html:156 · const compacto = (v) => { const a = Math.abs(v), s = v < 0 ? '−' : ''; return a < 1000 ? `${s}R$ ${Math.round(a)}` : a < 1e6 ? `${s}R$ ${(a ",
+  "painel-financeiro/artefato/index.html:700 · const lista = `<div>${cats.map((c) => `<div class=\"sis-catbar\"><span>${esc(c.nome)}</span><span class=\"tr\"><i style=\"width:${((c.v / (cats[0",
+  "painel-financeiro/artefato/index.html:1031 · const valorBR = (v) => (v == null ? '' : Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));",
+  "painel-projetos/projetos-nucleo.js:116 · const UM = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });",
+  "painel-projetos/projetos-nucleo.js:163 · sinc.title = [g ? `dado gerado em ${dataBR(g.slice(0, 10))} às ${g.slice(11, 16)}` : '', lidoEm ? `lido às ${new Date(lidoEm).toLocaleTimeSt",
+  "painel-projetos/projetos-nucleo.js:960 · const horaBR = (iso) => { if (!iso) return ''; const q = new Date(iso); return `${q.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-",
+  "painel-projetos/projetos-telas.js:227 · const barra = entrou > 0 ? `<div class=\"pj-entrou\" role=\"img\" aria-label=\"${esc(partes.map(([, r, v]) => `${r} ${brl(v)}`).join(', '))}\">${p",
+  "painel-projetos/projetos-telas.js:247 · <div class=\"sis-kpi-p\">${ch}</div>${pct != null ? `<div class=\"sis-prog${pct >= 1 ? ' cheia' : ''}\" aria-hidden=\"true\"><i style=\"width:${Mat",
+  "painel-projetos/projetos-telas.js:1456 · const dataHoraRasc = (iso) => { const d = new Date(iso); return `${d.toLocaleDateString('pt-BR')} ${d.toLocaleTimeString('pt-BR', { hour: '2",
+  "painel-projetos/projetos-telas.js:1457 · const dataHoraLead = (iso) => { const d = new Date(iso); return `${d.toLocaleDateString('pt-BR')} ${d.toLocaleTimeString('pt-BR', { hour: '2",
+  "painel-projetos/projetos-telas.js:1557 · const lido = leadsLidoEm ? ` · lido às ${new Date(leadsLidoEm).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}, atualiz",
+  "painel-projetos/projetos-telas.js:2297 · const usd = (v, c = 2) => v == null ? '—' : 'US$ ' + Number(v).toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c ",
+  "painel-projetos/projetos-trafego.js:14 · const inteiro = new Intl.NumberFormat('pt-BR');",
+  "painel-projetos/projetos-trafego.js:15 · const percentual = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 2 });",
+  "painel-projetos/projetos-trafego.js:16 · const hora = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });",
+  "painel-projetos/projetos-trafego.js:285 · const compactar = new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 });"
+ ],
+ "style-em-template-js": [
+  "painel-financeiro/sistema.js:528 · return `<rect x=\"${(i * (8 + gap)).toFixed(1)}\" y=\"${(H - h).toFixed(1)}\" width=\"8\" height=\"${h.toFixed(1)}\" rx=\"2\" style=\"fill:var(${i ? '-",
+  "painel-financeiro/sistema.js:534 · return `<svg class=\"sis-spark\" viewBox=\"0 0 ${W} ${H}\" aria-hidden=\"true\"><path d=\"M${pts.map((q) => q.map((n) => n.toFixed(1)).join(' ')).j",
+  "painel-financeiro/sistema.js:535 · + `<circle cx=\"${ux.toFixed(1)}\" cy=\"${uy.toFixed(1)}\" r=\"2.5\" style=\"${o.incompleto ? 'fill:var(--panel);stroke:var(--fg);stroke-width:1.5'",
+  "painel-financeiro/sistema.js:547 · el.innerHTML = itens.map((it, i) => `<a class=\"sis-barra\" href=\"${it.href || '#'}\" aria-pressed=\"${aceso(i)}\"${it.aria ? ` aria-label=\"${esc",
+  "painel-financeiro/artefato/index.html:475 · const pills = umMes ? `<span class=\"sis-card-sub\" style=\"margin:0\">${doAno ? 'janeiro a dezembro: o realizado e a projeção' : mesNome(mes())",
+  "painel-financeiro/artefato/index.html:489 · + (mn ? '<span><i style=\"border-top:2px dashed var(--bad)\"></i>caixa mínimo: 1 mês de saídas</span>' : '') + '</p>'",
+  "painel-financeiro/artefato/index.html:490 · + '<p class=\"sis-legenda cx-leg\"><span><i style=\"border-top:6px solid var(--fg-2);width:8px\"></i>entrou</span><span><i style=\"border-top:6px",
+  "painel-financeiro/artefato/index.html:616 · balao.innerHTML = `<span class=\"d\">${data}${fimP}</span><div><i style=\"background:var(--chart-1)\"></i>sem nova entrada<b>${brl(r.saldo_conse",
+  "painel-financeiro/artefato/index.html:617 · + (r.projetado ? `<div><i style=\"background:var(--chart-2)\"></i>com o combinado<b>${brl(r.saldo_com_receber)}</b></div>` : '')",
+  "painel-financeiro/artefato/index.html:618 · + `<div><i style=\"background:var(--fg-2)\"></i>entrou<b>${brl(r.entradas || 0)}</b></div>`",
+  "painel-financeiro/artefato/index.html:619 · + (r.receber ? `<div><i style=\"background:var(--chart-2);opacity:.6\"></i>combinado a receber<b>${brl(r.receber)}</b></div>` : '')",
+  "painel-financeiro/artefato/index.html:620 · + `<div><i style=\"background:var(--bad);opacity:.6\"></i>${r.projetado ? 'a pagar' : 'saiu'}<b>${brl(r.saidas || 0)}</b></div>`",
+  "painel-financeiro/artefato/index.html:621 · + (r.dia === hoje && seteDias()[0] > 0 ? `<div><i style=\"background:var(--bad)\"></i>vence hoje, em aberto<b>${brl(seteDias()[0])}</b></div>`",
+  "painel-financeiro/artefato/index.html:700 · const lista = `<div>${cats.map((c) => `<div class=\"sis-catbar\"><span>${esc(c.nome)}</span><span class=\"tr\"><i style=\"width:${((c.v / (cats[0",
+  "painel-financeiro/artefato/index.html:813 · el.innerHTML = cab('A conferir', `<span class=\"sis-card-sub\" style=\"margin:0\">o que ainda não bate</span>`) + `<ul class=\"sis-alertas\">${a.m",
+  "painel-financeiro/artefato/index.html:837 · el.innerHTML = cab('Por mês', sel ? `<span class=\"sis-card-sub\" style=\"margin:0\">${mesNome(sel.mes)}: entrou <b class=\"n\">${brl(sel.entradas",
+  "painel-financeiro/artefato/index.html:841 · const leg = document.createElement('p'); leg.className = 'sis-legenda'; leg.innerHTML = '<span><i style=\"border-top:6px solid var(--fg-2);wi",
+  "painel-financeiro/artefato/index.html:844 · t.innerHTML = cab('Por mês, em tabela', `<span class=\"sis-card-sub\" style=\"margin:0\">${empresa ? 'empresa · ' : ''}sem CNPJ, tudo passa pela",
+  "painel-financeiro/artefato/index.html:854 · c.innerHTML = cab('Por categoria', `<span class=\"sis-card-sub\" style=\"margin:0\">${mes() === 'tudo' ? 'todo o registro' : mesNome(mes())}</sp",
+  "painel-financeiro/artefato/index.html:883 · el.innerHTML = cab('Por semana', a ? `<span class=\"sis-card-sub\" style=\"margin:0\">Semana de ${dm(a.semana)}: entra <b class=\"n\">${brl(a.entr",
+  "painel-financeiro/artefato/index.html:892 · leg.innerHTML = '<span><i style=\"border-top:6px solid var(--fg-2);width:8px\"></i>entrou</span><span><i style=\"border-top:6px solid var(--cha",
+  "painel-financeiro/artefato/index.html:897 · t.innerHTML = cab('Por semana, em tabela', '<span class=\"sis-card-sub\" style=\"margin:0\">a partir do saldo conferido · vencido conta na seman",
+  "painel-financeiro/artefato/index.html:936 · : cab('Previsto', '<span class=\"sis-card-sub\" style=\"margin:0\">com a certeza registrada</span>');",
+  "painel-projetos/projetos-nucleo.js:1419 · const bloco = ([n, tipo]) => `<section class=\"sis-card pj-esq${tipo ? ' ' + tipo : ''}\"><span class=\"sis-esq t\"></span>${Array.from({ length",
+  "painel-projetos/projetos-telas.js:131 · const proxHTML = !c.proximo_marco ? '<div class=\"pj-marco\"><b style=\"color:var(--fg-muted)\">próximo passo não declarado</b></div>'",
+  "painel-projetos/projetos-telas.js:227 · const barra = entrou > 0 ? `<div class=\"pj-entrou\" role=\"img\" aria-label=\"${esc(partes.map(([, r, v]) => `${r} ${brl(v)}`).join(', '))}\">${p",
+  "painel-projetos/projetos-telas.js:247 · <div class=\"sis-kpi-p\">${ch}</div>${pct != null ? `<div class=\"sis-prog${pct >= 1 ? ' cheia' : ''}\" aria-hidden=\"true\"><i style=\"width:${Mat",
+  "painel-projetos/projetos-telas.js:269 · extra: saudeMedia != null ? `<div class=\"sis-medidor pj-med\" role=\"img\" aria-label=\"saúde média ${saudeMedia} de 100, meta 70\"><i style=\"wid",
+  "painel-projetos/projetos-telas.js:603 · ${i.motivo_perda ? `<p class=\"pj-meta\" style=\"color:var(--fg-2)\">perda: ${esc(i.motivo_perda)}</p>` : ''}",
+  "painel-projetos/projetos-telas.js:668 · ${(c.necessidades_sem_produto || []).length ? `<section class=\"sis-card\">${cabCard('Necessidade recorrente sem produto', chip(`<span class=\"",
+  "painel-projetos/projetos-telas.js:1256 · return `<button type=\"button\" class=\"sis-kcard\" data-onb=\"${esc(c.conta)}\"><b>${ponto(s.faixa || '', s.faixa ? 'faixa ' + s.faixa : 'sem saú",
+  "painel-projetos/projetos-telas.js:1265 · const crits = Object.entries(s.criterios || {}).map(([k, v]) => `<div class=\"pj-crit\"><span>${CRIT_ONB[k] || k}</span><div class=\"sis-medido",
+  "painel-projetos/projetos-telas.js:1384 · const folga = e.folga_dias == null ? 'sem data prometida' : (e.folga_dias < 0 ? `<b style=\"color:var(--bad)\">${folgaTxt(e)}</b>` : folgaTxt(",
+  "painel-projetos/projetos-telas.js:1423 · ${semArquivo ? '<p class=\"pj-meta\" style=\"color:var(--bad)\">a pasta só tem a mensagem: falta o arquivo do entregável ao lado dela</p>' : ''}",
+  "painel-projetos/projetos-telas.js:1445 · ...pend.filter((r) => !r.erro).map((r) => `<div class=\"r\"><small>${dataHoraRasc(r.criado_em)} · salvando (até 2 min) <button type=\"button\" c",
+  "painel-projetos/projetos-telas.js:1565 · const topo = `<section class=\"sis-card\">${cabCard('Leads', `<span class=\"sis-card-sub solta\">${n7} nos últimos 7 dias · ${leads.length} no t",
+  "painel-projetos/projetos-telas.js:1852 · <div><b>${pct}%</b><span>andamento de ${vivos.length} entregáveis</span><div class=\"sis-prog${pct >= 100 ? ' cheia' : ''}\" aria-hidden=\"true",
+  "painel-projetos/projetos-telas.js:2247 · const recolhida = (tit, ts, tom, n, nota, o, topo = '') => ts.length ? `<section class=\"sis-card pj-sec\"><details data-k=\"despachante|${esc(",
+  "painel-projetos/projetos-telas.js:2252 · ${bloco('Na fila · prontas para rodar', prontas.length, `<p class=\"pj-meta\" style=\"margin-bottom:6px\">na ordem do despachante: prioridade, d",
+  "painel-projetos/projetos-telas.js:2254 · ${falhou.length ? bloco('Falhou', falhou.length, (reabrirOk ? '' : '<p class=\"pj-meta\" style=\"margin-bottom:6px\">Tentar de novo ainda não es",
+  "painel-projetos/projetos-telas.js:2255 · ${bloco('Na fila · paradas', paradas.length, `<p class=\"pj-meta\" style=\"margin-bottom:6px\">o motivo é o mesmo que o despachante lê na rodada",
+  "painel-projetos/projetos-telas.js:2261 · const barra = pct == null ? '' : `<div class=\"sis-prog ${pct >= 90 ? 'cheio' : pct >= 70 ? 'alto' : ''}\" role=\"img\" aria-label=\"${UM.format(",
+  "painel-projetos/projetos-telas.js:2273 · <p class=\"pj-meta\" style=\"margin-top:10px\">A conta é a do despachante: tokens novos (entrada, cache novo e saída), sem o cache lido. A seman",
+  "painel-projetos/projetos-telas.js:2277 · ${r.itens.length ? `<ul class=\"dp-rod-i\">${r.itens.map((i) => { const dest = i.destino_falado || destRot(i.destino), tom = destTom(i.destino",
+  "painel-projetos/projetos-telas.js:2281 · const nuv = nuvem.length ? `<section class=\"sis-card pj-sec\"><details data-k=\"despachante|nuvem\"><summary><h2>Da rotina na nuvem</h2>${chip(",
+  "painel-projetos/projetos-telas.js:2316 · const barra = (p, rot) => p == null ? '' : `<div class=\"sis-prog ${p >= 100 ? 'cheio' : p >= 80 ? 'alto' : ''}\" role=\"img\" aria-label=\"${esc",
+  "painel-projetos/projetos-telas.js:2379 · + '<p class=\"pj-meta\" style=\"margin-top:8px\">Anthropic: custo devolvido pela própria API. Google: custo calculado pela tabela de preço dos m",
+  "painel-projetos/projetos-telas.js:2403 · const porTipo = tipos.length ? `<p class=\"pj-meta\" style=\"margin:10px 0 4px\">Por tipo de peça (rodadas · aprovadas · nota média · custo por ",
+  "painel-projetos/projetos-telas.js:2408 · + `<p class=\"pj-meta\" style=\"margin-top:8px\">${explicaCm} Notas de 0 a 10; \"enviaria\" é a parcela de votos em que o juiz mandaria a peça ao ",
+  "painel-projetos/projetos-telas.js:2424 · + (nCv > cvs.length ? `<p class=\"pj-meta\" style=\"margin-top:8px\">As ${cvs.length} de maior gasto no mês, de ${nCv}.</p>` : ''));",
+  "painel-projetos/projetos-telas.js:2433 · <div data-montar=\"ga-serie\"></div><p class=\"pj-meta\" id=\"ga-dia\" role=\"status\" style=\"margin-top:8px\">${detalheDia(serie[ia])}</p></section>",
+  "painel-projetos/projetos-telas.js:2443 · <p class=\"pj-meta\" style=\"margin-top:10px\">O teto só avisa: cortar, desligar um agente ou pôr limite no Console é decisão sua.${O.hipotese ?",
+  "painel-projetos/projetos-telas.js:2449 · <p class=\"pj-meta\" style=\"margin-top:10px\">Max: contexto do WhatsApp, ordens, despachante e rotina na nuvem. Tokens novos (entrada, cache no",
+  "painel-projetos/projetos-telas.js:2452 · ${O.fonte ? `<p class=\"pj-meta\" style=\"margin-top:6px\">${esc(semCodigo(O.fonte))}</p>` : ''}",
+  "painel-projetos/projetos-telas.js:2453 · ${H.ao_vivo_desde ? `<p class=\"pj-meta\" style=\"margin-top:6px\">Ao vivo desde ${esc(quandoBR(String(H.ao_vivo_desde).slice(0, 16)))}.</p>` : ",
+  "painel-projetos/projetos-telas.js:2454 · ${H.reconstruidas ? `<p class=\"pj-meta\" style=\"margin-top:6px\">Antes disso: ${H.reconstruidas} trocas reconstruídas dos registros das conver",
+  "painel-projetos/projetos-telas.js:2455 · ${cb ? `<p class=\"pj-meta\" style=\"margin-top:6px\">Real a R$ ${String(cb).replace('.', ',')} por dólar${g.cambio.hipotese ? ' (hipótese)' : '",
+  "painel-projetos/projetos-telas.js:2470 · const sgBarra = (pct, rot, extra = '') => (pct == null ? '' : `<div class=\"sis-prog sg-prog ${sgTom(pct)}${extra}\" role=\"img\" aria-label=\"${",
+  "painel-projetos/projetos-telas.js:2508 · const secao = (tit, cs, nota2) => `<section class=\"sis-card sg-sec\">${cabCard(tit, chip(`<span class=\"n\">${cs.length}</span>`, cs.length ? t",
+  "painel-projetos/projetos-telas.js:2537 · const secInc = `<section class=\"sis-card\">${cabCard('Incidentes registrados', chip(`<span class=\"n\">${inc.length}</span>`))}${inc.length ? `",
+  "painel-projetos/projetos-agenda.js:86 · <p id=\"ag-msg\" class=\"ag-msg ${ag.tom}\" role=\"status\" style=\"margin-top:10px\"${ag.msg ? '' : ' hidden'}>${agMsgHTML()}</p></section>`;",
+  "painel-projetos/projetos-agenda.js:122 · ${ag.erroCon ? `<p class=\"ag-msg erro\" role=\"alert\" style=\"margin-bottom:10px\">${esc(ag.erroCon)}</p>` : ''}",
+  "painel-projetos/projetos-agenda.js:123 · <p class=\"pj-meta\" style=\"font-size:var(--t-small)\">Uns 5 minutos, uma vez só. Você cria, na sua conta do Google, um pequeno programa que en",
+  "painel-projetos/projetos-agenda.js:298 · <div class=\"sis-modal-acoes\"><button type=\"button\" class=\"sis-btn fantasma\" id=\"ag-m-excluir\" style=\"margin-right:auto;color:var(--bad)\">Exc"
+ ],
+ "estilo-pelo-js": [
+  "painel-financeiro/sistema.js:545 · if (o.trilho) el.style.setProperty('--trilho', o.trilho + 'px');",
+  "painel-financeiro/sistema.js:549 · el.querySelectorAll('.trilho i').forEach((i, k) => { const v = itens[k].valor; i.style.height = v ? `${(v / max) * 100}%",
+  "painel-financeiro/sistema.js:565 · const r = document.createElement('i'); r.className = 'real'; r.style.height = pct(real || 0);",
+  "painel-financeiro/sistema.js:567 · if (prev) { const p = document.createElement('i'); p.className = 'prev'; p.style.height = pct(prev); p.style.bottom = pc",
+  "painel-financeiro/sistema.js:567 · if (prev) { const p = document.createElement('i'); p.className = 'prev'; p.style.height = pct(prev); p.style.bottom = pc",
+  "painel-financeiro/sistema.js:572 · if (it.valor) f.style.height = pct(it.valor); else f.className = 'zero';",
+  "painel-financeiro/sistema.js:802 · f.style.width = Math.min(a.el.offsetWidth || 180, 260) + 'px';",
+  "painel-financeiro/sistema.js:809 · a.f.style.left = (x - 90) + 'px'; a.f.style.top = (y - 18) + 'px';",
+  "painel-financeiro/sistema.js:809 · a.f.style.left = (x - 90) + 'px'; a.f.style.top = (y - 18) + 'px';",
+  "painel-financeiro/artefato/index.html:625 · balao.style.left = left + 'px'; balao.style.top = top + 'px';",
+  "painel-financeiro/artefato/index.html:625 · balao.style.left = left + 'px'; balao.style.top = top + 'px';",
+  "painel-financeiro/artefato/index.html:639 · b.dataset.dia = rr.dia; b.style.left = X(rr) + 'px'; b.style.width = larg + 'px';",
+  "painel-financeiro/artefato/index.html:639 · b.dataset.dia = rr.dia; b.style.left = X(rr) + 'px'; b.style.width = larg + 'px';",
+  "painel-projetos/projetos-nucleo.js:1180 · const ta = document.createElement('textarea'); ta.value = texto; ta.setAttribute('readonly', ''); ta.style.cssText = 'po"
+ ],
+ "emoji": [
+  "painel-financeiro/artefato/index.html:802 · ✕ · filtro = `<div class=\"cx-filtro-dia\"><button type=\"button\" class=\"sis-pill\" aria-pressed=\"true\" data",
+  "painel-financeiro/artefato/index.html:1034 · ✓ · return `<span class=\"cx-reg\" role=\"status\">✓ ${frase} · entra em até 2 min <button type=\"button\" cla",
+  "painel-financeiro/artefato/index.html:1039 · ✓ · if (feitaFin(r.id)) return '<span class=\"cx-reg ok\" role=\"status\">✓ no repositório · o Caixa se atua",
+  "painel-financeiro/artefato/index.html:1047 · ✓ · if (feitaFin(r.id)) return '<span class=\"cx-reg ok\" role=\"status\">✓ no repositório · o Caixa se atua",
+  "painel-projetos/projetos-nucleo.js:236 · ✓ · return `<span class=\"acao-estado\" role=\"status\">✓ ${esc(o)} · salvo</span>${a.acao === 'nota' ? boto",
+  "painel-projetos/projetos-nucleo.js:250 · ✓ · : !a.aplicado_em ? `<span class=\"acao-estado\" role=\"status\">salvando (até 2 min) <button type=\"butto",
+  "painel-projetos/projetos-nucleo.js:450 · ✕ · b.innerHTML = `filtrado: ${esc(p.join(' · '))} <span aria-hidden=\"true\">✕</span>`;",
+  "painel-projetos/projetos-nucleo.js:611 · ✓ · if (e) acoesH = `<span class=\"acao-estado\" role=\"status\">✓ respondida: ${esc(e.escolha === 'LIVRE' ?",
+  "painel-projetos/projetos-nucleo.js:620 · ✓ · acoesH = e && !e.erro ? `<span class=\"acao-estado\" role=\"status\">✓ ${e.acao === 'descartar' ? 'desca",
+  "painel-projetos/projetos-nucleo.js:626 · ✓ · acoesH = risc ? `<span class=\"acao-estado\" role=\"status\">✓ marcado como respondido <button type=\"but",
+  "painel-projetos/projetos-nucleo.js:813 · ✓ · return `<article class=\"dec-feita\" data-dec=\"${esc(d.id)}\" role=\"status\" aria-live=\"polite\"><span cl",
+  "painel-projetos/projetos-nucleo.js:975 · ✓ · ? `<p role=\"status\" class=\"rec-nota ok\">✓ ${e.acao === 'descartar' ? 'descartar' : 'enviar'} escolhi",
+  "painel-projetos/projetos-nucleo.js:992 · ✓ · const acoesF = m.estado !== 'falhou' ? '' : `<div class=\"cv-acoes\">${pend ? `<span class=\"acao-estad",
+  "painel-projetos/projetos-nucleo.js:1176 · ✓ · const volta = (msg) => { btn.textContent = msg; sis.toast(msg === 'copiado ✓' ? 'Copiado' : 'Não cop",
+  "painel-projetos/projetos-nucleo.js:1183 · ✓ · volta('copiado ✓');",
+  "painel-projetos/projetos-telas.js:46 · ✓ · + (e ? `<p class=\"acao-estado\" role=\"status\">✓ respondida: ${esc(e.escolha)}</p>` : `<ol class=\"dec-",
+  "painel-projetos/projetos-telas.js:426 · ✓ · : o.salvo ? `<span class=\"acao-estado\">✓ ${o.txt ? esc(o.txt) + ' · ' : ''}salvo</span>` : '';",
+  "painel-projetos/projetos-telas.js:590 · ☑ · const box = (v, rot2) => `<span class=\"${v === 'sim' ? 'ok' : ''}\">${v === 'sim' ? '☑' : '☐'} ${rot2",
+  "painel-projetos/projetos-telas.js:590 · ☐ · const box = (v, rot2) => `<span class=\"${v === 'sim' ? 'ok' : ''}\">${v === 'sim' ? '☑' : '☐'} ${rot2",
+  "painel-projetos/projetos-telas.js:795 · ✓ · return `<p class=\"acao-estado cad-est\" role=\"status\">${a.aplicado_em ? `✓ ${esc(rotCad(a))} · salvo`",
+  "painel-projetos/projetos-telas.js:860 · ✓ · ? `<p class=\"rec-nota ok\" role=\"status\">✓ Aprovado em ${esc(quando(r.aprovado))}. Cada mensagem sai ",
+  "painel-projetos/projetos-telas.js:872 · ✓ · : pend ? `<p class=\"rec-nota ok\" role=\"status\">✓ ${e.acao === 'descartar' ? 'descartado' : 'aprovado",
+  "painel-projetos/projetos-telas.js:952 · ✓ · + (pend ? `<p class=\"rec-nota ok\" role=\"status\">✓ ${e.acao === 'descartar' ? 'descartada' : 'aprovad",
+  "painel-projetos/projetos-telas.js:1011 · ✓ · const acoesP = pend ? `<span class=\"acao-estado\" role=\"status\">✓ ${e.acao === 'descartar' ? 'descart",
+  "painel-projetos/projetos-telas.js:1072 · ☑ · m.querySelector('#cad-prop-ck').innerHTML = ck.map(([t, v]) => `<li class=\"${v ? 'ok' : 'falta'}\"><s",
+  "painel-projetos/projetos-telas.js:1072 · ☐ · m.querySelector('#cad-prop-ck').innerHTML = ck.map(([t, v]) => `<li class=\"${v ? 'ok' : 'falta'}\"><s",
+  "painel-projetos/projetos-telas.js:1216 · ✓ · feito: ['✓', m.feito ? dataBR(m.feito) : 'feito'],",
+  "painel-projetos/projetos-telas.js:1217 · ✓ · feito_atrasado: ['✓', (m.feito ? dataBR(m.feito) : 'feito') + ' · atrasado'],",
+  "painel-projetos/projetos-telas.js:1220 · ✕ · vencido: ['✕', `venceu há ${-d} d`],",
+  "painel-projetos/projetos-telas.js:1298 · ✅ · const ENVIO_ROT = { pedido: 'pedido de envio · entra na fila em até 2 minutos', na_fila: 'na fila do",
+  "painel-projetos/projetos-telas.js:1305 · ✓ · if (x.estado === 'pedido' && !x.processado_em) return `<p role=\"status\" class=\"ent-envio\">✓ ${ENVIO_",
+  "painel-projetos/projetos-telas.js:1413 · ✓ · ${!acoesOk || o.naLinha ? '' : pend ? `<span class=\"acao-estado\">✓ enviado · salvando (até 2 min) <b",
+  "painel-projetos/projetos-telas.js:1549 · ✓ · <div class=\"lead-salvar\"><button type=\"button\" class=\"sis-btn primario\" data-lead-salvar=\"${esc(l.id",
+  "painel-projetos/projetos-telas.js:1656 · ✓ · setTimeout(() => { const s = document.querySelector(`#lead-modal [data-lead=\"${CSS.escape(id)}\"] [da",
+  "painel-projetos/projetos-telas.js:1684 · ✓ · ${pend.map((r) => `<p role=\"status\" class=\"ent-envio${r.erro ? ' erro' : ''}\">${r.erro ? `não foi: $",
+  "painel-projetos/projetos-telas.js:1721 · ✓ · const est = rf && !rf.aplicado_em ? `<span class=\"acao-estado\" role=\"status\">✓ salvando (até 2 min) ",
+  "painel-projetos/projetos-telas.js:1722 · ✓ · : `<span class=\"acao-estado\" role=\"status\">✓ na fila da produção, na frente${p && p.quando ? ' · ped",
+  "painel-projetos/projetos-telas.js:1802 · ✓ · if (!a.aplicado_em) return `<span class=\"acao-estado\" role=\"status\">✓ ${esc(o)} · salvando (até 2 mi",
+  "painel-projetos/projetos-telas.js:1803 · ✓ · return `<span class=\"acao-estado\" role=\"status\">✓ ${esc(o)} · salvo</span>`;",
+  "painel-projetos/projetos-whatsapp.js:52 · ✅ · corpo = `<div class=\"wp-ok\" role=\"status\"><b>✅ Conectado</b><span>O WhatsApp reconheceu o aparelho. ",
+  "painel-projetos/projetos-whatsapp.js:81 · 🔒 · <p class=\"wp-seg\">🔒 O QR dá acesso ao seu WhatsApp: só aparece para você, nunca é gravado e some ao "
+ ],
+ "style-atributo-html": [
+  "painel-financeiro/artefato/index.html:475 · const pills = umMes ? `<span class=\"sis-card-sub\" style=\"margin:0\">${doAno ? 'janeiro a dezembro: o realizado e a projeç",
+  "painel-financeiro/artefato/index.html:489 · + (mn ? '<span><i style=\"border-top:2px dashed var(--bad)\"></i>caixa mínimo: 1 mês de saídas</span>' : '') + '</p>'",
+  "painel-financeiro/artefato/index.html:490 · + '<p class=\"sis-legenda cx-leg\"><span><i style=\"border-top:6px solid var(--fg-2);width:8px\"></i>entrou</span><span><i s",
+  "painel-financeiro/artefato/index.html:616 · balao.innerHTML = `<span class=\"d\">${data}${fimP}</span><div><i style=\"background:var(--chart-1)\"></i>sem nova entrada<b",
+  "painel-financeiro/artefato/index.html:617 · + (r.projetado ? `<div><i style=\"background:var(--chart-2)\"></i>com o combinado<b>${brl(r.saldo_com_receber)}</b></div>`",
+  "painel-financeiro/artefato/index.html:618 · + `<div><i style=\"background:var(--fg-2)\"></i>entrou<b>${brl(r.entradas || 0)}</b></div>`",
+  "painel-financeiro/artefato/index.html:619 · + (r.receber ? `<div><i style=\"background:var(--chart-2);opacity:.6\"></i>combinado a receber<b>${brl(r.receber)}</b></di",
+  "painel-financeiro/artefato/index.html:620 · + `<div><i style=\"background:var(--bad);opacity:.6\"></i>${r.projetado ? 'a pagar' : 'saiu'}<b>${brl(r.saidas || 0)}</b><",
+  "painel-financeiro/artefato/index.html:621 · + (r.dia === hoje && seteDias()[0] > 0 ? `<div><i style=\"background:var(--bad)\"></i>vence hoje, em aberto<b>${brl(seteDi",
+  "painel-financeiro/artefato/index.html:700 · const lista = `<div>${cats.map((c) => `<div class=\"sis-catbar\"><span>${esc(c.nome)}</span><span class=\"tr\"><i style=\"wid",
+  "painel-financeiro/artefato/index.html:813 · el.innerHTML = cab('A conferir', `<span class=\"sis-card-sub\" style=\"margin:0\">o que ainda não bate</span>`) + `<ul class",
+  "painel-financeiro/artefato/index.html:837 · el.innerHTML = cab('Por mês', sel ? `<span class=\"sis-card-sub\" style=\"margin:0\">${mesNome(sel.mes)}: entrou <b class=\"n",
+  "painel-financeiro/artefato/index.html:841 · const leg = document.createElement('p'); leg.className = 'sis-legenda'; leg.innerHTML = '<span><i style=\"border-top:6px ",
+  "painel-financeiro/artefato/index.html:844 · t.innerHTML = cab('Por mês, em tabela', `<span class=\"sis-card-sub\" style=\"margin:0\">${empresa ? 'empresa · ' : ''}sem C",
+  "painel-financeiro/artefato/index.html:854 · c.innerHTML = cab('Por categoria', `<span class=\"sis-card-sub\" style=\"margin:0\">${mes() === 'tudo' ? 'todo o registro' :",
+  "painel-financeiro/artefato/index.html:883 · el.innerHTML = cab('Por semana', a ? `<span class=\"sis-card-sub\" style=\"margin:0\">Semana de ${dm(a.semana)}: entra <b cl",
+  "painel-financeiro/artefato/index.html:892 · leg.innerHTML = '<span><i style=\"border-top:6px solid var(--fg-2);width:8px\"></i>entrou</span><span><i style=\"border-top",
+  "painel-financeiro/artefato/index.html:897 · t.innerHTML = cab('Por semana, em tabela', '<span class=\"sis-card-sub\" style=\"margin:0\">a partir do saldo conferido · ve",
+  "painel-financeiro/artefato/index.html:936 · : cab('Previsto', '<span class=\"sis-card-sub\" style=\"margin:0\">com a certeza registrada</span>');"
+ ]
+}

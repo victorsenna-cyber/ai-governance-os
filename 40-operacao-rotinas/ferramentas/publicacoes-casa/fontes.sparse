@@ -1,0 +1,44 @@
+/30-comercial/assessoria-prospects/*/01 - contexto/*/texto/*.md
+/30-comercial/assessoria-prospects/*/CADENCIA.md
+/30-comercial/assessoria-prospects/*/PAINEL.md
+/40-operacao-rotinas/ferramentas/*.py
+/40-operacao-rotinas/ferramentas/agenda_pdfs.py
+/40-operacao-rotinas/ferramentas/comercial_regras.py
+/40-operacao-rotinas/ferramentas/contas_da_casa.py
+/40-operacao-rotinas/ferramentas/decisoes_cartao.py
+/40-operacao-rotinas/ferramentas/despachante_painel.py
+/40-operacao-rotinas/ferramentas/despachar.py
+/40-operacao-rotinas/ferramentas/entregaveis.py
+/40-operacao-rotinas/ferramentas/evolution/mapa.json
+/40-operacao-rotinas/ferramentas/financas-painel.py
+/40-operacao-rotinas/ferramentas/gasto_api.py
+/40-operacao-rotinas/ferramentas/onboarding_regras.py
+/40-operacao-rotinas/ferramentas/painel-projetos.py
+/40-operacao-rotinas/ferramentas/publicacoes-casa/
+/40-operacao-rotinas/ferramentas/sdr.py
+/40-operacao-rotinas/ferramentas/sdr_regras.py
+/40-operacao-rotinas/ferramentas/seguranca.py
+/40-operacao-rotinas/ferramentas/sem_resposta.py
+/40-operacao-rotinas/ferramentas/texto_tela.py
+/40-operacao-rotinas/sdr/CADENCIAS.json
+/40-operacao-rotinas/sdr/PENDENTES.json
+/40-operacao-rotinas/seguranca/CONTROLES.json
+/40-operacao-rotinas/seguranca/SINAIS.json
+/40-operacao-rotinas/tarefas
+/40-operacao-rotinas/tokens/GASTO-API.jsonl
+/40-operacao-rotinas/tokens/ORCAMENTO-API.json
+/40-operacao-rotinas/tokens/ORCAMENTO.json
+/45-financeiro
+/45-financeiro/LANCAMENTOS-EMPRESA.md
+/940-operador/FINANCAS.md
+/clientes/*/*/PAINEL.md
+/clientes/*/00 - roteiros calls/
+/clientes/*/CADENCIA.md
+/clientes/*/PAINEL.md
+/clientes/*/STATUS.md
+/clientes/*/entregaveis/*/RASCUNHOS.md
+/clientes/*/entregaveis/*/mensagem.md
+/parceiros/*/00 - roteiros calls/
+/parceiros/*/PAINEL.md
+/parceiros/*/STATUS.md
+/parceiros/*/entregaveis/*/RASCUNHOS.md

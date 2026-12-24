@@ -1,0 +1,319 @@
+{
+ "390 21→22 .cv-topo h2": {
+  "n": 1,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "21px",
+    "fw": "600",
+    "h": 81.9,
+    "w": 358,
+    "linhas": 3,
+    "estoura": false
+   }
+  ]
+ },
+ "390 18→20 .cv-seq h3": {
+  "n": 0,
+  "hscroll": false,
+  "el": []
+ },
+ "390 19→20 .ent-resumo h2": {
+  "n": 1,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "19px",
+    "fw": "600",
+    "h": 49.4,
+    "w": 324,
+    "linhas": 2,
+    "estoura": false
+   }
+  ]
+ },
+ "390 18/17→20/16 .dec-q": {
+  "n": 3,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "17px",
+    "fw": "600",
+    "h": 43.5,
+    "w": 328,
+    "linhas": 2,
+    "estoura": false
+   },
+   {
+    "fs": "17px",
+    "fw": "600",
+    "h": 43.5,
+    "w": 328,
+    "linhas": 2,
+    "estoura": false
+   },
+   {
+    "fs": "17px",
+    "fw": "600",
+    "h": 21.8,
+    "w": 328,
+    "linhas": 1,
+    "estoura": false
+   }
+  ]
+ },
+ "390 chip da barra de baixo": [
+  {
+   "fs": "10px",
+   "txt": "9",
+   "w": 16.1,
+   "h": 16,
+   "cortaTexto": false,
+   "foraDoItem": false,
+   "foraDaTela": false
+  },
+  {
+   "fs": "10px",
+   "txt": "3",
+   "w": 16.1,
+   "h": 16,
+   "cortaTexto": false,
+   "foraDoItem": false,
+   "foraDaTela": false
+  }
+ ],
+ "390 18→20 .porta h1 (caixa)": {
+  "n": 1,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "18px",
+    "fw": "600",
+    "h": 24,
+    "w": 308,
+    "linhas": 1,
+    "estoura": false
+   }
+  ]
+ },
+ "390 18→20 .porta h1 (projetos)": {
+  "n": 1,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "18px",
+    "fw": "600",
+    "h": 24,
+    "w": 308,
+    "linhas": 1,
+    "estoura": false
+   }
+  ]
+ },
+ "390 10→11 kbd da dica": {
+  "n": 0,
+  "hscroll": false,
+  "el": []
+ },
+ "390 15 tokens (marca)": {
+  "n": 1,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "15px",
+    "fw": "600",
+    "h": 40,
+    "w": 255,
+    "linhas": 1,
+    "estoura": false
+   }
+  ]
+ },
+ "390 16 tokens (modal/etapas/dia)": {
+  "n": 1,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "16px",
+    "fw": "600",
+    "h": 41.1,
+    "w": 324,
+    "linhas": 2,
+    "estoura": false
+   }
+  ]
+ },
+ "1440 21→22 .cv-topo h2": {
+  "n": 1,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "21px",
+    "fw": "600",
+    "h": 27.3,
+    "w": 878.2,
+    "linhas": 1,
+    "estoura": false
+   }
+  ]
+ },
+ "1440 18→20 .cv-seq h3": {
+  "n": 0,
+  "hscroll": false,
+  "el": []
+ },
+ "1440 19→20 .ent-resumo h2": {
+  "n": 1,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "19px",
+    "fw": "600",
+    "h": 24.7,
+    "w": 997.1,
+    "linhas": 1,
+    "estoura": false
+   }
+  ]
+ },
+ "1440 18/17→20/16 .dec-q": {
+  "n": 3,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "18px",
+    "fw": "600",
+    "h": 23,
+    "w": 770,
+    "linhas": 1,
+    "estoura": false
+   },
+   {
+    "fs": "18px",
+    "fw": "600",
+    "h": 23,
+    "w": 770,
+    "linhas": 1,
+    "estoura": false
+   },
+   {
+    "fs": "18px",
+    "fw": "600",
+    "h": 23,
+    "w": 770,
+    "linhas": 1,
+    "estoura": false
+   }
+  ]
+ },
+ "1440 18→20 .porta h1 (caixa)": {
+  "n": 1,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "18px",
+    "fw": "600",
+    "h": 24,
+    "w": 310,
+    "linhas": 1,
+    "estoura": false
+   }
+  ]
+ },
+ "1440 18→20 .porta h1 (projetos)": {
+  "n": 1,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "18px",
+    "fw": "600",
+    "h": 24,
+    "w": 310,
+    "linhas": 1,
+    "estoura": false
+   }
+  ]
+ },
+ "1440 10→11 kbd da dica": {
+  "n": 9,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "10px",
+    "fw": "600",
+    "h": 18,
+    "w": 18,
+    "linhas": 2,
+    "estoura": false
+   },
+   {
+    "fs": "10px",
+    "fw": "600",
+    "h": 18,
+    "w": 18,
+    "linhas": 2,
+    "estoura": false
+   },
+   {
+    "fs": "10px",
+    "fw": "600",
+    "h": 18,
+    "w": 18,
+    "linhas": 2,
+    "estoura": false
+   },
+   {
+    "fs": "10px",
+    "fw": "600",
+    "h": 18,
+    "w": 18,
+    "linhas": 2,
+    "estoura": false
+   },
+   {
+    "fs": "10px",
+    "fw": "600",
+    "h": 18,
+    "w": 18,
+    "linhas": 2,
+    "estoura": false
+   },
+   {
+    "fs": "10px",
+    "fw": "600",
+    "h": 18,
+    "w": 18,
+    "linhas": 2,
+    "estoura": false
+   }
+  ]
+ },
+ "1440 15 tokens (marca)": {
+  "n": 1,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "15px",
+    "fw": "600",
+    "h": 46,
+    "w": 207,
+    "linhas": 1,
+    "estoura": false
+   }
+  ]
+ },
+ "1440 16 tokens (modal/etapas/dia)": {
+  "n": 1,
+  "hscroll": false,
+  "el": [
+   {
+    "fs": "16px",
+    "fw": "600",
+    "h": 41.1,
+    "w": 637.2,
+    "linhas": 2,
+    "estoura": false
+   }
+  ]
+ }
+}

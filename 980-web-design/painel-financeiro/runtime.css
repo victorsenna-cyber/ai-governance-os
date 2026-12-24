@@ -1,0 +1,7 @@
+/* Painel Caixa — o que é só desta página, em volta do conteúdo (artefato/index.html).
+   Desde 11/11/2026 (direção E · Grafite) as cores, as fontes, as medidas, a porta e os componentes moram no sistema.css;
+   as medidas do tipo Dashboard do claude.ai (prefixo cds) saíram, e o artefato passou a ler os tokens direto (DECISAO-UI.md D8, F3). */
+
+/* o miolo: grade de 12 colunas, até 1360 px, com o recuo da casca */
+#dash-root { color: var(--fg); font-size: var(--t-body); line-height: 1.45; overflow-x: clip; }
+#dash-root:not(:empty) { padding: 0 var(--pad) var(--s-8); }

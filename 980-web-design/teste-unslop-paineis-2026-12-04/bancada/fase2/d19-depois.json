@@ -1,0 +1,56 @@
+{
+ "proj-entregaveis": [
+  {
+   "texto": "2 prontos esperando você · 1 atrasado · o mais atrasado há 5 dias",
+   "linhas": 2,
+   "fimDeLinha": [
+    "·"
+   ],
+   "numeroSozinho": [],
+   "cartao": 198
+  }
+ ],
+ "proj-comvoce": [
+  {
+   "texto": "12 coisas dependem de você · 3 são decisões · a mais antiga espera há 6 dias",
+   "linhas": 3,
+   "fimDeLinha": [
+    "são",
+    "há"
+   ],
+   "numeroSozinho": [],
+   "cartao": 187
+  }
+ ],
+ "proj-decisoes": [],
+ "proj-despachante": [
+  {
+   "texto": "na ordem do despachante: prioridade, depois prazo · até 3 por rodada",
+   "linhas": 2,
+   "fimDeLinha": [
+    "por"
+   ],
+   "numeroSozinho": [],
+   "cartao": 143
+  },
+  {
+   "texto": "A conta é a do despachante: tokens novos (entrada, cache novo e saída), sem o cache lido. A semana conta desde",
+   "linhas": 3,
+   "fimDeLinha": [
+    "novo",
+    "limite"
+   ],
+   "numeroSozinho": [],
+   "cartao": 319
+  },
+  {
+   "texto": "entregáveis: quem produz é a rotina na nuvem (3 vezes por dia), não o despachante",
+   "linhas": 2,
+   "fimDeLinha": [
+    "dia),"
+   ],
+   "numeroSozinho": [],
+   "cartao": 74
+  }
+ ]
+}

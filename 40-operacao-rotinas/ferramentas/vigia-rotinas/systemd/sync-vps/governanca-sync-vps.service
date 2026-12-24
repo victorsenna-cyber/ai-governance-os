@@ -1,0 +1,19 @@
+[Unit]
+Description=Receber a main da Governança no clone da VPS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ordens
+Group=ordens
+WorkingDirectory=/srv/governanca
+StateDirectory=governanca-sync-vps
+StateDirectoryMode=0750
+Environment=GIT_TERMINAL_PROMPT=0
+ExecStart=/usr/bin/flock --nonblock --conflict-exit-code 75 /srv/ordens/.repo.lock /usr/bin/python3 -B -X utf8 /srv/governanca/40-operacao-rotinas/ferramentas/sincronizar.py --receber-main
+SuccessExitStatus=75
+TimeoutStartSec=90s
+TimeoutStopSec=10s
+KillMode=control-group
+NoNewPrivileges=yes

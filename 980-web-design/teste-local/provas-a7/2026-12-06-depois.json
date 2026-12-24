@@ -1,0 +1,41 @@
+{
+  "rotulo": "depois",
+  "quando": "2026-12-07T02:09:37.329Z",
+  "transicoes": [
+    {
+      "fase": "1 · sem a VPS aplicar",
+      "t": 126,
+      "linha": "",
+      "aviso": "",
+      "anuncio": ""
+    },
+    {
+      "fase": "1 · sem a VPS aplicar",
+      "t": 3030,
+      "linha": "nota · salvando (até 2 min)",
+      "aviso": "",
+      "anuncio": ""
+    },
+    {
+      "fase": "2 · depois de aplicada",
+      "t": 15249,
+      "linha": "✓ nota · salvo",
+      "aviso": "",
+      "anuncio": "Nota registrada · salvando (até 2 min)"
+    },
+    {
+      "fase": "2 · depois de aplicada",
+      "t": 15421,
+      "linha": "✓ nota · salvo",
+      "aviso": "Nota salva×",
+      "anuncio": "Nota registrada · salvando (até 2 min)"
+    }
+  ],
+  "contradicoes": 0,
+  "rede_barrada": [
+    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family"
+  ],
+  "erros": [],
+  "linha": "task|casa|T-2026-11-22-106|2026-11-16",
+  "n_amostras": 113
+}

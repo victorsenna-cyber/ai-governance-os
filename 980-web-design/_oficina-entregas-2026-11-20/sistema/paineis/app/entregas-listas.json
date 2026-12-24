@@ -1,0 +1,4 @@
+{
+  "produtos": ["Peça", "Placa", "Painel"],
+  "veiculos": ["Caminhão 1", "Caminhão 2", "Caminhão 3"]
+}

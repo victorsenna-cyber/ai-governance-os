@@ -1,0 +1,11 @@
+[Unit]
+Description=Conferir a main da Governanca a cada cinco minutos
+
+[Timer]
+OnCalendar=*-*-* *:00/5:00 UTC
+Persistent=true
+AccuracySec=10s
+Unit=publicacoes-casa.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,22 @@
+{
+  "name": "Sistema Fabricaxé",
+  "short_name": "Fabricaxé",
+  "description": "Entregas, contas, processos e a lista de quem ligar, da Fabricaxé Pré-Moldados.",
+  "lang": "pt-BR",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef2f8",
+  "theme_color": "#0a2a47",
+  "icons": [
+    { "src": "/design/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/design/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/design/icone-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Ligar hoje", "url": "/ligar", "icons": [{ "src": "/design/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Importar relatório", "url": "/importar", "icons": [{ "src": "/design/icone-192.png", "sizes": "192x192" }] }
+  ]
+}

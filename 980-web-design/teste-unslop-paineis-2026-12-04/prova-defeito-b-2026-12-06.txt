@@ -1,0 +1,26 @@
+velha  natural   · 10 rodadas × 4 combinações · "negative value" no console: 0 · <rect> negativo no DOM final: 0 · outros erros: 0
+velha  provocado · 10 rodadas × 4 combinações · "negative value" no console: 560 · <rect> negativo no DOM final: 0 · outros erros: 0
+velha  estreito  · 10 rodadas × 4 combinações · "negative value" no console: 560 · <rect> negativo no DOM final: 0 · outros erros: 0
+opus3  natural   · 10 rodadas × 4 combinações · "negative value" no console: 0 · <rect> negativo no DOM final: 0 · outros erros: 0
+opus3  provocado · 10 rodadas × 4 combinações · "negative value" no console: 0 · <rect> negativo no DOM final: 0 · outros erros: 0
+opus3  estreito  · 10 rodadas × 4 combinações · "negative value" no console: 560 · <rect> negativo no DOM final: 0 · outros erros: 0
+nova   natural   · 10 rodadas × 4 combinações · "negative value" no console: 0 · <rect> negativo no DOM final: 0 · outros erros: 0
+nova   provocado · 10 rodadas × 4 combinações · "negative value" no console: 0 · <rect> negativo no DOM final: 0 · outros erros: 0
+nova   estreito  · 10 rodadas × 4 combinações · "negative value" no console: 0 · <rect> negativo no DOM final: 0 · outros erros: 0
+
+O gráfico final, velha × nova (SVG inteiro, por combinação):
+  natural   390-escuro   idêntico (2150 caracteres)
+  natural   390-claro    idêntico (2150 caracteres)
+  natural   1440-escuro  idêntico (2564 caracteres)
+  natural   1440-claro   idêntico (2564 caracteres)
+  provocado 390-escuro   idêntico (2150 caracteres)
+  provocado 390-claro    idêntico (2150 caracteres)
+  provocado 1440-escuro  idêntico (2564 caracteres)
+  provocado 1440-claro   idêntico (2564 caracteres)
+  estreito  390-escuro   idêntico (2150 caracteres)
+  estreito  390-claro    idêntico (2150 caracteres)
+  estreito  1440-escuro  idêntico (2564 caracteres)
+  estreito  1440-claro   idêntico (2564 caracteres)
+
+veredito: nova sem "negative value" = true; nova sem outro erro = true; a bateria pega o defeito na velha = true; gráfico igual = true
+saida: 0

@@ -1,0 +1,20 @@
+[Unit]
+Description=Publicar a revisao da Governanca nos paineis e na agenda
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ordens
+Group=ordens
+StateDirectory=publicacoes-casa
+StateDirectoryMode=0750
+UMask=0027
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=GIT_TERMINAL_PROMPT=0
+Environment=PUBLICACOES_CAMPANHA_ATIVA=0
+EnvironmentFile=-/etc/governanca/publicacoes-casa.env
+ExecStart=/usr/bin/python3 -B -X utf8 /opt/publicacoes-casa/publicar.py
+TimeoutStartSec=45min
+NoNewPrivileges=true
+PrivateTmp=true

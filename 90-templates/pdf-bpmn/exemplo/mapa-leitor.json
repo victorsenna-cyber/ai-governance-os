@@ -1,0 +1,272 @@
+{
+ "titulo": "Um orçamento pedido no WhatsApp · Oficina Alvorada (amostra do modo leitor)",
+ "saida": "MODELO-13-BPMN-LEITOR.pdf",
+ "html": "modelo-13-bpmn-leitor.html",
+ "paleta": "preto",
+ "modo": "leitor",
+ "capa": {
+  "kicker": [
+   "Oficina Alvorada",
+   "Continuum"
+  ],
+  "titulo": "Um orçamento, <span>hoje e com a IA</span>",
+  "lead": "Uma cena da tua operação, desenhada duas vezes: como é hoje, com o que você contou, e como fica com a IA trabalhando. No fim, um pedido.",
+  "botao": "SÃO 2 FOLHAS",
+  "rodape": "CONTINUUM AI SYSTEMS · MODELO 13 · MODO LEITOR · AMOSTRA COM CONTA FICTÍCIA"
+ },
+ "diagramas": [
+  {
+   "id": "L",
+   "prefixo": "lx",
+   "largura": 995,
+   "faixa_raia": 30,
+   "raias": [
+    [
+     "hv",
+     "Você",
+     92,
+     {
+      "grupo": "HOJE",
+      "cheia": true
+     }
+    ],
+    [
+     "hi",
+     "A IA",
+     50,
+     {
+      "grupo": "HOJE"
+     }
+    ],
+    [
+     "dv",
+     "Você",
+     92,
+     {
+      "grupo": "COM A IA · hipótese",
+      "cheia": true
+     }
+    ],
+    [
+     "di",
+     "A IA",
+     100,
+     {
+      "grupo": "COM A IA · hipótese"
+     }
+    ]
+   ],
+   "nos": [
+    {
+     "id": "h_ini",
+     "raia": "hv",
+     "tipo": "inicio",
+     "x": 124,
+     "rotulo": "chega um pedido\nno WhatsApp",
+     "rot_lado": "b"
+    },
+    {
+     "id": "h_ler",
+     "raia": "hv",
+     "x": 210,
+     "w": 122,
+     "titulo": "Ler a mensagem"
+    },
+    {
+     "id": "h_plan",
+     "raia": "hv",
+     "x": 362,
+     "w": 143,
+     "titulo": "Procurar o preço\nna planilha"
+    },
+    {
+     "id": "h_monta",
+     "raia": "hv",
+     "x": 535,
+     "w": 144,
+     "titulo": "Montar o orçamento"
+    },
+    {
+     "id": "h_manda",
+     "raia": "hv",
+     "x": 709,
+     "w": 130,
+     "titulo": "Mandar ao cliente"
+    },
+    {
+     "id": "h_fim",
+     "raia": "hv",
+     "tipo": "fim",
+     "x": 925,
+     "rotulo": "no dia seguinte",
+     "rot_lado": "b"
+    },
+    {
+     "id": "h_nada",
+     "raia": "hi",
+     "tipo": "nota",
+     "x": 210,
+     "x2": 839,
+     "texto": "nada automatizado"
+    },
+    {
+     "id": "d_ini",
+     "raia": "dv",
+     "tipo": "inicio",
+     "x": 124,
+     "rotulo": "chega um pedido\nno WhatsApp",
+     "rot_lado": "b"
+    },
+    {
+     "id": "d_monta",
+     "raia": "di",
+     "x": 362,
+     "w": 143,
+     "titulo": "Ler o pedido e\nmontar o orçamento",
+     "sub": "quando chega mensagem"
+    },
+    {
+     "id": "d_aprov",
+     "raia": "dv",
+     "x": 535,
+     "w": 144,
+     "titulo": "Aprovar"
+    },
+    {
+     "id": "d_manda",
+     "raia": "di",
+     "x": 709,
+     "w": 130,
+     "titulo": "Mandar ao cliente",
+     "sub": "logo depois da tua letra"
+    },
+    {
+     "id": "d_fim",
+     "raia": "di",
+     "tipo": "fim",
+     "x": 925,
+     "rotulo": "na mesma hora",
+     "rot_lado": "b"
+    }
+   ],
+   "setas": [
+    {
+     "de": "h_ini",
+     "para": "h_ler"
+    },
+    {
+     "de": "h_ler",
+     "para": "h_plan"
+    },
+    {
+     "de": "h_plan",
+     "para": "h_monta"
+    },
+    {
+     "de": "h_monta",
+     "para": "h_manda"
+    },
+    {
+     "de": "h_manda",
+     "para": "h_fim"
+    },
+    {
+     "de": "d_ini",
+     "para": "d_monta",
+     "saida": "r",
+     "entrada": "t"
+    },
+    {
+     "de": "d_monta",
+     "para": "d_aprov",
+     "saida": "r",
+     "entrada": "b"
+    },
+    {
+     "de": "d_aprov",
+     "para": "d_manda",
+     "saida": "r",
+     "entrada": "t"
+    },
+    {
+     "de": "d_manda",
+     "para": "d_fim"
+    }
+   ]
+  }
+ ],
+ "pontos": [
+  {
+   "n": 1,
+   "mapa": "L",
+   "no": "d_monta",
+   "nome": "Ler o pedido e montar o orçamento",
+   "estado": "ponto"
+  },
+  {
+   "n": 2,
+   "mapa": "L",
+   "no": "d_manda",
+   "nome": "Mandar ao cliente",
+   "estado": "ponto"
+  }
+ ],
+ "paginas": [
+  {
+   "tipo": "mapa",
+   "diagrama": "L",
+   "rotulo": "um orçamento",
+   "titulo": "Um orçamento:",
+   "destaque": "de 4 passos teus para 1",
+   "sub": "Em cima, hoje: o que você contou. Embaixo, o mesmo pedido com a IA trabalhando: hipótese nossa, ainda não roda. Compara a linha “Você” nas duas."
+  },
+  {
+   "tipo": "texto",
+   "rotulo": "os dois pontos",
+   "titulo": "Dois pontos em que a IA entra.",
+   "destaque": "Qual primeiro?",
+   "sub": "Uma linha por ponto. O número é o mesmo do desenho.",
+   "blocos": [
+    {
+     "tabela": {
+      "colunas": [
+       [
+        "Nº",
+        "6%"
+       ],
+       [
+        "O que passa a acontecer",
+        "54%"
+       ],
+       [
+        "De onde veio: o que você disse",
+        ""
+       ]
+      ],
+      "linhas": [
+       [
+        "{ponto:1}",
+        "Chega o pedido e a IA monta o orçamento com o preço da tabela.",
+        "<em>(a fala do dono, da transcrição, palavra por palavra)</em>"
+       ],
+       [
+        "{ponto:2}",
+        "Com a tua aprovação, o orçamento sai para o cliente na mesma hora.",
+        "<em>(idem)</em>"
+       ]
+      ]
+     }
+    },
+    {
+     "nota": "Amostra do modo leitor do modelo 13: hoje e depois no mesmo desenho, duas raias por cena, caixa cheia para quem é gente, a diferença no título contada do desenho, nenhuma legenda."
+    },
+    {
+     "destaque": {
+      "lead": "Me responde com 1 ou 2.",
+      "texto": "É o primeiro que nós ligamos."
+     }
+    }
+   ]
+  }
+ ]
+}

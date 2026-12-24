@@ -1,0 +1,84 @@
+{
+ "caixa-dre-390-claro": {
+  "formatos": {
+   "com centavos": "9→5",
+   "sem centavos": "16→20"
+  }
+ },
+ "caixa-dre-390-escuro": {
+  "formatos": {
+   "com centavos": "9→5",
+   "sem centavos": "16→20"
+  }
+ },
+ "caixa-fluxo-390-claro": {
+  "altura": "1735 → 1710",
+  "formatos": {
+   "com centavos": "5→3",
+   "sem centavos": "36→38"
+  }
+ },
+ "caixa-fluxo-390-escuro": {
+  "altura": "1735 → 1710",
+  "formatos": {
+   "com centavos": "5→3",
+   "sem centavos": "36→38"
+  }
+ },
+ "caixa-visao-erro-390-escuro": {
+  "altura": "1713 → 1570"
+ },
+ "proj-comercial-1440-claro": {
+  "estouro": {
+   "pagina": "0→0",
+   "cortados_sai": [
+    "div#sis-etapa-18.sis-col passa da tela: direita 1533"
+   ],
+   "cortados_entra": [
+    "div#sis-etapa-12.sis-col passa da tela: direita 1533"
+   ]
+  }
+ },
+ "proj-onboarding-390-claro": {
+  "altura": "2128 → 2296",
+  "alvos": {
+   "sai": [
+    "Kickoff: feito. Abrir o porquê (li.feito) 324×26",
+    "Passagem interna: feito. Abrir o (li.feito) 324×26",
+    "Plano de 30 dias: feito. Abrir o (li.feito) 324×26",
+    "Primeiro valor: vence em undefin (li.proximo.perto) 324×26",
+    "Vitória de 30 dias: até 20/11. A (li) 324×26",
+    "Revisão: até 26/11. Abrir o porq (li) 324×26"
+   ],
+   "entra": [
+    "Kickoff: feito. Abrir o porquê (li.feito) 324×40",
+    "Passagem interna: feito. Abrir o (li.feito) 324×40",
+    "Plano de 30 dias: feito. Abrir o (li.feito) 324×40",
+    "Primeiro valor: vence em undefin (li.proximo.perto) 324×40",
+    "Vitória de 30 dias: até 20/11. A (li) 324×40",
+    "Revisão: até 26/11. Abrir o porq (li) 324×40"
+   ]
+  }
+ },
+ "proj-onboarding-390-escuro": {
+  "altura": "2128 → 2296",
+  "alvos": {
+   "sai": [
+    "Kickoff: feito. Abrir o porquê (li.feito) 324×26",
+    "Passagem interna: feito. Abrir o (li.feito) 324×26",
+    "Plano de 30 dias: feito. Abrir o (li.feito) 324×26",
+    "Primeiro valor: vence em undefin (li.proximo.perto) 324×26",
+    "Vitória de 30 dias: até 20/11. A (li) 324×26",
+    "Revisão: até 26/11. Abrir o porq (li) 324×26"
+   ],
+   "entra": [
+    "Kickoff: feito. Abrir o porquê (li.feito) 324×40",
+    "Passagem interna: feito. Abrir o (li.feito) 324×40",
+    "Plano de 30 dias: feito. Abrir o (li.feito) 324×40",
+    "Primeiro valor: vence em undefin (li.proximo.perto) 324×40",
+    "Vitória de 30 dias: até 20/11. A (li) 324×40",
+    "Revisão: até 26/11. Abrir o porq (li) 324×40"
+   ]
+  }
+ }
+}

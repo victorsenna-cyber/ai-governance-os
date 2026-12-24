@@ -1,0 +1,2318 @@
+{
+ "caixa-dre-1440-claro": {
+  "tamanhos": {
+   "11": "63→64"
+  },
+  "pesos": {
+   "600": "22→23"
+  },
+  "familias": {
+   "Space Grotesk": "68→69"
+  },
+  "formatos": {
+   "com centavos": "22→26",
+   "porcentagem inteira": "4→3",
+   "sem centavos": "13→9"
+  }
+ },
+ "caixa-dre-1440-escuro": {
+  "tamanhos": {
+   "11": "63→64"
+  },
+  "pesos": {
+   "600": "22→23"
+  },
+  "familias": {
+   "Space Grotesk": "68→69"
+  },
+  "formatos": {
+   "com centavos": "22→26",
+   "porcentagem inteira": "4→3",
+   "sem centavos": "13→9"
+  }
+ },
+ "caixa-dre-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "1→0",
+   "11": "44→46"
+  },
+  "pesos": {
+   "600": "13→14"
+  },
+  "familias": {
+   "Space Grotesk": "41→42"
+  },
+  "formatos": {
+   "porcentagem inteira": "4→3"
+  }
+ },
+ "caixa-dre-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "1→0",
+   "11": "44→46"
+  },
+  "pesos": {
+   "600": "13→14"
+  },
+  "familias": {
+   "Space Grotesk": "41→42"
+  },
+  "formatos": {
+   "porcentagem inteira": "4→3"
+  }
+ },
+ "caixa-dre-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "caixa-dre-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "caixa-fluxo-1440-claro": {
+  "formatos": {
+   "com centavos": "11→13",
+   "sem centavos": "10→8"
+  }
+ },
+ "caixa-fluxo-1440-escuro": {
+  "formatos": {
+   "com centavos": "11→13",
+   "sem centavos": "10→8"
+  }
+ },
+ "caixa-fluxo-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "12→17"
+  },
+  "tamanhos": {
+   "10": "1→0",
+   "11": "67→68"
+  },
+  "formatos": {
+   "sem centavos · sinal -": "2→0",
+   "sem centavos · sinal −": "0→2"
+  }
+ },
+ "caixa-fluxo-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "12→17"
+  },
+  "tamanhos": {
+   "10": "1→0",
+   "11": "67→68"
+  },
+  "formatos": {
+   "sem centavos · sinal -": "2→0",
+   "sem centavos · sinal −": "0→2"
+  }
+ },
+ "caixa-fluxo-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "caixa-fluxo-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "caixa-lancamentos-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "1→0",
+   "11": "40→41"
+  }
+ },
+ "caixa-lancamentos-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "1→0",
+   "11": "40→41"
+  }
+ },
+ "caixa-lancamentos-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "caixa-lancamentos-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "caixa-pagar-1440-claro": {
+  "tamanhos": {
+   "11": "43→52"
+  },
+  "pesos": {
+   "400": "103→106",
+   "600": "20→26"
+  },
+  "familias": {
+   "Space Grotesk": "57→66"
+  },
+  "formatos": {
+   "com centavos": "26→24"
+  }
+ },
+ "caixa-pagar-1440-escuro": {
+  "tamanhos": {
+   "11": "43→52"
+  },
+  "pesos": {
+   "400": "103→106",
+   "600": "20→26"
+  },
+  "familias": {
+   "Space Grotesk": "57→66"
+  },
+  "formatos": {
+   "com centavos": "26→24"
+  }
+ },
+ "caixa-pagar-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "1→0",
+   "11": "39→44"
+  },
+  "pesos": {
+   "400": "76→79",
+   "600": "14→15"
+  },
+  "familias": {
+   "Space Grotesk": "31→35"
+  },
+  "formatos": {
+   "com centavos": "12→16",
+   "com centavos · sinal −": "6→0"
+  }
+ },
+ "caixa-pagar-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "1→0",
+   "11": "39→44"
+  },
+  "pesos": {
+   "400": "76→79",
+   "600": "14→15"
+  },
+  "familias": {
+   "Space Grotesk": "31→35"
+  },
+  "formatos": {
+   "com centavos": "12→16",
+   "com centavos · sinal −": "6→0"
+  }
+ },
+ "caixa-pagar-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "caixa-pagar-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "caixa-receber-1440-claro": {
+  "alvos": {
+   "sai": [
+    "Quando: ordenar, crescente (button) 120×32",
+    "De quem: ordenar, crescente (button) 154×32",
+    "O quê: ordenar, crescente (button) 278×32",
+    "Situação: ordenar, crescente (button) 175×32",
+    "Certeza: ordenar, crescente (button) 132×32",
+    "Valor: ordenar, crescente (button) 155×32"
+   ],
+   "entra": [
+    "Quando: ordenar, crescente (button) 122×32",
+    "De quem: ordenar, crescente (button) 156×32",
+    "O quê: ordenar, crescente (button) 281×32",
+    "Situação: ordenar, crescente (button) 177×32",
+    "Certeza: ordenar, crescente (button) 134×32",
+    "Valor: ordenar, crescente (button) 144×32"
+   ]
+  },
+  "tamanhos": {
+   "11": "37→40"
+  },
+  "pesos": {
+   "600": "19→22"
+  },
+  "familias": {
+   "Space Grotesk": "27→30"
+  }
+ },
+ "caixa-receber-1440-escuro": {
+  "alvos": {
+   "sai": [
+    "Quando: ordenar, crescente (button) 120×32",
+    "De quem: ordenar, crescente (button) 154×32",
+    "O quê: ordenar, crescente (button) 278×32",
+    "Situação: ordenar, crescente (button) 175×32",
+    "Certeza: ordenar, crescente (button) 132×32",
+    "Valor: ordenar, crescente (button) 155×32"
+   ],
+   "entra": [
+    "Quando: ordenar, crescente (button) 122×32",
+    "De quem: ordenar, crescente (button) 156×32",
+    "O quê: ordenar, crescente (button) 281×32",
+    "Situação: ordenar, crescente (button) 177×32",
+    "Certeza: ordenar, crescente (button) 134×32",
+    "Valor: ordenar, crescente (button) 144×32"
+   ]
+  },
+  "tamanhos": {
+   "11": "37→40"
+  },
+  "pesos": {
+   "600": "19→22"
+  },
+  "familias": {
+   "Space Grotesk": "27→30"
+  }
+ },
+ "caixa-receber-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "1→0",
+   "11": "31→32"
+  }
+ },
+ "caixa-receber-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "1→0",
+   "11": "31→32"
+  }
+ },
+ "caixa-receber-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "caixa-receber-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "caixa-visao-1440-claro": {
+  "tamanhos": {
+   "11": "110→122"
+  },
+  "pesos": {
+   "400": "167→172",
+   "600": "29→36"
+  },
+  "familias": {
+   "Space Grotesk": "95→107"
+  },
+  "formatos": {
+   "com centavos": "11→4",
+   "porcentagem inteira": "2→0",
+   "sem centavos": "32→34"
+  }
+ },
+ "caixa-visao-1440-escuro": {
+  "tamanhos": {
+   "11": "110→122"
+  },
+  "pesos": {
+   "400": "167→172",
+   "600": "29→36"
+  },
+  "familias": {
+   "Space Grotesk": "95→107"
+  },
+  "formatos": {
+   "com centavos": "11→4",
+   "porcentagem inteira": "2→0",
+   "sem centavos": "32→34"
+  }
+ },
+ "caixa-visao-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "11→16"
+  },
+  "tamanhos": {
+   "10": "1→0",
+   "11": "81→94"
+  },
+  "pesos": {
+   "400": "141→146",
+   "600": "29→36"
+  },
+  "familias": {
+   "Space Grotesk": "79→91"
+  },
+  "formatos": {
+   "com centavos": "11→4",
+   "porcentagem inteira": "2→0",
+   "sem centavos": "28→30"
+  }
+ },
+ "caixa-visao-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "11→16"
+  },
+  "tamanhos": {
+   "10": "1→0",
+   "11": "81→94"
+  },
+  "pesos": {
+   "400": "141→146",
+   "600": "29→36"
+  },
+  "familias": {
+   "Space Grotesk": "79→91"
+  },
+  "formatos": {
+   "com centavos": "11→4",
+   "porcentagem inteira": "2→0",
+   "sem centavos": "28→30"
+  }
+ },
+ "caixa-visao-erro-390-escuro": {
+  "altura": "1575 → 1570",
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "caixa-visao-vazio-390-escuro": {
+  "altura": "1719 → 1722",
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "porta-caixa-1440-claro": {
+  "tamanhos": {
+   "18": "1→0",
+   "20": "0→1"
+  }
+ },
+ "porta-caixa-1440-escuro": {
+  "tamanhos": {
+   "18": "1→0",
+   "20": "0→1"
+  }
+ },
+ "porta-caixa-390-claro": {
+  "tamanhos": {
+   "18": "1→0",
+   "20": "0→1"
+  }
+ },
+ "porta-caixa-390-escuro": {
+  "tamanhos": {
+   "18": "1→0",
+   "20": "0→1"
+  }
+ },
+ "porta-projetos-1440-claro": {
+  "tamanhos": {
+   "18": "1→0",
+   "20": "0→1"
+  }
+ },
+ "porta-projetos-1440-escuro": {
+  "tamanhos": {
+   "18": "1→0",
+   "20": "0→1"
+  }
+ },
+ "porta-projetos-390-claro": {
+  "tamanhos": {
+   "18": "1→0",
+   "20": "0→1"
+  }
+ },
+ "porta-projetos-390-escuro": {
+  "tamanhos": {
+   "18": "1→0",
+   "20": "0→1"
+  }
+ },
+ "proj-agenda-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "13→18"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "47→49"
+  }
+ },
+ "proj-agenda-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "13→18"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "47→49"
+  }
+ },
+ "proj-agenda-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-agenda-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "13→18"
+  }
+ },
+ "proj-comercial-1440-claro": {
+  "alvos": {
+   "sai": [
+    "Ligar o follow-up (button.sis-btn.primario) 135×34"
+   ],
+   "entra": [
+    "Ligar o follow-up (button.sis-btn.secundario) 135×34"
+   ]
+  },
+  "tamanhos": {
+   "11": "146→154"
+  },
+  "pesos": {
+   "400": "206→208",
+   "600": "74→80"
+  },
+  "familias": {
+   "Space Grotesk": "38→46"
+  },
+  "formatos": {
+   "sem centavos": "22→21"
+  },
+  "primarios": "['Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Imobiliária Porto Seguro do Lar Ltda.sis-card.pj-cartao.pj-ficha)', 'Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Auto Escola Via Livre.sis-card.pj-cartao.pj-ficha)', 'Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Lava-Rápido Brilho Total.sis-card.pj-cartao.pj-ficha)', 'Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Studio Ana Lima Fotografia.sis-card.pj-cartao.pj-ficha)'] → []",
+  "estouro": {
+   "pagina": "0→0",
+   "cortados_sai": [
+    "div#sis-etapa-18.sis-col passa da tela: direita 1533"
+   ],
+   "cortados_entra": [
+    "div#sis-etapa-12.sis-col passa da tela: direita 1533"
+   ]
+  }
+ },
+ "proj-comercial-1440-escuro": {
+  "alvos": {
+   "sai": [
+    "Ligar o follow-up (button.sis-btn.primario) 135×34"
+   ],
+   "entra": [
+    "Ligar o follow-up (button.sis-btn.secundario) 135×34"
+   ]
+  },
+  "tamanhos": {
+   "11": "146→154"
+  },
+  "pesos": {
+   "400": "206→208",
+   "600": "74→80"
+  },
+  "familias": {
+   "Space Grotesk": "38→46"
+  },
+  "formatos": {
+   "sem centavos": "22→21"
+  },
+  "primarios": "['Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Imobiliária Porto Seguro do Lar Ltda.sis-card.pj-cartao.pj-ficha)', 'Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Auto Escola Via Livre.sis-card.pj-cartao.pj-ficha)', 'Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Lava-Rápido Brilho Total.sis-card.pj-cartao.pj-ficha)', 'Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Studio Ana Lima Fotografia.sis-card.pj-cartao.pj-ficha)'] → []"
+ },
+ "proj-comercial-390-claro": {
+  "altura": "8993 → 8996",
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33",
+    "Ligar o follow-up (button.sis-btn.primario) 302×40"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40",
+    "Ligar o follow-up (button.sis-btn.secundario) 302×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "21→26"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "125→131"
+  },
+  "pesos": {
+   "400": "198→200",
+   "600": "66→68"
+  },
+  "familias": {
+   "Space Grotesk": "38→42"
+  },
+  "formatos": {
+   "sem centavos": "16→15"
+  },
+  "primarios": "['Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Imobiliária Porto Seguro do Lar Ltda.sis-card.pj-cartao.pj-ficha)', 'Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Auto Escola Via Livre.sis-card.pj-cartao.pj-ficha)', 'Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Lava-Rápido Brilho Total.sis-card.pj-cartao.pj-ficha)', 'Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Studio Ana Lima Fotografia.sis-card.pj-cartao.pj-ficha)'] → []"
+ },
+ "proj-comercial-390-escuro": {
+  "altura": "8993 → 8996",
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33",
+    "Ligar o follow-up (button.sis-btn.primario) 302×40"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40",
+    "Ligar o follow-up (button.sis-btn.secundario) 302×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "21→26"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "125→131"
+  },
+  "pesos": {
+   "400": "198→200",
+   "600": "66→68"
+  },
+  "familias": {
+   "Space Grotesk": "38→42"
+  },
+  "formatos": {
+   "sem centavos": "16→15"
+  },
+  "primarios": "['Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Imobiliária Porto Seguro do Lar Ltda.sis-card.pj-cartao.pj-ficha)', 'Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Auto Escola Via Livre.sis-card.pj-cartao.pj-ficha)', 'Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Lava-Rápido Brilho Total.sis-card.pj-cartao.pj-ficha)', 'Ligar o follow-up (button.sis-btn.primario · dentro de article#com-Studio Ana Lima Fotografia.sis-card.pj-cartao.pj-ficha)'] → []"
+ },
+ "proj-comercial-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-comercial-vazio-390-escuro": {
+  "altura": "1200 → 1203",
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "proj-comvoce-1440-claro": {
+  "tamanhos": {
+   "21": "3→0",
+   "22": "0→3"
+  }
+ },
+ "proj-comvoce-1440-escuro": {
+  "tamanhos": {
+   "21": "3→0",
+   "22": "0→3"
+  }
+ },
+ "proj-comvoce-390-claro": {
+  "altura": "3110 → 3115",
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "65→67",
+   "21": "3→0",
+   "22": "0→3"
+  }
+ },
+ "proj-comvoce-390-escuro": {
+  "altura": "3110 → 3115",
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "65→67",
+   "21": "3→0",
+   "22": "0→3"
+  }
+ },
+ "proj-comvoce-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-comvoce-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-decisoes-1440-claro": {
+  "altura": "1920 → 1927",
+  "tamanhos": {
+   "10": "9→0",
+   "11": "44→59",
+   "18": "3→0",
+   "20": "0→3"
+  },
+  "pesos": {
+   "600": "56→62"
+  },
+  "familias": {
+   "Space Grotesk": "34→40"
+  }
+ },
+ "proj-decisoes-1440-escuro": {
+  "altura": "1920 → 1927",
+  "tamanhos": {
+   "10": "9→0",
+   "11": "44→59",
+   "18": "3→0",
+   "20": "0→3"
+  },
+  "pesos": {
+   "600": "56→62"
+  },
+  "familias": {
+   "Space Grotesk": "34→40"
+  }
+ },
+ "proj-decisoes-390-claro": {
+  "altura": "2636 → 2609",
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "45→53",
+   "16": "5→8",
+   "17": "3→0"
+  },
+  "pesos": {
+   "600": "48→54"
+  },
+  "familias": {
+   "Space Grotesk": "24→30"
+  }
+ },
+ "proj-decisoes-390-escuro": {
+  "altura": "2636 → 2609",
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "45→53",
+   "16": "5→8",
+   "17": "3→0"
+  },
+  "pesos": {
+   "600": "48→54"
+  },
+  "familias": {
+   "Space Grotesk": "24→30"
+  }
+ },
+ "proj-decisoes-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-decisoes-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "proj-despachante-1440-escuro": {
+  "reprovaContraste": "1 → 0"
+ },
+ "proj-despachante-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação (button.grupo) 255×33",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "257→259"
+  }
+ },
+ "proj-despachante-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação (button.grupo) 255×33",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "257→259"
+  },
+  "reprovaContraste": "1 → 0"
+ },
+ "proj-despachante-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-despachante-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "proj-entregaveis-1440-claro": {
+  "alvos": {
+   "sai": [
+    "Selecionar Plano de 30 dias (input.ent-sel) 16×16",
+    "Selecionar Relatório mensal de n (input.ent-sel) 16×16"
+   ],
+   "entra": []
+  },
+  "tamanhos": {
+   "19": "2→0",
+   "20": "0→2"
+  }
+ },
+ "proj-entregaveis-1440-escuro": {
+  "alvos": {
+   "sai": [
+    "Selecionar Plano de 30 dias (input.ent-sel) 16×16",
+    "Selecionar Relatório mensal de n (input.ent-sel) 16×16"
+   ],
+   "entra": []
+  },
+  "tamanhos": {
+   "19": "2→0",
+   "20": "0→2"
+  }
+ },
+ "proj-entregaveis-390-claro": {
+  "altura": "1314 → 1317",
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33",
+    "Selecionar Plano de 30 dias (input.ent-sel) 22×22",
+    "Selecionar Relatório mensal de n (input.ent-sel) 22×22"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "14→19"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "56→58",
+   "19": "2→0",
+   "20": "0→2"
+  }
+ },
+ "proj-entregaveis-390-escuro": {
+  "altura": "1314 → 1317",
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33",
+    "Selecionar Plano de 30 dias (input.ent-sel) 22×22",
+    "Selecionar Relatório mensal de n (input.ent-sel) 22×22"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "14→19"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "56→58",
+   "19": "2→0",
+   "20": "0→2"
+  }
+ },
+ "proj-entregaveis-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-entregaveis-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "proj-gasto-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação (button.grupo) 255×33",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "114→116"
+  }
+ },
+ "proj-gasto-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação (button.grupo) 255×33",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "114→116"
+  }
+ },
+ "proj-gasto-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-gasto-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "proj-leads-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "58→60"
+  }
+ },
+ "proj-leads-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "58→60"
+  }
+ },
+ "proj-leads-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-leads-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "proj-mensagens-1440-claro": {
+  "tamanhos": {
+   "11": "36→42"
+  },
+  "pesos": {
+   "600": "28→34"
+  },
+  "familias": {
+   "Space Grotesk": "16→22"
+  },
+  "foco": "{\"sem\": [\"da Continuumo seu (select.msg-num)\", \"da Continuumo seu (select.msg-num)\", \"da Continuumo seu (select.msg-num) → {\"sem\": [], \"com\": [\"Pular para o conteúdo (a.sis-pular) · solid 2px rgb(22, 22, 22)\", \"Recolher a barra lateral (button"
+ },
+ "proj-mensagens-1440-escuro": {
+  "tamanhos": {
+   "11": "36→42"
+  },
+  "pesos": {
+   "600": "28→34"
+  },
+  "familias": {
+   "Space Grotesk": "16→22"
+  },
+  "foco": "{\"sem\": [\"da Continuumo seu (select.msg-num)\", \"da Continuumo seu (select.msg-num)\", \"da Continuumo seu (select.msg-num) → {\"sem\": [], \"com\": [\"Pular para o conteúdo (a.sis-pular) · solid 2px rgb(244, 244, 242)\", \"Recolher a barra lateral (but"
+ },
+ "proj-mensagens-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "37→45"
+  },
+  "pesos": {
+   "600": "29→35"
+  },
+  "familias": {
+   "Space Grotesk": "15→21"
+  }
+ },
+ "proj-mensagens-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "37→45"
+  },
+  "pesos": {
+   "600": "29→35"
+  },
+  "familias": {
+   "Space Grotesk": "15→21"
+  }
+ },
+ "proj-mensagens-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-mensagens-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "proj-onboarding-1440-claro": {
+  "tamanhos": {
+   "11": "68→70"
+  },
+  "pesos": {
+   "600": "46→48"
+  },
+  "familias": {
+   "Space Grotesk": "46→48"
+  }
+ },
+ "proj-onboarding-1440-escuro": {
+  "tamanhos": {
+   "11": "68→70"
+  },
+  "pesos": {
+   "600": "46→48"
+  },
+  "familias": {
+   "Space Grotesk": "46→48"
+  }
+ },
+ "proj-onboarding-390-claro": {
+  "altura": "2128 → 2296",
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33",
+    "Kickoff: feito. Abrir o porquê (li.feito) 324×26",
+    "Passagem interna: feito. Abrir o (li.feito) 324×26",
+    "Plano de 30 dias: feito. Abrir o (li.feito) 324×26",
+    "Primeiro valor: vence em undefin (li.proximo.perto) 324×26",
+    "Vitória de 30 dias: até 20/11. A (li) 324×26",
+    "Revisão: até 26/11. Abrir o porq (li) 324×26"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40",
+    "Kickoff: feito. Abrir o porquê (li.feito) 324×40",
+    "Passagem interna: feito. Abrir o (li.feito) 324×40",
+    "Plano de 30 dias: feito. Abrir o (li.feito) 324×40",
+    "Primeiro valor: vence em undefin (li.proximo.perto) 324×40",
+    "Vitória de 30 dias: até 20/11. A (li) 324×40",
+    "Revisão: até 26/11. Abrir o porq (li) 324×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "55→59"
+  },
+  "pesos": {
+   "600": "41→43"
+  },
+  "familias": {
+   "Space Grotesk": "44→46"
+  }
+ },
+ "proj-onboarding-390-escuro": {
+  "altura": "2128 → 2296",
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33",
+    "Kickoff: feito. Abrir o porquê (li.feito) 324×26",
+    "Passagem interna: feito. Abrir o (li.feito) 324×26",
+    "Plano de 30 dias: feito. Abrir o (li.feito) 324×26",
+    "Primeiro valor: vence em undefin (li.proximo.perto) 324×26",
+    "Vitória de 30 dias: até 20/11. A (li) 324×26",
+    "Revisão: até 26/11. Abrir o porq (li) 324×26"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40",
+    "Kickoff: feito. Abrir o porquê (li.feito) 324×40",
+    "Passagem interna: feito. Abrir o (li.feito) 324×40",
+    "Plano de 30 dias: feito. Abrir o (li.feito) 324×40",
+    "Primeiro valor: vence em undefin (li.proximo.perto) 324×40",
+    "Vitória de 30 dias: até 20/11. A (li) 324×40",
+    "Revisão: até 26/11. Abrir o porq (li) 324×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "55→59"
+  },
+  "pesos": {
+   "600": "41→43"
+  },
+  "familias": {
+   "Space Grotesk": "44→46"
+  }
+ },
+ "proj-onboarding-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-onboarding-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "proj-operacao-1440-claro": {
+  "altura": "2090 → 2096",
+  "tamanhos": {
+   "11": "77→89"
+  },
+  "pesos": {
+   "400": "114→124",
+   "600": "66→68"
+  },
+  "familias": {
+   "Space Grotesk": "55→67"
+  },
+  "formatos": {
+   "sem centavos · sinal -": "2→0",
+   "sem centavos · sinal −": "0→2"
+  },
+  "reprovaContraste": "0 → 4"
+ },
+ "proj-operacao-1440-escuro": {
+  "altura": "2090 → 2096",
+  "tamanhos": {
+   "11": "77→89"
+  },
+  "pesos": {
+   "400": "114→124",
+   "600": "66→68"
+  },
+  "familias": {
+   "Space Grotesk": "55→67"
+  },
+  "formatos": {
+   "sem centavos · sinal -": "2→0",
+   "sem centavos · sinal −": "0→2"
+  }
+ },
+ "proj-operacao-390-claro": {
+  "altura": "3402 → 3411",
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "48→53"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "78→92"
+  },
+  "pesos": {
+   "400": "115→125",
+   "600": "67→69"
+  },
+  "familias": {
+   "Space Grotesk": "54→66"
+  },
+  "formatos": {
+   "sem centavos · sinal -": "2→0",
+   "sem centavos · sinal −": "0→2"
+  },
+  "estouro": {
+   "pagina": "0→0",
+   "cortados_sai": [],
+   "cortados_entra": [
+    "span.n passa da tela: direita 419"
+   ]
+  }
+ },
+ "proj-operacao-390-escuro": {
+  "altura": "3402 → 3411",
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "48→53"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "78→92"
+  },
+  "pesos": {
+   "400": "115→125",
+   "600": "67→69"
+  },
+  "familias": {
+   "Space Grotesk": "54→66"
+  },
+  "formatos": {
+   "sem centavos · sinal -": "2→0",
+   "sem centavos · sinal −": "0→2"
+  },
+  "estouro": {
+   "pagina": "0→0",
+   "cortados_sai": [],
+   "cortados_entra": [
+    "span.n passa da tela: direita 419"
+   ]
+  }
+ },
+ "proj-operacao-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-operacao-vazio-390-escuro": {
+  "altura": "2274 → 2277",
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "48→53"
+  }
+ },
+ "proj-prazos-1440-claro": {
+  "tamanhos": {
+   "11": "172→173"
+  },
+  "pesos": {
+   "600": "114→115"
+  },
+  "familias": {
+   "Space Grotesk": "105→106"
+  },
+  "formatos": {
+   "sem centavos · sinal -": "1→0",
+   "sem centavos · sinal −": "0→1"
+  }
+ },
+ "proj-prazos-1440-escuro": {
+  "tamanhos": {
+   "11": "172→173"
+  },
+  "pesos": {
+   "600": "114→115"
+  },
+  "familias": {
+   "Space Grotesk": "105→106"
+  },
+  "formatos": {
+   "sem centavos · sinal -": "1→0",
+   "sem centavos · sinal −": "0→1"
+  },
+  "reprovaContraste": "1 → 0"
+ },
+ "proj-prazos-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "127→132"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "173→176"
+  },
+  "pesos": {
+   "600": "115→116"
+  },
+  "familias": {
+   "Space Grotesk": "104→105"
+  },
+  "formatos": {
+   "sem centavos · sinal -": "1→0",
+   "sem centavos · sinal −": "0→1"
+  }
+ },
+ "proj-prazos-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "127→132"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "173→176"
+  },
+  "pesos": {
+   "600": "115→116"
+  },
+  "familias": {
+   "Space Grotesk": "104→105"
+  },
+  "formatos": {
+   "sem centavos · sinal -": "1→0",
+   "sem centavos · sinal −": "0→1"
+  },
+  "reprovaContraste": "2 → 1"
+ },
+ "proj-prazos-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-prazos-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "62→67"
+  }
+ },
+ "proj-projetos-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "42→47"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "208→210"
+  }
+ },
+ "proj-projetos-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "42→47"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "208→210"
+  }
+ },
+ "proj-projetos-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-projetos-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "proj-seguranca-1440-claro": {
+  "tamanhos": {
+   "11": "100→102"
+  },
+  "pesos": {
+   "600": "75→77"
+  },
+  "familias": {
+   "Space Grotesk": "29→31"
+  }
+ },
+ "proj-seguranca-1440-escuro": {
+  "tamanhos": {
+   "11": "100→102"
+  },
+  "pesos": {
+   "600": "75→77"
+  },
+  "familias": {
+   "Space Grotesk": "29→31"
+  }
+ },
+ "proj-seguranca-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação (button.grupo) 255×33",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "101→105"
+  },
+  "pesos": {
+   "600": "76→78"
+  },
+  "familias": {
+   "Space Grotesk": "28→30"
+  }
+ },
+ "proj-seguranca-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação (button.grupo) 255×33",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "101→105"
+  },
+  "pesos": {
+   "600": "76→78"
+  },
+  "familias": {
+   "Space Grotesk": "28→30"
+  }
+ },
+ "proj-seguranca-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-seguranca-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "proj-trafego-1440-claro": {
+  "altura": "1444 → 1442",
+  "tamanhos": {
+   "11": "75→76"
+  },
+  "pesos": {
+   "400": "135→136"
+  },
+  "familias": {
+   "Space Grotesk": "101→102"
+  }
+ },
+ "proj-trafego-1440-escuro": {
+  "altura": "1444 → 1442",
+  "tamanhos": {
+   "11": "75→76"
+  },
+  "pesos": {
+   "400": "135→136"
+  },
+  "familias": {
+   "Space Grotesk": "101→102"
+  }
+ },
+ "proj-trafego-390-claro": {
+  "altura": "3139 → 3137",
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "49→52"
+  },
+  "pesos": {
+   "400": "200→201"
+  },
+  "familias": {
+   "Space Grotesk": "97→98"
+  }
+ },
+ "proj-trafego-390-escuro": {
+  "altura": "3139 → 3137",
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "6→11"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "49→52"
+  },
+  "pesos": {
+   "400": "200→201"
+  },
+  "familias": {
+   "Space Grotesk": "97→98"
+  }
+ },
+ "proj-trafego-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-trafego-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "6→11"
+  }
+ },
+ "proj-whatsapp-1440-claro": {
+  "emoji": "['🔒'] → []"
+ },
+ "proj-whatsapp-1440-escuro": {
+  "emoji": "['🔒'] → []"
+ },
+ "proj-whatsapp-390-claro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "7→12"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "19→21"
+  },
+  "emoji": "['🔒'] → []"
+ },
+ "proj-whatsapp-390-escuro": {
+  "alvos": {
+   "sai": [
+    "Visão (button.grupo) 255×23",
+    "Agir (button.grupo) 255×33",
+    "Clientes e vendas (button.grupo) 255×33",
+    "Automação, 3 pendentes (button.grupo) 255×38",
+    "Caixa (button.grupo) 255×33"
+   ],
+   "entra": [
+    "Visão (button.grupo) 255×40",
+    "Agir (button.grupo) 255×40",
+    "Clientes e vendas (button.grupo) 255×40",
+    "Automação, 3 pendentes (button.grupo) 255×40",
+    "Caixa (button.grupo) 255×40"
+   ]
+  },
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "3→0",
+   "outro botão 38": "1→0",
+   "outro botão 40": "7→12"
+  },
+  "tamanhos": {
+   "10": "2→0",
+   "11": "19→21"
+  },
+  "emoji": "['🔒'] → []"
+ },
+ "proj-whatsapp-erro-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ },
+ "proj-whatsapp-vazio-390-escuro": {
+  "controles": {
+   "outro botão 23": "1→0",
+   "outro botão 33": "4→0",
+   "outro botão 40": "7→12"
+  }
+ }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Continuum</title>
+  <rect width="100" height="100" rx="23.61" fill="#0F1013"/>
+  <g transform="translate(6 6) scale(0.88)">
+  <path d="M28.09 46.47 L18.31 52.11 A10 10 0 0 0 13.31 60.77 L13.31 65.41 A10 10 0 0 0 18.31 74.07 L22.33 76.38 A10 10 0 0 0 32.33 76.38 L45 69.07 A10 10 0 0 0 50 60.41 L50 39.59 A10 10 0 0 1 55 30.93 L67.67 23.62 A10 10 0 0 1 77.67 23.62 L81.69 25.93 A10 10 0 0 1 86.69 34.59 L86.69 39.23 A10 10 0 0 1 81.69 47.89 L71.91 53.53" fill="none" stroke="#ECE9E2" stroke-width="13.82" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

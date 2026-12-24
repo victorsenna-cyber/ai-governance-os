@@ -1,0 +1,186 @@
+{
+ "caixa-visao": {
+  "cartoes": 4,
+  "cortes": [
+   {
+    "classe": "sis-card sis-kpi k is-bad",
+    "el": "span.",
+    "texto": "Vencido, com multa e juros",
+    "larg": 109
+   }
+  ],
+  "desalinhoMax": 20
+ },
+ "caixa-dre": {
+  "cartoes": 0,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "caixa-fluxo": {
+  "cartoes": 0,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "caixa-pagar": {
+  "cartoes": 3,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "caixa-receber": {
+  "cartoes": 2,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "caixa-lancamentos": {
+  "cartoes": 0,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "proj-operacao": {
+  "cartoes": 11,
+  "cortes": [
+   {
+    "classe": "sis-card sis-kpi k",
+    "el": "small.",
+    "texto": "valor pesado pela chance de fechar · 7 no funil · 1 sem valor",
+    "larg": 145
+   },
+   {
+    "classe": "sis-card sis-kpi k is-warn",
+    "el": "small.",
+    "texto": "meta: 70 ou mais · base: 4 contas",
+    "larg": 128
+   },
+   {
+    "classe": "sis-card sis-kpi k",
+    "el": "span.",
+    "texto": "Tempo até o primeiro resultado",
+    "larg": 92
+   },
+   {
+    "classe": "sis-card sis-kpi k",
+    "el": "small.",
+    "texto": "meta: menos de 30 dias · base: 2 contas",
+    "larg": 128
+   },
+   {
+    "classe": "sis-card sis-kpi k",
+    "el": "span.",
+    "texto": "Contas com primeiro resultado",
+    "larg": 92
+   },
+   {
+    "classe": "sis-card sis-kpi k",
+    "el": "small.",
+    "texto": "de 3 contas com mais de 30 dias · base: 3 contas",
+    "larg": 128
+   },
+   {
+    "classe": "sis-card sis-kpi sis-fonte",
+    "el": "span.sis-fonte-nome",
+    "texto": "Associação dos Produtores de Café Especial do Vale Rio Claro",
+    "larg": 152
+   }
+  ],
+  "desalinhoMax": 40
+ },
+ "proj-comvoce": {
+  "cartoes": 1,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "proj-decisoes": {
+  "cartoes": 0,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "proj-mensagens": {
+  "cartoes": 0,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "proj-prazos": {
+  "cartoes": 0,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "proj-agenda": {
+  "cartoes": 8,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "proj-whatsapp": {
+  "cartoes": 0,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "proj-projetos": {
+  "cartoes": 0,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "proj-onboarding": {
+  "cartoes": 2,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "proj-entregaveis": {
+  "cartoes": 0,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "proj-comercial": {
+  "cartoes": 6,
+  "cortes": [
+   {
+    "classe": "sis-card sis-kpi k",
+    "el": "span.",
+    "texto": "Prospects sem ficha",
+    "larg": 109
+   }
+  ],
+  "desalinhoMax": 0
+ },
+ "proj-leads": {
+  "cartoes": 5,
+  "cortes": [
+   {
+    "classe": "sis-kcard lead-k",
+    "el": "small.lead-camp",
+    "texto": "WhatsApp · captação nov · C02 · a IA não conhece a empresa",
+    "larg": 290
+   }
+  ],
+  "desalinhoMax": null
+ },
+ "proj-trafego": {
+  "cartoes": 11,
+  "cortes": [],
+  "desalinhoMax": 32
+ },
+ "proj-despachante": {
+  "cartoes": 0,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "proj-gasto": {
+  "cartoes": 0,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "proj-seguranca": {
+  "cartoes": 0,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "porta-caixa": {
+  "cartoes": 0,
+  "cortes": [],
+  "desalinhoMax": null
+ },
+ "porta-projetos": {
+  "cartoes": 0,
+  "cortes": [],
+  "desalinhoMax": null
+ }
+}

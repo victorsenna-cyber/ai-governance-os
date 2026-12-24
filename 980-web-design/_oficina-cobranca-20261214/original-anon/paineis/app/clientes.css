@@ -1,0 +1,64 @@
+/* Área Clientes (28/11/2026, mapa de clientes · 0014). Arquivo próprio, carregado pelo clientes.js: não toca o pagina.css.
+   Só tokens de design/. Bolha e pino são caminhos SVG do Leaflet; a cor vem daqui (o CSS vence o atributo do SVG). */
+.clientes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-5); align-items: start; min-width: 0; }
+.clientes > * { min-width: 0; }
+.clientes__mapa-bloco, .clientes__lista, .clientes__ficha { display: grid; gap: var(--e-3); align-content: start; }
+.clientes__mapa { height: 360px; border: 1px solid var(--borda-sutil); border-radius: var(--raio-g); overflow: hidden;
+  background: var(--sup-elevada-2); box-shadow: var(--sombra-1); }
+.clientes__mapa--marcando, .clientes__mapa--marcando .leaflet-interactive { cursor: crosshair; }
+.clientes__marcar { margin: 0; font-weight: var(--peso-forte); color: var(--sinal-info); }
+.clientes__resumo { margin: 0; }
+.clientes__nao-reconhecidas summary { cursor: pointer; color: var(--txt-medio); font-size: var(--txt-corpo-p); min-height: var(--alvo-min); display: flex; align-items: center; }
+.clientes__nao-reconhecidas p { margin: 0 0 var(--e-2); }
+.clientes__fora { margin: 0; padding-left: var(--e-5); columns: 2 12rem; font-size: var(--txt-corpo-p); color: var(--txt-medio); overflow-wrap: anywhere; }
+
+.clientes-bolha { fill: var(--cor-marca); fill-opacity: .28; stroke: var(--cor-marca); stroke-width: 1.5; }
+.clientes-bolha:hover, .clientes-bolha--ativa { fill-opacity: .5; stroke-width: 3; }
+.clientes-pino { fill: var(--sinal-info-cheio); fill-opacity: .95; stroke: var(--contorno-pino); stroke-width: 2; }
+.clientes-pino--ativo { fill: var(--sinal-atencao-cheio); stroke-width: 3; }
+.clientes-pino--novo { fill: var(--sinal-ok-cheio); }
+.clientes .leaflet-container { font: inherit; background: var(--sup-elevada-2); }
+.clientes .leaflet-control-attribution { font-size: var(--txt-micro); }
+/* a pele do sistema sobre o CSS de fábrica do Leaflet (vendor/ não se toca): link na cor de link da casa,
+   "+" e "−" na letra do sistema. O zoom fica em 30 × 30: com 44 ele cobre bolha que antes ficava livre (unslop D18, 04/12) */
+.clientes .leaflet-control-attribution a { color: var(--cor-acento); }
+.clientes :is(.leaflet-control-zoom-in, .leaflet-control-zoom-out) { font-family: inherit; }
+
+.clientes__busca { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e-3); align-items: end; }
+.clientes__busca .botao { min-height: var(--alvo-min); }
+.clientes__busca .campo { min-width: 0; }
+.clientes__busca :is(input, select) { width: 100%; min-width: 0; box-sizing: border-box; text-overflow: ellipsis; }
+.clientes__abrir { all: unset; cursor: pointer; font-weight: var(--peso-forte); color: var(--txt-forte); text-decoration: underline;
+  text-decoration-color: var(--borda-forte); text-underline-offset: 3px; }
+.clientes .area-tabela td:first-child { min-width: 9rem; }
+.clientes__abrir:hover { text-decoration-color: currentColor; }
+.clientes__abrir:focus-visible { outline: 2px solid transparent; box-shadow: var(--anel-foco); border-radius: var(--raio-p); }
+.clientes .area-tabela td:not(:first-child) { white-space: nowrap; }
+.clientes__paginas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); }
+.clientes__paginas .t-nota { margin: 0; flex: 1 1 auto; text-align: center; }
+
+.clientes__ficha { padding: var(--e-4); background: var(--sup-elevada); border: 1px solid var(--borda-sutil); border-radius: var(--raio-g); box-shadow: var(--sombra-1); }
+.clientes__ficha > :is(h2, h3, p) { margin: 0; overflow-wrap: anywhere; }
+.clientes__dados { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--e-1) var(--e-3); margin: 0; }
+.clientes__dados dt { color: var(--txt-medio); font-size: var(--txt-corpo-p); }
+.clientes__dados dd { margin: 0; overflow-wrap: anywhere; }
+.clientes__ficha .status { justify-self: start; }
+.clientes__form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-3); }
+.clientes__form > .campo { grid-column: 1 / -1; min-width: 0; }
+.clientes__form > .clientes__curto { grid-column: auto; }
+.clientes__form input { width: 100%; min-width: 0; box-sizing: border-box; }
+.clientes__acoes, .clientes__form > .aviso { grid-column: 1 / -1; }
+.clientes__acoes { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.clientes__acoes .botao { flex: 1 1 auto; min-height: var(--alvo-min); }
+
+@media (min-width: 640px) {
+  .clientes__busca { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; }
+}
+@media (min-width: 960px) {
+  .clientes__mapa { height: 460px; }
+}
+@media (min-width: 1200px) {
+  .clientes { grid-template-columns: minmax(0, 1fr) minmax(19rem, 24rem); }
+  .clientes__mapa-bloco, .clientes__lista { grid-column: 1; }
+  .clientes__ficha { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: var(--e-5); }
+}

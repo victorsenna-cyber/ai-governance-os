@@ -1,0 +1,58 @@
+# OpenWA num servidor (modo opcional): o motor da captura do WhatsApp do {{OPERADOR}}, só leitura.
+# Alternativa ao Docker local: o motor roda no servidor e o PC só chama a captura por SSH.
+# Fica em /srv/openwa/ (compose.yml + .env + data/). Porta só em 127.0.0.1:2785, alcançada por túnel SSH.
+# Imagem: openwa-openwa:latest, a mesma da máquina local (docker save | docker load); o código-fonte do motor
+# fica fora do repositório. Publica: python3 40-operacao-rotinas/ferramentas/openwa/publicar.py
+
+services:
+  openwa:
+    image: openwa-openwa:latest
+    container_name: openwa-api
+    security_opt:
+      - 'no-new-privileges:true'
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - KILL
+      - SETGID
+      - SETUID
+    read_only: true
+    tmpfs:
+      - /tmp
+    pids_limit: 2048
+    mem_limit: 2g
+    ports:
+      - '127.0.0.1:2785:2785'
+    env_file: .env
+    environment:
+      - NODE_ENV=development
+      - PORT=2785
+      - HOME=/tmp
+      - XDG_CONFIG_HOME=/tmp/.config
+      - XDG_CACHE_HOME=/tmp/.cache
+      - DATABASE_TYPE=sqlite
+      - DATABASE_SYNCHRONIZE=true
+      - SESSION_DATA_PATH=/app/data/sessions
+      - PUPPETEER_HEADLESS=true
+      - PUPPETEER_ARGS=--no-sandbox,--disable-setuid-sandbox,--disable-dev-shm-usage,--disable-gpu
+      - PUPPETEER_EXECUTABLE_PATH=/usr/local/bin/puppeteer-chrome
+      - STORAGE_TYPE=local
+      - STORAGE_LOCAL_PATH=/app/data/media
+      - PLUGINS_DIR=/app/data/plugins
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    stop_grace_period: 75s
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:2785/api/health/ready']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+networks:
+  default:
+    name: openwa-network

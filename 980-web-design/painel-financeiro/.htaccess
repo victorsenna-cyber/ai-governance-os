@@ -1,0 +1,25 @@
+# Painel Caixa — site estático. Sem índice de pasta, sem cache do HTML (o dado vem ao vivo do Supabase).
+DirectoryIndex index.html
+Options -Indexes
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "DENY"
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # 16/11/2026: o manifesto do app instalado (manifest.webmanifest): cache curto, dez minutos
+  <FilesMatch "\.webmanifest$">
+    Header set Cache-Control "public, max-age=600"
+  </FilesMatch>
+</IfModule>
+# o manifesto sai com o tipo que o navegador espera
+AddType application/manifest+json .webmanifest
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # o domínio abre no Projetos; o Caixa fica em /index.html
+  RewriteRule ^$ /projetos/ [L,R=302]
+</IfModule>
